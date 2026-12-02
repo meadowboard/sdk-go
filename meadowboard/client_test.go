@@ -12,13 +12,17 @@ import (
 )
 
 const itemJSON = `{
-  "id": "0193c9e2-0000-7000-8000-000000000001",
-  "project_id": "0193c9e2-0000-7000-8000-000000000002",
-  "number": 7,
-  "title": "Fix login",
-  "status_id": "0193c9e2-0000-7000-8000-000000000003",
-  "version": 41,
-  "embargo_until": null
+  "item": {
+    "id": "0193c9e2-0000-7000-8000-000000000001",
+    "project_id": "0193c9e2-0000-7000-8000-000000000002",
+    "number": 7,
+    "title": "Fix login",
+    "status_id": "0193c9e2-0000-7000-8000-000000000003",
+    "version": 41,
+    "embargo_until": null
+  },
+  "links": [],
+  "attachments": []
 }`
 
 func TestGetItemSendsAuthAndDecodes(t *testing.T) {
@@ -58,7 +62,7 @@ func TestGetItemSendsAuthAndDecodes(t *testing.T) {
 	if res.JSON200 == nil {
 		t.Fatal("JSON200 is nil")
 	}
-	if res.JSON200.Title != "Fix login" || res.JSON200.Version != 41 || !res.JSON200.EmbargoUntil.IsNull() {
+	if res.JSON200.Item.Title != "Fix login" || res.JSON200.Item.Version != 41 || !res.JSON200.Item.EmbargoUntil.IsNull() {
 		t.Errorf("decoded item = %+v", *res.JSON200)
 	}
 }

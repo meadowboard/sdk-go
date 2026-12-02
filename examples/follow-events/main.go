@@ -52,7 +52,7 @@ func run(ctx context.Context, feed *events.Feed, cursorFile string, out io.Write
 	feed.After = after
 	feed.Checkpoint = func(_ context.Context, seq int64) error { return saveCursor(cursorFile, seq) }
 	return feed.Run(ctx, func(_ context.Context, ev events.Event) error {
-		_, err := fmt.Fprintf(out, "%d\t%s\t%s\n", ev.Seq, ev.Type, ev.Actor.DisplayName)
+		_, err := fmt.Fprintf(out, "%d\t%s\t%s\n", ev.Seq, ev.Type, ev.Actor.Kind)
 		return err
 	})
 }

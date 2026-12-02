@@ -50,10 +50,8 @@ func run(ctx context.Context, c *meadowboard.Client, projectID uuid.UUID, out io
 		if page == nil {
 			return fmt.Errorf("unexpected response: %s", res.Status())
 		}
-		if page.Items != nil {
-			for _, it := range *page.Items {
-				fmt.Fprintf(out, "#%d\t%s\n", it.Number, it.Title)
-			}
+		for _, it := range page.Items {
+			fmt.Fprintf(out, "#%d\t%s\n", it.Number, it.Title)
 		}
 		next, err := page.NextCursor.Get()
 		if err != nil || next == "" {

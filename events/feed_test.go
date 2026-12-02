@@ -45,7 +45,7 @@ func (s *fakeServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			events = append(events, map[string]any{
 				"seq": seq, "id": "0193c9e2-0000-7000-8000-000000000001", "type": "item.updated",
 				"schema_version": 1, "occurred_at": "2026-12-02T17:50:00Z",
-				"actor":   map[string]any{"id": "0193c9e2-0000-7000-8000-000000000002", "kind": "agent", "display_name": "bot"},
+				"actor":   map[string]any{"id": "0193c9e2-0000-7000-8000-000000000002", "kind": "agent"},
 				"subject": map[string]any{"kind": "item"}, "payload": map[string]any{},
 			})
 		}

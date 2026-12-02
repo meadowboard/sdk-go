@@ -106,10 +106,7 @@ func (f *Feed) Run(ctx context.Context, handle Handler) error {
 		}
 		backoff = minBackoff
 
-		var events []Event
-		if page.Events != nil {
-			events = *page.Events
-		}
+		events := page.Events
 		for _, ev := range events {
 			if ev.Seq <= f.After {
 				continue // already handled
@@ -127,8 +124,8 @@ func (f *Feed) Run(ctx context.Context, handle Handler) error {
 
 		// The server may skip seqs the caller can't see; next_after moves the
 		// cursor past them so they aren't scanned again.
-		if page.NextAfter != nil && int64(*page.NextAfter) > f.After {
-			f.After = int64(*page.NextAfter)
+		if page.NextAfter > f.After {
+			f.After = page.NextAfter
 			if f.Checkpoint != nil {
 				if err := f.Checkpoint(ctx, f.After); err != nil {
 					return fmt.Errorf("events: checkpoint seq %d: %w", f.After, err)

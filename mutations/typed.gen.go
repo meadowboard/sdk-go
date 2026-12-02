@@ -20,12 +20,26 @@ const (
 	NameLinkItems        = "linkItems"
 	NameUnlinkItems      = "unlinkItems"
 	NameMoveItem         = "moveItem"
+	NameDeleteItem       = "deleteItem"
 	NameAddComment       = "addComment"
 	NameEditComment      = "editComment"
 	NameDeleteComment    = "deleteComment"
 	NameAddAttachment    = "addAttachment"
 	NameRemoveAttachment = "removeAttachment"
 	NameSetConfidential  = "setConfidential"
+	NameCreateProject    = "createProject"
+	NameUpdateProject    = "updateProject"
+	NameArchiveProject   = "archiveProject"
+	NameUnarchiveProject = "unarchiveProject"
+	NameCreateStatus     = "createStatus"
+	NameUpdateStatus     = "updateStatus"
+	NameDeleteStatus     = "deleteStatus"
+	NameCreateLabel      = "createLabel"
+	NameUpdateLabel      = "updateLabel"
+	NameDeleteLabel      = "deleteLabel"
+	NameCreateCycle      = "createCycle"
+	NameUpdateCycle      = "updateCycle"
+	NameDeleteCycle      = "deleteCycle"
 	NameCreateProposal   = "createProposal"
 	NameApproveProposal  = "approveProposal"
 	NameRejectProposal   = "rejectProposal"
@@ -42,12 +56,26 @@ var Catalog = map[string]Info{
 	NameLinkItems:        {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.link_added"}, Commutative: true},
 	NameUnlinkItems:      {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.link_removed"}, Commutative: true},
 	NameMoveItem:         {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false},
+	NameDeleteItem:       {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.deleted"}, Commutative: false},
 	NameAddComment:       {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.created"}, Commutative: true},
 	NameEditComment:      {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.edited"}, Commutative: false},
 	NameDeleteComment:    {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.deleted"}, Commutative: true},
 	NameAddAttachment:    {Version: 1, Scopes: []string{"attachments:write"}, Events: []string{"attachment.added"}, Commutative: true},
 	NameRemoveAttachment: {Version: 1, Scopes: []string{"attachments:write"}, Events: []string{"attachment.removed"}, Commutative: true},
 	NameSetConfidential:  {Version: 1, Scopes: []string{"items:write", "confidential:read"}, Events: []string{"item.confidentiality_changed"}, Commutative: false},
+	NameCreateProject:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.created"}, Commutative: false},
+	NameUpdateProject:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.updated"}, Commutative: false},
+	NameArchiveProject:   {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.archived"}, Commutative: true},
+	NameUnarchiveProject: {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.unarchived"}, Commutative: true},
+	NameCreateStatus:     {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.created"}, Commutative: false},
+	NameUpdateStatus:     {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.updated"}, Commutative: false},
+	NameDeleteStatus:     {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.deleted", "item.updated"}, Commutative: false},
+	NameCreateLabel:      {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"label.created"}, Commutative: false},
+	NameUpdateLabel:      {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"label.updated"}, Commutative: false},
+	NameDeleteLabel:      {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"label.deleted"}, Commutative: true},
+	NameCreateCycle:      {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.created"}, Commutative: false},
+	NameUpdateCycle:      {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.updated"}, Commutative: false},
+	NameDeleteCycle:      {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.deleted"}, Commutative: true},
 	NameCreateProposal:   {Version: 1, Scopes: []string{"items:propose"}, Events: []string{"proposal.created"}, Commutative: false},
 	NameApproveProposal:  {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.approved"}, Commutative: false},
 	NameRejectProposal:   {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.rejected"}, Commutative: false},
@@ -170,6 +198,19 @@ func (s *Submitter) MoveItem(ctx context.Context, args gen.MoveItemArgs, opts ..
 	return s.Submit(ctx, newRequest(NameMoveItem, 1, args, opts))
 }
 
+// DeleteItem submits deleteItem version 1.
+// Delete an item. See specs/mutations/deleteItem.md.
+//
+// Scopes: items:write. Events: item.deleted.
+func DeleteItem(ctx context.Context, c *meadowboard.Client, args gen.DeleteItemArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).DeleteItem(ctx, args, opts...)
+}
+
+// DeleteItem submits deleteItem version 1. See the package-level DeleteItem.
+func (s *Submitter) DeleteItem(ctx context.Context, args gen.DeleteItemArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameDeleteItem, 1, args, opts))
+}
+
 // AddComment submits addComment version 1.
 // Add a comment to an item. See specs/mutations/addComment.md.
 //
@@ -246,6 +287,175 @@ func SetConfidential(ctx context.Context, c *meadowboard.Client, args gen.SetCon
 // SetConfidential submits setConfidential version 1. See the package-level SetConfidential.
 func (s *Submitter) SetConfidential(ctx context.Context, args gen.SetConfidentialArgs, opts ...Option) (*Result, error) {
 	return s.Submit(ctx, newRequest(NameSetConfidential, 1, args, opts))
+}
+
+// CreateProject submits createProject version 1.
+// Create a project with the default statuses. See specs/mutations/createProject.md.
+//
+// Scopes: projects:write. Events: project.created.
+func CreateProject(ctx context.Context, c *meadowboard.Client, args gen.CreateProjectArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).CreateProject(ctx, args, opts...)
+}
+
+// CreateProject submits createProject version 1. See the package-level CreateProject.
+func (s *Submitter) CreateProject(ctx context.Context, args gen.CreateProjectArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameCreateProject, 1, args, opts))
+}
+
+// UpdateProject submits updateProject version 1.
+// Rename a project or change its visibility. See specs/mutations/updateProject.md.
+//
+// Scopes: projects:write. Events: project.updated.
+func UpdateProject(ctx context.Context, c *meadowboard.Client, args gen.UpdateProjectArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UpdateProject(ctx, args, opts...)
+}
+
+// UpdateProject submits updateProject version 1. See the package-level UpdateProject.
+func (s *Submitter) UpdateProject(ctx context.Context, args gen.UpdateProjectArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUpdateProject, 1, args, opts))
+}
+
+// ArchiveProject submits archiveProject version 1.
+// Archive a project. See specs/mutations/archiveProject.md.
+//
+// Scopes: projects:write. Events: project.archived.
+func ArchiveProject(ctx context.Context, c *meadowboard.Client, args gen.ArchiveProjectArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).ArchiveProject(ctx, args, opts...)
+}
+
+// ArchiveProject submits archiveProject version 1. See the package-level ArchiveProject.
+func (s *Submitter) ArchiveProject(ctx context.Context, args gen.ArchiveProjectArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameArchiveProject, 1, args, opts))
+}
+
+// UnarchiveProject submits unarchiveProject version 1.
+// Restore an archived project. See specs/mutations/unarchiveProject.md.
+//
+// Scopes: projects:write. Events: project.unarchived.
+func UnarchiveProject(ctx context.Context, c *meadowboard.Client, args gen.UnarchiveProjectArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UnarchiveProject(ctx, args, opts...)
+}
+
+// UnarchiveProject submits unarchiveProject version 1. See the package-level UnarchiveProject.
+func (s *Submitter) UnarchiveProject(ctx context.Context, args gen.UnarchiveProjectArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUnarchiveProject, 1, args, opts))
+}
+
+// CreateStatus submits createStatus version 1.
+// Add a status to a project's workflow. See specs/mutations/createStatus.md.
+//
+// Scopes: projects:write. Events: status.created.
+func CreateStatus(ctx context.Context, c *meadowboard.Client, args gen.CreateStatusArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).CreateStatus(ctx, args, opts...)
+}
+
+// CreateStatus submits createStatus version 1. See the package-level CreateStatus.
+func (s *Submitter) CreateStatus(ctx context.Context, args gen.CreateStatusArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameCreateStatus, 1, args, opts))
+}
+
+// UpdateStatus submits updateStatus version 1.
+// Rename, recategorise or reorder a status. See specs/mutations/updateStatus.md.
+//
+// Scopes: projects:write. Events: status.updated.
+func UpdateStatus(ctx context.Context, c *meadowboard.Client, args gen.UpdateStatusArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UpdateStatus(ctx, args, opts...)
+}
+
+// UpdateStatus submits updateStatus version 1. See the package-level UpdateStatus.
+func (s *Submitter) UpdateStatus(ctx context.Context, args gen.UpdateStatusArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUpdateStatus, 1, args, opts))
+}
+
+// DeleteStatus submits deleteStatus version 1.
+// Delete a status and move its items to another one. See specs/mutations/deleteStatus.md.
+//
+// Scopes: projects:write. Events: status.deleted, item.updated.
+func DeleteStatus(ctx context.Context, c *meadowboard.Client, args gen.DeleteStatusArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).DeleteStatus(ctx, args, opts...)
+}
+
+// DeleteStatus submits deleteStatus version 1. See the package-level DeleteStatus.
+func (s *Submitter) DeleteStatus(ctx context.Context, args gen.DeleteStatusArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameDeleteStatus, 1, args, opts))
+}
+
+// CreateLabel submits createLabel version 1.
+// Create a label in a project. See specs/mutations/createLabel.md.
+//
+// Scopes: projects:write. Events: label.created.
+func CreateLabel(ctx context.Context, c *meadowboard.Client, args gen.CreateLabelArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).CreateLabel(ctx, args, opts...)
+}
+
+// CreateLabel submits createLabel version 1. See the package-level CreateLabel.
+func (s *Submitter) CreateLabel(ctx context.Context, args gen.CreateLabelArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameCreateLabel, 1, args, opts))
+}
+
+// UpdateLabel submits updateLabel version 1.
+// Rename or recolour a label. See specs/mutations/updateLabel.md.
+//
+// Scopes: projects:write. Events: label.updated.
+func UpdateLabel(ctx context.Context, c *meadowboard.Client, args gen.UpdateLabelArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UpdateLabel(ctx, args, opts...)
+}
+
+// UpdateLabel submits updateLabel version 1. See the package-level UpdateLabel.
+func (s *Submitter) UpdateLabel(ctx context.Context, args gen.UpdateLabelArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUpdateLabel, 1, args, opts))
+}
+
+// DeleteLabel submits deleteLabel version 1.
+// Delete a label and remove it from every item. See specs/mutations/deleteLabel.md.
+//
+// Scopes: projects:write. Events: label.deleted.
+func DeleteLabel(ctx context.Context, c *meadowboard.Client, args gen.DeleteLabelArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).DeleteLabel(ctx, args, opts...)
+}
+
+// DeleteLabel submits deleteLabel version 1. See the package-level DeleteLabel.
+func (s *Submitter) DeleteLabel(ctx context.Context, args gen.DeleteLabelArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameDeleteLabel, 1, args, opts))
+}
+
+// CreateCycle submits createCycle version 1.
+// Create a cycle (time box) in a project. See specs/mutations/createCycle.md.
+//
+// Scopes: projects:write. Events: cycle.created.
+func CreateCycle(ctx context.Context, c *meadowboard.Client, args gen.CreateCycleArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).CreateCycle(ctx, args, opts...)
+}
+
+// CreateCycle submits createCycle version 1. See the package-level CreateCycle.
+func (s *Submitter) CreateCycle(ctx context.Context, args gen.CreateCycleArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameCreateCycle, 1, args, opts))
+}
+
+// UpdateCycle submits updateCycle version 1.
+// Rename a cycle or change its dates. See specs/mutations/updateCycle.md.
+//
+// Scopes: projects:write. Events: cycle.updated.
+func UpdateCycle(ctx context.Context, c *meadowboard.Client, args gen.UpdateCycleArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UpdateCycle(ctx, args, opts...)
+}
+
+// UpdateCycle submits updateCycle version 1. See the package-level UpdateCycle.
+func (s *Submitter) UpdateCycle(ctx context.Context, args gen.UpdateCycleArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUpdateCycle, 1, args, opts))
+}
+
+// DeleteCycle submits deleteCycle version 1.
+// Delete a cycle and take its items out of it. See specs/mutations/deleteCycle.md.
+//
+// Scopes: projects:write. Events: cycle.deleted.
+func DeleteCycle(ctx context.Context, c *meadowboard.Client, args gen.DeleteCycleArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).DeleteCycle(ctx, args, opts...)
+}
+
+// DeleteCycle submits deleteCycle version 1. See the package-level DeleteCycle.
+func (s *Submitter) DeleteCycle(ctx context.Context, args gen.DeleteCycleArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameDeleteCycle, 1, args, opts))
 }
 
 // CreateProposal submits createProposal version 1.
