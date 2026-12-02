@@ -48,7 +48,7 @@ A bot regenerates the generated code on every specs release and opens a PR that 
 8. **Permissions decide what syncs.** Never send an item to a client, app or webhook that the recipient may not see. Confidential and embargoed items need an explicit test proving they don't leak.
 9. **Tenancy.** Workspace data lives only in that workspace's database. The control-plane database holds accounts, routing and billing only. No query may span workspaces.
 10. **IDs** are UUIDv7, generated in Go (server) or `sync-core` (client).
-11. **Postgres support:** minimum 17, Compose ships the latest. CI tests every supported major version (currently 17, 18 and 19) on every PR.
+11. **Postgres support:** minimum 16, Compose ships the latest. CI tests every supported major version (currently 16, 17, 18 and 19) on every PR.
 12. **Dependencies:** every new dependency needs a one-line justification in the PR. The license must be Apache-2.0-compatible (MIT, BSD, Apache, ISC, MPL-2.0 file-level). Never GPL, AGPL, SSPL, BSL or other source-available licenses. No UI component or ARIA libraries in `meadowboard/web`.
 
 ## 3. Accessibility contract (WCAG 2.2 AA, hard requirement)
@@ -90,7 +90,7 @@ A bot regenerates the generated code on every specs release and opens a PR that 
 - One logical change per PR, small enough to review in 15 minutes. Split larger work.
 - Branches are named `agent/<short-topic>`.
 - Commits use Conventional Commits (`feat:`, `fix:`, `docs:`, `spec:`, `refactor:`, `test:`, `chore:`).
-- **DCO:** human contributors sign off every commit (`git commit -s`). Agents never add a `Signed-off-by:` line for a person. Agent PRs are squash-merged by a maintainer on GitHub, which adds the maintainer's `Signed-off-by:` to the merge commit ("Require contributors to sign off on web-based commits" is on), so the human who reviewed the change certifies it and is responsible for it.
+- **DCO:** every commit is signed off (`git commit -s`). An agent works under the direction of a maintainer who has agreed to certify its work: its commits are authored as that maintainer (using their GitHub noreply address), carry that maintainer's `Signed-off-by:`, and credit the agent with a `Co-Authored-By:` trailer. Agents never sign off as anyone who has not agreed to this. A maintainer reviews every agent PR and squash-merges it on GitHub, so the human who certified the change is responsible for it.
 - Every PR description covers what changed, why, which spec changed, how it was tested, "Manual a11y check needed" if any, and any new dependencies with their licenses.
 - Record significant decisions as an ADR in `docs/adr/`.
 - **Public text stays clean.** Everything in these repositories is public: PR titles and descriptions, commit messages, branch names, code comments, docs, issues and review replies. Describe each change on its own terms, as an outside contributor would read it. Never mention internal planning or tooling: milestone or phase codes, roadmaps and planning notes, chats, threads, sessions, internal links, file paths outside the repo, customers, pricing or business plans, or who asked for the change.
