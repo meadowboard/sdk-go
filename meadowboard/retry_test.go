@@ -12,6 +12,7 @@ import (
 
 func TestCheckResponseRetryAfter(t *testing.T) {
 	future := time.Now().Add(90 * time.Second).UTC().Format(http.TimeFormat)
+	farFuture := time.Now().Add(30 * 24 * time.Hour).UTC().Format(http.TimeFormat)
 	tests := []struct {
 		name   string
 		status int
@@ -26,6 +27,10 @@ func TestCheckResponseRetryAfter(t *testing.T) {
 		{name: "garbage", status: 429, header: "soon"},
 		{name: "negative", status: 429, header: "-5"},
 		{name: "huge values are capped at a day", status: 429, header: "999999999", min: 24 * time.Hour, max: 24 * time.Hour},
+		{name: "far-future dates are capped at a day", status: 503, header: farFuture, min: 24 * time.Hour, max: 24 * time.Hour},
+		{name: "surrounding spaces", status: 429, header: " 3 ", min: 3 * time.Second, max: 3 * time.Second},
+		{name: "zero", status: 429, header: "0"},
+		{name: "fraction", status: 429, header: "1.5"},
 		{name: "ignored on other statuses", status: 500, header: "7"},
 	}
 	for _, tt := range tests {

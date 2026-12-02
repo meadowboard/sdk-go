@@ -7,6 +7,7 @@ import (
 	"mime"
 	"net/http"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -44,7 +45,10 @@ func RetryDelay(err error, backoff, limit time.Duration) time.Duration {
 
 // parseRetryAfter reads a Retry-After header in either form RFC 9110
 // allows: delay-seconds or an HTTP date.
+// Values above maxRetryAfter are capped, and invalid, zero or past values
+// give zero.
 func parseRetryAfter(v string, now time.Time) time.Duration {
+	v = strings.TrimSpace(v)
 	if v == "" {
 		return 0
 	}
@@ -52,13 +56,17 @@ func parseRetryAfter(v string, now time.Time) time.Duration {
 		if secs <= 0 {
 			return 0
 		}
-		return time.Duration(min(secs, int64(24*time.Hour/time.Second))) * time.Second
+		return time.Duration(min(secs, int64(maxRetryAfter/time.Second))) * time.Second
 	}
 	if t, err := http.ParseTime(v); err == nil && t.After(now) {
-		return t.Sub(now)
+		return min(t.Sub(now), maxRetryAfter)
 	}
 	return 0
 }
+
+// maxRetryAfter caps a server's Retry-After, so a bad header cannot stall a
+// client for longer than a day.
+const maxRetryAfter = 24 * time.Hour
 
 func (p *Problem) Error() string {
 	msg := fmt.Sprintf("meadowboard: %d", p.Status)
