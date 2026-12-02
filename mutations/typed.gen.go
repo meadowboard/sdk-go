@@ -17,6 +17,7 @@ const (
 	NameAssign              = "assign"
 	NameAddLabel            = "addLabel"
 	NameRemoveLabel         = "removeLabel"
+	NameSetCustomFieldValue = "setCustomFieldValue"
 	NameLinkItems           = "linkItems"
 	NameUnlinkItems         = "unlinkItems"
 	NameMoveItem            = "moveItem"
@@ -55,46 +56,47 @@ const (
 
 // Catalog describes every mutation in the pinned specs, keyed by name.
 var Catalog = map[string]Info{
-	NameCreateItem:          {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.created"}, Commutative: false, Risk: "low"},
-	NameUpdateItemFields:    {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high"},
-	NameSetStatus:           {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high"},
-	NameAssign:              {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high"},
-	NameAddLabel:            {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: true, Risk: "low"},
-	NameRemoveLabel:         {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: true, Risk: "low"},
-	NameLinkItems:           {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.link_added"}, Commutative: true, Risk: "low"},
-	NameUnlinkItems:         {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.link_removed"}, Commutative: true, Risk: "low"},
-	NameMoveItem:            {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high"},
-	NameDeleteItem:          {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.deleted"}, Commutative: false, Risk: "high"},
-	NameAddComment:          {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.created"}, Commutative: true, Risk: "low"},
-	NameEditComment:         {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.edited"}, Commutative: false, Risk: "low"},
-	NameDeleteComment:       {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.deleted"}, Commutative: true, Risk: "low"},
-	NameAddAttachment:       {Version: 1, Scopes: []string{"attachments:write"}, Events: []string{"attachment.added"}, Commutative: true, Risk: "low"},
-	NameRemoveAttachment:    {Version: 1, Scopes: []string{"attachments:write"}, Events: []string{"attachment.removed"}, Commutative: true, Risk: "low"},
-	NameSetConfidential:     {Version: 1, Scopes: []string{"items:write", "confidential:read"}, Events: []string{"item.confidentiality_changed"}, Commutative: false, Risk: "high"},
-	NameGrantItemAccess:     {Version: 1, Scopes: []string{"items:write", "confidential:read"}, Events: []string{"item.access_granted"}, Commutative: true, Risk: "high"},
-	NameRevokeItemAccess:    {Version: 1, Scopes: []string{"items:write", "confidential:read"}, Events: []string{"item.access_revoked", "access.revoked"}, Commutative: true, Risk: "high"},
-	NameCreateProject:       {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.created"}, Commutative: false, Risk: "high"},
-	NameUpdateProject:       {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.updated"}, Commutative: false, Risk: "high"},
-	NameArchiveProject:      {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.archived"}, Commutative: true, Risk: "high"},
-	NameUnarchiveProject:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.unarchived"}, Commutative: true, Risk: "high"},
-	NameAddProjectMember:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.member_added"}, Commutative: true, Risk: "high"},
-	NameRemoveProjectMember: {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.member_removed", "access.revoked"}, Commutative: true, Risk: "high"},
-	NameCreateStatus:        {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.created"}, Commutative: false, Risk: "high"},
-	NameUpdateStatus:        {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.updated"}, Commutative: false, Risk: "high"},
-	NameDeleteStatus:        {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.deleted", "item.updated"}, Commutative: false, Risk: "high"},
-	NameCreateLabel:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"label.created"}, Commutative: false, Risk: "high"},
-	NameUpdateLabel:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"label.updated"}, Commutative: false, Risk: "high"},
-	NameDeleteLabel:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"label.deleted"}, Commutative: true, Risk: "high"},
-	NameCreateCycle:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.created"}, Commutative: false, Risk: "high"},
-	NameUpdateCycle:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.updated"}, Commutative: false, Risk: "high"},
-	NameDeleteCycle:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.deleted"}, Commutative: true, Risk: "high"},
-	NameCreateProposal:      {Version: 1, Scopes: []string{"items:propose"}, Events: []string{"proposal.created"}, Commutative: false, Risk: "low"},
-	NameApproveProposal:     {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.approved"}, Commutative: false, Risk: "high"},
-	NameRejectProposal:      {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.rejected"}, Commutative: false, Risk: "high"},
-	NameCreateAgent:         {Version: 1, Scopes: []string{}, Events: []string{"actor.created"}, Commutative: false, Risk: "high"},
-	NameUpdateAgent:         {Version: 1, Scopes: []string{}, Events: []string{"agent.updated", "token.revoked"}, Commutative: false, Risk: "high"},
-	NameDisableAgent:        {Version: 1, Scopes: []string{}, Events: []string{"actor.disabled", "token.revoked"}, Commutative: true, Risk: "high"},
-	NameEnableAgent:         {Version: 1, Scopes: []string{}, Events: []string{"actor.enabled"}, Commutative: true, Risk: "high"},
+	NameCreateItem:          {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.created"}, Commutative: false, Risk: "low", Reasons: map[string]int{"assignee.not_member": 422, "cycle.not_in_project": 422, "item.confidential_not_allowed": 403, "item.parent_not_found": 422, "label.not_in_project": 422, "project.archived": 400, "project.not_found": 404, "status.not_in_project": 422}},
+	NameUpdateItemFields:    {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"cycle.not_in_project": 422, "item.not_found": 404, "item.parent_cycle": 422, "item.parent_not_found": 422}},
+	NameSetStatus:           {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"item.not_found": 404, "status.not_in_project": 422}},
+	NameAssign:              {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"assignee.cannot_see_item": 422, "assignee.not_member": 422, "item.not_found": 404}},
+	NameAddLabel:            {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "label.not_found": 404, "label.not_in_project": 422}},
+	NameRemoveLabel:         {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "label.not_in_project": 422}},
+	NameSetCustomFieldValue: {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "low", Reasons: map[string]int{"custom_field.namespace_not_allowed": 403, "custom_field.not_found": 404, "custom_field.read_only": 422, "custom_field.value_invalid": 422, "item.not_found": 404}},
+	NameLinkItems:           {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.link_added"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "link.self": 422}},
+	NameUnlinkItems:         {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.link_removed"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.not_found": 404}},
+	NameMoveItem:            {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"item.anchor_not_found": 422, "item.not_found": 404, "mutation.args_invalid": 400, "project.archived": 400, "project.not_found": 404}},
+	NameDeleteItem:          {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.deleted"}, Commutative: false, Risk: "high", Reasons: map[string]int{"item.not_found": 404}},
+	NameAddComment:          {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.created"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.not_found": 404}},
+	NameEditComment:         {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.edited"}, Commutative: false, Risk: "low", Reasons: map[string]int{"comment.not_author": 403, "comment.not_found": 404}},
+	NameDeleteComment:       {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.deleted"}, Commutative: true, Risk: "low", Reasons: map[string]int{"comment.not_allowed": 403, "comment.not_found": 404}},
+	NameAddAttachment:       {Version: 1, Scopes: []string{"attachments:write"}, Events: []string{"attachment.added"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.not_found": 404}},
+	NameRemoveAttachment:    {Version: 1, Scopes: []string{"attachments:write"}, Events: []string{"attachment.removed"}, Commutative: true, Risk: "low", Reasons: map[string]int{"attachment.not_found": 404}},
+	NameSetConfidential:     {Version: 1, Scopes: []string{"items:write", "confidential:read"}, Events: []string{"item.confidentiality_changed"}, Commutative: false, Risk: "high", Reasons: map[string]int{"item.confidential_not_allowed": 403, "item.not_found": 404}},
+	NameGrantItemAccess:     {Version: 1, Scopes: []string{"items:write", "confidential:read"}, Events: []string{"item.access_granted"}, Commutative: true, Risk: "high", Reasons: map[string]int{"actor.not_found": 404, "item.confidential_not_allowed": 403, "item.not_found": 404}},
+	NameRevokeItemAccess:    {Version: 1, Scopes: []string{"items:write", "confidential:read"}, Events: []string{"item.access_revoked", "access.revoked"}, Commutative: true, Risk: "high", Reasons: map[string]int{"item.confidential_not_allowed": 403, "item.not_found": 404}},
+	NameCreateProject:       {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"project.key_taken": 422}},
+	NameUpdateProject:       {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"project.not_found": 404}},
+	NameArchiveProject:      {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.archived"}, Commutative: true, Risk: "high", Reasons: map[string]int{"project.not_found": 404}},
+	NameUnarchiveProject:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.unarchived"}, Commutative: true, Risk: "high", Reasons: map[string]int{"project.not_found": 404}},
+	NameAddProjectMember:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.member_added"}, Commutative: true, Risk: "high", Reasons: map[string]int{"actor.not_found": 404, "project.not_found": 404}},
+	NameRemoveProjectMember: {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.member_removed", "access.revoked"}, Commutative: true, Risk: "high", Reasons: map[string]int{"project.last_member": 422, "project.not_found": 404}},
+	NameCreateStatus:        {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"project.archived": 400, "project.not_found": 404, "status.anchor_not_found": 422, "status.name_taken": 422}},
+	NameUpdateStatus:        {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"status.anchor_not_found": 422, "status.last_in_category": 422, "status.name_taken": 422, "status.not_found": 404}},
+	NameDeleteStatus:        {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.deleted", "item.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"status.last_in_category": 422, "status.not_found": 404, "status.not_in_project": 422}},
+	NameCreateLabel:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"label.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"label.name_taken": 422, "project.archived": 400, "project.not_found": 404}},
+	NameUpdateLabel:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"label.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"label.name_taken": 422, "label.not_found": 404}},
+	NameDeleteLabel:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"label.deleted"}, Commutative: true, Risk: "high", Reasons: map[string]int{"label.not_found": 404}},
+	NameCreateCycle:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"cycle.dates_invalid": 422, "project.archived": 400, "project.not_found": 404}},
+	NameUpdateCycle:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"cycle.dates_invalid": 422, "cycle.not_found": 404}},
+	NameDeleteCycle:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.deleted"}, Commutative: true, Risk: "high", Reasons: map[string]int{"cycle.not_found": 404}},
+	NameCreateProposal:      {Version: 1, Scopes: []string{"items:propose"}, Events: []string{"proposal.created"}, Commutative: false, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "mutation.args_invalid": 400, "mutation.unknown": 400}},
+	NameApproveProposal:     {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.approved"}, Commutative: false, Risk: "high", Reasons: map[string]int{"proposal.not_found": 404, "proposal.not_open": 422, "proposal.reviewer_not_human": 403, "proposal.self_review": 403}},
+	NameRejectProposal:      {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.rejected"}, Commutative: false, Risk: "high", Reasons: map[string]int{"proposal.not_found": 404, "proposal.not_open": 422, "proposal.reviewer_not_human": 403}},
+	NameCreateAgent:         {Version: 1, Scopes: []string{}, Events: []string{"actor.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"agent.grant_not_allowed": 403, "agent.owner_not_human": 422}},
+	NameUpdateAgent:         {Version: 1, Scopes: []string{}, Events: []string{"agent.updated", "token.revoked"}, Commutative: false, Risk: "high", Reasons: map[string]int{"agent.grant_not_allowed": 403, "agent.not_allowed": 403, "agent.not_found": 404, "agent.owner_not_human": 422}},
+	NameDisableAgent:        {Version: 1, Scopes: []string{}, Events: []string{"actor.disabled", "token.revoked"}, Commutative: true, Risk: "high", Reasons: map[string]int{"agent.not_allowed": 403, "agent.not_found": 404}},
+	NameEnableAgent:         {Version: 1, Scopes: []string{}, Events: []string{"actor.enabled"}, Commutative: true, Risk: "high", Reasons: map[string]int{"agent.not_allowed": 403, "agent.not_found": 404}},
 }
 
 // CreateItem submits createItem version 1.
@@ -173,6 +175,19 @@ func RemoveLabel(ctx context.Context, c *meadowboard.Client, args gen.RemoveLabe
 // RemoveLabel submits removeLabel version 1. See the package-level RemoveLabel.
 func (s *Submitter) RemoveLabel(ctx context.Context, args gen.RemoveLabelArgs, opts ...Option) (*Result, error) {
 	return s.Submit(ctx, newRequest(NameRemoveLabel, 1, args, opts))
+}
+
+// SetCustomFieldValue submits setCustomFieldValue version 1.
+// Set or clear the value of an app-defined custom field on an item. See specs/mutations/setCustomFieldValue.md.
+//
+// Scopes: items:write. Events: item.updated.
+func SetCustomFieldValue(ctx context.Context, c *meadowboard.Client, args gen.SetCustomFieldValueArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).SetCustomFieldValue(ctx, args, opts...)
+}
+
+// SetCustomFieldValue submits setCustomFieldValue version 1. See the package-level SetCustomFieldValue.
+func (s *Submitter) SetCustomFieldValue(ctx context.Context, args gen.SetCustomFieldValueArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameSetCustomFieldValue, 1, args, opts))
 }
 
 // LinkItems submits linkItems version 1.
