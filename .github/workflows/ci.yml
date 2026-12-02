@@ -4,15 +4,12 @@ on:
   pull_request:
   push:
     branches: [main]
-<<<<<<< HEAD
   workflow_call:
     inputs:
       ref:
         description: Commit to test
         type: string
         required: true
-=======
->>>>>>> origin/main
 
 permissions:
   contents: read
@@ -22,11 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-<<<<<<< HEAD
         with:
           ref: ${{ inputs.ref || '' }}
-=======
->>>>>>> origin/main
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
@@ -39,11 +33,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-<<<<<<< HEAD
         with:
           ref: ${{ inputs.ref || '' }}
-=======
->>>>>>> origin/main
       - uses: actions/setup-go@v6
         with:
           go-version-file: tools/go.mod
