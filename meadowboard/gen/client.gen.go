@@ -3303,6 +3303,29 @@ type AgentDetails struct {
 // AgentDetailsAutonomyLevel defines model for AgentDetails.AutonomyLevel.
 type AgentDetailsAutonomyLevel string
 
+// AgentStats defines model for AgentStats.
+type AgentStats struct {
+	AgentId      openapi_types.UUID         `json:"agent_id"`
+	ApprovalRate nullable.Nullable[float32] `json:"approval_rate"`
+
+	// MedianReviewSeconds Median time from creation to approval or rejection; null when nothing was reviewed
+	MedianReviewSeconds nullable.Nullable[float32] `json:"median_review_seconds"`
+
+	// MutationsApplied Mutations the agent applied directly, without a proposal
+	MutationsApplied int `json:"mutations_applied"`
+
+	// Proposals Proposals the agent created in the window, by their current status
+	Proposals struct {
+		Approved   int `json:"approved"`
+		Conflict   int `json:"conflict"`
+		Open       int `json:"open"`
+		Rejected   int `json:"rejected"`
+		Superseded int `json:"superseded"`
+	} `json:"proposals"`
+	Since time.Time `json:"since"`
+	Until time.Time `json:"until"`
+}
+
 // AgentUpdatedPayload Payload of `agent.updated`.
 type AgentUpdatedPayload struct {
 	// Changes Only the fields that changed, each with its value before and after.
@@ -5274,6 +5297,14 @@ type SetStatusMutationName string
 // SetStatusMutationVersion defines model for SetStatusMutation.Version.
 type SetStatusMutationVersion int
 
+// SimilarItem defines model for SimilarItem.
+type SimilarItem struct {
+	Item Item `json:"item"`
+
+	// Score Cosine similarity mapped to 0..1; higher is closer
+	Score float32 `json:"score"`
+}
+
 // Snapshot Everything the caller may see in the requested projects at `seq`.
 // Apply events with a greater seq on top. Comments are included only
 // for items in the snapshot.
@@ -5909,6 +5940,15 @@ type CreateAgentClientSecretJSONBody struct {
 	RevokeTokens *bool `json:"revoke_tokens,omitempty"`
 }
 
+// GetAgentStatsParams defines parameters for GetAgentStats.
+type GetAgentStatsParams struct {
+	// Since Start of the window, inclusive. Default: 30 days before until.
+	Since *time.Time `form:"since,omitempty" json:"since,omitempty"`
+
+	// Until End of the window, exclusive. Default: now.
+	Until *time.Time `form:"until,omitempty" json:"until,omitempty"`
+}
+
 // InstallAppJSONBody defines body for InstallApp for application/json ContentType.
 type InstallAppJSONBody struct {
 	GrantedScopes []OAuthScope `json:"granted_scopes"`
@@ -5998,6 +6038,19 @@ type SearchItemsParams struct {
 // SearchItemsParamsStatusCategory defines parameters for SearchItems.
 type SearchItemsParamsStatusCategory string
 
+// FindSimilarItemsJSONBody defines body for FindSimilarItems for application/json ContentType.
+type FindSimilarItemsJSONBody struct {
+	// IncludeClosed Include items in done and cancelled statuses
+	IncludeClosed *bool               `json:"include_closed,omitempty"`
+	ItemId        *openapi_types.UUID `json:"item_id,omitempty"`
+	Limit         *int                `json:"limit,omitempty"`
+	MinScore      *float32            `json:"min_score,omitempty"`
+
+	// Project Only items of this project
+	Project *openapi_types.UUID `json:"project,omitempty"`
+	Text    *string             `json:"text,omitempty"`
+}
+
 // SyncEventsParams defines parameters for SyncEvents.
 type SyncEventsParams struct {
 	After int64 `form:"after" json:"after"`
@@ -6042,6 +6095,9 @@ type RotateWebhookSecretJSONRequestBody RotateWebhookSecretJSONBody
 
 // SubmitMutationJSONRequestBody defines body for SubmitMutation for application/json ContentType.
 type SubmitMutationJSONRequestBody = Mutation
+
+// FindSimilarItemsJSONRequestBody defines body for FindSimilarItems for application/json ContentType.
+type FindSimilarItemsJSONRequestBody FindSimilarItemsJSONBody
 
 // ReceiveEventJSONRequestBody defines body for ReceiveEvent for application/json ContentType.
 type ReceiveEventJSONRequestBody = Event
@@ -7884,6 +7940,11 @@ type ClientInterface interface {
 	// Corresponds with GET /agents (the `ListAgents` operationId).
 	ListAgents(ctx context.Context, params *ListAgentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetAgent Get one agent
+	//
+	// Corresponds with GET /agents/{agentId} (the `GetAgent` operationId).
+	GetAgent(ctx context.Context, agentId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CreateAgentClientSecretWithBody Create or rotate an agent's OAuth client credentials
 	//
 	// Creates a new OAuth client for the agent and returns its secret once.
@@ -7909,6 +7970,17 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /agents/{agentId}/client-secret (the `CreateAgentClientSecret` operationId).
 	CreateAgentClientSecret(ctx context.Context, agentId openapi_types.UUID, body CreateAgentClientSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetAgentStats Get an agent's proposal and approval statistics
+	//
+	// Counts for the supervision console over a time window (by created_at
+	// of proposals and occurred_at of events). Only proposals and events the
+	// caller may see are counted, so two callers can get different numbers.
+	// approval_rate is approved / (approved + rejected), or null when
+	// nothing in the window was reviewed.
+	//
+	// Corresponds with GET /agents/{agentId}/stats (the `GetAgentStats` operationId).
+	GetAgentStats(ctx context.Context, agentId openapi_types.UUID, params *GetAgentStatsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListApps List installed apps
 	//
@@ -8055,6 +8127,40 @@ type ClientInterface interface {
 	// Corresponds with GET /search/items (the `SearchItems` operationId).
 	SearchItems(ctx context.Context, params *SearchItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// FindSimilarItemsWithBody Find items whose meaning is close to an item or to a piece of text
+	//
+	// Semantic search over item titles and bodies using the workspace's
+	// embedding provider, for duplicate detection and triage. Give either
+	// item_id (find items similar to it, excluding itself) or text (for
+	// example a new forge issue before it becomes an item). Results are the
+	// closest items first, with a score from 0 to 1, and include only items
+	// the caller may see. Fails with search.embeddings_unavailable (409) when
+	// the workspace has no embedding provider or items are still being
+	// embedded for a new model. The text is sent to the configured provider
+	// and is not stored.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /search/similar (the `FindSimilarItems` operationId).
+	FindSimilarItemsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FindSimilarItems Find items whose meaning is close to an item or to a piece of text
+	//
+	// Semantic search over item titles and bodies using the workspace's
+	// embedding provider, for duplicate detection and triage. Give either
+	// item_id (find items similar to it, excluding itself) or text (for
+	// example a new forge issue before it becomes an item). Results are the
+	// closest items first, with a score from 0 to 1, and include only items
+	// the caller may see. Fails with search.embeddings_unavailable (409) when
+	// the workspace has no embedding provider or items are still being
+	// embedded for a new model. The text is sent to the configured provider
+	// and is not stored.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /search/similar (the `FindSimilarItems` operationId).
+	FindSimilarItems(ctx context.Context, body FindSimilarItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SyncEvents Get events after a sequence number
 	//
 	// Corresponds with GET /sync/events (the `SyncEvents` operationId).
@@ -8080,6 +8186,21 @@ type ClientInterface interface {
 // Corresponds with GET /agents (the `ListAgents` operationId).
 func (c *Client) ListAgents(ctx context.Context, params *ListAgentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListAgentsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetAgent Get one agent
+//
+// Corresponds with GET /agents/{agentId} (the `GetAgent` operationId).
+func (c *Client) GetAgent(ctx context.Context, agentId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAgentRequest(c.Server, agentId)
 	if err != nil {
 		return nil, err
 	}
@@ -8126,6 +8247,27 @@ func (c *Client) CreateAgentClientSecretWithBody(ctx context.Context, agentId op
 // Corresponds with POST /agents/{agentId}/client-secret (the `CreateAgentClientSecret` operationId).
 func (c *Client) CreateAgentClientSecret(ctx context.Context, agentId openapi_types.UUID, body CreateAgentClientSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateAgentClientSecretRequest(c.Server, agentId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetAgentStats Get an agent's proposal and approval statistics
+//
+// Counts for the supervision console over a time window (by created_at
+// of proposals and occurred_at of events). Only proposals and events the
+// caller may see are counted, so two callers can get different numbers.
+// approval_rate is approved / (approved + rejected), or null when
+// nothing in the window was reviewed.
+//
+// Corresponds with GET /agents/{agentId}/stats (the `GetAgentStats` operationId).
+func (c *Client) GetAgentStats(ctx context.Context, agentId openapi_types.UUID, params *GetAgentStatsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAgentStatsRequest(c.Server, agentId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -8461,6 +8603,60 @@ func (c *Client) SearchItems(ctx context.Context, params *SearchItemsParams, req
 	return c.Client.Do(req)
 }
 
+// FindSimilarItemsWithBody Find items whose meaning is close to an item or to a piece of text
+//
+// Semantic search over item titles and bodies using the workspace's
+// embedding provider, for duplicate detection and triage. Give either
+// item_id (find items similar to it, excluding itself) or text (for
+// example a new forge issue before it becomes an item). Results are the
+// closest items first, with a score from 0 to 1, and include only items
+// the caller may see. Fails with search.embeddings_unavailable (409) when
+// the workspace has no embedding provider or items are still being
+// embedded for a new model. The text is sent to the configured provider
+// and is not stored.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /search/similar (the `FindSimilarItems` operationId).
+func (c *Client) FindSimilarItemsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFindSimilarItemsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FindSimilarItems Find items whose meaning is close to an item or to a piece of text
+//
+// Semantic search over item titles and bodies using the workspace's
+// embedding provider, for duplicate detection and triage. Give either
+// item_id (find items similar to it, excluding itself) or text (for
+// example a new forge issue before it becomes an item). Results are the
+// closest items first, with a score from 0 to 1, and include only items
+// the caller may see. Fails with search.embeddings_unavailable (409) when
+// the workspace has no embedding provider or items are still being
+// embedded for a new model. The text is sent to the configured provider
+// and is not stored.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /search/similar (the `FindSimilarItems` operationId).
+func (c *Client) FindSimilarItems(ctx context.Context, body FindSimilarItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFindSimilarItemsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SyncEvents Get events after a sequence number
 //
 // Corresponds with GET /sync/events (the `SyncEvents` operationId).
@@ -8588,6 +8784,40 @@ func NewListAgentsRequest(server string, params *ListAgentsParams) (*http.Reques
 	return req, nil
 }
 
+// NewGetAgentRequest constructs an http.Request for the GetAgent method
+func NewGetAgentRequest(server string, agentId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "agentId", agentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/agents/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewCreateAgentClientSecretRequest calls the generic CreateAgentClientSecret builder with application/json body
 func NewCreateAgentClientSecretRequest(server string, agentId openapi_types.UUID, body CreateAgentClientSecretJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -8631,6 +8861,79 @@ func NewCreateAgentClientSecretRequestWithBody(server string, agentId openapi_ty
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetAgentStatsRequest constructs an http.Request for the GetAgentStats method
+func NewGetAgentStatsRequest(server string, agentId openapi_types.UUID, params *GetAgentStatsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "agentId", agentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/agents/" + pathParam0 + "/stats"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Since != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "since", *params.Since, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Until != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "until", *params.Until, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -9497,6 +9800,46 @@ func NewSearchItemsRequest(server string, params *SearchItemsParams) (*http.Requ
 	return req, nil
 }
 
+// NewFindSimilarItemsRequest calls the generic FindSimilarItems builder with application/json body
+func NewFindSimilarItemsRequest(server string, body FindSimilarItemsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFindSimilarItemsRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewFindSimilarItemsRequestWithBody constructs an http.Request for the FindSimilarItems method, with any body, and a specified content type
+func NewFindSimilarItemsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/search/similar"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewSyncEventsRequest constructs an http.Request for the SyncEvents method
 func NewSyncEventsRequest(server string, params *SyncEventsParams) (*http.Request, error) {
 	var err error
@@ -9726,6 +10069,13 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /agents (the `ListAgents` operationId).
 	ListAgentsWithResponse(ctx context.Context, params *ListAgentsParams, reqEditors ...RequestEditorFn) (*ListAgentsResponse, error)
 
+	// GetAgentWithResponse Get one agent
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /agents/{agentId} (the `GetAgent` operationId).
+	GetAgentWithResponse(ctx context.Context, agentId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetAgentResponse, error)
+
 	// CreateAgentClientSecretWithBodyWithResponse Create or rotate an agent's OAuth client credentials
 	//
 	// Creates a new OAuth client for the agent and returns its secret once.
@@ -9751,6 +10101,19 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /agents/{agentId}/client-secret (the `CreateAgentClientSecret` operationId).
 	CreateAgentClientSecretWithResponse(ctx context.Context, agentId openapi_types.UUID, body CreateAgentClientSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAgentClientSecretResponse, error)
+
+	// GetAgentStatsWithResponse Get an agent's proposal and approval statistics
+	//
+	// Counts for the supervision console over a time window (by created_at
+	// of proposals and occurred_at of events). Only proposals and events the
+	// caller may see are counted, so two callers can get different numbers.
+	// approval_rate is approved / (approved + rejected), or null when
+	// nothing in the window was reviewed.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /agents/{agentId}/stats (the `GetAgentStats` operationId).
+	GetAgentStatsWithResponse(ctx context.Context, agentId openapi_types.UUID, params *GetAgentStatsParams, reqEditors ...RequestEditorFn) (*GetAgentStatsResponse, error)
 
 	// ListAppsWithResponse List installed apps
 	//
@@ -9921,6 +10284,40 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /search/items (the `SearchItems` operationId).
 	SearchItemsWithResponse(ctx context.Context, params *SearchItemsParams, reqEditors ...RequestEditorFn) (*SearchItemsResponse, error)
 
+	// FindSimilarItemsWithBodyWithResponse Find items whose meaning is close to an item or to a piece of text
+	//
+	// Semantic search over item titles and bodies using the workspace's
+	// embedding provider, for duplicate detection and triage. Give either
+	// item_id (find items similar to it, excluding itself) or text (for
+	// example a new forge issue before it becomes an item). Results are the
+	// closest items first, with a score from 0 to 1, and include only items
+	// the caller may see. Fails with search.embeddings_unavailable (409) when
+	// the workspace has no embedding provider or items are still being
+	// embedded for a new model. The text is sent to the configured provider
+	// and is not stored.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /search/similar (the `FindSimilarItems` operationId).
+	FindSimilarItemsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FindSimilarItemsResponse, error)
+
+	// FindSimilarItemsWithResponse Find items whose meaning is close to an item or to a piece of text
+	//
+	// Semantic search over item titles and bodies using the workspace's
+	// embedding provider, for duplicate detection and triage. Give either
+	// item_id (find items similar to it, excluding itself) or text (for
+	// example a new forge issue before it becomes an item). Results are the
+	// closest items first, with a score from 0 to 1, and include only items
+	// the caller may see. Fails with search.embeddings_unavailable (409) when
+	// the workspace has no embedding provider or items are still being
+	// embedded for a new model. The text is sent to the configured provider
+	// and is not stored.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /search/similar (the `FindSimilarItems` operationId).
+	FindSimilarItemsWithResponse(ctx context.Context, body FindSimilarItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*FindSimilarItemsResponse, error)
+
 	// SyncEventsWithResponse Get events after a sequence number
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -9994,6 +10391,54 @@ func (r ListAgentsResponse) ContentType() string {
 	return ""
 }
 
+type GetAgentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Agent
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetAgentResponse) GetJSON200() *Agent {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetAgentResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetAgentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAgentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAgentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAgentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type CreateAgentClientSecretResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -10043,6 +10488,61 @@ func (r CreateAgentClientSecretResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateAgentClientSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetAgentStatsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentStats
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetAgentStatsResponse) GetJSON200() *AgentStats {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r GetAgentStatsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetAgentStatsResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetAgentStatsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAgentStatsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAgentStatsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAgentStatsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -10766,6 +11266,76 @@ func (r SearchItemsResponse) ContentType() string {
 	return ""
 }
 
+type FindSimilarItemsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Model The embedding model id that produced the scores. Scores from different models are not comparable.
+		Model   string        `json:"model"`
+		Results []SimilarItem `json:"results"`
+	}
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FindSimilarItemsResponse) GetJSON200() *struct {
+	// Model The embedding model id that produced the scores. Scores from different models are not comparable.
+	Model   string        `json:"model"`
+	Results []SimilarItem `json:"results"`
+} {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r FindSimilarItemsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r FindSimilarItemsResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r FindSimilarItemsResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r FindSimilarItemsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FindSimilarItemsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FindSimilarItemsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FindSimilarItemsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type SyncEventsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -10909,6 +11479,19 @@ func (c *ClientWithResponses) ListAgentsWithResponse(ctx context.Context, params
 	return ParseListAgentsResponse(rsp)
 }
 
+// GetAgentWithResponse Get one agent
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /agents/{agentId} (the `GetAgent` operationId).
+func (c *ClientWithResponses) GetAgentWithResponse(ctx context.Context, agentId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetAgentResponse, error) {
+	rsp, err := c.GetAgent(ctx, agentId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAgentResponse(rsp)
+}
+
 // CreateAgentClientSecretWithBodyWithResponse Create or rotate an agent's OAuth client credentials
 //
 // Creates a new OAuth client for the agent and returns its secret once.
@@ -10945,6 +11528,25 @@ func (c *ClientWithResponses) CreateAgentClientSecretWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParseCreateAgentClientSecretResponse(rsp)
+}
+
+// GetAgentStatsWithResponse Get an agent's proposal and approval statistics
+//
+// Counts for the supervision console over a time window (by created_at
+// of proposals and occurred_at of events). Only proposals and events the
+// caller may see are counted, so two callers can get different numbers.
+// approval_rate is approved / (approved + rejected), or null when
+// nothing in the window was reviewed.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /agents/{agentId}/stats (the `GetAgentStats` operationId).
+func (c *ClientWithResponses) GetAgentStatsWithResponse(ctx context.Context, agentId openapi_types.UUID, params *GetAgentStatsParams, reqEditors ...RequestEditorFn) (*GetAgentStatsResponse, error) {
+	rsp, err := c.GetAgentStats(ctx, agentId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAgentStatsResponse(rsp)
 }
 
 // ListAppsWithResponse List installed apps
@@ -11224,6 +11826,52 @@ func (c *ClientWithResponses) SearchItemsWithResponse(ctx context.Context, param
 	return ParseSearchItemsResponse(rsp)
 }
 
+// FindSimilarItemsWithBodyWithResponse Find items whose meaning is close to an item or to a piece of text
+//
+// Semantic search over item titles and bodies using the workspace's
+// embedding provider, for duplicate detection and triage. Give either
+// item_id (find items similar to it, excluding itself) or text (for
+// example a new forge issue before it becomes an item). Results are the
+// closest items first, with a score from 0 to 1, and include only items
+// the caller may see. Fails with search.embeddings_unavailable (409) when
+// the workspace has no embedding provider or items are still being
+// embedded for a new model. The text is sent to the configured provider
+// and is not stored.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /search/similar (the `FindSimilarItems` operationId).
+func (c *ClientWithResponses) FindSimilarItemsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FindSimilarItemsResponse, error) {
+	rsp, err := c.FindSimilarItemsWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFindSimilarItemsResponse(rsp)
+}
+
+// FindSimilarItemsWithResponse Find items whose meaning is close to an item or to a piece of text
+//
+// Semantic search over item titles and bodies using the workspace's
+// embedding provider, for duplicate detection and triage. Give either
+// item_id (find items similar to it, excluding itself) or text (for
+// example a new forge issue before it becomes an item). Results are the
+// closest items first, with a score from 0 to 1, and include only items
+// the caller may see. Fails with search.embeddings_unavailable (409) when
+// the workspace has no embedding provider or items are still being
+// embedded for a new model. The text is sent to the configured provider
+// and is not stored.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /search/similar (the `FindSimilarItems` operationId).
+func (c *ClientWithResponses) FindSimilarItemsWithResponse(ctx context.Context, body FindSimilarItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*FindSimilarItemsResponse, error) {
+	rsp, err := c.FindSimilarItems(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFindSimilarItemsResponse(rsp)
+}
+
 // SyncEventsWithResponse Get events after a sequence number
 //
 // Returns a wrapper object for the known response body format(s).
@@ -11296,6 +11944,39 @@ func ParseListAgentsResponse(rsp *http.Response) (*ListAgentsResponse, error) {
 	return response, nil
 }
 
+// ParseGetAgentResponse parses an HTTP response from a GetAgentWithResponse call
+func ParseGetAgentResponse(rsp *http.Response) (*GetAgentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAgentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Agent
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCreateAgentClientSecretResponse parses an HTTP response from a CreateAgentClientSecretWithResponse call
 func ParseCreateAgentClientSecretResponse(rsp *http.Response) (*CreateAgentClientSecretResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -11323,6 +12004,46 @@ func ParseCreateAgentClientSecretResponse(rsp *http.Response) (*CreateAgentClien
 			return nil, err
 		}
 		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetAgentStatsResponse parses an HTTP response from a GetAgentStatsWithResponse call
+func ParseGetAgentStatsResponse(rsp *http.Response) (*GetAgentStatsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAgentStatsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentStats
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Problem
@@ -11820,6 +12541,57 @@ func ParseSearchItemsResponse(rsp *http.Response) (*SearchItemsResponse, error) 
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFindSimilarItemsResponse parses an HTTP response from a FindSimilarItemsWithResponse call
+func ParseFindSimilarItemsResponse(rsp *http.Response) (*FindSimilarItemsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FindSimilarItemsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Model The embedding model id that produced the scores. Scores from different models are not comparable.
+			Model   string        `json:"model"`
+			Results []SimilarItem `json:"results"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
 
 	}
 

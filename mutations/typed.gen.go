@@ -66,7 +66,7 @@ var Catalog = map[string]Info{
 	NameLinkItems:           {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.link_added"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "link.self": 422}},
 	NameUnlinkItems:         {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.link_removed"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.not_found": 404}},
 	NameMoveItem:            {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"item.anchor_not_found": 422, "item.not_found": 404, "mutation.args_invalid": 400, "project.archived": 400, "project.not_found": 404}},
-	NameDeleteItem:          {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.deleted"}, Commutative: false, Risk: "high", Reasons: map[string]int{"item.not_found": 404}},
+	NameDeleteItem:          {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.deleted", "item.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"item.not_found": 404}},
 	NameAddComment:          {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.created"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.not_found": 404}},
 	NameEditComment:         {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.edited"}, Commutative: false, Risk: "low", Reasons: map[string]int{"comment.not_author": 403, "comment.not_found": 404}},
 	NameDeleteComment:       {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.deleted"}, Commutative: true, Risk: "low", Reasons: map[string]int{"comment.not_allowed": 403, "comment.not_found": 404}},
@@ -90,8 +90,8 @@ var Catalog = map[string]Info{
 	NameCreateCycle:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"cycle.dates_invalid": 422, "project.archived": 400, "project.not_found": 404}},
 	NameUpdateCycle:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"cycle.dates_invalid": 422, "cycle.not_found": 404}},
 	NameDeleteCycle:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.deleted"}, Commutative: true, Risk: "high", Reasons: map[string]int{"cycle.not_found": 404}},
-	NameCreateProposal:      {Version: 1, Scopes: []string{"items:propose"}, Events: []string{"proposal.created"}, Commutative: false, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "mutation.args_invalid": 400, "mutation.unknown": 400}},
-	NameApproveProposal:     {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.approved"}, Commutative: false, Risk: "high", Reasons: map[string]int{"proposal.not_found": 404, "proposal.not_open": 422, "proposal.reviewer_not_human": 403, "proposal.self_review": 403}},
+	NameCreateProposal:      {Version: 1, Scopes: []string{"items:propose"}, Events: []string{"proposal.created"}, Commutative: false, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "mutation.args_invalid": 400, "mutation.unknown": 400, "project.not_found": 404}},
+	NameApproveProposal:     {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.approved", "proposal.conflict"}, Commutative: false, Risk: "high", Reasons: map[string]int{"proposal.not_found": 404, "proposal.not_open": 422, "proposal.reviewer_not_human": 403, "proposal.self_review": 403}},
 	NameRejectProposal:      {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.rejected"}, Commutative: false, Risk: "high", Reasons: map[string]int{"proposal.not_found": 404, "proposal.not_open": 422, "proposal.reviewer_not_human": 403}},
 	NameCreateAgent:         {Version: 1, Scopes: []string{}, Events: []string{"actor.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"agent.grant_not_allowed": 403, "agent.owner_not_human": 422}},
 	NameUpdateAgent:         {Version: 1, Scopes: []string{}, Events: []string{"agent.updated", "token.revoked"}, Commutative: false, Risk: "high", Reasons: map[string]int{"agent.grant_not_allowed": 403, "agent.not_allowed": 403, "agent.not_found": 404, "agent.owner_not_human": 422}},
@@ -232,7 +232,7 @@ func (s *Submitter) MoveItem(ctx context.Context, args gen.MoveItemArgs, opts ..
 // DeleteItem submits deleteItem version 1.
 // Delete an item. See specs/mutations/deleteItem.md.
 //
-// Scopes: items:write. Events: item.deleted.
+// Scopes: items:write. Events: item.deleted, item.updated.
 func DeleteItem(ctx context.Context, c *meadowboard.Client, args gen.DeleteItemArgs, opts ...Option) (*Result, error) {
 	return (&Submitter{Client: c}).DeleteItem(ctx, args, opts...)
 }
@@ -557,7 +557,7 @@ func (s *Submitter) CreateProposal(ctx context.Context, args gen.CreateProposalA
 // ApproveProposal submits approveProposal version 1.
 // Approve an open proposal and apply its mutation. See specs/mutations/approveProposal.md.
 //
-// Scopes: items:write. Events: proposal.approved.
+// Scopes: items:write. Events: proposal.approved, proposal.conflict.
 func ApproveProposal(ctx context.Context, c *meadowboard.Client, args gen.ApproveProposalArgs, opts ...Option) (*Result, error) {
 	return (&Submitter{Client: c}).ApproveProposal(ctx, args, opts...)
 }
