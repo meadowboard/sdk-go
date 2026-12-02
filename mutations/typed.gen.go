@@ -76,7 +76,7 @@ var Catalog = map[string]Info{
 	NameGrantItemAccess:     {Version: 1, Scopes: []string{"items:write", "confidential:read"}, Events: []string{"item.access_granted"}, Commutative: true, Risk: "high", Reasons: map[string]int{"actor.not_found": 404, "item.confidential_not_allowed": 403, "item.not_found": 404}},
 	NameRevokeItemAccess:    {Version: 1, Scopes: []string{"items:write", "confidential:read"}, Events: []string{"item.access_revoked", "access.revoked"}, Commutative: true, Risk: "high", Reasons: map[string]int{"item.confidential_not_allowed": 403, "item.not_found": 404}},
 	NameCreateProject:       {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"project.key_taken": 422}},
-	NameUpdateProject:       {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"project.not_found": 404}},
+	NameUpdateProject:       {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.updated", "project.member_added"}, Commutative: false, Risk: "high", Reasons: map[string]int{"project.not_found": 404}},
 	NameArchiveProject:      {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.archived"}, Commutative: true, Risk: "high", Reasons: map[string]int{"project.not_found": 404}},
 	NameUnarchiveProject:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.unarchived"}, Commutative: true, Risk: "high", Reasons: map[string]int{"project.not_found": 404}},
 	NameAddProjectMember:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.member_added"}, Commutative: true, Risk: "high", Reasons: map[string]int{"actor.not_found": 404, "project.not_found": 404}},
@@ -362,7 +362,7 @@ func (s *Submitter) CreateProject(ctx context.Context, args gen.CreateProjectArg
 // UpdateProject submits updateProject version 1.
 // Rename a project or change its visibility. See specs/mutations/updateProject.md.
 //
-// Scopes: projects:write. Events: project.updated.
+// Scopes: projects:write. Events: project.updated, project.member_added.
 func UpdateProject(ctx context.Context, c *meadowboard.Client, args gen.UpdateProjectArgs, opts ...Option) (*Result, error) {
 	return (&Submitter{Client: c}).UpdateProject(ctx, args, opts...)
 }
