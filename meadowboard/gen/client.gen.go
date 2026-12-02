@@ -4994,7 +4994,7 @@ type ProposalRejectedPayload struct {
 	ReviewedByActorId openapi_types.UUID        `json:"reviewed_by_actor_id"`
 }
 
-// ProposalSupersededPayload Payload of `proposal.superseded`. A newer proposal from the same proposer replaced it.
+// ProposalSupersededPayload Payload of `proposal.superseded`. A newer proposal from the same proposer replaced it, or the proposer was disabled, in which case `superseded_by_proposal_id` is null.
 type ProposalSupersededPayload struct {
 	SupersededByProposalId nullable.Nullable[openapi_types.UUID] `json:"superseded_by_proposal_id,omitempty"`
 }

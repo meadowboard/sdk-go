@@ -81,7 +81,7 @@ var Catalog = map[string]Info{
 	NameUnarchiveProject:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.unarchived"}, Commutative: true, Risk: "high", Reasons: map[string]int{"project.not_found": 404}},
 	NameAddProjectMember:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.member_added"}, Commutative: true, Risk: "high", Reasons: map[string]int{"actor.not_found": 404, "project.not_found": 404}},
 	NameRemoveProjectMember: {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.member_removed", "access.revoked"}, Commutative: true, Risk: "high", Reasons: map[string]int{"project.last_member": 422, "project.not_found": 404}},
-	NameCreateStatus:        {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"project.archived": 400, "project.not_found": 404, "status.anchor_not_found": 422, "status.name_taken": 422}},
+	NameCreateStatus:        {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.created", "status.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"project.archived": 400, "project.not_found": 404, "status.anchor_not_found": 422, "status.name_taken": 422}},
 	NameUpdateStatus:        {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"status.anchor_not_found": 422, "status.last_in_category": 422, "status.name_taken": 422, "status.not_found": 404}},
 	NameDeleteStatus:        {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.deleted", "item.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"status.last_in_category": 422, "status.not_found": 404, "status.not_in_project": 422}},
 	NameCreateLabel:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"label.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"label.name_taken": 422, "project.archived": 400, "project.not_found": 404}},
@@ -95,7 +95,7 @@ var Catalog = map[string]Info{
 	NameRejectProposal:      {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.rejected"}, Commutative: false, Risk: "high", Reasons: map[string]int{"proposal.not_found": 404, "proposal.not_open": 422, "proposal.reviewer_not_human": 403}},
 	NameCreateAgent:         {Version: 1, Scopes: []string{}, Events: []string{"actor.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"agent.grant_not_allowed": 403, "agent.owner_not_human": 422}},
 	NameUpdateAgent:         {Version: 1, Scopes: []string{}, Events: []string{"agent.updated", "token.revoked"}, Commutative: false, Risk: "high", Reasons: map[string]int{"agent.grant_not_allowed": 403, "agent.not_allowed": 403, "agent.not_found": 404, "agent.owner_not_human": 422}},
-	NameDisableAgent:        {Version: 1, Scopes: []string{}, Events: []string{"actor.disabled", "token.revoked"}, Commutative: true, Risk: "high", Reasons: map[string]int{"agent.not_allowed": 403, "agent.not_found": 404}},
+	NameDisableAgent:        {Version: 1, Scopes: []string{}, Events: []string{"actor.disabled", "token.revoked", "proposal.superseded"}, Commutative: true, Risk: "high", Reasons: map[string]int{"agent.not_allowed": 403, "agent.not_found": 404}},
 	NameEnableAgent:         {Version: 1, Scopes: []string{}, Events: []string{"actor.enabled"}, Commutative: true, Risk: "high", Reasons: map[string]int{"agent.not_allowed": 403, "agent.not_found": 404}},
 }
 
@@ -427,7 +427,7 @@ func (s *Submitter) RemoveProjectMember(ctx context.Context, args gen.RemoveProj
 // CreateStatus submits createStatus version 1.
 // Add a status to a project's workflow. See specs/mutations/createStatus.md.
 //
-// Scopes: projects:write. Events: status.created.
+// Scopes: projects:write. Events: status.created, status.updated.
 func CreateStatus(ctx context.Context, c *meadowboard.Client, args gen.CreateStatusArgs, opts ...Option) (*Result, error) {
 	return (&Submitter{Client: c}).CreateStatus(ctx, args, opts...)
 }
@@ -609,7 +609,7 @@ func (s *Submitter) UpdateAgent(ctx context.Context, args gen.UpdateAgentArgs, o
 // DisableAgent submits disableAgent version 1.
 // Disable an agent and revoke its credentials. See specs/mutations/disableAgent.md.
 //
-// No token scope: only humans signed in with a session may submit it. Events: actor.disabled, token.revoked.
+// No token scope: only humans signed in with a session may submit it. Events: actor.disabled, token.revoked, proposal.superseded.
 func DisableAgent(ctx context.Context, c *meadowboard.Client, args gen.DisableAgentArgs, opts ...Option) (*Result, error) {
 	return (&Submitter{Client: c}).DisableAgent(ctx, args, opts...)
 }
