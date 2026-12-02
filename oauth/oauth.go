@@ -26,7 +26,7 @@ import (
 // yields "https://example.meadowboard.com/oauth/token".
 const (
 	AuthorizePath = "/oauth/authorize"
-	TokenPath     = "/oauth/token" //nolint:gosec // a URL path, not a credential
+	TokenPath     = "/oauth/token"
 )
 
 // Endpoint returns the OAuth endpoints for the API at baseURL.
