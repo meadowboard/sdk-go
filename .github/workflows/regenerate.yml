@@ -1,88 +1,125 @@
 name: regenerate
 
-# Regenerates the client when meadowboard/server publishes specs, and opens
-# or updates a pull request. A specs release sends a `specs-release`
-# repository dispatch; maintainers can also run this by hand.
+# Checks meadowboard/server for a newer specs release than SPECS_VERSION. If
+# there is one, regenerates the client, opens or updates a pull request from
+# the specs/update branch, runs CI on that commit and reports the result as a
+# commit status on the pull request.
+#
+# It uses only this repository's GITHUB_TOKEN and reads the server's public
+# tags; no credential for another repository is involved. Pull requests opened
+# with GITHUB_TOKEN don't trigger other workflows, which is why CI is called
+# from here. Requires "Allow GitHub Actions to create and approve pull
+# requests" in the repository's Actions settings.
 
 on:
-  repository_dispatch:
-    types: [specs-release]
+  schedule:
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       version:
-        description: "specs-vX.Y.Z tag or meadowboard/server commit"
-        required: true
-      channel:
-        description: "release or next"
-        default: release
-        type: choice
-        options: [release, next]
+        description: "specs-vX.Y.Z tag (default: the latest stable release)"
+        required: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: regenerate-${{ github.event.client_payload.channel || inputs.channel }}
-  cancel-in-progress: true
+  group: regenerate
+  cancel-in-progress: false
 
 jobs:
   regenerate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      sha: ${{ steps.push.outputs.sha }}
     env:
-      VERSION: ${{ github.event.client_payload.version || inputs.version }}
-      CHANNEL: ${{ github.event.client_payload.channel || inputs.channel }}
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: specs/update
     steps:
-      - name: Check inputs
-        run: |
-          if [[ ! "$VERSION" =~ ^(specs-v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?|[0-9a-f]{40})$ ]]; then
-            echo "::error::invalid version: $VERSION"
-            exit 1
-          fi
-          if [[ "$CHANNEL" != release && "$CHANNEL" != next ]]; then
-            echo "::error::invalid channel: $CHANNEL"
-            exit 1
-          fi
-      - name: Get a bot token
-        id: app
-        uses: actions/create-github-app-token@v2
-        with:
-          app-id: ${{ vars.SPECS_BOT_APP_ID }}
-          private-key: ${{ secrets.SPECS_BOT_PRIVATE_KEY }}
       - uses: actions/checkout@v5
-        with:
-          token: ${{ steps.app.outputs.token }}
+      - name: Find the specs version
+        id: version
+        env:
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          version="$REQUESTED"
+          if [[ -z "$version" ]]; then
+            version="$(gh api repos/meadowboard/server/git/matching-refs/tags/specs-v --jq '.[].ref' \
+              | sed 's#^refs/tags/##' | grep -E '^specs-v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)"
+          fi
+          if [[ -z "$version" ]]; then
+            echo "No specs release yet."
+            exit 0
+          fi
+          if [[ ! "$version" =~ ^specs-v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+            echo "::error::invalid version: $version"
+            exit 1
+          fi
+          if [[ "$version" == "$(tr -d '[:space:]' < SPECS_VERSION)" ]]; then
+            echo "Already on $version."
+            exit 0
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-go@v6
+        if: steps.version.outputs.version
         with:
           go-version-file: tools/go.mod
       - name: Regenerate
+        if: steps.version.outputs.version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           echo "$VERSION" > SPECS_VERSION
           make generate
-      - name: Open or update the pull request
+      - name: Push and open or update the pull request
+        id: push
+        if: steps.version.outputs.version
         env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
-          BOT: ${{ steps.app.outputs.app-slug }}[bot]
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          if git diff --quiet; then
-            echo "Nothing changed."
-            exit 0
-          fi
-          bot_id="$(gh api "users/$BOT" --jq .id)"
-          git config user.name "$BOT"
-          git config user.email "$bot_id+$BOT@users.noreply.github.com"
-
-          branch="specs/$CHANNEL"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           title="chore: regenerate from specs $VERSION"
-          [[ "$CHANNEL" == next ]] && title="chore: regenerate from unreleased specs"
-          git checkout -B "$branch"
+          git checkout -B "$BRANCH"
           git commit -a -s -m "$title" -m "SPECS_VERSION is now $VERSION."
-          git push --force origin "$branch"
+          git push --force origin "$BRANCH"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-          body="Regenerated from [\`$VERSION\`](https://github.com/meadowboard/server/tree/$VERSION/specs) of \`meadowboard/server\`. Review the generated diff for breaking changes before merging."
-          number="$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=${GITHUB_REPOSITORY_OWNER}:$branch&state=open" --jq '.[0].number // empty')"
+          body="Regenerated from [\`$VERSION\`](https://github.com/meadowboard/server/releases/tag/$VERSION). Review the generated diff for breaking changes before merging. CI runs in the \`regenerate\` workflow and reports as the \`regenerate / ci\` status."
+          number="$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=$GITHUB_REPOSITORY_OWNER:$BRANCH&state=open" --jq '.[0].number // empty')"
           if [[ -n "$number" ]]; then
             gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" -f title="$title" -f body="$body" >/dev/null
           else
             gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="$title" -f body="$body" \
-              -f head="$branch" -f base=main >/dev/null
+              -f head="$BRANCH" -f base=main >/dev/null
           fi
+
+  ci:
+    needs: regenerate
+    if: needs.regenerate.outputs.sha
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ needs.regenerate.outputs.sha }}
+
+  report:
+    needs: [regenerate, ci]
+    if: ${{ always() && needs.regenerate.outputs.sha }}
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+    steps:
+      - name: Report CI on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.regenerate.outputs.sha }}
+          RESULT: ${{ needs.ci.result }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          state=failure
+          [[ "$RESULT" == success ]] && state=success
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" \
+            -f state="$state" -f context="regenerate / ci" \
+            -f description="CI $RESULT" -f target_url="$URL" >/dev/null

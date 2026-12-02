@@ -47,7 +47,7 @@ make check-generated   # fail if meadowboard/gen is out of date (runs in CI)
 make test
 ```
 
-When `meadowboard/server` publishes a specs release, the `regenerate` workflow opens a pull request that bumps `SPECS_VERSION` and regenerates the client (`specs/release` branch). Unreleased spec changes on the server's `main` branch arrive as one rolling pull request from `specs/next`. To do it by hand, change `SPECS_VERSION`, run `make generate` and commit the result, or run the `regenerate` workflow from the Actions tab.
+An hourly `regenerate` workflow checks `meadowboard/server` for a newer `specs-v*` release. When it finds one, it opens a pull request from `specs/update` that bumps `SPECS_VERSION` and regenerates the client, and reports CI on it. It can also be run by hand from the Actions tab, optionally with a specific version. To do it locally, change `SPECS_VERSION`, run `make generate` and commit the result.
 
 ## License
 
