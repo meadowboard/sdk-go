@@ -1,0 +1,88 @@
+name: regenerate
+
+# Regenerates the client when meadowboard/server publishes specs, and opens
+# or updates a pull request. A specs release sends a `specs-release`
+# repository dispatch; maintainers can also run this by hand.
+
+on:
+  repository_dispatch:
+    types: [specs-release]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "specs-vX.Y.Z tag or meadowboard/server commit"
+        required: true
+      channel:
+        description: "release or next"
+        default: release
+        type: choice
+        options: [release, next]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: regenerate-${{ github.event.client_payload.channel || inputs.channel }}
+  cancel-in-progress: true
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ github.event.client_payload.version || inputs.version }}
+      CHANNEL: ${{ github.event.client_payload.channel || inputs.channel }}
+    steps:
+      - name: Check inputs
+        run: |
+          if [[ ! "$VERSION" =~ ^(specs-v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?|[0-9a-f]{40})$ ]]; then
+            echo "::error::invalid version: $VERSION"
+            exit 1
+          fi
+          if [[ "$CHANNEL" != release && "$CHANNEL" != next ]]; then
+            echo "::error::invalid channel: $CHANNEL"
+            exit 1
+          fi
+      - name: Get a bot token
+        id: app
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.SPECS_BOT_APP_ID }}
+          private-key: ${{ secrets.SPECS_BOT_PRIVATE_KEY }}
+      - uses: actions/checkout@v5
+        with:
+          token: ${{ steps.app.outputs.token }}
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: tools/go.mod
+      - name: Regenerate
+        run: |
+          echo "$VERSION" > SPECS_VERSION
+          make generate
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          BOT: ${{ steps.app.outputs.app-slug }}[bot]
+        run: |
+          if git diff --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          bot_id="$(gh api "users/$BOT" --jq .id)"
+          git config user.name "$BOT"
+          git config user.email "$bot_id+$BOT@users.noreply.github.com"
+
+          branch="specs/$CHANNEL"
+          title="chore: regenerate from specs $VERSION"
+          [[ "$CHANNEL" == next ]] && title="chore: regenerate from unreleased specs"
+          git checkout -B "$branch"
+          git commit -a -s -m "$title" -m "SPECS_VERSION is now $VERSION."
+          git push --force origin "$branch"
+
+          body="Regenerated from [\`$VERSION\`](https://github.com/meadowboard/server/tree/$VERSION/specs) of \`meadowboard/server\`. Review the generated diff for breaking changes before merging."
+          number="$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=${GITHUB_REPOSITORY_OWNER}:$branch&state=open" --jq '.[0].number // empty')"
+          if [[ -n "$number" ]]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" -f title="$title" -f body="$body" >/dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="$title" -f body="$body" \
+              -f head="$branch" -f base=main >/dev/null
+          fi
