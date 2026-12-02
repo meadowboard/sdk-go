@@ -8,7 +8,18 @@
 // generates one (a UUIDv7) and reuses it when it retries, so a retry never
 // applies a change twice.
 //
-// Typed helpers for each named mutation are built on Submit.
+// Every mutation in the pinned specs has a typed helper generated from them,
+// such as SetStatus, which takes the generated gen.SetStatusArgs:
+//
+//	res, err := mutations.SetStatus(ctx, c, gen.SetStatusArgs{ItemId: item, StatusId: done},
+//		mutations.WithBaseItemVersion(item.Version))
+//
+// Catalog lists each mutation's version, required scopes and events.
+//
+// Optional nullable args, such as cycle_id in updateItemFields, use
+// nullable.Nullable: leave a field unset to keep the current value, use
+// nullable.NewNullNullable to clear it. Required nullable args, such as
+// assignee_actor_id in assign, must always be set, to a value or to null.
 package mutations
 
 import (
