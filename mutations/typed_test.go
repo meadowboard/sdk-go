@@ -105,6 +105,9 @@ func TestCatalog(t *testing.T) {
 	if Catalog[NameAddLabel].Risk != "low" || Catalog[NameSetConfidential].Risk != "high" {
 		t.Error("risk levels do not match the specs")
 	}
+	if Catalog[NameUpdateItemFields].Reasons["item.not_found"] != 404 {
+		t.Errorf("updateItemFields reasons = %v", Catalog[NameUpdateItemFields].Reasons)
+	}
 	if !Catalog[NameAddLabel].Commutative {
 		t.Error("addLabel should be commutative")
 	}

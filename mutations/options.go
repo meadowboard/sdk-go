@@ -19,6 +19,9 @@ type Info struct {
 	// Risk is "low" or "high". An agent with autonomy auto_low_risk gets
 	// low-risk mutations applied and high-risk ones turned into proposals.
 	Risk string
+	// Reasons maps each reason_key the mutation can fail with to its HTTP
+	// status, so callers can tell which failures to expect.
+	Reasons map[string]int
 }
 
 // Option sets optional envelope fields on a typed mutation helper.

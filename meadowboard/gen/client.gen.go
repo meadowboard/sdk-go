@@ -1789,6 +1789,7 @@ const (
 	MutationNameRemoveProjectMember MutationName = "removeProjectMember"
 	MutationNameRevokeItemAccess    MutationName = "revokeItemAccess"
 	MutationNameSetConfidential     MutationName = "setConfidential"
+	MutationNameSetCustomFieldValue MutationName = "setCustomFieldValue"
 	MutationNameSetStatus           MutationName = "setStatus"
 	MutationNameUnarchiveProject    MutationName = "unarchiveProject"
 	MutationNameUnlinkItems         MutationName = "unlinkItems"
@@ -1864,6 +1865,8 @@ func (e MutationName) Valid() bool {
 	case MutationNameRevokeItemAccess:
 		return true
 	case MutationNameSetConfidential:
+		return true
+	case MutationNameSetCustomFieldValue:
 		return true
 	case MutationNameSetStatus:
 		return true
@@ -1948,6 +1951,27 @@ func (e OAuthScope) Valid() bool {
 	case ProjectsRead:
 		return true
 	case ProjectsWrite:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PresenceState.
+const (
+	PresenceStateEditing PresenceState = "editing"
+	PresenceStateIdle    PresenceState = "idle"
+	PresenceStateViewing PresenceState = "viewing"
+)
+
+// Valid indicates whether the value is a known member of the PresenceState enum.
+func (e PresenceState) Valid() bool {
+	switch e {
+	case PresenceStateEditing:
+		return true
+	case PresenceStateIdle:
+		return true
+	case PresenceStateViewing:
 		return true
 	default:
 		return false
@@ -2046,22 +2070,23 @@ func (e ProposalStatus) Valid() bool {
 
 // Defines values for ProposedMutationName.
 const (
-	ProposedMutationNameAddAttachment    ProposedMutationName = "addAttachment"
-	ProposedMutationNameAddComment       ProposedMutationName = "addComment"
-	ProposedMutationNameAddLabel         ProposedMutationName = "addLabel"
-	ProposedMutationNameAssign           ProposedMutationName = "assign"
-	ProposedMutationNameCreateItem       ProposedMutationName = "createItem"
-	ProposedMutationNameDeleteComment    ProposedMutationName = "deleteComment"
-	ProposedMutationNameDeleteItem       ProposedMutationName = "deleteItem"
-	ProposedMutationNameEditComment      ProposedMutationName = "editComment"
-	ProposedMutationNameLinkItems        ProposedMutationName = "linkItems"
-	ProposedMutationNameMoveItem         ProposedMutationName = "moveItem"
-	ProposedMutationNameRemoveAttachment ProposedMutationName = "removeAttachment"
-	ProposedMutationNameRemoveLabel      ProposedMutationName = "removeLabel"
-	ProposedMutationNameSetConfidential  ProposedMutationName = "setConfidential"
-	ProposedMutationNameSetStatus        ProposedMutationName = "setStatus"
-	ProposedMutationNameUnlinkItems      ProposedMutationName = "unlinkItems"
-	ProposedMutationNameUpdateItemFields ProposedMutationName = "updateItemFields"
+	ProposedMutationNameAddAttachment       ProposedMutationName = "addAttachment"
+	ProposedMutationNameAddComment          ProposedMutationName = "addComment"
+	ProposedMutationNameAddLabel            ProposedMutationName = "addLabel"
+	ProposedMutationNameAssign              ProposedMutationName = "assign"
+	ProposedMutationNameCreateItem          ProposedMutationName = "createItem"
+	ProposedMutationNameDeleteComment       ProposedMutationName = "deleteComment"
+	ProposedMutationNameDeleteItem          ProposedMutationName = "deleteItem"
+	ProposedMutationNameEditComment         ProposedMutationName = "editComment"
+	ProposedMutationNameLinkItems           ProposedMutationName = "linkItems"
+	ProposedMutationNameMoveItem            ProposedMutationName = "moveItem"
+	ProposedMutationNameRemoveAttachment    ProposedMutationName = "removeAttachment"
+	ProposedMutationNameRemoveLabel         ProposedMutationName = "removeLabel"
+	ProposedMutationNameSetConfidential     ProposedMutationName = "setConfidential"
+	ProposedMutationNameSetCustomFieldValue ProposedMutationName = "setCustomFieldValue"
+	ProposedMutationNameSetStatus           ProposedMutationName = "setStatus"
+	ProposedMutationNameUnlinkItems         ProposedMutationName = "unlinkItems"
+	ProposedMutationNameUpdateItemFields    ProposedMutationName = "updateItemFields"
 )
 
 // Valid indicates whether the value is a known member of the ProposedMutationName enum.
@@ -2092,6 +2117,8 @@ func (e ProposedMutationName) Valid() bool {
 	case ProposedMutationNameRemoveLabel:
 		return true
 	case ProposedMutationNameSetConfidential:
+		return true
+	case ProposedMutationNameSetCustomFieldValue:
 		return true
 	case ProposedMutationNameSetStatus:
 		return true
@@ -2284,6 +2311,36 @@ func (e SetConfidentialMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for SetCustomFieldValueMutationName.
+const (
+	SetCustomFieldValueMutationNameSetCustomFieldValue SetCustomFieldValueMutationName = "setCustomFieldValue"
+)
+
+// Valid indicates whether the value is a known member of the SetCustomFieldValueMutationName enum.
+func (e SetCustomFieldValueMutationName) Valid() bool {
+	switch e {
+	case SetCustomFieldValueMutationNameSetCustomFieldValue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SetCustomFieldValueMutationVersion.
+const (
+	SetCustomFieldValueMutationVersionN1 SetCustomFieldValueMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the SetCustomFieldValueMutationVersion enum.
+func (e SetCustomFieldValueMutationVersion) Valid() bool {
+	switch e {
+	case SetCustomFieldValueMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SetStatusMutationName.
 const (
 	SetStatusMutationNameSetStatus SetStatusMutationName = "setStatus"
@@ -2389,6 +2446,162 @@ func (e StatusUpdatedPayloadChangesCategoryTo) Valid() bool {
 	case StatusUpdatedPayloadChangesCategoryToInProgress:
 		return true
 	case StatusUpdatedPayloadChangesCategoryToTodo:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SyncClientMessage0Type.
+const (
+	SyncClientMessage0TypeMutation SyncClientMessage0Type = "mutation"
+)
+
+// Valid indicates whether the value is a known member of the SyncClientMessage0Type enum.
+func (e SyncClientMessage0Type) Valid() bool {
+	switch e {
+	case SyncClientMessage0TypeMutation:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SyncClientMessage1State.
+const (
+	SyncClientMessage1StateEditing SyncClientMessage1State = "editing"
+	SyncClientMessage1StateIdle    SyncClientMessage1State = "idle"
+	SyncClientMessage1StateViewing SyncClientMessage1State = "viewing"
+)
+
+// Valid indicates whether the value is a known member of the SyncClientMessage1State enum.
+func (e SyncClientMessage1State) Valid() bool {
+	switch e {
+	case SyncClientMessage1StateEditing:
+		return true
+	case SyncClientMessage1StateIdle:
+		return true
+	case SyncClientMessage1StateViewing:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SyncClientMessage1Type.
+const (
+	SyncClientMessage1TypePresence SyncClientMessage1Type = "presence"
+)
+
+// Valid indicates whether the value is a known member of the SyncClientMessage1Type enum.
+func (e SyncClientMessage1Type) Valid() bool {
+	switch e {
+	case SyncClientMessage1TypePresence:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SyncClientMessage2Type.
+const (
+	Ping SyncClientMessage2Type = "ping"
+)
+
+// Valid indicates whether the value is a known member of the SyncClientMessage2Type enum.
+func (e SyncClientMessage2Type) Valid() bool {
+	switch e {
+	case Ping:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SyncServerMessage0Type.
+const (
+	Ready SyncServerMessage0Type = "ready"
+)
+
+// Valid indicates whether the value is a known member of the SyncServerMessage0Type enum.
+func (e SyncServerMessage0Type) Valid() bool {
+	switch e {
+	case Ready:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SyncServerMessage1Type.
+const (
+	SyncServerMessage1TypeEvent SyncServerMessage1Type = "event"
+)
+
+// Valid indicates whether the value is a known member of the SyncServerMessage1Type enum.
+func (e SyncServerMessage1Type) Valid() bool {
+	switch e {
+	case SyncServerMessage1TypeEvent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SyncServerMessage2Type.
+const (
+	Result SyncServerMessage2Type = "result"
+)
+
+// Valid indicates whether the value is a known member of the SyncServerMessage2Type enum.
+func (e SyncServerMessage2Type) Valid() bool {
+	switch e {
+	case Result:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SyncServerMessage3Type.
+const (
+	SyncServerMessage3TypePresence SyncServerMessage3Type = "presence"
+)
+
+// Valid indicates whether the value is a known member of the SyncServerMessage3Type enum.
+func (e SyncServerMessage3Type) Valid() bool {
+	switch e {
+	case SyncServerMessage3TypePresence:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SyncServerMessage4Type.
+const (
+	Pong SyncServerMessage4Type = "pong"
+)
+
+// Valid indicates whether the value is a known member of the SyncServerMessage4Type enum.
+func (e SyncServerMessage4Type) Valid() bool {
+	switch e {
+	case Pong:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SyncServerMessage5Type.
+const (
+	Error SyncServerMessage5Type = "error"
+)
+
+// Valid indicates whether the value is a known member of the SyncServerMessage5Type enum.
+func (e SyncServerMessage5Type) Valid() bool {
+	switch e {
+	case Error:
 		return true
 	default:
 		return false
@@ -2830,6 +3043,33 @@ func (e ListProposalsParamsStatus) Valid() bool {
 	case ListProposalsParamsStatusRejected:
 		return true
 	case ListProposalsParamsStatusSuperseded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SearchItemsParamsStatusCategory.
+const (
+	SearchItemsParamsStatusCategoryBacklog    SearchItemsParamsStatusCategory = "backlog"
+	SearchItemsParamsStatusCategoryCancelled  SearchItemsParamsStatusCategory = "cancelled"
+	SearchItemsParamsStatusCategoryDone       SearchItemsParamsStatusCategory = "done"
+	SearchItemsParamsStatusCategoryInProgress SearchItemsParamsStatusCategory = "in_progress"
+	SearchItemsParamsStatusCategoryTodo       SearchItemsParamsStatusCategory = "todo"
+)
+
+// Valid indicates whether the value is a known member of the SearchItemsParamsStatusCategory enum.
+func (e SearchItemsParamsStatusCategory) Valid() bool {
+	switch e {
+	case SearchItemsParamsStatusCategoryBacklog:
+		return true
+	case SearchItemsParamsStatusCategoryCancelled:
+		return true
+	case SearchItemsParamsStatusCategoryDone:
+		return true
+	case SearchItemsParamsStatusCategoryInProgress:
+		return true
+	case SearchItemsParamsStatusCategoryTodo:
 		return true
 	default:
 		return false
@@ -3819,6 +4059,9 @@ type CreateStatusMutationName string
 // CreateStatusMutationVersion defines model for CreateStatusMutation.Version.
 type CreateStatusMutationVersion int
 
+// CustomFieldValue A custom field value. Its type follows the field in the app manifest: string, url, date (YYYY-MM-DD) and enum are strings, number is a number and boolean is a boolean.
+type CustomFieldValue = any
+
 // Cycle defines model for Cycle.
 type Cycle struct {
 	EndsOn    openapi_types.Date `json:"ends_on"`
@@ -4235,10 +4478,13 @@ type Item struct {
 	Confidential     bool                                  `json:"confidential"`
 	CreatedAt        time.Time                             `json:"created_at"`
 	CreatedByActorId openapi_types.UUID                    `json:"created_by_actor_id"`
-	CycleId          nullable.Nullable[openapi_types.UUID] `json:"cycle_id"`
-	EmbargoUntil     nullable.Nullable[time.Time]          `json:"embargo_until"`
-	Id               openapi_types.UUID                    `json:"id"`
-	LabelIds         []openapi_types.UUID                  `json:"label_ids"`
+
+	// CustomFields Values of app-defined custom fields, by app id, then field key. Empty when there are none. Set with setCustomFieldValue.
+	CustomFields map[string]map[string]*CustomFieldValue `json:"custom_fields"`
+	CycleId      nullable.Nullable[openapi_types.UUID]   `json:"cycle_id"`
+	EmbargoUntil nullable.Nullable[time.Time]            `json:"embargo_until"`
+	Id           openapi_types.UUID                      `json:"id"`
+	LabelIds     []openapi_types.UUID                    `json:"label_ids"`
 
 	// Number Per-project sequence; the item reference is <project key>-<number>
 	Number       int                                   `json:"number"`
@@ -4328,7 +4574,7 @@ type ItemLinkRemovedPayloadKind string
 
 // ItemUpdatedPayload Payload of `item.updated`.
 type ItemUpdatedPayload struct {
-	// Changes Only the fields that changed. label_ids records the set change instead of before and after.
+	// Changes Only the fields that changed. label_ids records the set change instead of before and after; custom_fields is nested by app and key.
 	Changes struct {
 		AssigneeActorId *struct {
 			From nullable.Nullable[openapi_types.UUID] `json:"from"`
@@ -4338,6 +4584,15 @@ type ItemUpdatedPayload struct {
 			From string `json:"from"`
 			To   string `json:"to"`
 		} `json:"body_md,omitempty"`
+
+		// CustomFields Changed custom field values by app id, then field key. A missing value is null.
+		CustomFields *map[string]map[string]struct {
+			// From A custom field value. Its type follows the field in the app manifest: string, url, date (YYYY-MM-DD) and enum are strings, number is a number and boolean is a boolean.
+			From nullable.Nullable[CustomFieldValue] `json:"from"`
+
+			// To A custom field value. Its type follows the field in the app manifest: string, url, date (YYYY-MM-DD) and enum are strings, number is a number and boolean is a boolean.
+			To nullable.Nullable[CustomFieldValue] `json:"to"`
+		} `json:"custom_fields,omitempty"`
 		CycleId *struct {
 			From nullable.Nullable[openapi_types.UUID] `json:"from"`
 			To   nullable.Nullable[openapi_types.UUID] `json:"to"`
@@ -4587,6 +4842,18 @@ type MutationResultStatus string
 
 // OAuthScope OAuth scope for agents and apps. See specs/app-manifest.md.
 type OAuthScope string
+
+// Presence Ephemeral presence of another viewer on an item. See specs/sync/stream.md.
+type Presence struct {
+	ActorId   openapi_types.UUID        `json:"actor_id"`
+	ExpiresAt time.Time                 `json:"expires_at"`
+	Field     nullable.Nullable[string] `json:"field,omitempty"`
+	ItemId    openapi_types.UUID        `json:"item_id"`
+	State     PresenceState             `json:"state"`
+}
+
+// PresenceState defines model for Presence.State.
+type PresenceState string
 
 // Problem RFC 9457 problem details, with a localisable key
 type Problem struct {
@@ -4931,6 +5198,47 @@ type SetConfidentialMutationName string
 // SetConfidentialMutationVersion defines model for SetConfidentialMutation.Version.
 type SetConfidentialMutationVersion int
 
+// SetCustomFieldValueArgs Set or clear the value of an app-defined custom field on an item. See specs/mutations/setCustomFieldValue.md.
+type SetCustomFieldValueArgs struct {
+	// App The manifest id of the app that defines the field, e.g. `com.example.files`.
+	App string `json:"app"`
+
+	// ItemId The item.
+	ItemId openapi_types.UUID `json:"item_id"`
+
+	// Key The field key from the app's manifest.
+	Key string `json:"key"`
+
+	// Value The new value, matching the field's type in the app manifest, or null to clear it. string: at most 2000 characters. number: a finite number. boolean. date: `YYYY-MM-DD`. url: an `https` URL of at most 2048 characters. enum: one of the field's option values.
+	Value nullable.Nullable[any] `json:"value"`
+}
+
+// SetCustomFieldValueMutation defines model for SetCustomFieldValueMutation.
+type SetCustomFieldValueMutation struct {
+	// Args Set or clear the value of an app-defined custom field on an item. See specs/mutations/setCustomFieldValue.md.
+	Args SetCustomFieldValueArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                         `json:"issued_at,omitempty"`
+	Name     SetCustomFieldValueMutationName    `json:"name"`
+	Version  SetCustomFieldValueMutationVersion `json:"version"`
+}
+
+// SetCustomFieldValueMutationName defines model for SetCustomFieldValueMutation.Name.
+type SetCustomFieldValueMutationName string
+
+// SetCustomFieldValueMutationVersion defines model for SetCustomFieldValueMutation.Version.
+type SetCustomFieldValueMutationVersion int
+
 // SetStatusArgs Move an item to another status of its project. See specs/mutations/setStatus.md.
 type SetStatusArgs struct {
 	// ItemId The item.
@@ -4991,7 +5299,7 @@ type Status struct {
 	// Name Custom name; null for a default status shown through name_key.
 	Name nullable.Nullable[string] `json:"name"`
 
-	// NameKey Message key of a default status; null when the status has a custom name.
+	// NameKey Message key of a default status (status.backlog, status.todo, status.in_progress, status.done or status.cancelled; see specs/data-model.md); null when the status has a custom name. Clients that do not know a key show it through their fallback catalogue.
 	NameKey   nullable.Nullable[string] `json:"name_key"`
 	Position  int                       `json:"position"`
 	ProjectId openapi_types.UUID        `json:"project_id"`
@@ -5039,6 +5347,108 @@ type StatusUpdatedPayloadChangesCategoryFrom string
 
 // StatusUpdatedPayloadChangesCategoryTo defines model for StatusUpdatedPayload.Changes.Category.To.
 type StatusUpdatedPayloadChangesCategoryTo string
+
+// SyncClientMessage A frame the client sends on the sync stream. The server ignores unknown types.
+type SyncClientMessage struct {
+	union json.RawMessage
+}
+
+// SyncClientMessage0 defines model for SyncClientMessage.0.
+type SyncClientMessage0 struct {
+	// Mutation One named mutation. The `name` selects the args schema.
+	Mutation Mutation               `json:"mutation"`
+	Type     SyncClientMessage0Type `json:"type"`
+}
+
+// SyncClientMessage0Type defines model for SyncClientMessage.0.Type.
+type SyncClientMessage0Type string
+
+// SyncClientMessage1 defines model for SyncClientMessage.1.
+type SyncClientMessage1 struct {
+	Field  nullable.Nullable[string] `json:"field,omitempty"`
+	ItemId openapi_types.UUID        `json:"item_id"`
+	State  SyncClientMessage1State   `json:"state"`
+	Type   SyncClientMessage1Type    `json:"type"`
+}
+
+// SyncClientMessage1State defines model for SyncClientMessage.1.State.
+type SyncClientMessage1State string
+
+// SyncClientMessage1Type defines model for SyncClientMessage.1.Type.
+type SyncClientMessage1Type string
+
+// SyncClientMessage2 defines model for SyncClientMessage.2.
+type SyncClientMessage2 struct {
+	Nonce string                 `json:"nonce"`
+	Type  SyncClientMessage2Type `json:"type"`
+}
+
+// SyncClientMessage2Type defines model for SyncClientMessage.2.Type.
+type SyncClientMessage2Type string
+
+// SyncServerMessage A frame the server sends on the sync stream. Clients ignore unknown types.
+type SyncServerMessage struct {
+	union json.RawMessage
+}
+
+// SyncServerMessage0 defines model for SyncServerMessage.0.
+type SyncServerMessage0 struct {
+	HeadSeq          int64                  `json:"head_seq"`
+	HeartbeatSeconds int                    `json:"heartbeat_seconds"`
+	Type             SyncServerMessage0Type `json:"type"`
+}
+
+// SyncServerMessage0Type defines model for SyncServerMessage.0.Type.
+type SyncServerMessage0Type string
+
+// SyncServerMessage1 defines model for SyncServerMessage.1.
+type SyncServerMessage1 struct {
+	// Event One event. `type` selects the payload schema, listed in x-meadowboard-event-payloads; see specs/events.md. Consumers skip types they do not know.
+	Event Event                  `json:"event"`
+	Type  SyncServerMessage1Type `json:"type"`
+}
+
+// SyncServerMessage1Type defines model for SyncServerMessage.1.Type.
+type SyncServerMessage1Type string
+
+// SyncServerMessage2 defines model for SyncServerMessage.2.
+type SyncServerMessage2 struct {
+	ClientMutationId openapi_types.UUID     `json:"client_mutation_id"`
+	Result           MutationResult         `json:"result"`
+	Type             SyncServerMessage2Type `json:"type"`
+}
+
+// SyncServerMessage2Type defines model for SyncServerMessage.2.Type.
+type SyncServerMessage2Type string
+
+// SyncServerMessage3 defines model for SyncServerMessage.3.
+type SyncServerMessage3 struct {
+	// Presence Ephemeral presence of another viewer on an item. See specs/sync/stream.md.
+	Presence Presence               `json:"presence"`
+	Type     SyncServerMessage3Type `json:"type"`
+}
+
+// SyncServerMessage3Type defines model for SyncServerMessage.3.Type.
+type SyncServerMessage3Type string
+
+// SyncServerMessage4 defines model for SyncServerMessage.4.
+type SyncServerMessage4 struct {
+	Nonce string                 `json:"nonce"`
+	Type  SyncServerMessage4Type `json:"type"`
+}
+
+// SyncServerMessage4Type defines model for SyncServerMessage.4.Type.
+type SyncServerMessage4Type string
+
+// SyncServerMessage5 defines model for SyncServerMessage.5.
+type SyncServerMessage5 struct {
+	Detail    *string                `json:"detail,omitempty"`
+	ReasonKey string                 `json:"reason_key"`
+	Type      SyncServerMessage5Type `json:"type"`
+}
+
+// SyncServerMessage5Type defines model for SyncServerMessage.5.Type.
+type SyncServerMessage5Type string
 
 // TokenIssuedPayload Payload of `token.issued`. Never contains the token. Visible to admins only.
 type TokenIssuedPayload struct {
@@ -5447,6 +5857,12 @@ type ItemList struct {
 	NextCursor nullable.Nullable[string] `json:"next_cursor"`
 }
 
+// ItemSearchResults defines model for ItemSearchResults.
+type ItemSearchResults struct {
+	Items      []Item                    `json:"items"`
+	NextCursor nullable.Nullable[string] `json:"next_cursor"`
+}
+
 // ProjectDetail defines model for ProjectDetail.
 type ProjectDetail struct {
 	Cycles  []Cycle `json:"cycles"`
@@ -5565,6 +5981,23 @@ type ListProposalsParams struct {
 // ListProposalsParamsStatus defines parameters for ListProposals.
 type ListProposalsParamsStatus string
 
+// SearchItemsParams defines parameters for SearchItems.
+type SearchItemsParams struct {
+	// Q Search text
+	Q string `form:"q" json:"q"`
+
+	// Project Project id; omit to search every project the caller can see
+	Project        *openapi_types.UUID              `form:"project,omitempty" json:"project,omitempty"`
+	StatusCategory *SearchItemsParamsStatusCategory `form:"status_category,omitempty" json:"status_category,omitempty"`
+
+	// Cursor Opaque cursor from a previous next_cursor
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// SearchItemsParamsStatusCategory defines parameters for SearchItems.
+type SearchItemsParamsStatusCategory string
+
 // SyncEventsParams defines parameters for SyncEvents.
 type SyncEventsParams struct {
 	After int64 `form:"after" json:"after"`
@@ -5573,6 +6006,12 @@ type SyncEventsParams struct {
 
 // SyncSnapshotParams defines parameters for SyncSnapshot.
 type SyncSnapshotParams struct {
+	Scope []openapi_types.UUID `form:"scope" json:"scope"`
+}
+
+// SyncStreamParams defines parameters for SyncStream.
+type SyncStreamParams struct {
+	After int64                `form:"after" json:"after"`
 	Scope []openapi_types.UUID `form:"scope" json:"scope"`
 }
 
@@ -5802,6 +6241,40 @@ func (t *Mutation) MergeRemoveLabelMutation(v RemoveLabelMutation) error {
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeLabel"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSetCustomFieldValueMutation returns the union data inside the Mutation as a SetCustomFieldValueMutation
+func (t Mutation) AsSetCustomFieldValueMutation() (SetCustomFieldValueMutation, error) {
+	var body SetCustomFieldValueMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSetCustomFieldValueMutation overwrites any union data inside the Mutation as the provided SetCustomFieldValueMutation
+func (t *Mutation) FromSetCustomFieldValueMutation(v SetCustomFieldValueMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"setCustomFieldValue"}`))
+	t.union = b
+	return err
+}
+
+// MergeSetCustomFieldValueMutation performs a merge with any union data inside the Mutation, using the provided SetCustomFieldValueMutation
+func (t *Mutation) MergeSetCustomFieldValueMutation(v SetCustomFieldValueMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"setCustomFieldValue"}`))
 	if err != nil {
 		return err
 	}
@@ -7043,6 +7516,8 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsRevokeItemAccessMutation()
 	case "setConfidential":
 		return t.AsSetConfidentialMutation()
+	case "setCustomFieldValue":
+		return t.AsSetCustomFieldValueMutation()
 	case "setStatus":
 		return t.AsSetStatusMutation()
 	case "unarchiveProject":
@@ -7072,6 +7547,260 @@ func (t Mutation) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Mutation) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsSyncClientMessage0 returns the union data inside the SyncClientMessage as a SyncClientMessage0
+func (t SyncClientMessage) AsSyncClientMessage0() (SyncClientMessage0, error) {
+	var body SyncClientMessage0
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSyncClientMessage0 overwrites any union data inside the SyncClientMessage as the provided SyncClientMessage0
+func (t *SyncClientMessage) FromSyncClientMessage0(v SyncClientMessage0) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSyncClientMessage0 performs a merge with any union data inside the SyncClientMessage, using the provided SyncClientMessage0
+func (t *SyncClientMessage) MergeSyncClientMessage0(v SyncClientMessage0) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSyncClientMessage1 returns the union data inside the SyncClientMessage as a SyncClientMessage1
+func (t SyncClientMessage) AsSyncClientMessage1() (SyncClientMessage1, error) {
+	var body SyncClientMessage1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSyncClientMessage1 overwrites any union data inside the SyncClientMessage as the provided SyncClientMessage1
+func (t *SyncClientMessage) FromSyncClientMessage1(v SyncClientMessage1) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSyncClientMessage1 performs a merge with any union data inside the SyncClientMessage, using the provided SyncClientMessage1
+func (t *SyncClientMessage) MergeSyncClientMessage1(v SyncClientMessage1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSyncClientMessage2 returns the union data inside the SyncClientMessage as a SyncClientMessage2
+func (t SyncClientMessage) AsSyncClientMessage2() (SyncClientMessage2, error) {
+	var body SyncClientMessage2
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSyncClientMessage2 overwrites any union data inside the SyncClientMessage as the provided SyncClientMessage2
+func (t *SyncClientMessage) FromSyncClientMessage2(v SyncClientMessage2) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSyncClientMessage2 performs a merge with any union data inside the SyncClientMessage, using the provided SyncClientMessage2
+func (t *SyncClientMessage) MergeSyncClientMessage2(v SyncClientMessage2) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t SyncClientMessage) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *SyncClientMessage) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsSyncServerMessage0 returns the union data inside the SyncServerMessage as a SyncServerMessage0
+func (t SyncServerMessage) AsSyncServerMessage0() (SyncServerMessage0, error) {
+	var body SyncServerMessage0
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSyncServerMessage0 overwrites any union data inside the SyncServerMessage as the provided SyncServerMessage0
+func (t *SyncServerMessage) FromSyncServerMessage0(v SyncServerMessage0) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSyncServerMessage0 performs a merge with any union data inside the SyncServerMessage, using the provided SyncServerMessage0
+func (t *SyncServerMessage) MergeSyncServerMessage0(v SyncServerMessage0) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSyncServerMessage1 returns the union data inside the SyncServerMessage as a SyncServerMessage1
+func (t SyncServerMessage) AsSyncServerMessage1() (SyncServerMessage1, error) {
+	var body SyncServerMessage1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSyncServerMessage1 overwrites any union data inside the SyncServerMessage as the provided SyncServerMessage1
+func (t *SyncServerMessage) FromSyncServerMessage1(v SyncServerMessage1) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSyncServerMessage1 performs a merge with any union data inside the SyncServerMessage, using the provided SyncServerMessage1
+func (t *SyncServerMessage) MergeSyncServerMessage1(v SyncServerMessage1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSyncServerMessage2 returns the union data inside the SyncServerMessage as a SyncServerMessage2
+func (t SyncServerMessage) AsSyncServerMessage2() (SyncServerMessage2, error) {
+	var body SyncServerMessage2
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSyncServerMessage2 overwrites any union data inside the SyncServerMessage as the provided SyncServerMessage2
+func (t *SyncServerMessage) FromSyncServerMessage2(v SyncServerMessage2) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSyncServerMessage2 performs a merge with any union data inside the SyncServerMessage, using the provided SyncServerMessage2
+func (t *SyncServerMessage) MergeSyncServerMessage2(v SyncServerMessage2) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSyncServerMessage3 returns the union data inside the SyncServerMessage as a SyncServerMessage3
+func (t SyncServerMessage) AsSyncServerMessage3() (SyncServerMessage3, error) {
+	var body SyncServerMessage3
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSyncServerMessage3 overwrites any union data inside the SyncServerMessage as the provided SyncServerMessage3
+func (t *SyncServerMessage) FromSyncServerMessage3(v SyncServerMessage3) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSyncServerMessage3 performs a merge with any union data inside the SyncServerMessage, using the provided SyncServerMessage3
+func (t *SyncServerMessage) MergeSyncServerMessage3(v SyncServerMessage3) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSyncServerMessage4 returns the union data inside the SyncServerMessage as a SyncServerMessage4
+func (t SyncServerMessage) AsSyncServerMessage4() (SyncServerMessage4, error) {
+	var body SyncServerMessage4
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSyncServerMessage4 overwrites any union data inside the SyncServerMessage as the provided SyncServerMessage4
+func (t *SyncServerMessage) FromSyncServerMessage4(v SyncServerMessage4) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSyncServerMessage4 performs a merge with any union data inside the SyncServerMessage, using the provided SyncServerMessage4
+func (t *SyncServerMessage) MergeSyncServerMessage4(v SyncServerMessage4) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSyncServerMessage5 returns the union data inside the SyncServerMessage as a SyncServerMessage5
+func (t SyncServerMessage) AsSyncServerMessage5() (SyncServerMessage5, error) {
+	var body SyncServerMessage5
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSyncServerMessage5 overwrites any union data inside the SyncServerMessage as the provided SyncServerMessage5
+func (t *SyncServerMessage) FromSyncServerMessage5(v SyncServerMessage5) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSyncServerMessage5 performs a merge with any union data inside the SyncServerMessage, using the provided SyncServerMessage5
+func (t *SyncServerMessage) MergeSyncServerMessage5(v SyncServerMessage5) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t SyncServerMessage) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *SyncServerMessage) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -7261,12 +7990,34 @@ type ClientInterface interface {
 
 	// SubmitMutationWithBody Submit one named mutation (all writes go through here)
 	//
+	// Applied, proposed and conflicting mutations answer 200 with a
+	// MutationResult. Rejections answer with a problem document carrying the
+	// reason_key: 400 for mutation.unknown, mutation.version_unsupported,
+	// mutation.args_invalid (detail is a JSON pointer to the failing field),
+	// mutation.id_conflict and project.archived; 403 for
+	// permission.scope_missing, permission.denied and the mutation's own
+	// permission reasons; 404 for <kind>.not_found; 422 for the mutation's
+	// other validation reasons. Resending a mutation returns the same result
+	// or problem. On the sync socket the same rejection is a result with
+	// status rejected.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /mutations (the `SubmitMutation` operationId).
 	SubmitMutationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SubmitMutation Submit one named mutation (all writes go through here)
+	//
+	// Applied, proposed and conflicting mutations answer 200 with a
+	// MutationResult. Rejections answer with a problem document carrying the
+	// reason_key: 400 for mutation.unknown, mutation.version_unsupported,
+	// mutation.args_invalid (detail is a JSON pointer to the failing field),
+	// mutation.id_conflict and project.archived; 403 for
+	// permission.scope_missing, permission.denied and the mutation's own
+	// permission reasons; 404 for <kind>.not_found; 422 for the mutation's
+	// other validation reasons. Resending a mutation returns the same result
+	// or problem. On the sync socket the same rejection is a result with
+	// status rejected.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7293,6 +8044,17 @@ type ClientInterface interface {
 	// Corresponds with GET /proposals (the `ListProposals` operationId).
 	ListProposals(ctx context.Context, params *ListProposalsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SearchItems Search items by text across the projects the caller can see
+	//
+	// Matches every word of q as a word prefix in the item's title or body,
+	// ignoring case and accents. No stemming is applied, so results are the
+	// same in every language. A q that is an item reference (<project key>-<number>)
+	// returns that item first. Results are ordered by relevance, then by
+	// updated_at, newest first. Only items the caller may see are searched.
+	//
+	// Corresponds with GET /search/items (the `SearchItems` operationId).
+	SearchItems(ctx context.Context, params *SearchItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SyncEvents Get events after a sequence number
 	//
 	// Corresponds with GET /sync/events (the `SyncEvents` operationId).
@@ -7305,10 +8067,12 @@ type ClientInterface interface {
 
 	// SyncStream Open the sync WebSocket stream
 	//
-	// WebSocket upgrade. Ordered events, presence, and mutation submission.
+	// WebSocket upgrade with subprotocol meadowboard.sync.v1. Frames are
+	// SyncServerMessage (server to client) and SyncClientMessage (client to
+	// server). See specs/sync/stream.md.
 	//
 	// Corresponds with GET /sync/stream (the `SyncStream` operationId).
-	SyncStream(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	SyncStream(ctx context.Context, params *SyncStreamParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // ListAgents List the workspace's agents
@@ -7562,6 +8326,17 @@ func (c *Client) GetMe(ctx context.Context, reqEditors ...RequestEditorFn) (*htt
 
 // SubmitMutationWithBody Submit one named mutation (all writes go through here)
 //
+// Applied, proposed and conflicting mutations answer 200 with a
+// MutationResult. Rejections answer with a problem document carrying the
+// reason_key: 400 for mutation.unknown, mutation.version_unsupported,
+// mutation.args_invalid (detail is a JSON pointer to the failing field),
+// mutation.id_conflict and project.archived; 403 for
+// permission.scope_missing, permission.denied and the mutation's own
+// permission reasons; 404 for <kind>.not_found; 422 for the mutation's
+// other validation reasons. Resending a mutation returns the same result
+// or problem. On the sync socket the same rejection is a result with
+// status rejected.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /mutations (the `SubmitMutation` operationId).
@@ -7578,6 +8353,17 @@ func (c *Client) SubmitMutationWithBody(ctx context.Context, contentType string,
 }
 
 // SubmitMutation Submit one named mutation (all writes go through here)
+//
+// Applied, proposed and conflicting mutations answer 200 with a
+// MutationResult. Rejections answer with a problem document carrying the
+// reason_key: 400 for mutation.unknown, mutation.version_unsupported,
+// mutation.args_invalid (detail is a JSON pointer to the failing field),
+// mutation.id_conflict and project.archived; 403 for
+// permission.scope_missing, permission.denied and the mutation's own
+// permission reasons; 404 for <kind>.not_found; 422 for the mutation's
+// other validation reasons. Resending a mutation returns the same result
+// or problem. On the sync socket the same rejection is a result with
+// status rejected.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7654,6 +8440,27 @@ func (c *Client) ListProposals(ctx context.Context, params *ListProposalsParams,
 	return c.Client.Do(req)
 }
 
+// SearchItems Search items by text across the projects the caller can see
+//
+// Matches every word of q as a word prefix in the item's title or body,
+// ignoring case and accents. No stemming is applied, so results are the
+// same in every language. A q that is an item reference (<project key>-<number>)
+// returns that item first. Results are ordered by relevance, then by
+// updated_at, newest first. Only items the caller may see are searched.
+//
+// Corresponds with GET /search/items (the `SearchItems` operationId).
+func (c *Client) SearchItems(ctx context.Context, params *SearchItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSearchItemsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SyncEvents Get events after a sequence number
 //
 // Corresponds with GET /sync/events (the `SyncEvents` operationId).
@@ -7686,11 +8493,13 @@ func (c *Client) SyncSnapshot(ctx context.Context, params *SyncSnapshotParams, r
 
 // SyncStream Open the sync WebSocket stream
 //
-// WebSocket upgrade. Ordered events, presence, and mutation submission.
+// WebSocket upgrade with subprotocol meadowboard.sync.v1. Frames are
+// SyncServerMessage (server to client) and SyncClientMessage (client to
+// server). See specs/sync/stream.md.
 //
 // Corresponds with GET /sync/stream (the `SyncStream` operationId).
-func (c *Client) SyncStream(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSyncStreamRequest(c.Server)
+func (c *Client) SyncStream(ctx context.Context, params *SyncStreamParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSyncStreamRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -8590,6 +9399,104 @@ func NewListProposalsRequest(server string, params *ListProposalsParams) (*http.
 	return req, nil
 }
 
+// NewSearchItemsRequest constructs an http.Request for the SearchItems method
+func NewSearchItemsRequest(server string, params *SearchItemsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/search/items"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Project != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project", *params.Project, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StatusCategory != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status_category", *params.StatusCategory, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewSyncEventsRequest constructs an http.Request for the SyncEvents method
 func NewSyncEventsRequest(server string, params *SyncEventsParams) (*http.Request, error) {
 	var err error
@@ -8707,7 +9614,7 @@ func NewSyncSnapshotRequest(server string, params *SyncSnapshotParams) (*http.Re
 }
 
 // NewSyncStreamRequest constructs an http.Request for the SyncStream method
-func NewSyncStreamRequest(server string) (*http.Request, error) {
+func NewSyncStreamRequest(server string, params *SyncStreamParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -8723,6 +9630,41 @@ func NewSyncStreamRequest(server string) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Scope != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "scope", params.Scope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -8904,12 +9846,34 @@ type ClientWithResponsesInterface interface {
 
 	// SubmitMutationWithBodyWithResponse Submit one named mutation (all writes go through here)
 	//
+	// Applied, proposed and conflicting mutations answer 200 with a
+	// MutationResult. Rejections answer with a problem document carrying the
+	// reason_key: 400 for mutation.unknown, mutation.version_unsupported,
+	// mutation.args_invalid (detail is a JSON pointer to the failing field),
+	// mutation.id_conflict and project.archived; 403 for
+	// permission.scope_missing, permission.denied and the mutation's own
+	// permission reasons; 404 for <kind>.not_found; 422 for the mutation's
+	// other validation reasons. Resending a mutation returns the same result
+	// or problem. On the sync socket the same rejection is a result with
+	// status rejected.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /mutations (the `SubmitMutation` operationId).
 	SubmitMutationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubmitMutationResponse, error)
 
 	// SubmitMutationWithResponse Submit one named mutation (all writes go through here)
+	//
+	// Applied, proposed and conflicting mutations answer 200 with a
+	// MutationResult. Rejections answer with a problem document carrying the
+	// reason_key: 400 for mutation.unknown, mutation.version_unsupported,
+	// mutation.args_invalid (detail is a JSON pointer to the failing field),
+	// mutation.id_conflict and project.archived; 403 for
+	// permission.scope_missing, permission.denied and the mutation's own
+	// permission reasons; 404 for <kind>.not_found; 422 for the mutation's
+	// other validation reasons. Resending a mutation returns the same result
+	// or problem. On the sync socket the same rejection is a result with
+	// status rejected.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -8944,6 +9908,19 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /proposals (the `ListProposals` operationId).
 	ListProposalsWithResponse(ctx context.Context, params *ListProposalsParams, reqEditors ...RequestEditorFn) (*ListProposalsResponse, error)
 
+	// SearchItemsWithResponse Search items by text across the projects the caller can see
+	//
+	// Matches every word of q as a word prefix in the item's title or body,
+	// ignoring case and accents. No stemming is applied, so results are the
+	// same in every language. A q that is an item reference (<project key>-<number>)
+	// returns that item first. Results are ordered by relevance, then by
+	// updated_at, newest first. Only items the caller may see are searched.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /search/items (the `SearchItems` operationId).
+	SearchItemsWithResponse(ctx context.Context, params *SearchItemsParams, reqEditors ...RequestEditorFn) (*SearchItemsResponse, error)
+
 	// SyncEventsWithResponse Get events after a sequence number
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -8960,12 +9937,14 @@ type ClientWithResponsesInterface interface {
 
 	// SyncStreamWithResponse Open the sync WebSocket stream
 	//
-	// WebSocket upgrade. Ordered events, presence, and mutation submission.
+	// WebSocket upgrade with subprotocol meadowboard.sync.v1. Frames are
+	// SyncServerMessage (server to client) and SyncClientMessage (client to
+	// server). See specs/sync/stream.md.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /sync/stream (the `SyncStream` operationId).
-	SyncStreamWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SyncStreamResponse, error)
+	SyncStreamWithResponse(ctx context.Context, params *SyncStreamParams, reqEditors ...RequestEditorFn) (*SyncStreamResponse, error)
 }
 
 type ListAgentsResponse struct {
@@ -9494,6 +10473,10 @@ type SubmitMutationResponse struct {
 	ApplicationproblemJSON400 *Problem
 	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -9509,6 +10492,16 @@ func (r SubmitMutationResponse) GetApplicationproblemJSON400() *Problem {
 // GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
 func (r SubmitMutationResponse) GetApplicationproblemJSON403() *Problem {
 	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r SubmitMutationResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r SubmitMutationResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
 }
 
 // GetBody returns the raw response body bytes
@@ -9718,6 +10711,61 @@ func (r ListProposalsResponse) ContentType() string {
 	return ""
 }
 
+type SearchItemsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ItemSearchResults
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SearchItemsResponse) GetJSON200() *ItemSearchResults {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SearchItemsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r SearchItemsResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r SearchItemsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SearchItemsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SearchItemsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SearchItemsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type SyncEventsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -9803,6 +10851,20 @@ func (r SyncSnapshotResponse) ContentType() string {
 type SyncStreamResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SyncStreamResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SyncStreamResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -10045,6 +11107,17 @@ func (c *ClientWithResponses) GetMeWithResponse(ctx context.Context, reqEditors 
 
 // SubmitMutationWithBodyWithResponse Submit one named mutation (all writes go through here)
 //
+// Applied, proposed and conflicting mutations answer 200 with a
+// MutationResult. Rejections answer with a problem document carrying the
+// reason_key: 400 for mutation.unknown, mutation.version_unsupported,
+// mutation.args_invalid (detail is a JSON pointer to the failing field),
+// mutation.id_conflict and project.archived; 403 for
+// permission.scope_missing, permission.denied and the mutation's own
+// permission reasons; 404 for <kind>.not_found; 422 for the mutation's
+// other validation reasons. Resending a mutation returns the same result
+// or problem. On the sync socket the same rejection is a result with
+// status rejected.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /mutations (the `SubmitMutation` operationId).
@@ -10057,6 +11130,17 @@ func (c *ClientWithResponses) SubmitMutationWithBodyWithResponse(ctx context.Con
 }
 
 // SubmitMutationWithResponse Submit one named mutation (all writes go through here)
+//
+// Applied, proposed and conflicting mutations answer 200 with a
+// MutationResult. Rejections answer with a problem document carrying the
+// reason_key: 400 for mutation.unknown, mutation.version_unsupported,
+// mutation.args_invalid (detail is a JSON pointer to the failing field),
+// mutation.id_conflict and project.archived; 403 for
+// permission.scope_missing, permission.denied and the mutation's own
+// permission reasons; 404 for <kind>.not_found; 422 for the mutation's
+// other validation reasons. Resending a mutation returns the same result
+// or problem. On the sync socket the same rejection is a result with
+// status rejected.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10121,6 +11205,25 @@ func (c *ClientWithResponses) ListProposalsWithResponse(ctx context.Context, par
 	return ParseListProposalsResponse(rsp)
 }
 
+// SearchItemsWithResponse Search items by text across the projects the caller can see
+//
+// Matches every word of q as a word prefix in the item's title or body,
+// ignoring case and accents. No stemming is applied, so results are the
+// same in every language. A q that is an item reference (<project key>-<number>)
+// returns that item first. Results are ordered by relevance, then by
+// updated_at, newest first. Only items the caller may see are searched.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /search/items (the `SearchItems` operationId).
+func (c *ClientWithResponses) SearchItemsWithResponse(ctx context.Context, params *SearchItemsParams, reqEditors ...RequestEditorFn) (*SearchItemsResponse, error) {
+	rsp, err := c.SearchItems(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchItemsResponse(rsp)
+}
+
 // SyncEventsWithResponse Get events after a sequence number
 //
 // Returns a wrapper object for the known response body format(s).
@@ -10149,13 +11252,15 @@ func (c *ClientWithResponses) SyncSnapshotWithResponse(ctx context.Context, para
 
 // SyncStreamWithResponse Open the sync WebSocket stream
 //
-// WebSocket upgrade. Ordered events, presence, and mutation submission.
+// WebSocket upgrade with subprotocol meadowboard.sync.v1. Frames are
+// SyncServerMessage (server to client) and SyncClientMessage (client to
+// server). See specs/sync/stream.md.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /sync/stream (the `SyncStream` operationId).
-func (c *ClientWithResponses) SyncStreamWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SyncStreamResponse, error) {
-	rsp, err := c.SyncStream(ctx, reqEditors...)
+func (c *ClientWithResponses) SyncStreamWithResponse(ctx context.Context, params *SyncStreamParams, reqEditors ...RequestEditorFn) (*SyncStreamResponse, error) {
+	rsp, err := c.SyncStream(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -10544,6 +11649,20 @@ func ParseSubmitMutationResponse(rsp *http.Response) (*SubmitMutationResponse, e
 		}
 		response.ApplicationproblemJSON403 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
 	}
 
 	return response, nil
@@ -10667,6 +11786,46 @@ func ParseListProposalsResponse(rsp *http.Response) (*ListProposalsResponse, err
 	return response, nil
 }
 
+// ParseSearchItemsResponse parses an HTTP response from a SearchItemsWithResponse call
+func ParseSearchItemsResponse(rsp *http.Response) (*SearchItemsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SearchItemsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ItemSearchResults
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseSyncEventsResponse parses an HTTP response from a SyncEventsWithResponse call
 func ParseSyncEventsResponse(rsp *http.Response) (*SyncEventsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -10733,6 +11892,29 @@ func ParseSyncStreamResponse(rsp *http.Response) (*SyncStreamResponse, error) {
 	response := &SyncStreamResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 101:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
 	}
 
 	return response, nil
