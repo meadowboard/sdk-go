@@ -105,8 +105,10 @@ func TestCatalog(t *testing.T) {
 	if !Catalog[NameAddLabel].Commutative {
 		t.Error("addLabel should be commutative")
 	}
+	// Scopes may be empty: such mutations are for humans signed in with a
+	// session only, never for tokens.
 	for name, info := range Catalog {
-		if info.Version < 1 || len(info.Scopes) == 0 || len(info.Events) == 0 {
+		if info.Version < 1 || len(info.Events) == 0 {
 			t.Errorf("%s: incomplete %+v", name, info)
 		}
 	}
