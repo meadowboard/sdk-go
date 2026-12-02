@@ -11,74 +11,90 @@ import (
 
 // Mutation names.
 const (
-	NameCreateItem       = "createItem"
-	NameUpdateItemFields = "updateItemFields"
-	NameSetStatus        = "setStatus"
-	NameAssign           = "assign"
-	NameAddLabel         = "addLabel"
-	NameRemoveLabel      = "removeLabel"
-	NameLinkItems        = "linkItems"
-	NameUnlinkItems      = "unlinkItems"
-	NameMoveItem         = "moveItem"
-	NameDeleteItem       = "deleteItem"
-	NameAddComment       = "addComment"
-	NameEditComment      = "editComment"
-	NameDeleteComment    = "deleteComment"
-	NameAddAttachment    = "addAttachment"
-	NameRemoveAttachment = "removeAttachment"
-	NameSetConfidential  = "setConfidential"
-	NameCreateProject    = "createProject"
-	NameUpdateProject    = "updateProject"
-	NameArchiveProject   = "archiveProject"
-	NameUnarchiveProject = "unarchiveProject"
-	NameCreateStatus     = "createStatus"
-	NameUpdateStatus     = "updateStatus"
-	NameDeleteStatus     = "deleteStatus"
-	NameCreateLabel      = "createLabel"
-	NameUpdateLabel      = "updateLabel"
-	NameDeleteLabel      = "deleteLabel"
-	NameCreateCycle      = "createCycle"
-	NameUpdateCycle      = "updateCycle"
-	NameDeleteCycle      = "deleteCycle"
-	NameCreateProposal   = "createProposal"
-	NameApproveProposal  = "approveProposal"
-	NameRejectProposal   = "rejectProposal"
+	NameCreateItem          = "createItem"
+	NameUpdateItemFields    = "updateItemFields"
+	NameSetStatus           = "setStatus"
+	NameAssign              = "assign"
+	NameAddLabel            = "addLabel"
+	NameRemoveLabel         = "removeLabel"
+	NameLinkItems           = "linkItems"
+	NameUnlinkItems         = "unlinkItems"
+	NameMoveItem            = "moveItem"
+	NameDeleteItem          = "deleteItem"
+	NameAddComment          = "addComment"
+	NameEditComment         = "editComment"
+	NameDeleteComment       = "deleteComment"
+	NameAddAttachment       = "addAttachment"
+	NameRemoveAttachment    = "removeAttachment"
+	NameSetConfidential     = "setConfidential"
+	NameGrantItemAccess     = "grantItemAccess"
+	NameRevokeItemAccess    = "revokeItemAccess"
+	NameCreateProject       = "createProject"
+	NameUpdateProject       = "updateProject"
+	NameArchiveProject      = "archiveProject"
+	NameUnarchiveProject    = "unarchiveProject"
+	NameAddProjectMember    = "addProjectMember"
+	NameRemoveProjectMember = "removeProjectMember"
+	NameCreateStatus        = "createStatus"
+	NameUpdateStatus        = "updateStatus"
+	NameDeleteStatus        = "deleteStatus"
+	NameCreateLabel         = "createLabel"
+	NameUpdateLabel         = "updateLabel"
+	NameDeleteLabel         = "deleteLabel"
+	NameCreateCycle         = "createCycle"
+	NameUpdateCycle         = "updateCycle"
+	NameDeleteCycle         = "deleteCycle"
+	NameCreateProposal      = "createProposal"
+	NameApproveProposal     = "approveProposal"
+	NameRejectProposal      = "rejectProposal"
+	NameCreateAgent         = "createAgent"
+	NameUpdateAgent         = "updateAgent"
+	NameDisableAgent        = "disableAgent"
+	NameEnableAgent         = "enableAgent"
 )
 
 // Catalog describes every mutation in the pinned specs, keyed by name.
 var Catalog = map[string]Info{
-	NameCreateItem:       {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.created"}, Commutative: false},
-	NameUpdateItemFields: {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false},
-	NameSetStatus:        {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false},
-	NameAssign:           {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false},
-	NameAddLabel:         {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: true},
-	NameRemoveLabel:      {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: true},
-	NameLinkItems:        {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.link_added"}, Commutative: true},
-	NameUnlinkItems:      {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.link_removed"}, Commutative: true},
-	NameMoveItem:         {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false},
-	NameDeleteItem:       {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.deleted"}, Commutative: false},
-	NameAddComment:       {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.created"}, Commutative: true},
-	NameEditComment:      {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.edited"}, Commutative: false},
-	NameDeleteComment:    {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.deleted"}, Commutative: true},
-	NameAddAttachment:    {Version: 1, Scopes: []string{"attachments:write"}, Events: []string{"attachment.added"}, Commutative: true},
-	NameRemoveAttachment: {Version: 1, Scopes: []string{"attachments:write"}, Events: []string{"attachment.removed"}, Commutative: true},
-	NameSetConfidential:  {Version: 1, Scopes: []string{"items:write", "confidential:read"}, Events: []string{"item.confidentiality_changed"}, Commutative: false},
-	NameCreateProject:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.created"}, Commutative: false},
-	NameUpdateProject:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.updated"}, Commutative: false},
-	NameArchiveProject:   {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.archived"}, Commutative: true},
-	NameUnarchiveProject: {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.unarchived"}, Commutative: true},
-	NameCreateStatus:     {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.created"}, Commutative: false},
-	NameUpdateStatus:     {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.updated"}, Commutative: false},
-	NameDeleteStatus:     {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.deleted", "item.updated"}, Commutative: false},
-	NameCreateLabel:      {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"label.created"}, Commutative: false},
-	NameUpdateLabel:      {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"label.updated"}, Commutative: false},
-	NameDeleteLabel:      {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"label.deleted"}, Commutative: true},
-	NameCreateCycle:      {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.created"}, Commutative: false},
-	NameUpdateCycle:      {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.updated"}, Commutative: false},
-	NameDeleteCycle:      {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.deleted"}, Commutative: true},
-	NameCreateProposal:   {Version: 1, Scopes: []string{"items:propose"}, Events: []string{"proposal.created"}, Commutative: false},
-	NameApproveProposal:  {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.approved"}, Commutative: false},
-	NameRejectProposal:   {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.rejected"}, Commutative: false},
+	NameCreateItem:          {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.created"}, Commutative: false, Risk: "low"},
+	NameUpdateItemFields:    {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high"},
+	NameSetStatus:           {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high"},
+	NameAssign:              {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high"},
+	NameAddLabel:            {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: true, Risk: "low"},
+	NameRemoveLabel:         {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: true, Risk: "low"},
+	NameLinkItems:           {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.link_added"}, Commutative: true, Risk: "low"},
+	NameUnlinkItems:         {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.link_removed"}, Commutative: true, Risk: "low"},
+	NameMoveItem:            {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high"},
+	NameDeleteItem:          {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.deleted"}, Commutative: false, Risk: "high"},
+	NameAddComment:          {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.created"}, Commutative: true, Risk: "low"},
+	NameEditComment:         {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.edited"}, Commutative: false, Risk: "low"},
+	NameDeleteComment:       {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.deleted"}, Commutative: true, Risk: "low"},
+	NameAddAttachment:       {Version: 1, Scopes: []string{"attachments:write"}, Events: []string{"attachment.added"}, Commutative: true, Risk: "low"},
+	NameRemoveAttachment:    {Version: 1, Scopes: []string{"attachments:write"}, Events: []string{"attachment.removed"}, Commutative: true, Risk: "low"},
+	NameSetConfidential:     {Version: 1, Scopes: []string{"items:write", "confidential:read"}, Events: []string{"item.confidentiality_changed"}, Commutative: false, Risk: "high"},
+	NameGrantItemAccess:     {Version: 1, Scopes: []string{"items:write", "confidential:read"}, Events: []string{"item.access_granted"}, Commutative: true, Risk: "high"},
+	NameRevokeItemAccess:    {Version: 1, Scopes: []string{"items:write", "confidential:read"}, Events: []string{"item.access_revoked", "access.revoked"}, Commutative: true, Risk: "high"},
+	NameCreateProject:       {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.created"}, Commutative: false, Risk: "high"},
+	NameUpdateProject:       {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.updated"}, Commutative: false, Risk: "high"},
+	NameArchiveProject:      {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.archived"}, Commutative: true, Risk: "high"},
+	NameUnarchiveProject:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.unarchived"}, Commutative: true, Risk: "high"},
+	NameAddProjectMember:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.member_added"}, Commutative: true, Risk: "high"},
+	NameRemoveProjectMember: {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project.member_removed", "access.revoked"}, Commutative: true, Risk: "high"},
+	NameCreateStatus:        {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.created"}, Commutative: false, Risk: "high"},
+	NameUpdateStatus:        {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.updated"}, Commutative: false, Risk: "high"},
+	NameDeleteStatus:        {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"status.deleted", "item.updated"}, Commutative: false, Risk: "high"},
+	NameCreateLabel:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"label.created"}, Commutative: false, Risk: "high"},
+	NameUpdateLabel:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"label.updated"}, Commutative: false, Risk: "high"},
+	NameDeleteLabel:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"label.deleted"}, Commutative: true, Risk: "high"},
+	NameCreateCycle:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.created"}, Commutative: false, Risk: "high"},
+	NameUpdateCycle:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.updated"}, Commutative: false, Risk: "high"},
+	NameDeleteCycle:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.deleted"}, Commutative: true, Risk: "high"},
+	NameCreateProposal:      {Version: 1, Scopes: []string{"items:propose"}, Events: []string{"proposal.created"}, Commutative: false, Risk: "low"},
+	NameApproveProposal:     {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.approved"}, Commutative: false, Risk: "high"},
+	NameRejectProposal:      {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.rejected"}, Commutative: false, Risk: "high"},
+	NameCreateAgent:         {Version: 1, Scopes: []string{}, Events: []string{"actor.created"}, Commutative: false, Risk: "high"},
+	NameUpdateAgent:         {Version: 1, Scopes: []string{}, Events: []string{"agent.updated", "token.revoked"}, Commutative: false, Risk: "high"},
+	NameDisableAgent:        {Version: 1, Scopes: []string{}, Events: []string{"actor.disabled", "token.revoked"}, Commutative: true, Risk: "high"},
+	NameEnableAgent:         {Version: 1, Scopes: []string{}, Events: []string{"actor.enabled"}, Commutative: true, Risk: "high"},
 }
 
 // CreateItem submits createItem version 1.
@@ -289,6 +305,32 @@ func (s *Submitter) SetConfidential(ctx context.Context, args gen.SetConfidentia
 	return s.Submit(ctx, newRequest(NameSetConfidential, 1, args, opts))
 }
 
+// GrantItemAccess submits grantItemAccess version 1.
+// Give an actor explicit access to a restricted item. See specs/mutations/grantItemAccess.md.
+//
+// Scopes: items:write, confidential:read. Events: item.access_granted.
+func GrantItemAccess(ctx context.Context, c *meadowboard.Client, args gen.GrantItemAccessArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).GrantItemAccess(ctx, args, opts...)
+}
+
+// GrantItemAccess submits grantItemAccess version 1. See the package-level GrantItemAccess.
+func (s *Submitter) GrantItemAccess(ctx context.Context, args gen.GrantItemAccessArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameGrantItemAccess, 1, args, opts))
+}
+
+// RevokeItemAccess submits revokeItemAccess version 1.
+// Take an actor's explicit access to an item away. See specs/mutations/revokeItemAccess.md.
+//
+// Scopes: items:write, confidential:read. Events: item.access_revoked, access.revoked.
+func RevokeItemAccess(ctx context.Context, c *meadowboard.Client, args gen.RevokeItemAccessArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).RevokeItemAccess(ctx, args, opts...)
+}
+
+// RevokeItemAccess submits revokeItemAccess version 1. See the package-level RevokeItemAccess.
+func (s *Submitter) RevokeItemAccess(ctx context.Context, args gen.RevokeItemAccessArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameRevokeItemAccess, 1, args, opts))
+}
+
 // CreateProject submits createProject version 1.
 // Create a project with the default statuses. See specs/mutations/createProject.md.
 //
@@ -339,6 +381,32 @@ func UnarchiveProject(ctx context.Context, c *meadowboard.Client, args gen.Unarc
 // UnarchiveProject submits unarchiveProject version 1. See the package-level UnarchiveProject.
 func (s *Submitter) UnarchiveProject(ctx context.Context, args gen.UnarchiveProjectArgs, opts ...Option) (*Result, error) {
 	return s.Submit(ctx, newRequest(NameUnarchiveProject, 1, args, opts))
+}
+
+// AddProjectMember submits addProjectMember version 1.
+// Add an actor to a project's members. See specs/mutations/addProjectMember.md.
+//
+// Scopes: projects:write. Events: project.member_added.
+func AddProjectMember(ctx context.Context, c *meadowboard.Client, args gen.AddProjectMemberArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).AddProjectMember(ctx, args, opts...)
+}
+
+// AddProjectMember submits addProjectMember version 1. See the package-level AddProjectMember.
+func (s *Submitter) AddProjectMember(ctx context.Context, args gen.AddProjectMemberArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameAddProjectMember, 1, args, opts))
+}
+
+// RemoveProjectMember submits removeProjectMember version 1.
+// Remove an actor from a project's members. See specs/mutations/removeProjectMember.md.
+//
+// Scopes: projects:write. Events: project.member_removed, access.revoked.
+func RemoveProjectMember(ctx context.Context, c *meadowboard.Client, args gen.RemoveProjectMemberArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).RemoveProjectMember(ctx, args, opts...)
+}
+
+// RemoveProjectMember submits removeProjectMember version 1. See the package-level RemoveProjectMember.
+func (s *Submitter) RemoveProjectMember(ctx context.Context, args gen.RemoveProjectMemberArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameRemoveProjectMember, 1, args, opts))
 }
 
 // CreateStatus submits createStatus version 1.
@@ -495,4 +563,56 @@ func RejectProposal(ctx context.Context, c *meadowboard.Client, args gen.RejectP
 // RejectProposal submits rejectProposal version 1. See the package-level RejectProposal.
 func (s *Submitter) RejectProposal(ctx context.Context, args gen.RejectProposalArgs, opts ...Option) (*Result, error) {
 	return s.Submit(ctx, newRequest(NameRejectProposal, 1, args, opts))
+}
+
+// CreateAgent submits createAgent version 1.
+// Register an agent. See specs/mutations/createAgent.md.
+//
+// No token scope: only humans signed in with a session may submit it. Events: actor.created.
+func CreateAgent(ctx context.Context, c *meadowboard.Client, args gen.CreateAgentArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).CreateAgent(ctx, args, opts...)
+}
+
+// CreateAgent submits createAgent version 1. See the package-level CreateAgent.
+func (s *Submitter) CreateAgent(ctx context.Context, args gen.CreateAgentArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameCreateAgent, 1, args, opts))
+}
+
+// UpdateAgent submits updateAgent version 1.
+// Change an agent's name, description, owner, autonomy or scopes. See specs/mutations/updateAgent.md.
+//
+// No token scope: only humans signed in with a session may submit it. Events: agent.updated, token.revoked.
+func UpdateAgent(ctx context.Context, c *meadowboard.Client, args gen.UpdateAgentArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UpdateAgent(ctx, args, opts...)
+}
+
+// UpdateAgent submits updateAgent version 1. See the package-level UpdateAgent.
+func (s *Submitter) UpdateAgent(ctx context.Context, args gen.UpdateAgentArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUpdateAgent, 1, args, opts))
+}
+
+// DisableAgent submits disableAgent version 1.
+// Disable an agent and revoke its credentials. See specs/mutations/disableAgent.md.
+//
+// No token scope: only humans signed in with a session may submit it. Events: actor.disabled, token.revoked.
+func DisableAgent(ctx context.Context, c *meadowboard.Client, args gen.DisableAgentArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).DisableAgent(ctx, args, opts...)
+}
+
+// DisableAgent submits disableAgent version 1. See the package-level DisableAgent.
+func (s *Submitter) DisableAgent(ctx context.Context, args gen.DisableAgentArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameDisableAgent, 1, args, opts))
+}
+
+// EnableAgent submits enableAgent version 1.
+// Enable a disabled agent. See specs/mutations/enableAgent.md.
+//
+// No token scope: only humans signed in with a session may submit it. Events: actor.enabled.
+func EnableAgent(ctx context.Context, c *meadowboard.Client, args gen.EnableAgentArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).EnableAgent(ctx, args, opts...)
+}
+
+// EnableAgent submits enableAgent version 1. See the package-level EnableAgent.
+func (s *Submitter) EnableAgent(ctx context.Context, args gen.EnableAgentArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameEnableAgent, 1, args, opts))
 }

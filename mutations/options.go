@@ -9,12 +9,16 @@ import (
 type Info struct {
 	// Version is the latest version of the mutation's args.
 	Version int
-	// Scopes are the OAuth scopes the caller needs.
+	// Scopes are the OAuth scopes the caller needs. Empty means only humans
+	// signed in with a session may submit the mutation.
 	Scopes []string
 	// Events are the event types an applied mutation emits.
 	Events []string
 	// Commutative mutations never conflict with concurrent edits.
 	Commutative bool
+	// Risk is "low" or "high". An agent with autonomy auto_low_risk gets
+	// low-risk mutations applied and high-risk ones turned into proposals.
+	Risk string
 }
 
 // Option sets optional envelope fields on a typed mutation helper.
