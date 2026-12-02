@@ -33,7 +33,7 @@ if errors.As(err, &p) && p.ReasonKey == "item.not_found" {
 }
 ```
 
-Every API operation is a method on `Client`. Request and response types live in `meadowboard/gen`. The `events` package follows the event feed and `oauth` authenticates agents and apps; see [`examples/`](examples) for runnable programs.
+Every API operation is a method on `Client`. `meadowboard.All` iterates over every item of a paginated list, following `next_cursor` (see [`examples/list-items`](examples/list-items)). Request and response types live in `meadowboard/gen`. The `events` package follows the event feed and `oauth` authenticates agents and apps; see [`examples/`](examples) for runnable programs.
 
 ### Events
 
