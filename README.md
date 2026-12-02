@@ -14,6 +14,8 @@ go get github.com/meadowboard/sdk-go
 
 ## Use
 
+The API reference, with runnable examples, is on [pkg.go.dev](https://pkg.go.dev/github.com/meadowboard/sdk-go). Browse it locally with `go doc -all ./mutations` or `go run golang.org/x/pkgsite/cmd/pkgsite@latest`. Full programs are in [`examples/`](examples).
+
 ```go
 c, err := meadowboard.New("https://example.meadowboard.com/v1",
 	meadowboard.WithToken(token),
