@@ -64,6 +64,16 @@ if err == nil && res.Status == mutations.Proposed {
 }
 ```
 
+To ask a person to review a change instead of applying it, `Propose` wraps the mutation in a `createProposal` (the token needs `items:propose`):
+
+```go
+_, err := mutations.Propose(ctx, c, mutations.Proposal{
+	Name:      mutations.NameLinkItems,
+	Args:      gen.LinkItemsArgs{FromItemId: newID, ToItemId: oldID, Kind: gen.LinkItemsArgsKindDuplicates},
+	Rationale: "Same crash and stack trace as #12.",
+})
+```
+
 ### Webhooks
 
 Verify each delivery against the raw request body before parsing it:

@@ -12,7 +12,6 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
@@ -90,30 +89,16 @@ func (a *agent) triage(ctx context.Context, item gen.Item) error {
 		return err
 	}
 
-	proposalID, err := uuid.NewV7()
-	if err != nil {
-		return err
-	}
-	// A proposal holds the mutation's args as a JSON object. Build them from
-	// the typed args so the compiler checks the field names.
-	args, err := asObject(gen.LinkItemsArgs{
-		FromItemId: item.Id,
-		ToItemId:   best.Item.Id,
-		Kind:       gen.LinkItemsArgsKindDuplicates,
-	})
-	if err != nil {
-		return err
-	}
 	rationale := fmt.Sprintf("#%d looks like a duplicate of #%d %q (similarity %.2f).",
 		item.Number, best.Item.Number, best.Item.Title, best.Score)
-	_, err = a.submit.CreateProposal(ctx, gen.CreateProposalArgs{
-		ProposalId: proposalID,
-		Mutation: gen.ProposedMutation{
-			Name:    gen.ProposedMutationName(mutations.NameLinkItems),
-			Version: mutations.Catalog[mutations.NameLinkItems].Version,
-			Args:    args,
+	_, err = a.submit.Propose(ctx, mutations.Proposal{
+		Name: mutations.NameLinkItems,
+		Args: gen.LinkItemsArgs{
+			FromItemId: item.Id,
+			ToItemId:   best.Item.Id,
+			Kind:       gen.LinkItemsArgsKindDuplicates,
 		},
-		RationaleMd: &rationale,
+		Rationale: rationale,
 	})
 	if err != nil {
 		return err
@@ -146,13 +131,4 @@ func (a *agent) closest(ctx context.Context, itemID uuid.UUID) (*gen.SimilarItem
 		return nil, nil
 	}
 	return &res.JSON200.Results[0], nil
-}
-
-func asObject(v any) (map[string]any, error) {
-	raw, err := json.Marshal(v)
-	if err != nil {
-		return nil, err
-	}
-	var m map[string]any
-	return m, json.Unmarshal(raw, &m)
 }
