@@ -6,6 +6,8 @@ package gen
 import (
 	"bytes"
 	"context"
+	"encoding/json"
+	"errors"
 	"io"
 	"net/http"
 	"net/url"
@@ -37,6 +39,465 @@ func (e ActorKind) Valid() bool {
 	}
 }
 
+// Defines values for AddAttachmentMutationName.
+const (
+	AddAttachmentMutationNameAddAttachment AddAttachmentMutationName = "addAttachment"
+)
+
+// Valid indicates whether the value is a known member of the AddAttachmentMutationName enum.
+func (e AddAttachmentMutationName) Valid() bool {
+	switch e {
+	case AddAttachmentMutationNameAddAttachment:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AddAttachmentMutationVersion.
+const (
+	AddAttachmentMutationVersionN1 AddAttachmentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the AddAttachmentMutationVersion enum.
+func (e AddAttachmentMutationVersion) Valid() bool {
+	switch e {
+	case AddAttachmentMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AddCommentMutationName.
+const (
+	AddCommentMutationNameAddComment AddCommentMutationName = "addComment"
+)
+
+// Valid indicates whether the value is a known member of the AddCommentMutationName enum.
+func (e AddCommentMutationName) Valid() bool {
+	switch e {
+	case AddCommentMutationNameAddComment:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AddCommentMutationVersion.
+const (
+	AddCommentMutationVersionN1 AddCommentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the AddCommentMutationVersion enum.
+func (e AddCommentMutationVersion) Valid() bool {
+	switch e {
+	case AddCommentMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AddLabelMutationName.
+const (
+	AddLabelMutationNameAddLabel AddLabelMutationName = "addLabel"
+)
+
+// Valid indicates whether the value is a known member of the AddLabelMutationName enum.
+func (e AddLabelMutationName) Valid() bool {
+	switch e {
+	case AddLabelMutationNameAddLabel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AddLabelMutationVersion.
+const (
+	AddLabelMutationVersionN1 AddLabelMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the AddLabelMutationVersion enum.
+func (e AddLabelMutationVersion) Valid() bool {
+	switch e {
+	case AddLabelMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ApproveProposalMutationName.
+const (
+	ApproveProposalMutationNameApproveProposal ApproveProposalMutationName = "approveProposal"
+)
+
+// Valid indicates whether the value is a known member of the ApproveProposalMutationName enum.
+func (e ApproveProposalMutationName) Valid() bool {
+	switch e {
+	case ApproveProposalMutationNameApproveProposal:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ApproveProposalMutationVersion.
+const (
+	ApproveProposalMutationVersionN1 ApproveProposalMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the ApproveProposalMutationVersion enum.
+func (e ApproveProposalMutationVersion) Valid() bool {
+	switch e {
+	case ApproveProposalMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AssignMutationName.
+const (
+	AssignMutationNameAssign AssignMutationName = "assign"
+)
+
+// Valid indicates whether the value is a known member of the AssignMutationName enum.
+func (e AssignMutationName) Valid() bool {
+	switch e {
+	case AssignMutationNameAssign:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AssignMutationVersion.
+const (
+	AssignMutationVersionN1 AssignMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the AssignMutationVersion enum.
+func (e AssignMutationVersion) Valid() bool {
+	switch e {
+	case AssignMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateItemMutationName.
+const (
+	CreateItemMutationNameCreateItem CreateItemMutationName = "createItem"
+)
+
+// Valid indicates whether the value is a known member of the CreateItemMutationName enum.
+func (e CreateItemMutationName) Valid() bool {
+	switch e {
+	case CreateItemMutationNameCreateItem:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateItemMutationVersion.
+const (
+	CreateItemMutationVersionN1 CreateItemMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the CreateItemMutationVersion enum.
+func (e CreateItemMutationVersion) Valid() bool {
+	switch e {
+	case CreateItemMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateProposalMutationName.
+const (
+	CreateProposalMutationNameCreateProposal CreateProposalMutationName = "createProposal"
+)
+
+// Valid indicates whether the value is a known member of the CreateProposalMutationName enum.
+func (e CreateProposalMutationName) Valid() bool {
+	switch e {
+	case CreateProposalMutationNameCreateProposal:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateProposalMutationVersion.
+const (
+	CreateProposalMutationVersionN1 CreateProposalMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the CreateProposalMutationVersion enum.
+func (e CreateProposalMutationVersion) Valid() bool {
+	switch e {
+	case CreateProposalMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteCommentMutationName.
+const (
+	DeleteCommentMutationNameDeleteComment DeleteCommentMutationName = "deleteComment"
+)
+
+// Valid indicates whether the value is a known member of the DeleteCommentMutationName enum.
+func (e DeleteCommentMutationName) Valid() bool {
+	switch e {
+	case DeleteCommentMutationNameDeleteComment:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteCommentMutationVersion.
+const (
+	DeleteCommentMutationVersionN1 DeleteCommentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the DeleteCommentMutationVersion enum.
+func (e DeleteCommentMutationVersion) Valid() bool {
+	switch e {
+	case DeleteCommentMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EditCommentMutationName.
+const (
+	EditCommentMutationNameEditComment EditCommentMutationName = "editComment"
+)
+
+// Valid indicates whether the value is a known member of the EditCommentMutationName enum.
+func (e EditCommentMutationName) Valid() bool {
+	switch e {
+	case EditCommentMutationNameEditComment:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EditCommentMutationVersion.
+const (
+	EditCommentMutationVersionN1 EditCommentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the EditCommentMutationVersion enum.
+func (e EditCommentMutationVersion) Valid() bool {
+	switch e {
+	case EditCommentMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EvidencePullRequestsState.
+const (
+	EvidencePullRequestsStateClosed EvidencePullRequestsState = "closed"
+	EvidencePullRequestsStateMerged EvidencePullRequestsState = "merged"
+	EvidencePullRequestsStateOpen   EvidencePullRequestsState = "open"
+)
+
+// Valid indicates whether the value is a known member of the EvidencePullRequestsState enum.
+func (e EvidencePullRequestsState) Valid() bool {
+	switch e {
+	case EvidencePullRequestsStateClosed:
+		return true
+	case EvidencePullRequestsStateMerged:
+		return true
+	case EvidencePullRequestsStateOpen:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EvidenceTestResultsStatus.
+const (
+	Failed  EvidenceTestResultsStatus = "failed"
+	Passed  EvidenceTestResultsStatus = "passed"
+	Skipped EvidenceTestResultsStatus = "skipped"
+)
+
+// Valid indicates whether the value is a known member of the EvidenceTestResultsStatus enum.
+func (e EvidenceTestResultsStatus) Valid() bool {
+	switch e {
+	case Failed:
+		return true
+	case Passed:
+		return true
+	case Skipped:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LinkItemsArgsKind.
+const (
+	LinkItemsArgsKindBlocks     LinkItemsArgsKind = "blocks"
+	LinkItemsArgsKindDuplicates LinkItemsArgsKind = "duplicates"
+	LinkItemsArgsKindRelates    LinkItemsArgsKind = "relates"
+)
+
+// Valid indicates whether the value is a known member of the LinkItemsArgsKind enum.
+func (e LinkItemsArgsKind) Valid() bool {
+	switch e {
+	case LinkItemsArgsKindBlocks:
+		return true
+	case LinkItemsArgsKindDuplicates:
+		return true
+	case LinkItemsArgsKindRelates:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LinkItemsMutationName.
+const (
+	LinkItemsMutationNameLinkItems LinkItemsMutationName = "linkItems"
+)
+
+// Valid indicates whether the value is a known member of the LinkItemsMutationName enum.
+func (e LinkItemsMutationName) Valid() bool {
+	switch e {
+	case LinkItemsMutationNameLinkItems:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LinkItemsMutationVersion.
+const (
+	LinkItemsMutationVersionN1 LinkItemsMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the LinkItemsMutationVersion enum.
+func (e LinkItemsMutationVersion) Valid() bool {
+	switch e {
+	case LinkItemsMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MoveItemMutationName.
+const (
+	MoveItemMutationNameMoveItem MoveItemMutationName = "moveItem"
+)
+
+// Valid indicates whether the value is a known member of the MoveItemMutationName enum.
+func (e MoveItemMutationName) Valid() bool {
+	switch e {
+	case MoveItemMutationNameMoveItem:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MoveItemMutationVersion.
+const (
+	MoveItemMutationVersionN1 MoveItemMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the MoveItemMutationVersion enum.
+func (e MoveItemMutationVersion) Valid() bool {
+	switch e {
+	case MoveItemMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MutationName.
+const (
+	MutationNameAddAttachment    MutationName = "addAttachment"
+	MutationNameAddComment       MutationName = "addComment"
+	MutationNameAddLabel         MutationName = "addLabel"
+	MutationNameApproveProposal  MutationName = "approveProposal"
+	MutationNameAssign           MutationName = "assign"
+	MutationNameCreateItem       MutationName = "createItem"
+	MutationNameCreateProposal   MutationName = "createProposal"
+	MutationNameDeleteComment    MutationName = "deleteComment"
+	MutationNameEditComment      MutationName = "editComment"
+	MutationNameLinkItems        MutationName = "linkItems"
+	MutationNameMoveItem         MutationName = "moveItem"
+	MutationNameRejectProposal   MutationName = "rejectProposal"
+	MutationNameRemoveAttachment MutationName = "removeAttachment"
+	MutationNameRemoveLabel      MutationName = "removeLabel"
+	MutationNameSetConfidential  MutationName = "setConfidential"
+	MutationNameSetStatus        MutationName = "setStatus"
+	MutationNameUnlinkItems      MutationName = "unlinkItems"
+	MutationNameUpdateItemFields MutationName = "updateItemFields"
+)
+
+// Valid indicates whether the value is a known member of the MutationName enum.
+func (e MutationName) Valid() bool {
+	switch e {
+	case MutationNameAddAttachment:
+		return true
+	case MutationNameAddComment:
+		return true
+	case MutationNameAddLabel:
+		return true
+	case MutationNameApproveProposal:
+		return true
+	case MutationNameAssign:
+		return true
+	case MutationNameCreateItem:
+		return true
+	case MutationNameCreateProposal:
+		return true
+	case MutationNameDeleteComment:
+		return true
+	case MutationNameEditComment:
+		return true
+	case MutationNameLinkItems:
+		return true
+	case MutationNameMoveItem:
+		return true
+	case MutationNameRejectProposal:
+		return true
+	case MutationNameRemoveAttachment:
+		return true
+	case MutationNameRemoveLabel:
+		return true
+	case MutationNameSetConfidential:
+		return true
+	case MutationNameSetStatus:
+		return true
+	case MutationNameUnlinkItems:
+		return true
+	case MutationNameUpdateItemFields:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for MutationResultStatus.
 const (
 	MutationResultStatusApplied  MutationResultStatus = "applied"
@@ -55,6 +516,294 @@ func (e MutationResultStatus) Valid() bool {
 	case MutationResultStatusProposed:
 		return true
 	case MutationResultStatusRejected:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProposedMutationName.
+const (
+	ProposedMutationNameAddAttachment    ProposedMutationName = "addAttachment"
+	ProposedMutationNameAddComment       ProposedMutationName = "addComment"
+	ProposedMutationNameAddLabel         ProposedMutationName = "addLabel"
+	ProposedMutationNameAssign           ProposedMutationName = "assign"
+	ProposedMutationNameCreateItem       ProposedMutationName = "createItem"
+	ProposedMutationNameDeleteComment    ProposedMutationName = "deleteComment"
+	ProposedMutationNameEditComment      ProposedMutationName = "editComment"
+	ProposedMutationNameLinkItems        ProposedMutationName = "linkItems"
+	ProposedMutationNameMoveItem         ProposedMutationName = "moveItem"
+	ProposedMutationNameRemoveAttachment ProposedMutationName = "removeAttachment"
+	ProposedMutationNameRemoveLabel      ProposedMutationName = "removeLabel"
+	ProposedMutationNameSetConfidential  ProposedMutationName = "setConfidential"
+	ProposedMutationNameSetStatus        ProposedMutationName = "setStatus"
+	ProposedMutationNameUnlinkItems      ProposedMutationName = "unlinkItems"
+	ProposedMutationNameUpdateItemFields ProposedMutationName = "updateItemFields"
+)
+
+// Valid indicates whether the value is a known member of the ProposedMutationName enum.
+func (e ProposedMutationName) Valid() bool {
+	switch e {
+	case ProposedMutationNameAddAttachment:
+		return true
+	case ProposedMutationNameAddComment:
+		return true
+	case ProposedMutationNameAddLabel:
+		return true
+	case ProposedMutationNameAssign:
+		return true
+	case ProposedMutationNameCreateItem:
+		return true
+	case ProposedMutationNameDeleteComment:
+		return true
+	case ProposedMutationNameEditComment:
+		return true
+	case ProposedMutationNameLinkItems:
+		return true
+	case ProposedMutationNameMoveItem:
+		return true
+	case ProposedMutationNameRemoveAttachment:
+		return true
+	case ProposedMutationNameRemoveLabel:
+		return true
+	case ProposedMutationNameSetConfidential:
+		return true
+	case ProposedMutationNameSetStatus:
+		return true
+	case ProposedMutationNameUnlinkItems:
+		return true
+	case ProposedMutationNameUpdateItemFields:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RejectProposalMutationName.
+const (
+	RejectProposalMutationNameRejectProposal RejectProposalMutationName = "rejectProposal"
+)
+
+// Valid indicates whether the value is a known member of the RejectProposalMutationName enum.
+func (e RejectProposalMutationName) Valid() bool {
+	switch e {
+	case RejectProposalMutationNameRejectProposal:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RejectProposalMutationVersion.
+const (
+	RejectProposalMutationVersionN1 RejectProposalMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the RejectProposalMutationVersion enum.
+func (e RejectProposalMutationVersion) Valid() bool {
+	switch e {
+	case RejectProposalMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RemoveAttachmentMutationName.
+const (
+	RemoveAttachmentMutationNameRemoveAttachment RemoveAttachmentMutationName = "removeAttachment"
+)
+
+// Valid indicates whether the value is a known member of the RemoveAttachmentMutationName enum.
+func (e RemoveAttachmentMutationName) Valid() bool {
+	switch e {
+	case RemoveAttachmentMutationNameRemoveAttachment:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RemoveAttachmentMutationVersion.
+const (
+	RemoveAttachmentMutationVersionN1 RemoveAttachmentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the RemoveAttachmentMutationVersion enum.
+func (e RemoveAttachmentMutationVersion) Valid() bool {
+	switch e {
+	case RemoveAttachmentMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RemoveLabelMutationName.
+const (
+	RemoveLabelMutationNameRemoveLabel RemoveLabelMutationName = "removeLabel"
+)
+
+// Valid indicates whether the value is a known member of the RemoveLabelMutationName enum.
+func (e RemoveLabelMutationName) Valid() bool {
+	switch e {
+	case RemoveLabelMutationNameRemoveLabel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RemoveLabelMutationVersion.
+const (
+	RemoveLabelMutationVersionN1 RemoveLabelMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the RemoveLabelMutationVersion enum.
+func (e RemoveLabelMutationVersion) Valid() bool {
+	switch e {
+	case RemoveLabelMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SetConfidentialMutationName.
+const (
+	SetConfidentialMutationNameSetConfidential SetConfidentialMutationName = "setConfidential"
+)
+
+// Valid indicates whether the value is a known member of the SetConfidentialMutationName enum.
+func (e SetConfidentialMutationName) Valid() bool {
+	switch e {
+	case SetConfidentialMutationNameSetConfidential:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SetConfidentialMutationVersion.
+const (
+	SetConfidentialMutationVersionN1 SetConfidentialMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the SetConfidentialMutationVersion enum.
+func (e SetConfidentialMutationVersion) Valid() bool {
+	switch e {
+	case SetConfidentialMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SetStatusMutationName.
+const (
+	SetStatusMutationNameSetStatus SetStatusMutationName = "setStatus"
+)
+
+// Valid indicates whether the value is a known member of the SetStatusMutationName enum.
+func (e SetStatusMutationName) Valid() bool {
+	switch e {
+	case SetStatusMutationNameSetStatus:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SetStatusMutationVersion.
+const (
+	SetStatusMutationVersionN1 SetStatusMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the SetStatusMutationVersion enum.
+func (e SetStatusMutationVersion) Valid() bool {
+	switch e {
+	case SetStatusMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UnlinkItemsArgsKind.
+const (
+	UnlinkItemsArgsKindBlocks     UnlinkItemsArgsKind = "blocks"
+	UnlinkItemsArgsKindDuplicates UnlinkItemsArgsKind = "duplicates"
+	UnlinkItemsArgsKindRelates    UnlinkItemsArgsKind = "relates"
+)
+
+// Valid indicates whether the value is a known member of the UnlinkItemsArgsKind enum.
+func (e UnlinkItemsArgsKind) Valid() bool {
+	switch e {
+	case UnlinkItemsArgsKindBlocks:
+		return true
+	case UnlinkItemsArgsKindDuplicates:
+		return true
+	case UnlinkItemsArgsKindRelates:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UnlinkItemsMutationName.
+const (
+	UnlinkItemsMutationNameUnlinkItems UnlinkItemsMutationName = "unlinkItems"
+)
+
+// Valid indicates whether the value is a known member of the UnlinkItemsMutationName enum.
+func (e UnlinkItemsMutationName) Valid() bool {
+	switch e {
+	case UnlinkItemsMutationNameUnlinkItems:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UnlinkItemsMutationVersion.
+const (
+	UnlinkItemsMutationVersionN1 UnlinkItemsMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the UnlinkItemsMutationVersion enum.
+func (e UnlinkItemsMutationVersion) Valid() bool {
+	switch e {
+	case UnlinkItemsMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateItemFieldsMutationName.
+const (
+	UpdateItemFieldsMutationNameUpdateItemFields UpdateItemFieldsMutationName = "updateItemFields"
+)
+
+// Valid indicates whether the value is a known member of the UpdateItemFieldsMutationName enum.
+func (e UpdateItemFieldsMutationName) Valid() bool {
+	switch e {
+	case UpdateItemFieldsMutationNameUpdateItemFields:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateItemFieldsMutationVersion.
+const (
+	UpdateItemFieldsMutationVersionN1 UpdateItemFieldsMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the UpdateItemFieldsMutationVersion enum.
+func (e UpdateItemFieldsMutationVersion) Valid() bool {
+	switch e {
+	case UpdateItemFieldsMutationVersionN1:
 		return true
 	default:
 		return false
@@ -98,6 +847,120 @@ type Actor struct {
 // ActorKind defines model for Actor.Kind.
 type ActorKind string
 
+// AddAttachmentArgs Attach a link to an external file to an item. See specs/mutations/addAttachment.md.
+type AddAttachmentArgs struct {
+	// AttachmentId Id of the new attachment, a client-generated UUIDv7.
+	AttachmentId openapi_types.UUID `json:"attachment_id"`
+
+	// ItemId The item.
+	ItemId     openapi_types.UUID `json:"item_id"`
+	MimeType   *string            `json:"mime_type,omitempty"`
+	Name       string             `json:"name"`
+	PreviewUrl *string            `json:"preview_url,omitempty"`
+
+	// Url Where the file lives. The core stores the link only.
+	Url string `json:"url"`
+}
+
+// AddAttachmentMutation defines model for AddAttachmentMutation.
+type AddAttachmentMutation struct {
+	// Args Attach a link to an external file to an item. See specs/mutations/addAttachment.md.
+	Args AddAttachmentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                   `json:"issued_at,omitempty"`
+	Name     AddAttachmentMutationName    `json:"name"`
+	Version  AddAttachmentMutationVersion `json:"version"`
+}
+
+// AddAttachmentMutationName defines model for AddAttachmentMutation.Name.
+type AddAttachmentMutationName string
+
+// AddAttachmentMutationVersion defines model for AddAttachmentMutation.Version.
+type AddAttachmentMutationVersion int
+
+// AddCommentArgs Add a comment to an item. See specs/mutations/addComment.md.
+type AddCommentArgs struct {
+	// BodyMd CommonMark plus GFM tables and task lists. Raw HTML is stripped on write.
+	BodyMd string `json:"body_md"`
+
+	// CommentId Id of the new comment, a client-generated UUIDv7.
+	CommentId openapi_types.UUID `json:"comment_id"`
+
+	// ItemId The item.
+	ItemId openapi_types.UUID `json:"item_id"`
+}
+
+// AddCommentMutation defines model for AddCommentMutation.
+type AddCommentMutation struct {
+	// Args Add a comment to an item. See specs/mutations/addComment.md.
+	Args AddCommentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                `json:"issued_at,omitempty"`
+	Name     AddCommentMutationName    `json:"name"`
+	Version  AddCommentMutationVersion `json:"version"`
+}
+
+// AddCommentMutationName defines model for AddCommentMutation.Name.
+type AddCommentMutationName string
+
+// AddCommentMutationVersion defines model for AddCommentMutation.Version.
+type AddCommentMutationVersion int
+
+// AddLabelArgs Add a label to an item. See specs/mutations/addLabel.md.
+type AddLabelArgs struct {
+	// ItemId The item.
+	ItemId openapi_types.UUID `json:"item_id"`
+
+	// LabelId A label of the item's project.
+	LabelId openapi_types.UUID `json:"label_id"`
+}
+
+// AddLabelMutation defines model for AddLabelMutation.
+type AddLabelMutation struct {
+	// Args Add a label to an item. See specs/mutations/addLabel.md.
+	Args AddLabelArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time              `json:"issued_at,omitempty"`
+	Name     AddLabelMutationName    `json:"name"`
+	Version  AddLabelMutationVersion `json:"version"`
+}
+
+// AddLabelMutationName defines model for AddLabelMutation.Name.
+type AddLabelMutationName string
+
+// AddLabelMutationVersion defines model for AddLabelMutation.Version.
+type AddLabelMutationVersion int
+
 // AppInstallation defines model for AppInstallation.
 type AppInstallation struct {
 	AppId string `json:"app_id"`
@@ -105,6 +968,244 @@ type AppInstallation struct {
 	// WebhookSecret Present when the manifest declares a webhook
 	WebhookSecret *WebhookSecret `json:"webhook_secret,omitempty"`
 }
+
+// ApproveProposalArgs Approve an open proposal and apply its mutation. See specs/mutations/approveProposal.md.
+type ApproveProposalArgs struct {
+	// NoteMd Optional note to the proposer.
+	NoteMd *string `json:"note_md,omitempty"`
+
+	// ProposalId The proposal.
+	ProposalId openapi_types.UUID `json:"proposal_id"`
+}
+
+// ApproveProposalMutation defines model for ApproveProposalMutation.
+type ApproveProposalMutation struct {
+	// Args Approve an open proposal and apply its mutation. See specs/mutations/approveProposal.md.
+	Args ApproveProposalArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                     `json:"issued_at,omitempty"`
+	Name     ApproveProposalMutationName    `json:"name"`
+	Version  ApproveProposalMutationVersion `json:"version"`
+}
+
+// ApproveProposalMutationName defines model for ApproveProposalMutation.Name.
+type ApproveProposalMutationName string
+
+// ApproveProposalMutationVersion defines model for ApproveProposalMutation.Version.
+type ApproveProposalMutationVersion int
+
+// AssignArgs Assign an item to an actor, or unassign it. See specs/mutations/assign.md.
+type AssignArgs struct {
+	// AssigneeActorId The new assignee (human, agent or app), or null to unassign.
+	AssigneeActorId *openapi_types.UUID `json:"assignee_actor_id"`
+
+	// ItemId The item.
+	ItemId openapi_types.UUID `json:"item_id"`
+}
+
+// AssignMutation defines model for AssignMutation.
+type AssignMutation struct {
+	// Args Assign an item to an actor, or unassign it. See specs/mutations/assign.md.
+	Args AssignArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time            `json:"issued_at,omitempty"`
+	Name     AssignMutationName    `json:"name"`
+	Version  AssignMutationVersion `json:"version"`
+}
+
+// AssignMutationName defines model for AssignMutation.Name.
+type AssignMutationName string
+
+// AssignMutationVersion defines model for AssignMutation.Version.
+type AssignMutationVersion int
+
+// CreateItemArgs Create an item in a project. See specs/mutations/createItem.md.
+type CreateItemArgs struct {
+	// AssigneeActorId Initial assignee. Default: none.
+	AssigneeActorId *openapi_types.UUID `json:"assignee_actor_id"`
+
+	// BodyMd CommonMark plus GFM tables and task lists. Raw HTML is stripped on write.
+	BodyMd       *string `json:"body_md,omitempty"`
+	Confidential *bool   `json:"confidential,omitempty"`
+
+	// CycleId Cycle of the same project. Default: none.
+	CycleId *openapi_types.UUID `json:"cycle_id"`
+
+	// EmbargoUntil Hide the item from actors without explicit access until this time.
+	EmbargoUntil *time.Time `json:"embargo_until"`
+
+	// ItemId Id of the new item, a UUIDv7 generated by the client so later mutations can refer to it before the server confirms.
+	ItemId openapi_types.UUID `json:"item_id"`
+
+	// LabelIds Labels of the same project.
+	LabelIds *[]openapi_types.UUID `json:"label_ids,omitempty"`
+
+	// ParentItemId Parent item in the same project. Default: none.
+	ParentItemId *openapi_types.UUID `json:"parent_item_id"`
+
+	// Priority 0 none, 1 urgent, 2 high, 3 medium, 4 low.
+	Priority *int `json:"priority,omitempty"`
+
+	// ProjectId Project the item is created in.
+	ProjectId openapi_types.UUID `json:"project_id"`
+
+	// StatusId Initial status; must belong to the project. Default: the project's first status in category `backlog`, else `todo`.
+	StatusId *openapi_types.UUID `json:"status_id,omitempty"`
+
+	// Title Plain text. Leading and trailing whitespace is trimmed; the result must not be empty.
+	Title string `json:"title"`
+}
+
+// CreateItemMutation defines model for CreateItemMutation.
+type CreateItemMutation struct {
+	// Args Create an item in a project. See specs/mutations/createItem.md.
+	Args CreateItemArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                `json:"issued_at,omitempty"`
+	Name     CreateItemMutationName    `json:"name"`
+	Version  CreateItemMutationVersion `json:"version"`
+}
+
+// CreateItemMutationName defines model for CreateItemMutation.Name.
+type CreateItemMutationName string
+
+// CreateItemMutationVersion defines model for CreateItemMutation.Version.
+type CreateItemMutationVersion int
+
+// CreateProposalArgs Propose a mutation for human review instead of applying it. See specs/mutations/createProposal.md.
+type CreateProposalArgs struct {
+	// Mutation A mutation held in a proposal. `args` must match the args schema of the named mutation.
+	Mutation ProposedMutation `json:"mutation"`
+
+	// ProposalId Id of the new proposal, a client-generated UUIDv7.
+	ProposalId openapi_types.UUID `json:"proposal_id"`
+
+	// RationaleMd Why the change is proposed, for the reviewer.
+	RationaleMd *string `json:"rationale_md,omitempty"`
+}
+
+// CreateProposalMutation defines model for CreateProposalMutation.
+type CreateProposalMutation struct {
+	// Args Propose a mutation for human review instead of applying it. See specs/mutations/createProposal.md.
+	Args CreateProposalArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
+	Name     CreateProposalMutationName    `json:"name"`
+	Version  CreateProposalMutationVersion `json:"version"`
+}
+
+// CreateProposalMutationName defines model for CreateProposalMutation.Name.
+type CreateProposalMutationName string
+
+// CreateProposalMutationVersion defines model for CreateProposalMutation.Version.
+type CreateProposalMutationVersion int
+
+// DeleteCommentArgs Delete a comment. See specs/mutations/deleteComment.md.
+type DeleteCommentArgs struct {
+	// CommentId The comment.
+	CommentId openapi_types.UUID `json:"comment_id"`
+}
+
+// DeleteCommentMutation defines model for DeleteCommentMutation.
+type DeleteCommentMutation struct {
+	// Args Delete a comment. See specs/mutations/deleteComment.md.
+	Args DeleteCommentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                   `json:"issued_at,omitempty"`
+	Name     DeleteCommentMutationName    `json:"name"`
+	Version  DeleteCommentMutationVersion `json:"version"`
+}
+
+// DeleteCommentMutationName defines model for DeleteCommentMutation.Name.
+type DeleteCommentMutationName string
+
+// DeleteCommentMutationVersion defines model for DeleteCommentMutation.Version.
+type DeleteCommentMutationVersion int
+
+// EditCommentArgs Replace the body of a comment. See specs/mutations/editComment.md.
+type EditCommentArgs struct {
+	// BodyMd CommonMark plus GFM tables and task lists. Raw HTML is stripped on write.
+	BodyMd string `json:"body_md"`
+
+	// CommentId The comment.
+	CommentId openapi_types.UUID `json:"comment_id"`
+}
+
+// EditCommentMutation defines model for EditCommentMutation.
+type EditCommentMutation struct {
+	// Args Replace the body of a comment. See specs/mutations/editComment.md.
+	Args EditCommentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
+	Name     EditCommentMutationName    `json:"name"`
+	Version  EditCommentMutationVersion `json:"version"`
+}
+
+// EditCommentMutationName defines model for EditCommentMutation.Name.
+type EditCommentMutationName string
+
+// EditCommentMutationVersion defines model for EditCommentMutation.Version.
+type EditCommentMutationVersion int
 
 // Event Envelope defined in specs/events.md
 type Event struct {
@@ -119,6 +1220,35 @@ type Event struct {
 	Subject       map[string]any     `json:"subject"`
 	Type          string             `json:"type"`
 }
+
+// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+type Evidence struct {
+	Commits *[]struct {
+		Message *string `json:"message,omitempty"`
+		Sha     string  `json:"sha"`
+		Url     *string `json:"url,omitempty"`
+	} `json:"commits,omitempty"`
+	Links *[]struct {
+		Title *string `json:"title,omitempty"`
+		Url   string  `json:"url"`
+	} `json:"links,omitempty"`
+	PullRequests *[]struct {
+		State *EvidencePullRequestsState `json:"state,omitempty"`
+		Title *string                    `json:"title,omitempty"`
+		Url   string                     `json:"url"`
+	} `json:"pull_requests,omitempty"`
+	TestResults *[]struct {
+		Name   string                    `json:"name"`
+		Status EvidenceTestResultsStatus `json:"status"`
+		Url    *string                   `json:"url,omitempty"`
+	} `json:"test_results,omitempty"`
+}
+
+// EvidencePullRequestsState defines model for Evidence.PullRequests.State.
+type EvidencePullRequestsState string
+
+// EvidenceTestResultsStatus defines model for Evidence.TestResults.Status.
+type EvidenceTestResultsStatus string
 
 // Item defines model for Item.
 type Item struct {
@@ -135,27 +1265,128 @@ type Item struct {
 	// Priority 0 none, 1 urgent, 2 high, 3 medium, 4 low. Fixed scale; see specs/data-model.md.
 	Priority  *int               `json:"priority,omitempty"`
 	ProjectId openapi_types.UUID `json:"project_id"`
+
+	// Rank Position within the project, compared as a byte string. Computed by the server; see moveItem.
+	Rank      *string            `json:"rank,omitempty"`
 	StatusId  openapi_types.UUID `json:"status_id"`
 	Title     string             `json:"title"`
 	UpdatedAt *time.Time         `json:"updated_at,omitempty"`
 	Version   int                `json:"version"`
 }
 
-// Mutation defines model for Mutation.
-type Mutation struct {
-	Args map[string]any `json:"args"`
-	Base *struct {
-		ItemVersion *int `json:"item_version,omitempty"`
-	} `json:"base,omitempty"`
+// LinkItemsArgs Link two items. See specs/mutations/linkItems.md.
+type LinkItemsArgs struct {
+	// FromItemId The item the link starts from. `base.item_version` refers to this item.
+	FromItemId openapi_types.UUID `json:"from_item_id"`
+
+	// Kind `blocks`: the from item blocks the to item. `duplicates`: the from item duplicates the to item.
+	Kind LinkItemsArgsKind `json:"kind"`
+
+	// ToItemId The item the link points to.
+	ToItemId openapi_types.UUID `json:"to_item_id"`
+}
+
+// LinkItemsArgsKind `blocks`: the from item blocks the to item. `duplicates`: the from item duplicates the to item.
+type LinkItemsArgsKind string
+
+// LinkItemsMutation defines model for LinkItemsMutation.
+type LinkItemsMutation struct {
+	// Args Link two items. See specs/mutations/linkItems.md.
+	Args LinkItemsArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
 	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
 
-	// Evidence Commits, PRs, test results (agents)
-	Evidence *map[string]any `json:"evidence,omitempty"`
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
 
-	// Name See specs/mutations/<name>.md
-	Name    string `json:"name"`
-	Version int    `json:"version"`
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time               `json:"issued_at,omitempty"`
+	Name     LinkItemsMutationName    `json:"name"`
+	Version  LinkItemsMutationVersion `json:"version"`
 }
+
+// LinkItemsMutationName defines model for LinkItemsMutation.Name.
+type LinkItemsMutationName string
+
+// LinkItemsMutationVersion defines model for LinkItemsMutation.Version.
+type LinkItemsMutationVersion int
+
+// MoveItemArgs Move an item to another project, or to another position in the ordering. See specs/mutations/moveItem.md.
+type MoveItemArgs struct {
+	// AfterItemId Place the item directly after this item of the target project, or null to place it first. Omit to keep the position (within a project) or to place it last (when moving to another project).
+	AfterItemId *openapi_types.UUID `json:"after_item_id"`
+
+	// ItemId The item.
+	ItemId openapi_types.UUID `json:"item_id"`
+
+	// ProjectId Target project. Omit to stay in the current project.
+	ProjectId *openapi_types.UUID `json:"project_id,omitempty"`
+}
+
+// MoveItemMutation defines model for MoveItemMutation.
+type MoveItemMutation struct {
+	// Args Move an item to another project, or to another position in the ordering. See specs/mutations/moveItem.md.
+	Args MoveItemArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time              `json:"issued_at,omitempty"`
+	Name     MoveItemMutationName    `json:"name"`
+	Version  MoveItemMutationVersion `json:"version"`
+}
+
+// MoveItemMutationName defines model for MoveItemMutation.Name.
+type MoveItemMutationName string
+
+// MoveItemMutationVersion defines model for MoveItemMutation.Version.
+type MoveItemMutationVersion int
+
+// Mutation One named mutation. The `name` selects the args schema.
+type Mutation struct {
+	union json.RawMessage
+}
+
+// MutationBase What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+type MutationBase struct {
+	// ItemVersion The `version` of the target item the client saw.
+	ItemVersion *int `json:"item_version,omitempty"`
+}
+
+// MutationEnvelope Fields shared by every mutation. See specs/mutations/README.md.
+type MutationEnvelope struct {
+	Args map[string]any `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time `json:"issued_at,omitempty"`
+
+	// Name Every mutation the server accepts. See specs/mutations/<name>.md.
+	Name    MutationName `json:"name"`
+	Version int          `json:"version"`
+}
+
+// MutationName Every mutation the server accepts. See specs/mutations/<name>.md.
+type MutationName string
 
 // MutationResult defines model for MutationResult.
 type MutationResult struct {
@@ -180,6 +1411,284 @@ type Problem struct {
 	Title     *string `json:"title,omitempty"`
 	Type      *string `json:"type,omitempty"`
 }
+
+// ProposedMutation A mutation held in a proposal. `args` must match the args schema of the named mutation.
+type ProposedMutation struct {
+	Args map[string]any `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base    *MutationBase        `json:"base,omitempty"`
+	Name    ProposedMutationName `json:"name"`
+	Version int                  `json:"version"`
+}
+
+// ProposedMutationName defines model for ProposedMutation.Name.
+type ProposedMutationName string
+
+// RejectProposalArgs Reject an open proposal. See specs/mutations/rejectProposal.md.
+type RejectProposalArgs struct {
+	// ProposalId The proposal.
+	ProposalId openapi_types.UUID `json:"proposal_id"`
+
+	// ReasonMd Why it was rejected, for the proposer.
+	ReasonMd *string `json:"reason_md,omitempty"`
+}
+
+// RejectProposalMutation defines model for RejectProposalMutation.
+type RejectProposalMutation struct {
+	// Args Reject an open proposal. See specs/mutations/rejectProposal.md.
+	Args RejectProposalArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
+	Name     RejectProposalMutationName    `json:"name"`
+	Version  RejectProposalMutationVersion `json:"version"`
+}
+
+// RejectProposalMutationName defines model for RejectProposalMutation.Name.
+type RejectProposalMutationName string
+
+// RejectProposalMutationVersion defines model for RejectProposalMutation.Version.
+type RejectProposalMutationVersion int
+
+// RemoveAttachmentArgs Remove an attachment link from an item. See specs/mutations/removeAttachment.md.
+type RemoveAttachmentArgs struct {
+	// AttachmentId The attachment.
+	AttachmentId openapi_types.UUID `json:"attachment_id"`
+}
+
+// RemoveAttachmentMutation defines model for RemoveAttachmentMutation.
+type RemoveAttachmentMutation struct {
+	// Args Remove an attachment link from an item. See specs/mutations/removeAttachment.md.
+	Args RemoveAttachmentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
+	Name     RemoveAttachmentMutationName    `json:"name"`
+	Version  RemoveAttachmentMutationVersion `json:"version"`
+}
+
+// RemoveAttachmentMutationName defines model for RemoveAttachmentMutation.Name.
+type RemoveAttachmentMutationName string
+
+// RemoveAttachmentMutationVersion defines model for RemoveAttachmentMutation.Version.
+type RemoveAttachmentMutationVersion int
+
+// RemoveLabelArgs Remove a label from an item. See specs/mutations/removeLabel.md.
+type RemoveLabelArgs struct {
+	// ItemId The item.
+	ItemId openapi_types.UUID `json:"item_id"`
+
+	// LabelId A label of the item's project.
+	LabelId openapi_types.UUID `json:"label_id"`
+}
+
+// RemoveLabelMutation defines model for RemoveLabelMutation.
+type RemoveLabelMutation struct {
+	// Args Remove a label from an item. See specs/mutations/removeLabel.md.
+	Args RemoveLabelArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
+	Name     RemoveLabelMutationName    `json:"name"`
+	Version  RemoveLabelMutationVersion `json:"version"`
+}
+
+// RemoveLabelMutationName defines model for RemoveLabelMutation.Name.
+type RemoveLabelMutationName string
+
+// RemoveLabelMutationVersion defines model for RemoveLabelMutation.Version.
+type RemoveLabelMutationVersion int
+
+// SetConfidentialArgs Make an item confidential or embargoed, or lift it. See specs/mutations/setConfidential.md.
+type SetConfidentialArgs struct {
+	Confidential bool `json:"confidential"`
+
+	// EmbargoUntil Hide the item until this time, or null for no embargo.
+	EmbargoUntil *time.Time `json:"embargo_until"`
+
+	// ItemId The item.
+	ItemId openapi_types.UUID `json:"item_id"`
+}
+
+// SetConfidentialMutation defines model for SetConfidentialMutation.
+type SetConfidentialMutation struct {
+	// Args Make an item confidential or embargoed, or lift it. See specs/mutations/setConfidential.md.
+	Args SetConfidentialArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                     `json:"issued_at,omitempty"`
+	Name     SetConfidentialMutationName    `json:"name"`
+	Version  SetConfidentialMutationVersion `json:"version"`
+}
+
+// SetConfidentialMutationName defines model for SetConfidentialMutation.Name.
+type SetConfidentialMutationName string
+
+// SetConfidentialMutationVersion defines model for SetConfidentialMutation.Version.
+type SetConfidentialMutationVersion int
+
+// SetStatusArgs Move an item to another status of its project. See specs/mutations/setStatus.md.
+type SetStatusArgs struct {
+	// ItemId The item.
+	ItemId openapi_types.UUID `json:"item_id"`
+
+	// StatusId A status of the item's project.
+	StatusId openapi_types.UUID `json:"status_id"`
+}
+
+// SetStatusMutation defines model for SetStatusMutation.
+type SetStatusMutation struct {
+	// Args Move an item to another status of its project. See specs/mutations/setStatus.md.
+	Args SetStatusArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time               `json:"issued_at,omitempty"`
+	Name     SetStatusMutationName    `json:"name"`
+	Version  SetStatusMutationVersion `json:"version"`
+}
+
+// SetStatusMutationName defines model for SetStatusMutation.Name.
+type SetStatusMutationName string
+
+// SetStatusMutationVersion defines model for SetStatusMutation.Version.
+type SetStatusMutationVersion int
+
+// UnlinkItemsArgs Remove a link between two items. See specs/mutations/unlinkItems.md.
+type UnlinkItemsArgs struct {
+	// FromItemId The item the link starts from. `base.item_version` refers to this item.
+	FromItemId openapi_types.UUID `json:"from_item_id"`
+
+	// Kind `blocks`: the from item blocks the to item. `duplicates`: the from item duplicates the to item.
+	Kind UnlinkItemsArgsKind `json:"kind"`
+
+	// ToItemId The item the link points to.
+	ToItemId openapi_types.UUID `json:"to_item_id"`
+}
+
+// UnlinkItemsArgsKind `blocks`: the from item blocks the to item. `duplicates`: the from item duplicates the to item.
+type UnlinkItemsArgsKind string
+
+// UnlinkItemsMutation defines model for UnlinkItemsMutation.
+type UnlinkItemsMutation struct {
+	// Args Remove a link between two items. See specs/mutations/unlinkItems.md.
+	Args UnlinkItemsArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
+	Name     UnlinkItemsMutationName    `json:"name"`
+	Version  UnlinkItemsMutationVersion `json:"version"`
+}
+
+// UnlinkItemsMutationName defines model for UnlinkItemsMutation.Name.
+type UnlinkItemsMutationName string
+
+// UnlinkItemsMutationVersion defines model for UnlinkItemsMutation.Version.
+type UnlinkItemsMutationVersion int
+
+// UpdateItemFieldsArgs Change the title, body, priority, cycle or parent of an item. See specs/mutations/updateItemFields.md.
+type UpdateItemFieldsArgs struct {
+	// Fields Only the fields to change. `null` clears a nullable field.
+	Fields struct {
+		// BodyMd CommonMark plus GFM tables and task lists. Raw HTML is stripped on write.
+		BodyMd *string `json:"body_md,omitempty"`
+
+		// CycleId Cycle of the item's project, or null to clear.
+		CycleId *openapi_types.UUID `json:"cycle_id"`
+
+		// ParentItemId Parent in the same project, or null to clear.
+		ParentItemId *openapi_types.UUID `json:"parent_item_id"`
+
+		// Priority 0 none, 1 urgent, 2 high, 3 medium, 4 low.
+		Priority *int `json:"priority,omitempty"`
+
+		// Title Plain text. Leading and trailing whitespace is trimmed; the result must not be empty.
+		Title *string `json:"title,omitempty"`
+	} `json:"fields"`
+
+	// ItemId The item.
+	ItemId openapi_types.UUID `json:"item_id"`
+}
+
+// UpdateItemFieldsMutation defines model for UpdateItemFieldsMutation.
+type UpdateItemFieldsMutation struct {
+	// Args Change the title, body, priority, cycle or parent of an item. See specs/mutations/updateItemFields.md.
+	Args UpdateItemFieldsArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
+	Name     UpdateItemFieldsMutationName    `json:"name"`
+	Version  UpdateItemFieldsMutationVersion `json:"version"`
+}
+
+// UpdateItemFieldsMutationName defines model for UpdateItemFieldsMutation.Name.
+type UpdateItemFieldsMutationName string
+
+// UpdateItemFieldsMutationVersion defines model for UpdateItemFieldsMutation.Version.
+type UpdateItemFieldsMutationVersion int
 
 // WebhookSecret defines model for WebhookSecret.
 type WebhookSecret struct {
@@ -277,6 +1786,683 @@ type SubmitMutationJSONRequestBody = Mutation
 
 // ReceiveEventJSONRequestBody defines body for ReceiveEvent for application/json ContentType.
 type ReceiveEventJSONRequestBody = Event
+
+// AsCreateItemMutation returns the union data inside the Mutation as a CreateItemMutation
+func (t Mutation) AsCreateItemMutation() (CreateItemMutation, error) {
+	var body CreateItemMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateItemMutation overwrites any union data inside the Mutation as the provided CreateItemMutation
+func (t *Mutation) FromCreateItemMutation(v CreateItemMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createItem"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateItemMutation performs a merge with any union data inside the Mutation, using the provided CreateItemMutation
+func (t *Mutation) MergeCreateItemMutation(v CreateItemMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createItem"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateItemFieldsMutation returns the union data inside the Mutation as a UpdateItemFieldsMutation
+func (t Mutation) AsUpdateItemFieldsMutation() (UpdateItemFieldsMutation, error) {
+	var body UpdateItemFieldsMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateItemFieldsMutation overwrites any union data inside the Mutation as the provided UpdateItemFieldsMutation
+func (t *Mutation) FromUpdateItemFieldsMutation(v UpdateItemFieldsMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateItemFields"}`))
+	t.union = b
+	return err
+}
+
+// MergeUpdateItemFieldsMutation performs a merge with any union data inside the Mutation, using the provided UpdateItemFieldsMutation
+func (t *Mutation) MergeUpdateItemFieldsMutation(v UpdateItemFieldsMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateItemFields"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSetStatusMutation returns the union data inside the Mutation as a SetStatusMutation
+func (t Mutation) AsSetStatusMutation() (SetStatusMutation, error) {
+	var body SetStatusMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSetStatusMutation overwrites any union data inside the Mutation as the provided SetStatusMutation
+func (t *Mutation) FromSetStatusMutation(v SetStatusMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"setStatus"}`))
+	t.union = b
+	return err
+}
+
+// MergeSetStatusMutation performs a merge with any union data inside the Mutation, using the provided SetStatusMutation
+func (t *Mutation) MergeSetStatusMutation(v SetStatusMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"setStatus"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAssignMutation returns the union data inside the Mutation as a AssignMutation
+func (t Mutation) AsAssignMutation() (AssignMutation, error) {
+	var body AssignMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAssignMutation overwrites any union data inside the Mutation as the provided AssignMutation
+func (t *Mutation) FromAssignMutation(v AssignMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"assign"}`))
+	t.union = b
+	return err
+}
+
+// MergeAssignMutation performs a merge with any union data inside the Mutation, using the provided AssignMutation
+func (t *Mutation) MergeAssignMutation(v AssignMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"assign"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAddLabelMutation returns the union data inside the Mutation as a AddLabelMutation
+func (t Mutation) AsAddLabelMutation() (AddLabelMutation, error) {
+	var body AddLabelMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAddLabelMutation overwrites any union data inside the Mutation as the provided AddLabelMutation
+func (t *Mutation) FromAddLabelMutation(v AddLabelMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"addLabel"}`))
+	t.union = b
+	return err
+}
+
+// MergeAddLabelMutation performs a merge with any union data inside the Mutation, using the provided AddLabelMutation
+func (t *Mutation) MergeAddLabelMutation(v AddLabelMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"addLabel"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveLabelMutation returns the union data inside the Mutation as a RemoveLabelMutation
+func (t Mutation) AsRemoveLabelMutation() (RemoveLabelMutation, error) {
+	var body RemoveLabelMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveLabelMutation overwrites any union data inside the Mutation as the provided RemoveLabelMutation
+func (t *Mutation) FromRemoveLabelMutation(v RemoveLabelMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeLabel"}`))
+	t.union = b
+	return err
+}
+
+// MergeRemoveLabelMutation performs a merge with any union data inside the Mutation, using the provided RemoveLabelMutation
+func (t *Mutation) MergeRemoveLabelMutation(v RemoveLabelMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeLabel"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsLinkItemsMutation returns the union data inside the Mutation as a LinkItemsMutation
+func (t Mutation) AsLinkItemsMutation() (LinkItemsMutation, error) {
+	var body LinkItemsMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromLinkItemsMutation overwrites any union data inside the Mutation as the provided LinkItemsMutation
+func (t *Mutation) FromLinkItemsMutation(v LinkItemsMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"linkItems"}`))
+	t.union = b
+	return err
+}
+
+// MergeLinkItemsMutation performs a merge with any union data inside the Mutation, using the provided LinkItemsMutation
+func (t *Mutation) MergeLinkItemsMutation(v LinkItemsMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"linkItems"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUnlinkItemsMutation returns the union data inside the Mutation as a UnlinkItemsMutation
+func (t Mutation) AsUnlinkItemsMutation() (UnlinkItemsMutation, error) {
+	var body UnlinkItemsMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUnlinkItemsMutation overwrites any union data inside the Mutation as the provided UnlinkItemsMutation
+func (t *Mutation) FromUnlinkItemsMutation(v UnlinkItemsMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"unlinkItems"}`))
+	t.union = b
+	return err
+}
+
+// MergeUnlinkItemsMutation performs a merge with any union data inside the Mutation, using the provided UnlinkItemsMutation
+func (t *Mutation) MergeUnlinkItemsMutation(v UnlinkItemsMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"unlinkItems"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMoveItemMutation returns the union data inside the Mutation as a MoveItemMutation
+func (t Mutation) AsMoveItemMutation() (MoveItemMutation, error) {
+	var body MoveItemMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMoveItemMutation overwrites any union data inside the Mutation as the provided MoveItemMutation
+func (t *Mutation) FromMoveItemMutation(v MoveItemMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"moveItem"}`))
+	t.union = b
+	return err
+}
+
+// MergeMoveItemMutation performs a merge with any union data inside the Mutation, using the provided MoveItemMutation
+func (t *Mutation) MergeMoveItemMutation(v MoveItemMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"moveItem"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAddCommentMutation returns the union data inside the Mutation as a AddCommentMutation
+func (t Mutation) AsAddCommentMutation() (AddCommentMutation, error) {
+	var body AddCommentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAddCommentMutation overwrites any union data inside the Mutation as the provided AddCommentMutation
+func (t *Mutation) FromAddCommentMutation(v AddCommentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"addComment"}`))
+	t.union = b
+	return err
+}
+
+// MergeAddCommentMutation performs a merge with any union data inside the Mutation, using the provided AddCommentMutation
+func (t *Mutation) MergeAddCommentMutation(v AddCommentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"addComment"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEditCommentMutation returns the union data inside the Mutation as a EditCommentMutation
+func (t Mutation) AsEditCommentMutation() (EditCommentMutation, error) {
+	var body EditCommentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEditCommentMutation overwrites any union data inside the Mutation as the provided EditCommentMutation
+func (t *Mutation) FromEditCommentMutation(v EditCommentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"editComment"}`))
+	t.union = b
+	return err
+}
+
+// MergeEditCommentMutation performs a merge with any union data inside the Mutation, using the provided EditCommentMutation
+func (t *Mutation) MergeEditCommentMutation(v EditCommentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"editComment"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDeleteCommentMutation returns the union data inside the Mutation as a DeleteCommentMutation
+func (t Mutation) AsDeleteCommentMutation() (DeleteCommentMutation, error) {
+	var body DeleteCommentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDeleteCommentMutation overwrites any union data inside the Mutation as the provided DeleteCommentMutation
+func (t *Mutation) FromDeleteCommentMutation(v DeleteCommentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteComment"}`))
+	t.union = b
+	return err
+}
+
+// MergeDeleteCommentMutation performs a merge with any union data inside the Mutation, using the provided DeleteCommentMutation
+func (t *Mutation) MergeDeleteCommentMutation(v DeleteCommentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteComment"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAddAttachmentMutation returns the union data inside the Mutation as a AddAttachmentMutation
+func (t Mutation) AsAddAttachmentMutation() (AddAttachmentMutation, error) {
+	var body AddAttachmentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAddAttachmentMutation overwrites any union data inside the Mutation as the provided AddAttachmentMutation
+func (t *Mutation) FromAddAttachmentMutation(v AddAttachmentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"addAttachment"}`))
+	t.union = b
+	return err
+}
+
+// MergeAddAttachmentMutation performs a merge with any union data inside the Mutation, using the provided AddAttachmentMutation
+func (t *Mutation) MergeAddAttachmentMutation(v AddAttachmentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"addAttachment"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveAttachmentMutation returns the union data inside the Mutation as a RemoveAttachmentMutation
+func (t Mutation) AsRemoveAttachmentMutation() (RemoveAttachmentMutation, error) {
+	var body RemoveAttachmentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveAttachmentMutation overwrites any union data inside the Mutation as the provided RemoveAttachmentMutation
+func (t *Mutation) FromRemoveAttachmentMutation(v RemoveAttachmentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeAttachment"}`))
+	t.union = b
+	return err
+}
+
+// MergeRemoveAttachmentMutation performs a merge with any union data inside the Mutation, using the provided RemoveAttachmentMutation
+func (t *Mutation) MergeRemoveAttachmentMutation(v RemoveAttachmentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeAttachment"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSetConfidentialMutation returns the union data inside the Mutation as a SetConfidentialMutation
+func (t Mutation) AsSetConfidentialMutation() (SetConfidentialMutation, error) {
+	var body SetConfidentialMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSetConfidentialMutation overwrites any union data inside the Mutation as the provided SetConfidentialMutation
+func (t *Mutation) FromSetConfidentialMutation(v SetConfidentialMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"setConfidential"}`))
+	t.union = b
+	return err
+}
+
+// MergeSetConfidentialMutation performs a merge with any union data inside the Mutation, using the provided SetConfidentialMutation
+func (t *Mutation) MergeSetConfidentialMutation(v SetConfidentialMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"setConfidential"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProposalMutation returns the union data inside the Mutation as a CreateProposalMutation
+func (t Mutation) AsCreateProposalMutation() (CreateProposalMutation, error) {
+	var body CreateProposalMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProposalMutation overwrites any union data inside the Mutation as the provided CreateProposalMutation
+func (t *Mutation) FromCreateProposalMutation(v CreateProposalMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createProposal"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateProposalMutation performs a merge with any union data inside the Mutation, using the provided CreateProposalMutation
+func (t *Mutation) MergeCreateProposalMutation(v CreateProposalMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createProposal"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApproveProposalMutation returns the union data inside the Mutation as a ApproveProposalMutation
+func (t Mutation) AsApproveProposalMutation() (ApproveProposalMutation, error) {
+	var body ApproveProposalMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApproveProposalMutation overwrites any union data inside the Mutation as the provided ApproveProposalMutation
+func (t *Mutation) FromApproveProposalMutation(v ApproveProposalMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"approveProposal"}`))
+	t.union = b
+	return err
+}
+
+// MergeApproveProposalMutation performs a merge with any union data inside the Mutation, using the provided ApproveProposalMutation
+func (t *Mutation) MergeApproveProposalMutation(v ApproveProposalMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"approveProposal"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRejectProposalMutation returns the union data inside the Mutation as a RejectProposalMutation
+func (t Mutation) AsRejectProposalMutation() (RejectProposalMutation, error) {
+	var body RejectProposalMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRejectProposalMutation overwrites any union data inside the Mutation as the provided RejectProposalMutation
+func (t *Mutation) FromRejectProposalMutation(v RejectProposalMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"rejectProposal"}`))
+	t.union = b
+	return err
+}
+
+// MergeRejectProposalMutation performs a merge with any union data inside the Mutation, using the provided RejectProposalMutation
+func (t *Mutation) MergeRejectProposalMutation(v RejectProposalMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"rejectProposal"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t Mutation) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"name"`
+	}
+	err := runtime.JSONUnmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t Mutation) ValueByDiscriminator() (any, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "addAttachment":
+		return t.AsAddAttachmentMutation()
+	case "addComment":
+		return t.AsAddCommentMutation()
+	case "addLabel":
+		return t.AsAddLabelMutation()
+	case "approveProposal":
+		return t.AsApproveProposalMutation()
+	case "assign":
+		return t.AsAssignMutation()
+	case "createItem":
+		return t.AsCreateItemMutation()
+	case "createProposal":
+		return t.AsCreateProposalMutation()
+	case "deleteComment":
+		return t.AsDeleteCommentMutation()
+	case "editComment":
+		return t.AsEditCommentMutation()
+	case "linkItems":
+		return t.AsLinkItemsMutation()
+	case "moveItem":
+		return t.AsMoveItemMutation()
+	case "rejectProposal":
+		return t.AsRejectProposalMutation()
+	case "removeAttachment":
+		return t.AsRemoveAttachmentMutation()
+	case "removeLabel":
+		return t.AsRemoveLabelMutation()
+	case "setConfidential":
+		return t.AsSetConfidentialMutation()
+	case "setStatus":
+		return t.AsSetStatusMutation()
+	case "unlinkItems":
+		return t.AsUnlinkItemsMutation()
+	case "updateItemFields":
+		return t.AsUpdateItemFieldsMutation()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t Mutation) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *Mutation) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
 
 // RequestEditorFn is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
