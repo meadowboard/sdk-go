@@ -1,6 +1,6 @@
 GO ?= go
 
-.PHONY: all specs generate check-generated test vet
+.PHONY: all specs generate check-generated test vet lint
 
 all: vet test
 
@@ -24,3 +24,8 @@ test:
 
 vet:
 	$(GO) vet ./...
+
+## lint: run staticcheck (pinned in tools/go.mod) and fail on unformatted files
+lint:
+	$(GO) tool -modfile=tools/go.mod staticcheck ./...
+	@test -z "$$(gofmt -l . | tee /dev/stderr)"
