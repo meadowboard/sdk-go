@@ -1,6 +1,6 @@
 GO ?= go
 
-.PHONY: all specs generate check-generated test vet
+.PHONY: all specs generate check-generated test vet lint
 
 all: vet test
 
@@ -22,3 +22,8 @@ test:
 
 vet:
 	$(GO) vet ./...
+
+# Needs golangci-lint v2 on PATH; CI pins the version.
+lint:
+	golangci-lint run ./...
+	golangci-lint fmt --diff ./...
