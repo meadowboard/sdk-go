@@ -18,8 +18,8 @@ import (
 )
 
 const page = `{"events":[
- {"seq":5,"id":"0193c9e2-0000-7000-8000-000000000001","type":"item.created","schema_version":1,"occurred_at":"2026-12-02T17:50:00Z","actor":{"id":"0193c9e2-0000-7000-8000-000000000002","kind":"agent","display_name":"triage-bot"},"subject":{"kind":"item"},"payload":{}},
- {"seq":6,"id":"0193c9e2-0000-7000-8000-000000000003","type":"item.updated","schema_version":1,"occurred_at":"2026-12-02T17:51:00Z","actor":{"id":"0193c9e2-0000-7000-8000-000000000004","kind":"human","display_name":"Ada"},"subject":{"kind":"item"},"payload":{}}
+ {"seq":5,"id":"0193c9e2-0000-7000-8000-000000000001","type":"item.created","schema_version":1,"occurred_at":"2026-12-02T17:50:00Z","actor":{"id":"0193c9e2-0000-7000-8000-000000000002","kind":"agent"},"subject":{"kind":"item"},"payload":{}},
+ {"seq":6,"id":"0193c9e2-0000-7000-8000-000000000003","type":"item.updated","schema_version":1,"occurred_at":"2026-12-02T17:51:00Z","actor":{"id":"0193c9e2-0000-7000-8000-000000000004","kind":"human"},"subject":{"kind":"item"},"payload":{}}
 ]}`
 
 func TestRunResumesFromSavedCursor(t *testing.T) {
@@ -59,7 +59,7 @@ func TestRunResumesFromSavedCursor(t *testing.T) {
 		t.Fatalf("err = %v", err)
 	}
 
-	if got, want := out.String(), "5\titem.created\ttriage-bot\n6\titem.updated\tAda\n"; got != want {
+	if got, want := out.String(), "5\titem.created\tagent\n6\titem.updated\thuman\n"; got != want {
 		t.Errorf("output = %q, want %q", got, want)
 	}
 	mu.Lock()

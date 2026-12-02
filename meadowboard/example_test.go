@@ -30,6 +30,6 @@ func ExampleNew() {
 	case err != nil:
 		log.Fatal(err)
 	default:
-		fmt.Println(res.JSON200.Title)
+		fmt.Println(res.JSON200.Item.Title)
 	}
 }
