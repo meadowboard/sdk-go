@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -22,9 +23,16 @@ const page = `{"events":[
 ]}`
 
 func TestRunResumesFromSavedCursor(t *testing.T) {
-	var afters []string
+	// The server can still be handling a poll when run returns, so guard
+	// the recorded cursors.
+	var (
+		mu     sync.Mutex
+		afters []string
+	)
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
 		afters = append(afters, r.URL.Query().Get("after"))
+		mu.Unlock()
 		w.Header().Set("Content-Type", "application/json")
 		if r.URL.Query().Get("after") == "4" {
 			_, _ = w.Write([]byte(page))
@@ -54,9 +62,11 @@ func TestRunResumesFromSavedCursor(t *testing.T) {
 	if got, want := out.String(), "5\titem.created\ttriage-bot\n6\titem.updated\tAda\n"; got != want {
 		t.Errorf("output = %q, want %q", got, want)
 	}
-	if afters[0] != "4" || afters[1] != "6" {
+	mu.Lock()
+	if len(afters) < 2 || afters[0] != "4" || afters[1] != "6" {
 		t.Errorf("after values = %v", afters)
 	}
+	mu.Unlock()
 	saved, _ := os.ReadFile(cursorFile)
 	if strings.TrimSpace(string(saved)) != "6" {
 		t.Errorf("saved cursor = %q, want 6", saved)

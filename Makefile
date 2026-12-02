@@ -11,11 +11,13 @@ specs:
 ## generate: regenerate meadowboard/gen from the pinned specs
 generate: specs
 	cd tools && $(GO) tool oapi-codegen -config ../meadowboard/gen/oapi-codegen.yaml ../.specs/openapi/v1.yaml
+	mkdir -p webhooks/testdata
+	cp .specs/webhooks/test-vectors.json webhooks/testdata/test-vectors.json
 	$(GO) mod tidy
 
 ## check-generated: fail if the generated code is out of date
 check-generated: generate
-	git diff --exit-code -- meadowboard/gen go.mod go.sum
+	git diff --exit-code -- meadowboard/gen webhooks/testdata go.mod go.sum
 
 test:
 	$(GO) test -race ./...
