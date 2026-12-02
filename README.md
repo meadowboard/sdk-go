@@ -35,6 +35,23 @@ if errors.As(err, &p) && p.ReasonKey == "item.not_found" {
 
 Every API operation is a method on `Client`. Request and response types live in `meadowboard/gen`. The `events` package follows the event feed and `oauth` authenticates agents and apps; see [`examples/`](examples) for runnable programs.
 
+### Events
+
+`events.Feed` follows the event feed and resumes from a saved cursor. `events.DecodePayload` turns an event's payload into its generated type:
+
+```go
+err := (&events.Feed{Client: c, After: cursor}).Run(ctx, func(ctx context.Context, ev events.Event) error {
+	p, err := events.DecodePayload(ev)
+	if errors.Is(err, events.ErrUnknownType) {
+		return nil // a newer server can send types this SDK does not know
+	}
+	if u, ok := p.(*gen.ItemUpdatedPayload); ok && u.Changes.Title != nil {
+		log.Printf("item renamed to %q", u.Changes.Title.To)
+	}
+	return err
+})
+```
+
 ### Mutations
 
 Every change is a named mutation. Each one has a typed helper generated from the specs, with idempotent retries:
