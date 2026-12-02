@@ -12,6 +12,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/meadowboard/sdk-go/meadowboard"
+	"github.com/meadowboard/sdk-go/meadowboard/gen"
 )
 
 type recorded struct {
@@ -70,7 +71,7 @@ func TestSubmitBuildsTheEnvelope(t *testing.T) {
 		Version:         1,
 		Args:            setStatusArgs{ItemID: "i1", StatusID: "s1"},
 		BaseItemVersion: &base,
-		Evidence:        map[string]any{"pr": "https://example.test/pr/1"},
+		Evidence:        evidence(t, `{"links":[{"url":"https://example.test/pr/1"}]}`),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -86,7 +87,8 @@ func TestSubmitBuildsTheEnvelope(t *testing.T) {
 	if m.Name != "setStatus" || m.Version != 1 || m.Args["item_id"] != "i1" || m.Args["status_id"] != "s1" {
 		t.Errorf("envelope = %+v", m)
 	}
-	if m.Base["item_version"] != float64(41) || m.Evidence["pr"] != "https://example.test/pr/1" {
+	links, _ := m.Evidence["links"].([]any)
+	if m.Base["item_version"] != float64(41) || len(links) != 1 {
 		t.Errorf("base/evidence = %v / %v", m.Base, m.Evidence)
 	}
 }
@@ -187,4 +189,13 @@ func TestSubmitResultsAreNotErrors(t *testing.T) {
 			t.Errorf("status = %s", res.Status)
 		}
 	}
+}
+
+func evidence(t *testing.T, raw string) *gen.Evidence {
+	t.Helper()
+	var e gen.Evidence
+	if err := json.Unmarshal([]byte(raw), &e); err != nil {
+		t.Fatal(err)
+	}
+	return &e
 }

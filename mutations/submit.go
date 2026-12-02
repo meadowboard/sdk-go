@@ -49,7 +49,7 @@ type Request struct {
 	// uses it to detect conflicting edits. Nil means "no base".
 	BaseItemVersion *int
 	// Evidence supports the change, e.g. commits, PRs or test results.
-	Evidence map[string]any
+	Evidence *gen.Evidence
 	// ClientMutationID identifies the mutation for idempotency. Zero means
 	// Submit generates a UUIDv7. Set it yourself to make retries across
 	// process restarts idempotent too.
@@ -149,15 +149,24 @@ func buildBody(req Request) (gen.Mutation, error) {
 			return gen.Mutation{}, fmt.Errorf("mutations: generate ID: %w", err)
 		}
 	}
-	m := gen.Mutation{ClientMutationId: id, Name: req.Name, Version: req.Version, Args: args}
-	if req.BaseItemVersion != nil {
-		m.Base = &struct {
-			ItemVersion *int `json:"item_version,omitempty"`
-		}{ItemVersion: req.BaseItemVersion}
+	env := gen.MutationEnvelope{
+		ClientMutationId: id,
+		Name:             gen.MutationName(req.Name),
+		Version:          req.Version,
+		Args:             args,
+		Evidence:         req.Evidence,
 	}
-	if req.Evidence != nil {
-		ev := req.Evidence
-		m.Evidence = &ev
+	if req.BaseItemVersion != nil {
+		env.Base = &gen.MutationBase{ItemVersion: req.BaseItemVersion}
+	}
+	// Mutation is a union keyed by name; the envelope carries every field.
+	b, err := json.Marshal(env)
+	if err != nil {
+		return gen.Mutation{}, fmt.Errorf("mutations: encode %s: %w", req.Name, err)
+	}
+	var m gen.Mutation
+	if err := m.UnmarshalJSON(b); err != nil {
+		return gen.Mutation{}, fmt.Errorf("mutations: encode %s: %w", req.Name, err)
 	}
 	return m, nil
 }

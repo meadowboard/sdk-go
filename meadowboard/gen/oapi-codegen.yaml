@@ -7,3 +7,6 @@ generate:
 output: ../meadowboard/gen/client.gen.go
 output-options:
   skip-prune: true
+  # Optional nullable fields become nullable.Nullable[T], so "absent" (leave
+  # unchanged) and null (clear) are different values.
+  nullable-type: true

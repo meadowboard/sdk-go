@@ -55,9 +55,10 @@ func run(ctx context.Context, c *meadowboard.Client, projectID uuid.UUID, out io
 				fmt.Fprintf(out, "#%d\t%s\n", it.Number, it.Title)
 			}
 		}
-		if page.NextCursor == nil || *page.NextCursor == "" {
-			return nil
+		next, err := page.NextCursor.Get()
+		if err != nil || next == "" {
+			return nil // no more pages
 		}
-		params.Cursor = page.NextCursor
+		params.Cursor = &next
 	}
 }

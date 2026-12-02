@@ -58,7 +58,7 @@ func TestGetItemSendsAuthAndDecodes(t *testing.T) {
 	if res.JSON200 == nil {
 		t.Fatal("JSON200 is nil")
 	}
-	if res.JSON200.Title != "Fix login" || res.JSON200.Version != 41 || res.JSON200.EmbargoUntil != nil {
+	if res.JSON200.Title != "Fix login" || res.JSON200.Version != 41 || !res.JSON200.EmbargoUntil.IsNull() {
 		t.Errorf("decoded item = %+v", *res.JSON200)
 	}
 }
