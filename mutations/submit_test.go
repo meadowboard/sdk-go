@@ -199,3 +199,49 @@ func evidence(t *testing.T, raw string) *gen.Evidence {
 	}
 	return &e
 }
+
+func TestSubmitHonoursRetryAfter(t *testing.T) {
+	tests := []struct {
+		name       string
+		maxBackoff time.Duration
+		atLeast    time.Duration
+		atMost     time.Duration
+	}{
+		{name: "waits as long as the server asks", atLeast: 900 * time.Millisecond, atMost: 5 * time.Second},
+		{name: "MaxBackoff caps the wait", maxBackoff: 50 * time.Millisecond, atMost: 500 * time.Millisecond},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var calls int
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				calls++
+				if calls == 1 {
+					w.Header().Set("Retry-After", "1")
+					w.Header().Set("Content-Type", "application/problem+json")
+					w.WriteHeader(http.StatusTooManyRequests)
+					_, _ = w.Write([]byte(`{"title":"Too Many Requests","reason_key":"rate_limited"}`))
+					return
+				}
+				w.Header().Set("Content-Type", "application/json")
+				_, _ = w.Write([]byte(`{"status":"applied"}`))
+			}))
+			defer srv.Close()
+			c, err := meadowboard.New(srv.URL + "/v1")
+			if err != nil {
+				t.Fatal(err)
+			}
+			s := &Submitter{Client: c, MaxBackoff: tt.maxBackoff, minBackoff: time.Millisecond}
+
+			start := time.Now()
+			if _, err := s.Submit(context.Background(), Request{Name: "addLabel", Version: 1}); err != nil {
+				t.Fatal(err)
+			}
+			if d := time.Since(start); d < tt.atLeast || d > tt.atMost {
+				t.Errorf("took %v, want between %v and %v", d, tt.atLeast, tt.atMost)
+			}
+			if calls != 2 {
+				t.Errorf("calls = %d, want 2", calls)
+			}
+		})
+	}
+}
