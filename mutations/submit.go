@@ -139,7 +139,7 @@ func (s *Submitter) Submit(ctx context.Context, req Request) (*Result, error) {
 		if attempt >= attempts {
 			return nil, fmt.Errorf("mutations: %s failed after %d attempts: %w", req.Name, attempt, lastErr)
 		}
-		if err := sleep(ctx, backoff); err != nil {
+		if err := sleep(ctx, meadowboard.RetryDelay(lastErr, backoff, maxBackoff)); err != nil {
 			return nil, err
 		}
 		backoff = min(backoff*2, maxBackoff)

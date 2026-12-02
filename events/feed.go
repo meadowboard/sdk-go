@@ -98,7 +98,7 @@ func (f *Feed) Run(ctx context.Context, handle Handler) error {
 			if !transient(err) {
 				return err
 			}
-			if err := sleep(ctx, backoff); err != nil {
+			if err := sleep(ctx, meadowboard.RetryDelay(err, backoff, maxBackoff)); err != nil {
 				return err
 			}
 			backoff = min(backoff*2, maxBackoff)
