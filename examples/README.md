@@ -5,7 +5,7 @@ Each example is a small program that runs against a Meadowboard server. They rea
 | Variable | Used by | Meaning |
 |---|---|---|
 | `MEADOWBOARD_URL` | all | API base URL including `/v1`, e.g. `https://example.meadowboard.com/v1` |
-| `MEADOWBOARD_TOKEN` | list-items, follow-events | A bearer token |
+| `MEADOWBOARD_TOKEN` | list-items, follow-events, auto-label | A bearer token |
 | `MEADOWBOARD_CLIENT_ID`, `MEADOWBOARD_CLIENT_SECRET` | agent-auth | OAuth client credentials of an agent |
 
 | Example | Shows |
@@ -13,6 +13,7 @@ Each example is a small program that runs against a Meadowboard server. They rea
 | [`list-items`](list-items) | Listing every item in a project, following `next_cursor` |
 | [`follow-events`](follow-events) | Following the event feed and resuming from a saved cursor |
 | [`agent-auth`](agent-auth) | Authenticating an agent with the client credentials grant |
+| [`auto-label`](auto-label) | A small agent: labels new items that match a keyword, using typed event payloads and mutations |
 
 ```sh
 MEADOWBOARD_URL=https://example.meadowboard.com/v1 MEADOWBOARD_TOKEN=... \
