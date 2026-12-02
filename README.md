@@ -47,7 +47,7 @@ make check-generated   # fail if meadowboard/gen is out of date (runs in CI)
 make test
 ```
 
-To move to a new specs release, change `SPECS_VERSION`, run `make generate` and commit the result.
+An hourly `regenerate` workflow checks `meadowboard/server` for a newer `specs-v*` release. When it finds one, it opens a pull request from `specs/update` that bumps `SPECS_VERSION` and regenerates the client, and reports CI on it. It can also be run by hand from the Actions tab, optionally with a specific version. To do it locally, change `SPECS_VERSION`, run `make generate` and commit the result.
 
 ## License
 
