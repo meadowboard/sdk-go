@@ -2,9 +2,12 @@ package meadowboard
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"mime"
 	"net/http"
+	"strconv"
+	"time"
 )
 
 // Problem is an RFC 9457 problem details error returned by the API.
@@ -17,6 +20,44 @@ type Problem struct {
 	Status    int    `json:"status,omitempty"`
 	Detail    string `json:"detail,omitempty"`
 	ReasonKey string `json:"reason_key,omitempty"`
+
+	// RetryAfter is how long the server asked the client to wait before
+	// retrying, from the Retry-After header of a 429 or 503 response. Zero
+	// when the header is absent or invalid.
+	RetryAfter time.Duration `json:"-"`
+}
+
+// RetryDelay returns how long to wait before retrying after err: the
+// server's Retry-After if err is a *Problem that carries one, else backoff.
+// The result never exceeds limit when limit is positive.
+func RetryDelay(err error, backoff, limit time.Duration) time.Duration {
+	d := backoff
+	var p *Problem
+	if errors.As(err, &p) && p.RetryAfter > d {
+		d = p.RetryAfter
+	}
+	if limit > 0 && d > limit {
+		d = limit
+	}
+	return d
+}
+
+// parseRetryAfter reads a Retry-After header in either form RFC 9110
+// allows: delay-seconds or an HTTP date.
+func parseRetryAfter(v string, now time.Time) time.Duration {
+	if v == "" {
+		return 0
+	}
+	if secs, err := strconv.ParseInt(v, 10, 64); err == nil {
+		if secs <= 0 {
+			return 0
+		}
+		return time.Duration(min(secs, int64(24*time.Hour/time.Second))) * time.Second
+	}
+	if t, err := http.ParseTime(v); err == nil && t.After(now) {
+		return t.Sub(now)
+	}
+	return 0
 }
 
 func (p *Problem) Error() string {
@@ -52,6 +93,9 @@ func CheckResponse(resp *http.Response, body []byte) error {
 	p.Status = resp.StatusCode
 	if p.Title == "" {
 		p.Title = http.StatusText(resp.StatusCode)
+	}
+	if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusServiceUnavailable {
+		p.RetryAfter = parseRetryAfter(resp.Header.Get("Retry-After"), time.Now())
 	}
 	return p
 }
