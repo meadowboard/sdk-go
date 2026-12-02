@@ -1,0 +1,24 @@
+GO ?= go
+
+.PHONY: all specs generate check-generated test vet
+
+all: vet test
+
+## specs: download specs/ at the ref pinned in SPECS_VERSION into .specs/
+specs:
+	./scripts/fetch-specs.sh
+
+## generate: regenerate meadowboard/gen from the pinned specs
+generate: specs
+	cd tools && $(GO) tool oapi-codegen -config ../meadowboard/gen/oapi-codegen.yaml ../.specs/openapi/v1.yaml
+	$(GO) mod tidy
+
+## check-generated: fail if the generated code is out of date
+check-generated: generate
+	git diff --exit-code -- meadowboard/gen go.mod go.sum
+
+test:
+	$(GO) test -race ./...
+
+vet:
+	$(GO) vet ./...
