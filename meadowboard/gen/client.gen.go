@@ -181,6 +181,303 @@ func (e AddLabelMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for AddProjectMemberMutationName.
+const (
+	AddProjectMemberMutationNameAddProjectMember AddProjectMemberMutationName = "addProjectMember"
+)
+
+// Valid indicates whether the value is a known member of the AddProjectMemberMutationName enum.
+func (e AddProjectMemberMutationName) Valid() bool {
+	switch e {
+	case AddProjectMemberMutationNameAddProjectMember:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AddProjectMemberMutationVersion.
+const (
+	AddProjectMemberMutationVersionN1 AddProjectMemberMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the AddProjectMemberMutationVersion enum.
+func (e AddProjectMemberMutationVersion) Valid() bool {
+	switch e {
+	case AddProjectMemberMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentStatus.
+const (
+	AgentStatusActive   AgentStatus = "active"
+	AgentStatusDisabled AgentStatus = "disabled"
+)
+
+// Valid indicates whether the value is a known member of the AgentStatus enum.
+func (e AgentStatus) Valid() bool {
+	switch e {
+	case AgentStatusActive:
+		return true
+	case AgentStatusDisabled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentDetailsAutonomyLevel.
+const (
+	AgentDetailsAutonomyLevelAuto        AgentDetailsAutonomyLevel = "auto"
+	AgentDetailsAutonomyLevelAutoLowRisk AgentDetailsAutonomyLevel = "auto_low_risk"
+	AgentDetailsAutonomyLevelPropose     AgentDetailsAutonomyLevel = "propose"
+)
+
+// Valid indicates whether the value is a known member of the AgentDetailsAutonomyLevel enum.
+func (e AgentDetailsAutonomyLevel) Valid() bool {
+	switch e {
+	case AgentDetailsAutonomyLevelAuto:
+		return true
+	case AgentDetailsAutonomyLevelAutoLowRisk:
+		return true
+	case AgentDetailsAutonomyLevelPropose:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentUpdatedPayloadChangesAutonomyLevelFrom.
+const (
+	AgentUpdatedPayloadChangesAutonomyLevelFromAuto        AgentUpdatedPayloadChangesAutonomyLevelFrom = "auto"
+	AgentUpdatedPayloadChangesAutonomyLevelFromAutoLowRisk AgentUpdatedPayloadChangesAutonomyLevelFrom = "auto_low_risk"
+	AgentUpdatedPayloadChangesAutonomyLevelFromPropose     AgentUpdatedPayloadChangesAutonomyLevelFrom = "propose"
+)
+
+// Valid indicates whether the value is a known member of the AgentUpdatedPayloadChangesAutonomyLevelFrom enum.
+func (e AgentUpdatedPayloadChangesAutonomyLevelFrom) Valid() bool {
+	switch e {
+	case AgentUpdatedPayloadChangesAutonomyLevelFromAuto:
+		return true
+	case AgentUpdatedPayloadChangesAutonomyLevelFromAutoLowRisk:
+		return true
+	case AgentUpdatedPayloadChangesAutonomyLevelFromPropose:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentUpdatedPayloadChangesAutonomyLevelTo.
+const (
+	AgentUpdatedPayloadChangesAutonomyLevelToAuto        AgentUpdatedPayloadChangesAutonomyLevelTo = "auto"
+	AgentUpdatedPayloadChangesAutonomyLevelToAutoLowRisk AgentUpdatedPayloadChangesAutonomyLevelTo = "auto_low_risk"
+	AgentUpdatedPayloadChangesAutonomyLevelToPropose     AgentUpdatedPayloadChangesAutonomyLevelTo = "propose"
+)
+
+// Valid indicates whether the value is a known member of the AgentUpdatedPayloadChangesAutonomyLevelTo enum.
+func (e AgentUpdatedPayloadChangesAutonomyLevelTo) Valid() bool {
+	switch e {
+	case AgentUpdatedPayloadChangesAutonomyLevelToAuto:
+		return true
+	case AgentUpdatedPayloadChangesAutonomyLevelToAutoLowRisk:
+		return true
+	case AgentUpdatedPayloadChangesAutonomyLevelToPropose:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppManifestCustomFieldsType.
+const (
+	Boolean AppManifestCustomFieldsType = "boolean"
+	Date    AppManifestCustomFieldsType = "date"
+	Enum    AppManifestCustomFieldsType = "enum"
+	Number  AppManifestCustomFieldsType = "number"
+	String  AppManifestCustomFieldsType = "string"
+	Url     AppManifestCustomFieldsType = "url"
+)
+
+// Valid indicates whether the value is a known member of the AppManifestCustomFieldsType enum.
+func (e AppManifestCustomFieldsType) Valid() bool {
+	switch e {
+	case Boolean:
+		return true
+	case Date:
+		return true
+	case Enum:
+		return true
+	case Number:
+		return true
+	case String:
+		return true
+	case Url:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppManifestManifestVersion.
+const (
+	AppManifestManifestVersionN1 AppManifestManifestVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the AppManifestManifestVersion enum.
+func (e AppManifestManifestVersion) Valid() bool {
+	switch e {
+	case AppManifestManifestVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppManifestUiItemActionsMode.
+const (
+	AppManifestUiItemActionsModeDeclarative AppManifestUiItemActionsMode = "declarative"
+	AppManifestUiItemActionsModeIframe      AppManifestUiItemActionsMode = "iframe"
+)
+
+// Valid indicates whether the value is a known member of the AppManifestUiItemActionsMode enum.
+func (e AppManifestUiItemActionsMode) Valid() bool {
+	switch e {
+	case AppManifestUiItemActionsModeDeclarative:
+		return true
+	case AppManifestUiItemActionsModeIframe:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppManifestUiItemActionsSize.
+const (
+	AppManifestUiItemActionsSizeLarge  AppManifestUiItemActionsSize = "large"
+	AppManifestUiItemActionsSizeMedium AppManifestUiItemActionsSize = "medium"
+	AppManifestUiItemActionsSizeSmall  AppManifestUiItemActionsSize = "small"
+)
+
+// Valid indicates whether the value is a known member of the AppManifestUiItemActionsSize enum.
+func (e AppManifestUiItemActionsSize) Valid() bool {
+	switch e {
+	case AppManifestUiItemActionsSizeLarge:
+		return true
+	case AppManifestUiItemActionsSizeMedium:
+		return true
+	case AppManifestUiItemActionsSizeSmall:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppUiNodeTone.
+const (
+	Danger  AppUiNodeTone = "danger"
+	Info    AppUiNodeTone = "info"
+	Neutral AppUiNodeTone = "neutral"
+	Success AppUiNodeTone = "success"
+	Warning AppUiNodeTone = "warning"
+)
+
+// Valid indicates whether the value is a known member of the AppUiNodeTone enum.
+func (e AppUiNodeTone) Valid() bool {
+	switch e {
+	case Danger:
+		return true
+	case Info:
+		return true
+	case Neutral:
+		return true
+	case Success:
+		return true
+	case Warning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppUiNodeType.
+const (
+	Badge   AppUiNodeType = "badge"
+	Button  AppUiNodeType = "button"
+	Card    AppUiNodeType = "card"
+	Divider AppUiNodeType = "divider"
+	Field   AppUiNodeType = "field"
+	Link    AppUiNodeType = "link"
+	List    AppUiNodeType = "list"
+	Text    AppUiNodeType = "text"
+)
+
+// Valid indicates whether the value is a known member of the AppUiNodeType enum.
+func (e AppUiNodeType) Valid() bool {
+	switch e {
+	case Badge:
+		return true
+	case Button:
+		return true
+	case Card:
+		return true
+	case Divider:
+		return true
+	case Field:
+		return true
+	case Link:
+		return true
+	case List:
+		return true
+	case Text:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppUiSlotMode.
+const (
+	AppUiSlotModeDeclarative AppUiSlotMode = "declarative"
+	AppUiSlotModeIframe      AppUiSlotMode = "iframe"
+)
+
+// Valid indicates whether the value is a known member of the AppUiSlotMode enum.
+func (e AppUiSlotMode) Valid() bool {
+	switch e {
+	case AppUiSlotModeDeclarative:
+		return true
+	case AppUiSlotModeIframe:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppUiSlotSize.
+const (
+	AppUiSlotSizeLarge  AppUiSlotSize = "large"
+	AppUiSlotSizeMedium AppUiSlotSize = "medium"
+	AppUiSlotSizeSmall  AppUiSlotSize = "small"
+)
+
+// Valid indicates whether the value is a known member of the AppUiSlotSize enum.
+func (e AppUiSlotSize) Valid() bool {
+	switch e {
+	case AppUiSlotSizeLarge:
+		return true
+	case AppUiSlotSizeMedium:
+		return true
+	case AppUiSlotSizeSmall:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AppWebhookDisabledPayloadReason.
 const (
 	Failing AppWebhookDisabledPayloadReason = "failing"
@@ -286,6 +583,57 @@ const (
 func (e AssignMutationVersion) Valid() bool {
 	switch e {
 	case AssignMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateAgentArgsAutonomyLevel.
+const (
+	CreateAgentArgsAutonomyLevelAuto        CreateAgentArgsAutonomyLevel = "auto"
+	CreateAgentArgsAutonomyLevelAutoLowRisk CreateAgentArgsAutonomyLevel = "auto_low_risk"
+	CreateAgentArgsAutonomyLevelPropose     CreateAgentArgsAutonomyLevel = "propose"
+)
+
+// Valid indicates whether the value is a known member of the CreateAgentArgsAutonomyLevel enum.
+func (e CreateAgentArgsAutonomyLevel) Valid() bool {
+	switch e {
+	case CreateAgentArgsAutonomyLevelAuto:
+		return true
+	case CreateAgentArgsAutonomyLevelAutoLowRisk:
+		return true
+	case CreateAgentArgsAutonomyLevelPropose:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateAgentMutationName.
+const (
+	CreateAgentMutationNameCreateAgent CreateAgentMutationName = "createAgent"
+)
+
+// Valid indicates whether the value is a known member of the CreateAgentMutationName enum.
+func (e CreateAgentMutationName) Valid() bool {
+	switch e {
+	case CreateAgentMutationNameCreateAgent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateAgentMutationVersion.
+const (
+	CreateAgentMutationVersionN1 CreateAgentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the CreateAgentMutationVersion enum.
+func (e CreateAgentMutationVersion) Valid() bool {
+	switch e {
+	case CreateAgentMutationVersionN1:
 		return true
 	default:
 		return false
@@ -709,6 +1057,36 @@ func (e DeleteStatusMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for DisableAgentMutationName.
+const (
+	DisableAgentMutationNameDisableAgent DisableAgentMutationName = "disableAgent"
+)
+
+// Valid indicates whether the value is a known member of the DisableAgentMutationName enum.
+func (e DisableAgentMutationName) Valid() bool {
+	switch e {
+	case DisableAgentMutationNameDisableAgent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DisableAgentMutationVersion.
+const (
+	DisableAgentMutationVersionN1 DisableAgentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the DisableAgentMutationVersion enum.
+func (e DisableAgentMutationVersion) Valid() bool {
+	switch e {
+	case DisableAgentMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EditCommentMutationName.
 const (
 	EditCommentMutationNameEditComment EditCommentMutationName = "editComment"
@@ -733,6 +1111,36 @@ const (
 func (e EditCommentMutationVersion) Valid() bool {
 	switch e {
 	case EditCommentMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EnableAgentMutationName.
+const (
+	EnableAgentMutationNameEnableAgent EnableAgentMutationName = "enableAgent"
+)
+
+// Valid indicates whether the value is a known member of the EnableAgentMutationName enum.
+func (e EnableAgentMutationName) Valid() bool {
+	switch e {
+	case EnableAgentMutationNameEnableAgent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EnableAgentMutationVersion.
+const (
+	EnableAgentMutationVersionN1 EnableAgentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the EnableAgentMutationVersion enum.
+func (e EnableAgentMutationVersion) Valid() bool {
+	switch e {
+	case EnableAgentMutationVersionN1:
 		return true
 	default:
 		return false
@@ -786,6 +1194,9 @@ const (
 	AccessRevoked              EventType = "access.revoked"
 	ActorCreated               EventType = "actor.created"
 	ActorDisabled              EventType = "actor.disabled"
+	ActorEnabled               EventType = "actor.enabled"
+	AgentClientSecretCreated   EventType = "agent.client_secret_created"
+	AgentUpdated               EventType = "agent.updated"
 	AppInstalled               EventType = "app.installed"
 	AppScopesChanged           EventType = "app.scopes_changed"
 	AppUninstalled             EventType = "app.uninstalled"
@@ -800,6 +1211,8 @@ const (
 	CycleCreated               EventType = "cycle.created"
 	CycleDeleted               EventType = "cycle.deleted"
 	CycleUpdated               EventType = "cycle.updated"
+	ItemAccessGranted          EventType = "item.access_granted"
+	ItemAccessRevoked          EventType = "item.access_revoked"
 	ItemConfidentialityChanged EventType = "item.confidentiality_changed"
 	ItemCreated                EventType = "item.created"
 	ItemDeleted                EventType = "item.deleted"
@@ -814,6 +1227,8 @@ const (
 	MemberRoleChanged          EventType = "member.role_changed"
 	ProjectArchived            EventType = "project.archived"
 	ProjectCreated             EventType = "project.created"
+	ProjectMemberAdded         EventType = "project.member_added"
+	ProjectMemberRemoved       EventType = "project.member_removed"
 	ProjectUnarchived          EventType = "project.unarchived"
 	ProjectUpdated             EventType = "project.updated"
 	ProposalApproved           EventType = "proposal.approved"
@@ -836,6 +1251,12 @@ func (e EventType) Valid() bool {
 	case ActorCreated:
 		return true
 	case ActorDisabled:
+		return true
+	case ActorEnabled:
+		return true
+	case AgentClientSecretCreated:
+		return true
+	case AgentUpdated:
 		return true
 	case AppInstalled:
 		return true
@@ -865,6 +1286,10 @@ func (e EventType) Valid() bool {
 		return true
 	case CycleUpdated:
 		return true
+	case ItemAccessGranted:
+		return true
+	case ItemAccessRevoked:
+		return true
 	case ItemConfidentialityChanged:
 		return true
 	case ItemCreated:
@@ -892,6 +1317,10 @@ func (e EventType) Valid() bool {
 	case ProjectArchived:
 		return true
 	case ProjectCreated:
+		return true
+	case ProjectMemberAdded:
+		return true
+	case ProjectMemberRemoved:
 		return true
 	case ProjectUnarchived:
 		return true
@@ -958,6 +1387,36 @@ func (e EvidenceTestResultsStatus) Valid() bool {
 	case Passed:
 		return true
 	case Skipped:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GrantItemAccessMutationName.
+const (
+	GrantItemAccessMutationNameGrantItemAccess GrantItemAccessMutationName = "grantItemAccess"
+)
+
+// Valid indicates whether the value is a known member of the GrantItemAccessMutationName enum.
+func (e GrantItemAccessMutationName) Valid() bool {
+	switch e {
+	case GrantItemAccessMutationNameGrantItemAccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GrantItemAccessMutationVersion.
+const (
+	GrantItemAccessMutationVersionN1 GrantItemAccessMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the GrantItemAccessMutationVersion enum.
+func (e GrantItemAccessMutationVersion) Valid() bool {
+	switch e {
+	case GrantItemAccessMutationVersionN1:
 		return true
 	default:
 		return false
@@ -1299,38 +1758,46 @@ func (e MoveItemMutationVersion) Valid() bool {
 
 // Defines values for MutationName.
 const (
-	MutationNameAddAttachment    MutationName = "addAttachment"
-	MutationNameAddComment       MutationName = "addComment"
-	MutationNameAddLabel         MutationName = "addLabel"
-	MutationNameApproveProposal  MutationName = "approveProposal"
-	MutationNameArchiveProject   MutationName = "archiveProject"
-	MutationNameAssign           MutationName = "assign"
-	MutationNameCreateCycle      MutationName = "createCycle"
-	MutationNameCreateItem       MutationName = "createItem"
-	MutationNameCreateLabel      MutationName = "createLabel"
-	MutationNameCreateProject    MutationName = "createProject"
-	MutationNameCreateProposal   MutationName = "createProposal"
-	MutationNameCreateStatus     MutationName = "createStatus"
-	MutationNameDeleteComment    MutationName = "deleteComment"
-	MutationNameDeleteCycle      MutationName = "deleteCycle"
-	MutationNameDeleteItem       MutationName = "deleteItem"
-	MutationNameDeleteLabel      MutationName = "deleteLabel"
-	MutationNameDeleteStatus     MutationName = "deleteStatus"
-	MutationNameEditComment      MutationName = "editComment"
-	MutationNameLinkItems        MutationName = "linkItems"
-	MutationNameMoveItem         MutationName = "moveItem"
-	MutationNameRejectProposal   MutationName = "rejectProposal"
-	MutationNameRemoveAttachment MutationName = "removeAttachment"
-	MutationNameRemoveLabel      MutationName = "removeLabel"
-	MutationNameSetConfidential  MutationName = "setConfidential"
-	MutationNameSetStatus        MutationName = "setStatus"
-	MutationNameUnarchiveProject MutationName = "unarchiveProject"
-	MutationNameUnlinkItems      MutationName = "unlinkItems"
-	MutationNameUpdateCycle      MutationName = "updateCycle"
-	MutationNameUpdateItemFields MutationName = "updateItemFields"
-	MutationNameUpdateLabel      MutationName = "updateLabel"
-	MutationNameUpdateProject    MutationName = "updateProject"
-	MutationNameUpdateStatus     MutationName = "updateStatus"
+	MutationNameAddAttachment       MutationName = "addAttachment"
+	MutationNameAddComment          MutationName = "addComment"
+	MutationNameAddLabel            MutationName = "addLabel"
+	MutationNameAddProjectMember    MutationName = "addProjectMember"
+	MutationNameApproveProposal     MutationName = "approveProposal"
+	MutationNameArchiveProject      MutationName = "archiveProject"
+	MutationNameAssign              MutationName = "assign"
+	MutationNameCreateAgent         MutationName = "createAgent"
+	MutationNameCreateCycle         MutationName = "createCycle"
+	MutationNameCreateItem          MutationName = "createItem"
+	MutationNameCreateLabel         MutationName = "createLabel"
+	MutationNameCreateProject       MutationName = "createProject"
+	MutationNameCreateProposal      MutationName = "createProposal"
+	MutationNameCreateStatus        MutationName = "createStatus"
+	MutationNameDeleteComment       MutationName = "deleteComment"
+	MutationNameDeleteCycle         MutationName = "deleteCycle"
+	MutationNameDeleteItem          MutationName = "deleteItem"
+	MutationNameDeleteLabel         MutationName = "deleteLabel"
+	MutationNameDeleteStatus        MutationName = "deleteStatus"
+	MutationNameDisableAgent        MutationName = "disableAgent"
+	MutationNameEditComment         MutationName = "editComment"
+	MutationNameEnableAgent         MutationName = "enableAgent"
+	MutationNameGrantItemAccess     MutationName = "grantItemAccess"
+	MutationNameLinkItems           MutationName = "linkItems"
+	MutationNameMoveItem            MutationName = "moveItem"
+	MutationNameRejectProposal      MutationName = "rejectProposal"
+	MutationNameRemoveAttachment    MutationName = "removeAttachment"
+	MutationNameRemoveLabel         MutationName = "removeLabel"
+	MutationNameRemoveProjectMember MutationName = "removeProjectMember"
+	MutationNameRevokeItemAccess    MutationName = "revokeItemAccess"
+	MutationNameSetConfidential     MutationName = "setConfidential"
+	MutationNameSetStatus           MutationName = "setStatus"
+	MutationNameUnarchiveProject    MutationName = "unarchiveProject"
+	MutationNameUnlinkItems         MutationName = "unlinkItems"
+	MutationNameUpdateAgent         MutationName = "updateAgent"
+	MutationNameUpdateCycle         MutationName = "updateCycle"
+	MutationNameUpdateItemFields    MutationName = "updateItemFields"
+	MutationNameUpdateLabel         MutationName = "updateLabel"
+	MutationNameUpdateProject       MutationName = "updateProject"
+	MutationNameUpdateStatus        MutationName = "updateStatus"
 )
 
 // Valid indicates whether the value is a known member of the MutationName enum.
@@ -1342,11 +1809,15 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameAddLabel:
 		return true
+	case MutationNameAddProjectMember:
+		return true
 	case MutationNameApproveProposal:
 		return true
 	case MutationNameArchiveProject:
 		return true
 	case MutationNameAssign:
+		return true
+	case MutationNameCreateAgent:
 		return true
 	case MutationNameCreateCycle:
 		return true
@@ -1370,7 +1841,13 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameDeleteStatus:
 		return true
+	case MutationNameDisableAgent:
+		return true
 	case MutationNameEditComment:
+		return true
+	case MutationNameEnableAgent:
+		return true
+	case MutationNameGrantItemAccess:
 		return true
 	case MutationNameLinkItems:
 		return true
@@ -1382,6 +1859,10 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameRemoveLabel:
 		return true
+	case MutationNameRemoveProjectMember:
+		return true
+	case MutationNameRevokeItemAccess:
+		return true
 	case MutationNameSetConfidential:
 		return true
 	case MutationNameSetStatus:
@@ -1389,6 +1870,8 @@ func (e MutationName) Valid() bool {
 	case MutationNameUnarchiveProject:
 		return true
 	case MutationNameUnlinkItems:
+		return true
+	case MutationNameUpdateAgent:
 		return true
 	case MutationNameUpdateCycle:
 		return true
@@ -1423,6 +1906,48 @@ func (e MutationResultStatus) Valid() bool {
 	case MutationResultStatusProposed:
 		return true
 	case MutationResultStatusRejected:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OAuthScope.
+const (
+	AttachmentsWrite OAuthScope = "attachments:write"
+	CommentsRead     OAuthScope = "comments:read"
+	CommentsWrite    OAuthScope = "comments:write"
+	ConfidentialRead OAuthScope = "confidential:read"
+	ItemsPropose     OAuthScope = "items:propose"
+	ItemsRead        OAuthScope = "items:read"
+	ItemsWrite       OAuthScope = "items:write"
+	MembersRead      OAuthScope = "members:read"
+	ProjectsRead     OAuthScope = "projects:read"
+	ProjectsWrite    OAuthScope = "projects:write"
+)
+
+// Valid indicates whether the value is a known member of the OAuthScope enum.
+func (e OAuthScope) Valid() bool {
+	switch e {
+	case AttachmentsWrite:
+		return true
+	case CommentsRead:
+		return true
+	case CommentsWrite:
+		return true
+	case ConfidentialRead:
+		return true
+	case ItemsPropose:
+		return true
+	case ItemsRead:
+		return true
+	case ItemsWrite:
+		return true
+	case MembersRead:
+		return true
+	case ProjectsRead:
+		return true
+	case ProjectsWrite:
 		return true
 	default:
 		return false
@@ -1669,6 +2194,66 @@ func (e RemoveLabelMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for RemoveProjectMemberMutationName.
+const (
+	RemoveProjectMemberMutationNameRemoveProjectMember RemoveProjectMemberMutationName = "removeProjectMember"
+)
+
+// Valid indicates whether the value is a known member of the RemoveProjectMemberMutationName enum.
+func (e RemoveProjectMemberMutationName) Valid() bool {
+	switch e {
+	case RemoveProjectMemberMutationNameRemoveProjectMember:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RemoveProjectMemberMutationVersion.
+const (
+	RemoveProjectMemberMutationVersionN1 RemoveProjectMemberMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the RemoveProjectMemberMutationVersion enum.
+func (e RemoveProjectMemberMutationVersion) Valid() bool {
+	switch e {
+	case RemoveProjectMemberMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RevokeItemAccessMutationName.
+const (
+	RevokeItemAccessMutationNameRevokeItemAccess RevokeItemAccessMutationName = "revokeItemAccess"
+)
+
+// Valid indicates whether the value is a known member of the RevokeItemAccessMutationName enum.
+func (e RevokeItemAccessMutationName) Valid() bool {
+	switch e {
+	case RevokeItemAccessMutationNameRevokeItemAccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RevokeItemAccessMutationVersion.
+const (
+	RevokeItemAccessMutationVersionN1 RevokeItemAccessMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the RevokeItemAccessMutationVersion enum.
+func (e RevokeItemAccessMutationVersion) Valid() bool {
+	switch e {
+	case RevokeItemAccessMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SetConfidentialMutationName.
 const (
 	SetConfidentialMutationNameSetConfidential SetConfidentialMutationName = "setConfidential"
@@ -1885,6 +2470,57 @@ const (
 func (e UnlinkItemsMutationVersion) Valid() bool {
 	switch e {
 	case UnlinkItemsMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateAgentArgsFieldsAutonomyLevel.
+const (
+	UpdateAgentArgsFieldsAutonomyLevelAuto        UpdateAgentArgsFieldsAutonomyLevel = "auto"
+	UpdateAgentArgsFieldsAutonomyLevelAutoLowRisk UpdateAgentArgsFieldsAutonomyLevel = "auto_low_risk"
+	UpdateAgentArgsFieldsAutonomyLevelPropose     UpdateAgentArgsFieldsAutonomyLevel = "propose"
+)
+
+// Valid indicates whether the value is a known member of the UpdateAgentArgsFieldsAutonomyLevel enum.
+func (e UpdateAgentArgsFieldsAutonomyLevel) Valid() bool {
+	switch e {
+	case UpdateAgentArgsFieldsAutonomyLevelAuto:
+		return true
+	case UpdateAgentArgsFieldsAutonomyLevelAutoLowRisk:
+		return true
+	case UpdateAgentArgsFieldsAutonomyLevelPropose:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateAgentMutationName.
+const (
+	UpdateAgentMutationNameUpdateAgent UpdateAgentMutationName = "updateAgent"
+)
+
+// Valid indicates whether the value is a known member of the UpdateAgentMutationName enum.
+func (e UpdateAgentMutationName) Valid() bool {
+	switch e {
+	case UpdateAgentMutationNameUpdateAgent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateAgentMutationVersion.
+const (
+	UpdateAgentMutationVersionN1 UpdateAgentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the UpdateAgentMutationVersion enum.
+func (e UpdateAgentMutationVersion) Valid() bool {
+	switch e {
+	case UpdateAgentMutationVersionN1:
 		return true
 	default:
 		return false
@@ -2128,6 +2764,24 @@ func (e UpdateStatusMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for ListAgentsParamsStatus.
+const (
+	ListAgentsParamsStatusActive   ListAgentsParamsStatus = "active"
+	ListAgentsParamsStatusDisabled ListAgentsParamsStatus = "disabled"
+)
+
+// Valid indicates whether the value is a known member of the ListAgentsParamsStatus enum.
+func (e ListAgentsParamsStatus) Valid() bool {
+	switch e {
+	case ListAgentsParamsStatusActive:
+		return true
+	case ListAgentsParamsStatusDisabled:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListItemsParamsStatusCategory.
 const (
 	ListItemsParamsStatusCategoryBacklog    ListItemsParamsStatusCategory = "backlog"
@@ -2200,13 +2854,17 @@ type Actor struct {
 // ActorKind defines model for Actor.Kind.
 type ActorKind string
 
-// ActorCreatedPayload Payload of `actor.created`.
+// ActorCreatedPayload Payload of `actor.created`. `agent` is present for agents.
 type ActorCreatedPayload struct {
-	Actor Actor `json:"actor"`
+	Actor Actor         `json:"actor"`
+	Agent *AgentDetails `json:"agent,omitempty"`
 }
 
 // ActorDisabledPayload Payload of `actor.disabled`.
 type ActorDisabledPayload = map[string]any
+
+// ActorEnabledPayload Payload of `actor.enabled`.
+type ActorEnabledPayload = map[string]any
 
 // ActorRef defines model for ActorRef.
 type ActorRef struct {
@@ -2331,9 +2989,120 @@ type AddLabelMutationName string
 // AddLabelMutationVersion defines model for AddLabelMutation.Version.
 type AddLabelMutationVersion int
 
+// AddProjectMemberArgs Add an actor to a project's members. See specs/mutations/addProjectMember.md.
+type AddProjectMemberArgs struct {
+	// ActorId A human, agent or app of the workspace.
+	ActorId openapi_types.UUID `json:"actor_id"`
+
+	// ProjectId The project.
+	ProjectId openapi_types.UUID `json:"project_id"`
+}
+
+// AddProjectMemberMutation defines model for AddProjectMemberMutation.
+type AddProjectMemberMutation struct {
+	// Args Add an actor to a project's members. See specs/mutations/addProjectMember.md.
+	Args AddProjectMemberArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
+	Name     AddProjectMemberMutationName    `json:"name"`
+	Version  AddProjectMemberMutationVersion `json:"version"`
+}
+
+// AddProjectMemberMutationName defines model for AddProjectMemberMutation.Name.
+type AddProjectMemberMutationName string
+
+// AddProjectMemberMutationVersion defines model for AddProjectMemberMutation.Version.
+type AddProjectMemberMutationVersion int
+
+// Agent defines model for Agent.
+type Agent struct {
+	Actor Actor `json:"actor"`
+
+	// ClientId The current OAuth client, if credentials exist
+	ClientId nullable.Nullable[openapi_types.UUID] `json:"client_id,omitempty"`
+	Details  AgentDetails                          `json:"details"`
+	Status   AgentStatus                           `json:"status"`
+}
+
+// AgentStatus defines model for Agent.Status.
+type AgentStatus string
+
+// AgentClientCredentials defines model for AgentClientCredentials.
+type AgentClientCredentials struct {
+	ClientId openapi_types.UUID `json:"client_id"`
+
+	// ClientSecret Shown once. Only its hash is stored.
+	ClientSecret string `json:"client_secret"`
+}
+
+// AgentClientSecretCreatedPayload Payload of `agent.client_secret_created`. Never contains the secret. Visible to the owner and admins only.
+type AgentClientSecretCreatedPayload struct {
+	ClientId        openapi_types.UUID                    `json:"client_id"`
+	RevokedClientId nullable.Nullable[openapi_types.UUID] `json:"revoked_client_id,omitempty"`
+}
+
+// AgentDetails defines model for AgentDetails.
+type AgentDetails struct {
+	AutonomyLevel AgentDetailsAutonomyLevel `json:"autonomy_level"`
+	Description   nullable.Nullable[string] `json:"description"`
+	GrantedScopes []OAuthScope              `json:"granted_scopes"`
+	ModelHint     nullable.Nullable[string] `json:"model_hint"`
+	OwnerActorId  openapi_types.UUID        `json:"owner_actor_id"`
+}
+
+// AgentDetailsAutonomyLevel defines model for AgentDetails.AutonomyLevel.
+type AgentDetailsAutonomyLevel string
+
+// AgentUpdatedPayload Payload of `agent.updated`.
+type AgentUpdatedPayload struct {
+	// Changes Only the fields that changed, each with its value before and after.
+	Changes struct {
+		AutonomyLevel *struct {
+			From AgentUpdatedPayloadChangesAutonomyLevelFrom `json:"from"`
+			To   AgentUpdatedPayloadChangesAutonomyLevelTo   `json:"to"`
+		} `json:"autonomy_level,omitempty"`
+		Description *struct {
+			From nullable.Nullable[string] `json:"from"`
+			To   nullable.Nullable[string] `json:"to"`
+		} `json:"description,omitempty"`
+		DisplayName *struct {
+			From string `json:"from"`
+			To   string `json:"to"`
+		} `json:"display_name,omitempty"`
+		GrantedScopes *struct {
+			From []OAuthScope `json:"from"`
+			To   []OAuthScope `json:"to"`
+		} `json:"granted_scopes,omitempty"`
+		ModelHint *struct {
+			From nullable.Nullable[string] `json:"from"`
+			To   nullable.Nullable[string] `json:"to"`
+		} `json:"model_hint,omitempty"`
+		OwnerActorId *struct {
+			From openapi_types.UUID `json:"from"`
+			To   openapi_types.UUID `json:"to"`
+		} `json:"owner_actor_id,omitempty"`
+	} `json:"changes"`
+}
+
+// AgentUpdatedPayloadChangesAutonomyLevelFrom defines model for AgentUpdatedPayload.Changes.AutonomyLevel.From.
+type AgentUpdatedPayloadChangesAutonomyLevelFrom string
+
+// AgentUpdatedPayloadChangesAutonomyLevelTo defines model for AgentUpdatedPayload.Changes.AutonomyLevel.To.
+type AgentUpdatedPayloadChangesAutonomyLevelTo string
+
 // App defines model for App.
 type App struct {
-	GrantedScopes []string `json:"granted_scopes"`
+	GrantedScopes []OAuthScope `json:"granted_scopes"`
 
 	// Id The app actor id
 	Id          openapi_types.UUID `json:"id"`
@@ -2358,24 +3127,209 @@ type AppInstallation struct {
 
 // AppInstalledPayload Payload of `app.installed`.
 type AppInstalledPayload struct {
-	GrantedScopes []string `json:"granted_scopes"`
-	ManifestId    string   `json:"manifest_id"`
-	Version       string   `json:"version"`
+	GrantedScopes []OAuthScope `json:"granted_scopes"`
+	ManifestId    string       `json:"manifest_id"`
+	Version       string       `json:"version"`
 }
+
+// AppManifest The manifest an app serves at its manifest URL. See specs/app-manifest.md.
+// A manifest_version the host does not know is rejected.
+type AppManifest struct {
+	// BaseUrl Relative URLs in the manifest resolve against it
+	BaseUrl      string `json:"base_url"`
+	CustomFields *[]struct {
+		Key string `json:"key"`
+
+		// LabelKey Key in the app's own message catalogue
+		LabelKey AppMessageKey `json:"label_key"`
+
+		// Options Required when type is enum
+		Options *[]struct {
+			// LabelKey Key in the app's own message catalogue
+			LabelKey AppMessageKey `json:"label_key"`
+			Value    string        `json:"value"`
+		} `json:"options,omitempty"`
+		Type AppManifestCustomFieldsType `json:"type"`
+	} `json:"custom_fields,omitempty"`
+
+	// DescriptionKey Key in the app's own message catalogue
+	DescriptionKey *AppMessageKey `json:"description_key,omitempty"`
+
+	// Events Event types delivered to the webhook
+	Events *[]EventType `json:"events,omitempty"`
+
+	// IconUrl An https URL, or a path relative to base_url
+	IconUrl *AppUrl `json:"icon_url,omitempty"`
+
+	// Id Reverse-DNS id, e.g. com.example.files
+	Id string `json:"id"`
+
+	// License SPDX license expression
+	License string `json:"license"`
+
+	// Locales Catalogues served at base_url/locales/<locale>.json. Must include en.
+	Locales         []string                   `json:"locales"`
+	ManifestVersion AppManifestManifestVersion `json:"manifest_version"`
+	McpTools        *[]struct {
+		// DescriptionKey Key in the app's own message catalogue
+		DescriptionKey AppMessageKey `json:"description_key"`
+
+		// Endpoint An https URL, or a path relative to base_url
+		Endpoint AppUrl `json:"endpoint"`
+
+		// InputSchema JSON Schema 2020-12 for the arguments; must have type object
+		InputSchema map[string]any `json:"input_schema"`
+
+		// Name Exposed by the core MCP server as <app id>.<name>
+		Name string `json:"name"`
+	} `json:"mcp_tools,omitempty"`
+
+	// NameKey Key in the app's own message catalogue
+	NameKey   AppMessageKey `json:"name_key"`
+	Publisher struct {
+		Contact openapi_types.Email `json:"contact"`
+		Name    string              `json:"name"`
+		Url     string              `json:"url"`
+	} `json:"publisher"`
+	Scopes []OAuthScope `json:"scopes"`
+	Ui     *struct {
+		AttachmentSource *struct {
+			// LabelKey Key in the app's own message catalogue
+			LabelKey AppMessageKey `json:"label_key"`
+
+			// PickerUrl An https URL, or a path relative to base_url
+			PickerUrl AppUrl `json:"picker_url"`
+		} `json:"attachment_source,omitempty"`
+		ItemActions *[]struct {
+			// AllowSameOrigin Iframe only. Adds allow-same-origin to the sandbox; shown to the admin at install as an extra permission.
+			AllowSameOrigin *bool `json:"allow_same_origin,omitempty"`
+
+			// Endpoint An https URL, or a path relative to base_url
+			Endpoint *AppUrl `json:"endpoint,omitempty"`
+			Id       string  `json:"id"`
+
+			// LabelKey Key in the app's own message catalogue
+			LabelKey AppMessageKey                `json:"label_key"`
+			Mode     AppManifestUiItemActionsMode `json:"mode"`
+
+			// Size Iframe dialogs only
+			Size *AppManifestUiItemActionsSize `json:"size,omitempty"`
+
+			// Url An https URL, or a path relative to base_url
+			Url *AppUrl `json:"url,omitempty"`
+		} `json:"item_actions,omitempty"`
+
+		// ItemSidePanel A UI extension. declarative: the host calls endpoint and renders the
+		// returned AppUiNode tree. iframe: the host loads url in a sandboxed
+		// iframe that talks only through the app bridge.
+		ItemSidePanel *AppUiSlot `json:"item_side_panel,omitempty"`
+
+		// SettingsPage A UI extension. declarative: the host calls endpoint and renders the
+		// returned AppUiNode tree. iframe: the host loads url in a sandboxed
+		// iframe that talks only through the app bridge.
+		SettingsPage *AppUiSlot `json:"settings_page,omitempty"`
+	} `json:"ui,omitempty"`
+
+	// Version Semantic version
+	Version string `json:"version"`
+	Webhook *struct {
+		// Url An https URL, or a path relative to base_url
+		Url AppUrl `json:"url"`
+	} `json:"webhook,omitempty"`
+}
+
+// AppManifestCustomFieldsType defines model for AppManifest.CustomFields.Type.
+type AppManifestCustomFieldsType string
+
+// AppManifestManifestVersion defines model for AppManifest.ManifestVersion.
+type AppManifestManifestVersion int
+
+// AppManifestUiItemActionsMode defines model for AppManifest.Ui.ItemActions.Mode.
+type AppManifestUiItemActionsMode string
+
+// AppManifestUiItemActionsSize Iframe dialogs only
+type AppManifestUiItemActionsSize string
+
+// AppMessageKey Key in the app's own message catalogue
+type AppMessageKey = string
 
 // AppScopesChangedPayload Payload of `app.scopes_changed`.
 type AppScopesChangedPayload struct {
 	// Changes Only the fields that changed, each with its value before and after.
 	Changes struct {
 		GrantedScopes *struct {
-			From []string `json:"from"`
-			To   []string `json:"to"`
+			From []OAuthScope `json:"from"`
+			To   []OAuthScope `json:"to"`
 		} `json:"granted_scopes,omitempty"`
 	} `json:"changes"`
 }
 
+// AppUiNode One node of a declarative UI tree. The host validates the tree, drops
+// unknown node types and properties, and renders it with its own
+// accessible components. Text comes pre-localised by the app for the
+// locale it was asked for. Trees are at most 8 levels deep and 200 nodes.
+type AppUiNode struct {
+	// Action button: action id posted back to the slot endpoint
+	Action *string `json:"action,omitempty"`
+
+	// Children card, list
+	Children *[]AppUiNode `json:"children,omitempty"`
+
+	// Href link: opens in a new tab
+	Href *string `json:"href,omitempty"`
+
+	// Label field, button, link, badge
+	Label *string `json:"label,omitempty"`
+
+	// Text text: plain text, no markup
+	Text *string `json:"text,omitempty"`
+
+	// Title card
+	Title *string `json:"title,omitempty"`
+
+	// Tone badge
+	Tone *AppUiNodeTone `json:"tone,omitempty"`
+	Type AppUiNodeType  `json:"type"`
+
+	// Value field
+	Value *string `json:"value,omitempty"`
+}
+
+// AppUiNodeTone badge
+type AppUiNodeTone string
+
+// AppUiNodeType defines model for AppUiNode.Type.
+type AppUiNodeType string
+
+// AppUiSlot A UI extension. declarative: the host calls endpoint and renders the
+// returned AppUiNode tree. iframe: the host loads url in a sandboxed
+// iframe that talks only through the app bridge.
+type AppUiSlot struct {
+	// AllowSameOrigin Iframe only. Adds allow-same-origin to the sandbox; shown to the admin at install as an extra permission.
+	AllowSameOrigin *bool `json:"allow_same_origin,omitempty"`
+
+	// Endpoint An https URL, or a path relative to base_url
+	Endpoint *AppUrl       `json:"endpoint,omitempty"`
+	Mode     AppUiSlotMode `json:"mode"`
+
+	// Size Iframe dialogs only
+	Size *AppUiSlotSize `json:"size,omitempty"`
+
+	// Url An https URL, or a path relative to base_url
+	Url *AppUrl `json:"url,omitempty"`
+}
+
+// AppUiSlotMode defines model for AppUiSlot.Mode.
+type AppUiSlotMode string
+
+// AppUiSlotSize Iframe dialogs only
+type AppUiSlotSize string
+
 // AppUninstalledPayload Payload of `app.uninstalled`.
 type AppUninstalledPayload = map[string]any
+
+// AppUrl An https URL, or a path relative to base_url
+type AppUrl = string
 
 // AppWebhookDisabledPayload Payload of `app.webhook_disabled`.
 type AppWebhookDisabledPayload struct {
@@ -2549,6 +3503,55 @@ type CommentEditedPayload struct {
 	} `json:"changes"`
 	EditedAt time.Time `json:"edited_at"`
 }
+
+// CreateAgentArgs Register an agent. See specs/mutations/createAgent.md.
+type CreateAgentArgs struct {
+	// AgentId Actor id of the new agent, a client-generated UUIDv7.
+	AgentId openapi_types.UUID `json:"agent_id"`
+
+	// AutonomyLevel `propose`: every change becomes a proposal. `auto_low_risk`: low-risk mutations apply directly, the rest become proposals. `auto`: everything the scopes allow applies directly.
+	AutonomyLevel *CreateAgentArgsAutonomyLevel `json:"autonomy_level,omitempty"`
+	Description   *string                       `json:"description,omitempty"`
+	DisplayName   string                        `json:"display_name"`
+
+	// GrantedScopes The most the agent's tokens may carry.
+	GrantedScopes []OAuthScope `json:"granted_scopes"`
+
+	// ModelHint Free text, e.g. the model the agent runs on. Informational.
+	ModelHint *string `json:"model_hint,omitempty"`
+
+	// OwnerActorId The human responsible for the agent; its tokens act on this human's behalf. Default: the caller.
+	OwnerActorId *openapi_types.UUID `json:"owner_actor_id,omitempty"`
+}
+
+// CreateAgentArgsAutonomyLevel `propose`: every change becomes a proposal. `auto_low_risk`: low-risk mutations apply directly, the rest become proposals. `auto`: everything the scopes allow applies directly.
+type CreateAgentArgsAutonomyLevel string
+
+// CreateAgentMutation defines model for CreateAgentMutation.
+type CreateAgentMutation struct {
+	// Args Register an agent. See specs/mutations/createAgent.md.
+	Args CreateAgentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
+	Name     CreateAgentMutationName    `json:"name"`
+	Version  CreateAgentMutationVersion `json:"version"`
+}
+
+// CreateAgentMutationName defines model for CreateAgentMutation.Name.
+type CreateAgentMutationName string
+
+// CreateAgentMutationVersion defines model for CreateAgentMutation.Version.
+type CreateAgentMutationVersion int
 
 // CreateCycleArgs Create a cycle (time box) in a project. See specs/mutations/createCycle.md.
 type CreateCycleArgs struct {
@@ -3016,6 +4019,38 @@ type DeleteStatusMutationName string
 // DeleteStatusMutationVersion defines model for DeleteStatusMutation.Version.
 type DeleteStatusMutationVersion int
 
+// DisableAgentArgs Disable an agent and revoke its credentials. See specs/mutations/disableAgent.md.
+type DisableAgentArgs struct {
+	// AgentId The agent's actor id.
+	AgentId openapi_types.UUID `json:"agent_id"`
+}
+
+// DisableAgentMutation defines model for DisableAgentMutation.
+type DisableAgentMutation struct {
+	// Args Disable an agent and revoke its credentials. See specs/mutations/disableAgent.md.
+	Args DisableAgentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                  `json:"issued_at,omitempty"`
+	Name     DisableAgentMutationName    `json:"name"`
+	Version  DisableAgentMutationVersion `json:"version"`
+}
+
+// DisableAgentMutationName defines model for DisableAgentMutation.Name.
+type DisableAgentMutationName string
+
+// DisableAgentMutationVersion defines model for DisableAgentMutation.Version.
+type DisableAgentMutationVersion int
+
 // EditCommentArgs Replace the body of a comment. See specs/mutations/editComment.md.
 type EditCommentArgs struct {
 	// BodyMd CommonMark plus GFM tables and task lists. Raw HTML is stripped on write.
@@ -3050,6 +4085,38 @@ type EditCommentMutationName string
 
 // EditCommentMutationVersion defines model for EditCommentMutation.Version.
 type EditCommentMutationVersion int
+
+// EnableAgentArgs Enable a disabled agent. See specs/mutations/enableAgent.md.
+type EnableAgentArgs struct {
+	// AgentId The agent's actor id.
+	AgentId openapi_types.UUID `json:"agent_id"`
+}
+
+// EnableAgentMutation defines model for EnableAgentMutation.
+type EnableAgentMutation struct {
+	// Args Enable a disabled agent. See specs/mutations/enableAgent.md.
+	Args EnableAgentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
+	Name     EnableAgentMutationName    `json:"name"`
+	Version  EnableAgentMutationVersion `json:"version"`
+}
+
+// EnableAgentMutationName defines model for EnableAgentMutation.Name.
+type EnableAgentMutationName string
+
+// EnableAgentMutationVersion defines model for EnableAgentMutation.Version.
+type EnableAgentMutationVersion int
 
 // Event One event. `type` selects the payload schema, listed in x-meadowboard-event-payloads; see specs/events.md. Consumers skip types they do not know.
 type Event struct {
@@ -3126,6 +4193,41 @@ type EvidencePullRequestsState string
 // EvidenceTestResultsStatus defines model for Evidence.TestResults.Status.
 type EvidenceTestResultsStatus string
 
+// GrantItemAccessArgs Give an actor explicit access to a restricted item. See specs/mutations/grantItemAccess.md.
+type GrantItemAccessArgs struct {
+	// ActorId A human, agent or app of the workspace.
+	ActorId openapi_types.UUID `json:"actor_id"`
+
+	// ItemId The item.
+	ItemId openapi_types.UUID `json:"item_id"`
+}
+
+// GrantItemAccessMutation defines model for GrantItemAccessMutation.
+type GrantItemAccessMutation struct {
+	// Args Give an actor explicit access to a restricted item. See specs/mutations/grantItemAccess.md.
+	Args GrantItemAccessArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                     `json:"issued_at,omitempty"`
+	Name     GrantItemAccessMutationName    `json:"name"`
+	Version  GrantItemAccessMutationVersion `json:"version"`
+}
+
+// GrantItemAccessMutationName defines model for GrantItemAccessMutation.Name.
+type GrantItemAccessMutationName string
+
+// GrantItemAccessMutationVersion defines model for GrantItemAccessMutation.Version.
+type GrantItemAccessMutationVersion int
+
 // Item defines model for Item.
 type Item struct {
 	AssigneeActorId  nullable.Nullable[openapi_types.UUID] `json:"assignee_actor_id"`
@@ -3152,6 +4254,16 @@ type Item struct {
 	Title     string             `json:"title"`
 	UpdatedAt time.Time          `json:"updated_at"`
 	Version   int                `json:"version"`
+}
+
+// ItemAccessGrantedPayload Payload of `item.access_granted`. Visible to viewers with explicit access to the item.
+type ItemAccessGrantedPayload struct {
+	ActorId openapi_types.UUID `json:"actor_id"`
+}
+
+// ItemAccessRevokedPayload Payload of `item.access_revoked`. Visible to viewers with explicit access to the item.
+type ItemAccessRevokedPayload struct {
+	ActorId openapi_types.UUID `json:"actor_id"`
 }
 
 // ItemConfidentialityChangedPayload Payload of `item.confidentiality_changed`.
@@ -3473,6 +4585,9 @@ type MutationResult struct {
 // MutationResultStatus defines model for MutationResult.Status.
 type MutationResultStatus string
 
+// OAuthScope OAuth scope for agents and apps. See specs/app-manifest.md.
+type OAuthScope string
+
 // Problem RFC 9457 problem details, with a localisable key
 type Problem struct {
 	Detail    *string `json:"detail,omitempty"`
@@ -3506,6 +4621,16 @@ type ProjectArchivedPayload struct {
 type ProjectCreatedPayload struct {
 	Project  Project  `json:"project"`
 	Statuses []Status `json:"statuses"`
+}
+
+// ProjectMemberAddedPayload Payload of `project.member_added`.
+type ProjectMemberAddedPayload struct {
+	ActorId openapi_types.UUID `json:"actor_id"`
+}
+
+// ProjectMemberRemovedPayload Payload of `project.member_removed`.
+type ProjectMemberRemovedPayload struct {
+	ActorId openapi_types.UUID `json:"actor_id"`
 }
 
 // ProjectUnarchivedPayload Payload of `project.unarchived`.
@@ -3698,6 +4823,76 @@ type RemoveLabelMutationName string
 
 // RemoveLabelMutationVersion defines model for RemoveLabelMutation.Version.
 type RemoveLabelMutationVersion int
+
+// RemoveProjectMemberArgs Remove an actor from a project's members. See specs/mutations/removeProjectMember.md.
+type RemoveProjectMemberArgs struct {
+	// ActorId A human, agent or app of the workspace.
+	ActorId openapi_types.UUID `json:"actor_id"`
+
+	// ProjectId The project.
+	ProjectId openapi_types.UUID `json:"project_id"`
+}
+
+// RemoveProjectMemberMutation defines model for RemoveProjectMemberMutation.
+type RemoveProjectMemberMutation struct {
+	// Args Remove an actor from a project's members. See specs/mutations/removeProjectMember.md.
+	Args RemoveProjectMemberArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                         `json:"issued_at,omitempty"`
+	Name     RemoveProjectMemberMutationName    `json:"name"`
+	Version  RemoveProjectMemberMutationVersion `json:"version"`
+}
+
+// RemoveProjectMemberMutationName defines model for RemoveProjectMemberMutation.Name.
+type RemoveProjectMemberMutationName string
+
+// RemoveProjectMemberMutationVersion defines model for RemoveProjectMemberMutation.Version.
+type RemoveProjectMemberMutationVersion int
+
+// RevokeItemAccessArgs Take an actor's explicit access to an item away. See specs/mutations/revokeItemAccess.md.
+type RevokeItemAccessArgs struct {
+	// ActorId A human, agent or app of the workspace.
+	ActorId openapi_types.UUID `json:"actor_id"`
+
+	// ItemId The item.
+	ItemId openapi_types.UUID `json:"item_id"`
+}
+
+// RevokeItemAccessMutation defines model for RevokeItemAccessMutation.
+type RevokeItemAccessMutation struct {
+	// Args Take an actor's explicit access to an item away. See specs/mutations/revokeItemAccess.md.
+	Args RevokeItemAccessArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
+	Name     RevokeItemAccessMutationName    `json:"name"`
+	Version  RevokeItemAccessMutationVersion `json:"version"`
+}
+
+// RevokeItemAccessMutationName defines model for RevokeItemAccessMutation.Name.
+type RevokeItemAccessMutationName string
+
+// RevokeItemAccessMutationVersion defines model for RevokeItemAccessMutation.Version.
+type RevokeItemAccessMutationVersion int
 
 // SetConfidentialArgs Make an item confidential or embargoed, or lift it. See specs/mutations/setConfidential.md.
 type SetConfidentialArgs struct {
@@ -3929,6 +5124,56 @@ type UnlinkItemsMutationName string
 
 // UnlinkItemsMutationVersion defines model for UnlinkItemsMutation.Version.
 type UnlinkItemsMutationVersion int
+
+// UpdateAgentArgs Change an agent's name, description, owner, autonomy or scopes. See specs/mutations/updateAgent.md.
+type UpdateAgentArgs struct {
+	// AgentId The agent's actor id.
+	AgentId openapi_types.UUID `json:"agent_id"`
+
+	// Fields Only the fields to change.
+	Fields struct {
+		// AutonomyLevel `propose`: every change becomes a proposal. `auto_low_risk`: low-risk mutations apply directly, the rest become proposals. `auto`: everything the scopes allow applies directly.
+		AutonomyLevel *UpdateAgentArgsFieldsAutonomyLevel `json:"autonomy_level,omitempty"`
+		Description   *string                             `json:"description,omitempty"`
+		DisplayName   *string                             `json:"display_name,omitempty"`
+
+		// GrantedScopes The most the agent's tokens may carry.
+		GrantedScopes *[]OAuthScope             `json:"granted_scopes,omitempty"`
+		ModelHint     nullable.Nullable[string] `json:"model_hint,omitempty"`
+
+		// OwnerActorId The new owner, an active human member.
+		OwnerActorId *openapi_types.UUID `json:"owner_actor_id,omitempty"`
+	} `json:"fields"`
+}
+
+// UpdateAgentArgsFieldsAutonomyLevel `propose`: every change becomes a proposal. `auto_low_risk`: low-risk mutations apply directly, the rest become proposals. `auto`: everything the scopes allow applies directly.
+type UpdateAgentArgsFieldsAutonomyLevel string
+
+// UpdateAgentMutation defines model for UpdateAgentMutation.
+type UpdateAgentMutation struct {
+	// Args Change an agent's name, description, owner, autonomy or scopes. See specs/mutations/updateAgent.md.
+	Args UpdateAgentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
+	Name     UpdateAgentMutationName    `json:"name"`
+	Version  UpdateAgentMutationVersion `json:"version"`
+}
+
+// UpdateAgentMutationName defines model for UpdateAgentMutation.Name.
+type UpdateAgentMutationName string
+
+// UpdateAgentMutationVersion defines model for UpdateAgentMutation.Version.
+type UpdateAgentMutationVersion int
 
 // UpdateCycleArgs Rename a cycle or change its dates. See specs/mutations/updateCycle.md.
 type UpdateCycleArgs struct {
@@ -4230,10 +5475,28 @@ type Timeline struct {
 	NextCursor nullable.Nullable[string] `json:"next_cursor"`
 }
 
+// ListAgentsParams defines parameters for ListAgents.
+type ListAgentsParams struct {
+	Status *ListAgentsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// Cursor Opaque cursor from a previous next_cursor
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// ListAgentsParamsStatus defines parameters for ListAgents.
+type ListAgentsParamsStatus string
+
+// CreateAgentClientSecretJSONBody defines body for CreateAgentClientSecret for application/json ContentType.
+type CreateAgentClientSecretJSONBody struct {
+	// RevokeTokens Also revoke every token of the agent now
+	RevokeTokens *bool `json:"revoke_tokens,omitempty"`
+}
+
 // InstallAppJSONBody defines body for InstallApp for application/json ContentType.
 type InstallAppJSONBody struct {
-	GrantedScopes []string `json:"granted_scopes"`
-	ManifestUrl   string   `json:"manifest_url"`
+	GrantedScopes []OAuthScope `json:"granted_scopes"`
+	ManifestUrl   string       `json:"manifest_url"`
 }
 
 // RotateWebhookSecretJSONBody defines body for RotateWebhookSecret for application/json ContentType.
@@ -4328,6 +5591,9 @@ type ReceiveEventParams struct {
 	MeadowboardWorkspaceId     openapi_types.UUID `json:"meadowboard-workspace-id"`
 	MeadowboardDeliveryAttempt string             `json:"meadowboard-delivery-attempt"`
 }
+
+// CreateAgentClientSecretJSONRequestBody defines body for CreateAgentClientSecret for application/json ContentType.
+type CreateAgentClientSecretJSONRequestBody CreateAgentClientSecretJSONBody
 
 // InstallAppJSONRequestBody defines body for InstallApp for application/json ContentType.
 type InstallAppJSONRequestBody InstallAppJSONBody
@@ -4885,6 +6151,74 @@ func (t *Mutation) MergeSetConfidentialMutation(v SetConfidentialMutation) error
 	return err
 }
 
+// AsGrantItemAccessMutation returns the union data inside the Mutation as a GrantItemAccessMutation
+func (t Mutation) AsGrantItemAccessMutation() (GrantItemAccessMutation, error) {
+	var body GrantItemAccessMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGrantItemAccessMutation overwrites any union data inside the Mutation as the provided GrantItemAccessMutation
+func (t *Mutation) FromGrantItemAccessMutation(v GrantItemAccessMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"grantItemAccess"}`))
+	t.union = b
+	return err
+}
+
+// MergeGrantItemAccessMutation performs a merge with any union data inside the Mutation, using the provided GrantItemAccessMutation
+func (t *Mutation) MergeGrantItemAccessMutation(v GrantItemAccessMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"grantItemAccess"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRevokeItemAccessMutation returns the union data inside the Mutation as a RevokeItemAccessMutation
+func (t Mutation) AsRevokeItemAccessMutation() (RevokeItemAccessMutation, error) {
+	var body RevokeItemAccessMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRevokeItemAccessMutation overwrites any union data inside the Mutation as the provided RevokeItemAccessMutation
+func (t *Mutation) FromRevokeItemAccessMutation(v RevokeItemAccessMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"revokeItemAccess"}`))
+	t.union = b
+	return err
+}
+
+// MergeRevokeItemAccessMutation performs a merge with any union data inside the Mutation, using the provided RevokeItemAccessMutation
+func (t *Mutation) MergeRevokeItemAccessMutation(v RevokeItemAccessMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"revokeItemAccess"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsCreateProjectMutation returns the union data inside the Mutation as a CreateProjectMutation
 func (t Mutation) AsCreateProjectMutation() (CreateProjectMutation, error) {
 	var body CreateProjectMutation
@@ -5012,6 +6346,74 @@ func (t *Mutation) MergeUnarchiveProjectMutation(v UnarchiveProjectMutation) err
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"name":"unarchiveProject"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAddProjectMemberMutation returns the union data inside the Mutation as a AddProjectMemberMutation
+func (t Mutation) AsAddProjectMemberMutation() (AddProjectMemberMutation, error) {
+	var body AddProjectMemberMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAddProjectMemberMutation overwrites any union data inside the Mutation as the provided AddProjectMemberMutation
+func (t *Mutation) FromAddProjectMemberMutation(v AddProjectMemberMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"addProjectMember"}`))
+	t.union = b
+	return err
+}
+
+// MergeAddProjectMemberMutation performs a merge with any union data inside the Mutation, using the provided AddProjectMemberMutation
+func (t *Mutation) MergeAddProjectMemberMutation(v AddProjectMemberMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"addProjectMember"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectMemberMutation returns the union data inside the Mutation as a RemoveProjectMemberMutation
+func (t Mutation) AsRemoveProjectMemberMutation() (RemoveProjectMemberMutation, error) {
+	var body RemoveProjectMemberMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectMemberMutation overwrites any union data inside the Mutation as the provided RemoveProjectMemberMutation
+func (t *Mutation) FromRemoveProjectMemberMutation(v RemoveProjectMemberMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeProjectMember"}`))
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectMemberMutation performs a merge with any union data inside the Mutation, using the provided RemoveProjectMemberMutation
+func (t *Mutation) MergeRemoveProjectMemberMutation(v RemoveProjectMemberMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeProjectMember"}`))
 	if err != nil {
 		return err
 	}
@@ -5429,6 +6831,142 @@ func (t *Mutation) MergeRejectProposalMutation(v RejectProposalMutation) error {
 	return err
 }
 
+// AsCreateAgentMutation returns the union data inside the Mutation as a CreateAgentMutation
+func (t Mutation) AsCreateAgentMutation() (CreateAgentMutation, error) {
+	var body CreateAgentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateAgentMutation overwrites any union data inside the Mutation as the provided CreateAgentMutation
+func (t *Mutation) FromCreateAgentMutation(v CreateAgentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createAgent"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateAgentMutation performs a merge with any union data inside the Mutation, using the provided CreateAgentMutation
+func (t *Mutation) MergeCreateAgentMutation(v CreateAgentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createAgent"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateAgentMutation returns the union data inside the Mutation as a UpdateAgentMutation
+func (t Mutation) AsUpdateAgentMutation() (UpdateAgentMutation, error) {
+	var body UpdateAgentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateAgentMutation overwrites any union data inside the Mutation as the provided UpdateAgentMutation
+func (t *Mutation) FromUpdateAgentMutation(v UpdateAgentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateAgent"}`))
+	t.union = b
+	return err
+}
+
+// MergeUpdateAgentMutation performs a merge with any union data inside the Mutation, using the provided UpdateAgentMutation
+func (t *Mutation) MergeUpdateAgentMutation(v UpdateAgentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateAgent"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDisableAgentMutation returns the union data inside the Mutation as a DisableAgentMutation
+func (t Mutation) AsDisableAgentMutation() (DisableAgentMutation, error) {
+	var body DisableAgentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDisableAgentMutation overwrites any union data inside the Mutation as the provided DisableAgentMutation
+func (t *Mutation) FromDisableAgentMutation(v DisableAgentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"disableAgent"}`))
+	t.union = b
+	return err
+}
+
+// MergeDisableAgentMutation performs a merge with any union data inside the Mutation, using the provided DisableAgentMutation
+func (t *Mutation) MergeDisableAgentMutation(v DisableAgentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"disableAgent"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEnableAgentMutation returns the union data inside the Mutation as a EnableAgentMutation
+func (t Mutation) AsEnableAgentMutation() (EnableAgentMutation, error) {
+	var body EnableAgentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEnableAgentMutation overwrites any union data inside the Mutation as the provided EnableAgentMutation
+func (t *Mutation) FromEnableAgentMutation(v EnableAgentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"enableAgent"}`))
+	t.union = b
+	return err
+}
+
+// MergeEnableAgentMutation performs a merge with any union data inside the Mutation, using the provided EnableAgentMutation
+func (t *Mutation) MergeEnableAgentMutation(v EnableAgentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"enableAgent"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t Mutation) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"name"`
@@ -5449,12 +6987,16 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsAddCommentMutation()
 	case "addLabel":
 		return t.AsAddLabelMutation()
+	case "addProjectMember":
+		return t.AsAddProjectMemberMutation()
 	case "approveProposal":
 		return t.AsApproveProposalMutation()
 	case "archiveProject":
 		return t.AsArchiveProjectMutation()
 	case "assign":
 		return t.AsAssignMutation()
+	case "createAgent":
+		return t.AsCreateAgentMutation()
 	case "createCycle":
 		return t.AsCreateCycleMutation()
 	case "createItem":
@@ -5477,8 +7019,14 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsDeleteLabelMutation()
 	case "deleteStatus":
 		return t.AsDeleteStatusMutation()
+	case "disableAgent":
+		return t.AsDisableAgentMutation()
 	case "editComment":
 		return t.AsEditCommentMutation()
+	case "enableAgent":
+		return t.AsEnableAgentMutation()
+	case "grantItemAccess":
+		return t.AsGrantItemAccessMutation()
 	case "linkItems":
 		return t.AsLinkItemsMutation()
 	case "moveItem":
@@ -5489,6 +7037,10 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsRemoveAttachmentMutation()
 	case "removeLabel":
 		return t.AsRemoveLabelMutation()
+	case "removeProjectMember":
+		return t.AsRemoveProjectMemberMutation()
+	case "revokeItemAccess":
+		return t.AsRevokeItemAccessMutation()
 	case "setConfidential":
 		return t.AsSetConfidentialMutation()
 	case "setStatus":
@@ -5497,6 +7049,8 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsUnarchiveProjectMutation()
 	case "unlinkItems":
 		return t.AsUnlinkItemsMutation()
+	case "updateAgent":
+		return t.AsUpdateAgentMutation()
 	case "updateCycle":
 		return t.AsUpdateCycleMutation()
 	case "updateItemFields":
@@ -5595,6 +7149,37 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 
 // The interface specification for the client above.
 type ClientInterface interface {
+
+	// ListAgents List the workspace's agents
+	//
+	// Corresponds with GET /agents (the `ListAgents` operationId).
+	ListAgents(ctx context.Context, params *ListAgentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAgentClientSecretWithBody Create or rotate an agent's OAuth client credentials
+	//
+	// Creates a new OAuth client for the agent and returns its secret once.
+	// The agent's previous client, if any, is revoked; tokens it issued stay
+	// valid until they expire unless revoke_tokens is true. Allowed for the
+	// agent's owner and admins, with a session. The credentials are used at
+	// the token endpoint (specs/auth.md). Emits agent.client_secret_created.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /agents/{agentId}/client-secret (the `CreateAgentClientSecret` operationId).
+	CreateAgentClientSecretWithBody(ctx context.Context, agentId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAgentClientSecret Create or rotate an agent's OAuth client credentials
+	//
+	// Creates a new OAuth client for the agent and returns its secret once.
+	// The agent's previous client, if any, is revoked; tokens it issued stay
+	// valid until they expire unless revoke_tokens is true. Allowed for the
+	// agent's owner and admins, with a session. The credentials are used at
+	// the token endpoint (specs/auth.md). Emits agent.client_secret_created.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /agents/{agentId}/client-secret (the `CreateAgentClientSecret` operationId).
+	CreateAgentClientSecret(ctx context.Context, agentId openapi_types.UUID, body CreateAgentClientSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListApps List installed apps
 	//
@@ -5724,6 +7309,67 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /sync/stream (the `SyncStream` operationId).
 	SyncStream(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+}
+
+// ListAgents List the workspace's agents
+//
+// Corresponds with GET /agents (the `ListAgents` operationId).
+func (c *Client) ListAgents(ctx context.Context, params *ListAgentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAgentsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateAgentClientSecretWithBody Create or rotate an agent's OAuth client credentials
+//
+// Creates a new OAuth client for the agent and returns its secret once.
+// The agent's previous client, if any, is revoked; tokens it issued stay
+// valid until they expire unless revoke_tokens is true. Allowed for the
+// agent's owner and admins, with a session. The credentials are used at
+// the token endpoint (specs/auth.md). Emits agent.client_secret_created.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /agents/{agentId}/client-secret (the `CreateAgentClientSecret` operationId).
+func (c *Client) CreateAgentClientSecretWithBody(ctx context.Context, agentId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAgentClientSecretRequestWithBody(c.Server, agentId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateAgentClientSecret Create or rotate an agent's OAuth client credentials
+//
+// Creates a new OAuth client for the agent and returns its secret once.
+// The agent's previous client, if any, is revoked; tokens it issued stay
+// valid until they expire unless revoke_tokens is true. Allowed for the
+// agent's owner and admins, with a session. The credentials are used at
+// the token endpoint (specs/auth.md). Emits agent.client_secret_created.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /agents/{agentId}/client-secret (the `CreateAgentClientSecret` operationId).
+func (c *Client) CreateAgentClientSecret(ctx context.Context, agentId openapi_types.UUID, body CreateAgentClientSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAgentClientSecretRequest(c.Server, agentId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
 }
 
 // ListApps List installed apps
@@ -6053,6 +7699,131 @@ func (c *Client) SyncStream(ctx context.Context, reqEditors ...RequestEditorFn) 
 		return nil, err
 	}
 	return c.Client.Do(req)
+}
+
+// NewListAgentsRequest constructs an http.Request for the ListAgents method
+func NewListAgentsRequest(server string, params *ListAgentsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/agents"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateAgentClientSecretRequest calls the generic CreateAgentClientSecret builder with application/json body
+func NewCreateAgentClientSecretRequest(server string, agentId openapi_types.UUID, body CreateAgentClientSecretJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateAgentClientSecretRequestWithBody(server, agentId, "application/json", bodyReader)
+}
+
+// NewCreateAgentClientSecretRequestWithBody constructs an http.Request for the CreateAgentClientSecret method, with any body, and a specified content type
+func NewCreateAgentClientSecretRequestWithBody(server string, agentId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "agentId", agentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/agents/" + pathParam0 + "/client-secret"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
 }
 
 // NewListAppsRequest constructs an http.Request for the ListApps method
@@ -7006,6 +8777,39 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
+	// ListAgentsWithResponse List the workspace's agents
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /agents (the `ListAgents` operationId).
+	ListAgentsWithResponse(ctx context.Context, params *ListAgentsParams, reqEditors ...RequestEditorFn) (*ListAgentsResponse, error)
+
+	// CreateAgentClientSecretWithBodyWithResponse Create or rotate an agent's OAuth client credentials
+	//
+	// Creates a new OAuth client for the agent and returns its secret once.
+	// The agent's previous client, if any, is revoked; tokens it issued stay
+	// valid until they expire unless revoke_tokens is true. Allowed for the
+	// agent's owner and admins, with a session. The credentials are used at
+	// the token endpoint (specs/auth.md). Emits agent.client_secret_created.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /agents/{agentId}/client-secret (the `CreateAgentClientSecret` operationId).
+	CreateAgentClientSecretWithBodyWithResponse(ctx context.Context, agentId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAgentClientSecretResponse, error)
+
+	// CreateAgentClientSecretWithResponse Create or rotate an agent's OAuth client credentials
+	//
+	// Creates a new OAuth client for the agent and returns its secret once.
+	// The agent's previous client, if any, is revoked; tokens it issued stay
+	// valid until they expire unless revoke_tokens is true. Allowed for the
+	// agent's owner and admins, with a session. The credentials are used at
+	// the token endpoint (specs/auth.md). Emits agent.client_secret_created.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /agents/{agentId}/client-secret (the `CreateAgentClientSecret` operationId).
+	CreateAgentClientSecretWithResponse(ctx context.Context, agentId openapi_types.UUID, body CreateAgentClientSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAgentClientSecretResponse, error)
+
 	// ListAppsWithResponse List installed apps
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -7162,6 +8966,108 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /sync/stream (the `SyncStream` operationId).
 	SyncStreamWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SyncStreamResponse, error)
+}
+
+type ListAgentsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Agents     []Agent                   `json:"agents"`
+		NextCursor nullable.Nullable[string] `json:"next_cursor"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAgentsResponse) GetJSON200() *struct {
+	Agents     []Agent                   `json:"agents"`
+	NextCursor nullable.Nullable[string] `json:"next_cursor"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAgentsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAgentsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAgentsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAgentsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateAgentClientSecretResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *AgentClientCredentials
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateAgentClientSecretResponse) GetJSON201() *AgentClientCredentials {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateAgentClientSecretResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateAgentClientSecretResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateAgentClientSecretResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateAgentClientSecretResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateAgentClientSecretResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateAgentClientSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
 }
 
 type ListAppsResponse struct {
@@ -7928,6 +9834,57 @@ func (r SyncStreamResponse) ContentType() string {
 	return ""
 }
 
+// ListAgentsWithResponse List the workspace's agents
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /agents (the `ListAgents` operationId).
+func (c *ClientWithResponses) ListAgentsWithResponse(ctx context.Context, params *ListAgentsParams, reqEditors ...RequestEditorFn) (*ListAgentsResponse, error) {
+	rsp, err := c.ListAgents(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAgentsResponse(rsp)
+}
+
+// CreateAgentClientSecretWithBodyWithResponse Create or rotate an agent's OAuth client credentials
+//
+// Creates a new OAuth client for the agent and returns its secret once.
+// The agent's previous client, if any, is revoked; tokens it issued stay
+// valid until they expire unless revoke_tokens is true. Allowed for the
+// agent's owner and admins, with a session. The credentials are used at
+// the token endpoint (specs/auth.md). Emits agent.client_secret_created.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /agents/{agentId}/client-secret (the `CreateAgentClientSecret` operationId).
+func (c *ClientWithResponses) CreateAgentClientSecretWithBodyWithResponse(ctx context.Context, agentId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAgentClientSecretResponse, error) {
+	rsp, err := c.CreateAgentClientSecretWithBody(ctx, agentId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAgentClientSecretResponse(rsp)
+}
+
+// CreateAgentClientSecretWithResponse Create or rotate an agent's OAuth client credentials
+//
+// Creates a new OAuth client for the agent and returns its secret once.
+// The agent's previous client, if any, is revoked; tokens it issued stay
+// valid until they expire unless revoke_tokens is true. Allowed for the
+// agent's owner and admins, with a session. The credentials are used at
+// the token endpoint (specs/auth.md). Emits agent.client_secret_created.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /agents/{agentId}/client-secret (the `CreateAgentClientSecret` operationId).
+func (c *ClientWithResponses) CreateAgentClientSecretWithResponse(ctx context.Context, agentId openapi_types.UUID, body CreateAgentClientSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAgentClientSecretResponse, error) {
+	rsp, err := c.CreateAgentClientSecret(ctx, agentId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAgentClientSecretResponse(rsp)
+}
+
 // ListAppsWithResponse List installed apps
 //
 // Returns a wrapper object for the known response body format(s).
@@ -8203,6 +10160,75 @@ func (c *ClientWithResponses) SyncStreamWithResponse(ctx context.Context, reqEdi
 		return nil, err
 	}
 	return ParseSyncStreamResponse(rsp)
+}
+
+// ParseListAgentsResponse parses an HTTP response from a ListAgentsWithResponse call
+func ParseListAgentsResponse(rsp *http.Response) (*ListAgentsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAgentsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Agents     []Agent                   `json:"agents"`
+			NextCursor nullable.Nullable[string] `json:"next_cursor"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateAgentClientSecretResponse parses an HTTP response from a CreateAgentClientSecretWithResponse call
+func ParseCreateAgentClientSecretResponse(rsp *http.Response) (*CreateAgentClientSecretResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateAgentClientSecretResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AgentClientCredentials
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
 }
 
 // ParseListAppsResponse parses an HTTP response from a ListAppsWithResponse call

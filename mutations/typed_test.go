@@ -102,13 +102,16 @@ func TestCatalog(t *testing.T) {
 	if !slices.Contains(info.Scopes, "confidential:read") || info.Commutative {
 		t.Errorf("setConfidential = %+v", info)
 	}
+	if Catalog[NameAddLabel].Risk != "low" || Catalog[NameSetConfidential].Risk != "high" {
+		t.Error("risk levels do not match the specs")
+	}
 	if !Catalog[NameAddLabel].Commutative {
 		t.Error("addLabel should be commutative")
 	}
 	// Scopes may be empty: such mutations are for humans signed in with a
 	// session only, never for tokens.
 	for name, info := range Catalog {
-		if info.Version < 1 || len(info.Events) == 0 {
+		if info.Version < 1 || len(info.Events) == 0 || (info.Risk != "low" && info.Risk != "high") {
 			t.Errorf("%s: incomplete %+v", name, info)
 		}
 	}

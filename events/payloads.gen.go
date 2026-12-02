@@ -10,6 +10,9 @@ const (
 	TypeAccessRevoked              = "access.revoked"
 	TypeActorCreated               = "actor.created"
 	TypeActorDisabled              = "actor.disabled"
+	TypeActorEnabled               = "actor.enabled"
+	TypeAgentClientSecretCreated   = "agent.client_secret_created"
+	TypeAgentUpdated               = "agent.updated"
 	TypeAppInstalled               = "app.installed"
 	TypeAppScopesChanged           = "app.scopes_changed"
 	TypeAppUninstalled             = "app.uninstalled"
@@ -24,6 +27,8 @@ const (
 	TypeCycleCreated               = "cycle.created"
 	TypeCycleDeleted               = "cycle.deleted"
 	TypeCycleUpdated               = "cycle.updated"
+	TypeItemAccessGranted          = "item.access_granted"
+	TypeItemAccessRevoked          = "item.access_revoked"
 	TypeItemConfidentialityChanged = "item.confidentiality_changed"
 	TypeItemCreated                = "item.created"
 	TypeItemDeleted                = "item.deleted"
@@ -38,6 +43,8 @@ const (
 	TypeMemberRoleChanged          = "member.role_changed"
 	TypeProjectArchived            = "project.archived"
 	TypeProjectCreated             = "project.created"
+	TypeProjectMemberAdded         = "project.member_added"
+	TypeProjectMemberRemoved       = "project.member_removed"
 	TypeProjectUnarchived          = "project.unarchived"
 	TypeProjectUpdated             = "project.updated"
 	TypeProposalApproved           = "proposal.approved"
@@ -58,6 +65,9 @@ func Types() []string {
 		TypeAccessRevoked,
 		TypeActorCreated,
 		TypeActorDisabled,
+		TypeActorEnabled,
+		TypeAgentClientSecretCreated,
+		TypeAgentUpdated,
 		TypeAppInstalled,
 		TypeAppScopesChanged,
 		TypeAppUninstalled,
@@ -72,6 +82,8 @@ func Types() []string {
 		TypeCycleCreated,
 		TypeCycleDeleted,
 		TypeCycleUpdated,
+		TypeItemAccessGranted,
+		TypeItemAccessRevoked,
 		TypeItemConfidentialityChanged,
 		TypeItemCreated,
 		TypeItemDeleted,
@@ -86,6 +98,8 @@ func Types() []string {
 		TypeMemberRoleChanged,
 		TypeProjectArchived,
 		TypeProjectCreated,
+		TypeProjectMemberAdded,
+		TypeProjectMemberRemoved,
 		TypeProjectUnarchived,
 		TypeProjectUpdated,
 		TypeProposalApproved,
@@ -111,6 +125,12 @@ func newPayload(eventType string) any {
 		return new(gen.ActorCreatedPayload)
 	case TypeActorDisabled:
 		return new(gen.ActorDisabledPayload)
+	case TypeActorEnabled:
+		return new(gen.ActorEnabledPayload)
+	case TypeAgentClientSecretCreated:
+		return new(gen.AgentClientSecretCreatedPayload)
+	case TypeAgentUpdated:
+		return new(gen.AgentUpdatedPayload)
 	case TypeAppInstalled:
 		return new(gen.AppInstalledPayload)
 	case TypeAppScopesChanged:
@@ -139,6 +159,10 @@ func newPayload(eventType string) any {
 		return new(gen.CycleDeletedPayload)
 	case TypeCycleUpdated:
 		return new(gen.CycleUpdatedPayload)
+	case TypeItemAccessGranted:
+		return new(gen.ItemAccessGrantedPayload)
+	case TypeItemAccessRevoked:
+		return new(gen.ItemAccessRevokedPayload)
 	case TypeItemConfidentialityChanged:
 		return new(gen.ItemConfidentialityChangedPayload)
 	case TypeItemCreated:
@@ -167,6 +191,10 @@ func newPayload(eventType string) any {
 		return new(gen.ProjectArchivedPayload)
 	case TypeProjectCreated:
 		return new(gen.ProjectCreatedPayload)
+	case TypeProjectMemberAdded:
+		return new(gen.ProjectMemberAddedPayload)
+	case TypeProjectMemberRemoved:
+		return new(gen.ProjectMemberRemovedPayload)
 	case TypeProjectUnarchived:
 		return new(gen.ProjectUnarchivedPayload)
 	case TypeProjectUpdated:

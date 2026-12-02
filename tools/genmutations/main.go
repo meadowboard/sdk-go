@@ -33,6 +33,7 @@ type mutationExtension struct {
 	Scopes      []string `yaml:"scopes"`
 	Events      []string `yaml:"events"`
 	Commutative bool     `yaml:"commutative"`
+	Risk        string   `yaml:"risk"`
 }
 
 type document struct {
@@ -175,14 +176,14 @@ const (
 // Catalog describes every mutation in the pinned specs, keyed by name.
 var Catalog = map[string]Info{
 {{- range .}}
-	Name{{.Func}}: {Version: {{.Version}}, Scopes: []string{ {{- quote .Scopes -}} }, Events: []string{ {{- quote .Events -}} }, Commutative: {{.Commutative}}},
+	Name{{.Func}}: {Version: {{.Version}}, Scopes: []string{ {{- quote .Scopes -}} }, Events: []string{ {{- quote .Events -}} }, Commutative: {{.Commutative}}, Risk: {{printf "%q" .Risk}}},
 {{- end}}
 }
 {{range .}}
 // {{.Func}} submits {{.Name}} version {{.Version}}.{{if .Description}}
 // {{comment .Description}}{{end}}
 //
-// Scopes: {{join .Scopes ", "}}. Events: {{join .Events ", "}}.
+// {{if .Scopes}}Scopes: {{join .Scopes ", "}}{{else}}No token scope: only humans signed in with a session may submit it{{end}}. Events: {{join .Events ", "}}.
 func {{.Func}}(ctx context.Context, c *meadowboard.Client, args gen.{{.ArgsType}}, opts ...Option) (*Result, error) {
 	return (&Submitter{Client: c}).{{.Func}}(ctx, args, opts...)
 }
