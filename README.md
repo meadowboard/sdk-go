@@ -35,6 +35,33 @@ if errors.As(err, &p) && p.ReasonKey == "item.not_found" {
 
 Every API operation is a method on `Client`. Request and response types live in `meadowboard/gen`. The `events` package follows the event feed and `oauth` authenticates agents and apps; see [`examples/`](examples) for runnable programs.
 
+### Webhooks
+
+Verify each delivery against the raw request body before parsing it:
+
+```go
+v, err := webhooks.NewVerifier(os.Getenv("MEADOWBOARD_WEBHOOK_SECRET")) // "whsec_..."
+if err != nil {
+	return err
+}
+http.HandleFunc("/meadowboard", func(w http.ResponseWriter, r *http.Request) {
+	body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 1<<20))
+	if err != nil {
+		http.Error(w, "", http.StatusBadRequest)
+		return
+	}
+	id, err := v.Verify(r.Header, body) // deduplicate by id
+	if err != nil {
+		http.Error(w, "", http.StatusUnauthorized)
+		return
+	}
+	// json.Unmarshal(body, &event) ...
+	w.WriteHeader(http.StatusNoContent)
+})
+```
+
+During a secret rotation, pass both secrets: `webhooks.NewVerifier(current, previous)`.
+
 ## How the client is generated
 
 The API contract lives in [`specs/`](https://github.com/meadowboard/server/tree/main/specs) in `meadowboard/server` and is released on `specs-vX.Y.Z` tags. `SPECS_VERSION` pins the specs release (or commit) this SDK is built from.
