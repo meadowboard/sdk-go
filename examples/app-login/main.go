@@ -5,8 +5,10 @@
 //
 //	MEADOWBOARD_URL=... MEADOWBOARD_CLIENT_ID=... go run ./examples/app-login
 //
-// Register the app with the redirect URI http://127.0.0.1/callback; the
-// server accepts any port on the loopback address for native apps.
+// Register the app as a public client with the redirect URI
+// http://127.0.0.1/callback. The listener picks a free port; RFC 8252
+// (section 7.3) asks authorization servers to accept any port for loopback
+// redirect URIs.
 package main
 
 import (
