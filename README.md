@@ -35,6 +35,18 @@ if errors.As(err, &p) && p.ReasonKey == "item.not_found" {
 
 Every API operation is a method on `Client`. Request and response types live in `meadowboard/gen`. The `events` package follows the event feed and `oauth` authenticates agents and apps; see [`examples/`](examples) for runnable programs.
 
+### Mutations
+
+Every change is a named mutation. Each one has a typed helper generated from the specs, with idempotent retries:
+
+```go
+res, err := mutations.SetStatus(ctx, c, gen.SetStatusArgs{ItemId: itemID, StatusId: doneID},
+	mutations.WithBaseItemVersion(version))
+if err == nil && res.Status == mutations.Proposed {
+	// a person will review the change
+}
+```
+
 ### Webhooks
 
 Verify each delivery against the raw request body before parsing it:
