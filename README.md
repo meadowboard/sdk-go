@@ -4,6 +4,51 @@ Go SDK for the Meadowboard API, generated from the published specs.
 
 Meadowboard is an open-source, agent-native project tracker: agents and apps work through one public API and MCP, and people supervise in a fast, accessible, local-first web client.
 
-> **Pre-alpha.** Nothing here is usable yet. Not for production.
+> **Pre-alpha.** The API is a draft and will change. Not for production.
 
-Licensed under the Apache License 2.0.
+## Install
+
+```sh
+go get github.com/meadowboard/sdk-go
+```
+
+## Use
+
+```go
+c, err := meadowboard.New("https://example.meadowboard.com/v1",
+	meadowboard.WithToken(token),
+	meadowboard.WithUserAgent("triage-bot/1.0 "+meadowboard.DefaultUserAgent),
+)
+if err != nil {
+	return err
+}
+
+res, err := c.GetItemWithResponse(ctx, itemID)
+if err == nil {
+	err = meadowboard.CheckResponse(res.HTTPResponse, res.Body)
+}
+var p *meadowboard.Problem
+if errors.As(err, &p) && p.ReasonKey == "item.not_found" {
+	// handle a missing item
+}
+```
+
+Every API operation is a method on `Client`. Request and response types live in `meadowboard/gen`.
+
+## How the client is generated
+
+The API contract lives in [`specs/`](https://github.com/meadowboard/server/tree/main/specs) in `meadowboard/server` and is released on `specs-vX.Y.Z` tags. `SPECS_VERSION` pins the specs release (or commit) this SDK is built from.
+
+`meadowboard/gen` is generated with [oapi-codegen](https://github.com/oapi-codegen/oapi-codegen), pinned in `tools/go.mod`. Never edit it by hand.
+
+```sh
+make generate          # fetch the pinned specs and regenerate meadowboard/gen
+make check-generated   # fail if meadowboard/gen is out of date (runs in CI)
+make test
+```
+
+To move to a new specs release, change `SPECS_VERSION`, run `make generate` and commit the result.
+
+## License
+
+Apache License 2.0.
