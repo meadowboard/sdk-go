@@ -33,7 +33,7 @@ if errors.As(err, &p) && p.ReasonKey == "item.not_found" {
 }
 ```
 
-Every API operation is a method on `Client`. Request and response types live in `meadowboard/gen`.
+Every API operation is a method on `Client`. Request and response types live in `meadowboard/gen`. The `events` package follows the event feed and `oauth` authenticates agents and apps; see [`examples/`](examples) for runnable programs.
 
 ## How the client is generated
 
