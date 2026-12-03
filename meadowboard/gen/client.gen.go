@@ -482,7 +482,6 @@ func (e AppUiSlotSize) Valid() bool {
 const (
 	Failing AppWebhookDisabledPayloadReason = "failing"
 	Gone    AppWebhookDisabledPayloadReason = "gone"
-	Manual  AppWebhookDisabledPayloadReason = "manual"
 )
 
 // Valid indicates whether the value is a known member of the AppWebhookDisabledPayloadReason enum.
@@ -491,8 +490,6 @@ func (e AppWebhookDisabledPayloadReason) Valid() bool {
 	case Failing:
 		return true
 	case Gone:
-		return true
-	case Manual:
 		return true
 	default:
 		return false
@@ -3382,7 +3379,8 @@ type App struct {
 
 // AppInstallation defines model for AppInstallation.
 type AppInstallation struct {
-	AppId string `json:"app_id"`
+	// AppId The app actor id (App.id)
+	AppId openapi_types.UUID `json:"app_id"`
 
 	// WebhookSecret Present when the manifest declares a webhook
 	WebhookSecret *WebhookSecret `json:"webhook_secret,omitempty"`
@@ -4505,7 +4503,7 @@ type Item struct {
 	CreatedAt        time.Time                             `json:"created_at"`
 	CreatedByActorId openapi_types.UUID                    `json:"created_by_actor_id"`
 
-	// CustomFields Values of app-defined custom fields, by app id, then field key. Empty when there are none. Set with setCustomFieldValue.
+	// CustomFields Values of app-defined custom fields, by the app's manifest id (App.manifest_id), then field key. Empty when there are none. Set with setCustomFieldValue.
 	CustomFields map[string]map[string]*CustomFieldValue `json:"custom_fields"`
 	CycleId      nullable.Nullable[openapi_types.UUID]   `json:"cycle_id"`
 	EmbargoUntil nullable.Nullable[time.Time]            `json:"embargo_until"`
@@ -4611,7 +4609,7 @@ type ItemUpdatedPayload struct {
 			To   string `json:"to"`
 		} `json:"body_md,omitempty"`
 
-		// CustomFields Changed custom field values by app id, then field key. A missing value is null.
+		// CustomFields Changed custom field values by the app's manifest id, then field key. A missing value is null.
 		CustomFields *map[string]map[string]struct {
 			// From A custom field value. Its type follows the field in the app manifest: string, url, date (YYYY-MM-DD) and enum are strings, number is a number and boolean is a boolean.
 			From nullable.Nullable[CustomFieldValue] `json:"from"`
@@ -4884,16 +4882,16 @@ type Presence struct {
 // PresenceState defines model for Presence.State.
 type PresenceState string
 
-// Problem RFC 9457 problem details, with a localisable key
+// Problem RFC 9457 problem details, with a localisable key. See specs/api-conventions.md, Errors.
 type Problem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Instance urn:uuid:<request id>, the same id as the Meadowboard-Request-Id response header (specs/operations.md)
 	Instance  *string `json:"instance,omitempty"`
-	ReasonKey *string `json:"reason_key,omitempty"`
-	Status    *int    `json:"status,omitempty"`
-	Title     *string `json:"title,omitempty"`
-	Type      *string `json:"type,omitempty"`
+	ReasonKey string  `json:"reason_key"`
+	Status    int     `json:"status"`
+	Title     string  `json:"title"`
+	Type      string  `json:"type"`
 }
 
 // Project defines model for Project.
@@ -5854,7 +5852,7 @@ type WebhookSecret struct {
 }
 
 // AppId defines model for appId.
-type AppId = string
+type AppId = openapi_types.UUID
 
 // Cursor defines model for cursor.
 type Cursor = string
@@ -5878,7 +5876,7 @@ type CommentList struct {
 type EventList struct {
 	Events []Event `json:"events"`
 
-	// NextAfter Pass as after to continue
+	// NextAfter Pass as after to continue. The last event's seq on a full page; otherwise the head of the log, which can be past the last returned event.
 	NextAfter int64 `json:"next_after"`
 }
 
@@ -7952,6 +7950,8 @@ type ClientInterface interface {
 
 	// ListAgents List the workspace's agents
 	//
+	// Ordered by when the agent was created, oldest first, then by id.
+	//
 	// Corresponds with GET /agents (the `ListAgents` operationId).
 	ListAgents(ctx context.Context, params *ListAgentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -7999,6 +7999,8 @@ type ClientInterface interface {
 
 	// ListApps List installed apps
 	//
+	// Not paged: returns every installed app, since a workspace has few.
+	//
 	// Corresponds with GET /apps (the `ListApps` operationId).
 	ListApps(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -8019,7 +8021,7 @@ type ClientInterface interface {
 	// UninstallApp Uninstall an app
 	//
 	// Corresponds with DELETE /apps/{appId} (the `UninstallApp` operationId).
-	UninstallApp(ctx context.Context, appId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UninstallApp(ctx context.Context, appId AppId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EnableWebhook Re-enable a disabled webhook subscription
 	//
@@ -8066,6 +8068,8 @@ type ClientInterface interface {
 
 	// ListComments List the comments of an item, oldest first
 	//
+	// Ordered by created_at, then by id.
+	//
 	// Corresponds with GET /items/{itemId}/comments (the `ListComments` operationId).
 	ListComments(ctx context.Context, itemId ItemId, params *ListCommentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -8096,8 +8100,10 @@ type ClientInterface interface {
 	// answers (401, 429 with Retry-After, 501 and other 5xx), which store
 	// nothing; see specs/mutations/README.md. A client_mutation_id older than
 	// 90 days without a stored result is rejected with mutation.too_old
-	// (400). On the sync socket the same rejection is a result with status
-	// rejected.
+	// (400). A body over 1 MiB gets 413 problem.too_large and a body that is
+	// not JSON 415 problem.unsupported_media_type; neither is stored, and the
+	// client drops the mutation. On the sync socket the same rejection is a
+	// result with status rejected.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8118,8 +8124,10 @@ type ClientInterface interface {
 	// answers (401, 429 with Retry-After, 501 and other 5xx), which store
 	// nothing; see specs/mutations/README.md. A client_mutation_id older than
 	// 90 days without a stored result is rejected with mutation.too_old
-	// (400). On the sync socket the same rejection is a result with status
-	// rejected.
+	// (400). A body over 1 MiB gets 413 problem.too_large and a body that is
+	// not JSON 415 problem.unsupported_media_type; neither is stored, and the
+	// client drops the mutation. On the sync socket the same rejection is a
+	// result with status rejected.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8127,6 +8135,8 @@ type ClientInterface interface {
 	SubmitMutation(ctx context.Context, body SubmitMutationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListProjects List the projects the caller can see
+	//
+	// Ordered by key, which is unique in the workspace.
 	//
 	// Corresponds with GET /projects (the `ListProjects` operationId).
 	ListProjects(ctx context.Context, params *ListProjectsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8138,10 +8148,14 @@ type ClientInterface interface {
 
 	// ListItems List items in a project
 	//
+	// Ordered by rank, then by number.
+	//
 	// Corresponds with GET /projects/{projectId}/items (the `ListItems` operationId).
 	ListItems(ctx context.Context, projectId ProjectId, params *ListItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListProposals List proposals, newest first
+	//
+	// Ordered by created_at, newest first, then by id, descending.
 	//
 	// Corresponds with GET /proposals (the `ListProposals` operationId).
 	ListProposals(ctx context.Context, params *ListProposalsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8159,7 +8173,9 @@ type ClientInterface interface {
 	// ignoring case and accents. No stemming is applied, so results are the
 	// same in every language. A q that is an item reference (<project key>-<number>)
 	// returns that item first. Results are ordered by relevance, then by
-	// updated_at, newest first, then by id. Without q, every item that
+	// updated_at, newest first, then by id. Relevance has three tiers: the
+	// referenced item, then items with every word in the title, then the
+	// rest. q may hold at most 16 words; more get 400 problem.bad_request. Without q, every item that
 	// matches the filters is returned, ordered by updated_at, newest first,
 	// then by id; this is how an agent lists the items assigned to it in
 	// every project. Only items the caller may see are searched.
@@ -8203,6 +8219,8 @@ type ClientInterface interface {
 
 	// SyncEvents Get events after a sequence number
 	//
+	// The pull feed. See specs/events.md, Pull feed.
+	//
 	// Corresponds with GET /sync/events (the `SyncEvents` operationId).
 	SyncEvents(ctx context.Context, params *SyncEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -8222,6 +8240,8 @@ type ClientInterface interface {
 }
 
 // ListAgents List the workspace's agents
+//
+// Ordered by when the agent was created, oldest first, then by id.
 //
 // Corresponds with GET /agents (the `ListAgents` operationId).
 func (c *Client) ListAgents(ctx context.Context, params *ListAgentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8320,6 +8340,8 @@ func (c *Client) GetAgentStats(ctx context.Context, agentId openapi_types.UUID, 
 
 // ListApps List installed apps
 //
+// Not paged: returns every installed app, since a workspace has few.
+//
 // Corresponds with GET /apps (the `ListApps` operationId).
 func (c *Client) ListApps(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListAppsRequest(c.Server)
@@ -8370,7 +8392,7 @@ func (c *Client) InstallApp(ctx context.Context, body InstallAppJSONRequestBody,
 // UninstallApp Uninstall an app
 //
 // Corresponds with DELETE /apps/{appId} (the `UninstallApp` operationId).
-func (c *Client) UninstallApp(ctx context.Context, appId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) UninstallApp(ctx context.Context, appId AppId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUninstallAppRequest(c.Server, appId)
 	if err != nil {
 		return nil, err
@@ -8477,6 +8499,8 @@ func (c *Client) GetItem(ctx context.Context, itemId ItemId, reqEditors ...Reque
 
 // ListComments List the comments of an item, oldest first
 //
+// Ordered by created_at, then by id.
+//
 // Corresponds with GET /items/{itemId}/comments (the `ListComments` operationId).
 func (c *Client) ListComments(ctx context.Context, itemId ItemId, params *ListCommentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListCommentsRequest(c.Server, itemId, params)
@@ -8537,8 +8561,10 @@ func (c *Client) GetMe(ctx context.Context, reqEditors ...RequestEditorFn) (*htt
 // answers (401, 429 with Retry-After, 501 and other 5xx), which store
 // nothing; see specs/mutations/README.md. A client_mutation_id older than
 // 90 days without a stored result is rejected with mutation.too_old
-// (400). On the sync socket the same rejection is a result with status
-// rejected.
+// (400). A body over 1 MiB gets 413 problem.too_large and a body that is
+// not JSON 415 problem.unsupported_media_type; neither is stored, and the
+// client drops the mutation. On the sync socket the same rejection is a
+// result with status rejected.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8569,8 +8595,10 @@ func (c *Client) SubmitMutationWithBody(ctx context.Context, contentType string,
 // answers (401, 429 with Retry-After, 501 and other 5xx), which store
 // nothing; see specs/mutations/README.md. A client_mutation_id older than
 // 90 days without a stored result is rejected with mutation.too_old
-// (400). On the sync socket the same rejection is a result with status
-// rejected.
+// (400). A body over 1 MiB gets 413 problem.too_large and a body that is
+// not JSON 415 problem.unsupported_media_type; neither is stored, and the
+// client drops the mutation. On the sync socket the same rejection is a
+// result with status rejected.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8588,6 +8616,8 @@ func (c *Client) SubmitMutation(ctx context.Context, body SubmitMutationJSONRequ
 }
 
 // ListProjects List the projects the caller can see
+//
+// Ordered by key, which is unique in the workspace.
 //
 // Corresponds with GET /projects (the `ListProjects` operationId).
 func (c *Client) ListProjects(ctx context.Context, params *ListProjectsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8619,6 +8649,8 @@ func (c *Client) GetProject(ctx context.Context, projectId ProjectId, reqEditors
 
 // ListItems List items in a project
 //
+// Ordered by rank, then by number.
+//
 // Corresponds with GET /projects/{projectId}/items (the `ListItems` operationId).
 func (c *Client) ListItems(ctx context.Context, projectId ProjectId, params *ListItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListItemsRequest(c.Server, projectId, params)
@@ -8633,6 +8665,8 @@ func (c *Client) ListItems(ctx context.Context, projectId ProjectId, params *Lis
 }
 
 // ListProposals List proposals, newest first
+//
+// Ordered by created_at, newest first, then by id, descending.
 //
 // Corresponds with GET /proposals (the `ListProposals` operationId).
 func (c *Client) ListProposals(ctx context.Context, params *ListProposalsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8670,7 +8704,9 @@ func (c *Client) GetProposal(ctx context.Context, proposalId openapi_types.UUID,
 // ignoring case and accents. No stemming is applied, so results are the
 // same in every language. A q that is an item reference (<project key>-<number>)
 // returns that item first. Results are ordered by relevance, then by
-// updated_at, newest first, then by id. Without q, every item that
+// updated_at, newest first, then by id. Relevance has three tiers: the
+// referenced item, then items with every word in the title, then the
+// rest. q may hold at most 16 words; more get 400 problem.bad_request. Without q, every item that
 // matches the filters is returned, ordered by updated_at, newest first,
 // then by id; this is how an agent lists the items assigned to it in
 // every project. Only items the caller may see are searched.
@@ -8743,6 +8779,8 @@ func (c *Client) FindSimilarItems(ctx context.Context, body FindSimilarItemsJSON
 }
 
 // SyncEvents Get events after a sequence number
+//
+// The pull feed. See specs/events.md, Pull feed.
 //
 // Corresponds with GET /sync/events (the `SyncEvents` operationId).
 func (c *Client) SyncEvents(ctx context.Context, params *SyncEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9091,12 +9129,12 @@ func NewInstallAppRequestWithBody(server string, contentType string, body io.Rea
 }
 
 // NewUninstallAppRequest constructs an http.Request for the UninstallApp method
-func NewUninstallAppRequest(server string, appId string) (*http.Request, error) {
+func NewUninstallAppRequest(server string, appId AppId) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "appId", appId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "appId", appId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
 	if err != nil {
 		return nil, err
 	}
@@ -9130,7 +9168,7 @@ func NewEnableWebhookRequest(server string, appId AppId) (*http.Request, error) 
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "appId", appId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "appId", appId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
 	if err != nil {
 		return nil, err
 	}
@@ -9175,7 +9213,7 @@ func NewRotateWebhookSecretRequestWithBody(server string, appId AppId, contentTy
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "appId", appId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "appId", appId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
 	if err != nil {
 		return nil, err
 	}
@@ -10245,6 +10283,8 @@ type ClientWithResponsesInterface interface {
 
 	// ListAgentsWithResponse List the workspace's agents
 	//
+	// Ordered by when the agent was created, oldest first, then by id.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /agents (the `ListAgents` operationId).
@@ -10298,6 +10338,8 @@ type ClientWithResponsesInterface interface {
 
 	// ListAppsWithResponse List installed apps
 	//
+	// Not paged: returns every installed app, since a workspace has few.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /apps (the `ListApps` operationId).
@@ -10322,7 +10364,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /apps/{appId} (the `UninstallApp` operationId).
-	UninstallAppWithResponse(ctx context.Context, appId string, reqEditors ...RequestEditorFn) (*UninstallAppResponse, error)
+	UninstallAppWithResponse(ctx context.Context, appId AppId, reqEditors ...RequestEditorFn) (*UninstallAppResponse, error)
 
 	// EnableWebhookWithResponse Re-enable a disabled webhook subscription
 	//
@@ -10375,6 +10417,8 @@ type ClientWithResponsesInterface interface {
 
 	// ListCommentsWithResponse List the comments of an item, oldest first
 	//
+	// Ordered by created_at, then by id.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /items/{itemId}/comments (the `ListComments` operationId).
@@ -10411,8 +10455,10 @@ type ClientWithResponsesInterface interface {
 	// answers (401, 429 with Retry-After, 501 and other 5xx), which store
 	// nothing; see specs/mutations/README.md. A client_mutation_id older than
 	// 90 days without a stored result is rejected with mutation.too_old
-	// (400). On the sync socket the same rejection is a result with status
-	// rejected.
+	// (400). A body over 1 MiB gets 413 problem.too_large and a body that is
+	// not JSON 415 problem.unsupported_media_type; neither is stored, and the
+	// client drops the mutation. On the sync socket the same rejection is a
+	// result with status rejected.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10433,8 +10479,10 @@ type ClientWithResponsesInterface interface {
 	// answers (401, 429 with Retry-After, 501 and other 5xx), which store
 	// nothing; see specs/mutations/README.md. A client_mutation_id older than
 	// 90 days without a stored result is rejected with mutation.too_old
-	// (400). On the sync socket the same rejection is a result with status
-	// rejected.
+	// (400). A body over 1 MiB gets 413 problem.too_large and a body that is
+	// not JSON 415 problem.unsupported_media_type; neither is stored, and the
+	// client drops the mutation. On the sync socket the same rejection is a
+	// result with status rejected.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10442,6 +10490,8 @@ type ClientWithResponsesInterface interface {
 	SubmitMutationWithResponse(ctx context.Context, body SubmitMutationJSONRequestBody, reqEditors ...RequestEditorFn) (*SubmitMutationResponse, error)
 
 	// ListProjectsWithResponse List the projects the caller can see
+	//
+	// Ordered by key, which is unique in the workspace.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -10457,12 +10507,16 @@ type ClientWithResponsesInterface interface {
 
 	// ListItemsWithResponse List items in a project
 	//
+	// Ordered by rank, then by number.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /projects/{projectId}/items (the `ListItems` operationId).
 	ListItemsWithResponse(ctx context.Context, projectId ProjectId, params *ListItemsParams, reqEditors ...RequestEditorFn) (*ListItemsResponse, error)
 
 	// ListProposalsWithResponse List proposals, newest first
+	//
+	// Ordered by created_at, newest first, then by id, descending.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -10484,7 +10538,9 @@ type ClientWithResponsesInterface interface {
 	// ignoring case and accents. No stemming is applied, so results are the
 	// same in every language. A q that is an item reference (<project key>-<number>)
 	// returns that item first. Results are ordered by relevance, then by
-	// updated_at, newest first, then by id. Without q, every item that
+	// updated_at, newest first, then by id. Relevance has three tiers: the
+	// referenced item, then items with every word in the title, then the
+	// rest. q may hold at most 16 words; more get 400 problem.bad_request. Without q, every item that
 	// matches the filters is returned, ordered by updated_at, newest first,
 	// then by id; this is how an agent lists the items assigned to it in
 	// every project. Only items the caller may see are searched.
@@ -10530,6 +10586,8 @@ type ClientWithResponsesInterface interface {
 
 	// SyncEventsWithResponse Get events after a sequence number
 	//
+	// The pull feed. See specs/events.md, Pull feed.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /sync/events (the `SyncEvents` operationId).
@@ -10562,6 +10620,8 @@ type ListAgentsResponse struct {
 		Agents     []Agent                   `json:"agents"`
 		NextCursor nullable.Nullable[string] `json:"next_cursor"`
 	}
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -10570,6 +10630,11 @@ func (r ListAgentsResponse) GetJSON200() *struct {
 	NextCursor nullable.Nullable[string] `json:"next_cursor"`
 } {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListAgentsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
 }
 
 // GetBody returns the raw response body bytes
@@ -11083,6 +11148,8 @@ type ListCommentsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *CommentList
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
 }
@@ -11090,6 +11157,11 @@ type ListCommentsResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ListCommentsResponse) GetJSON200() *CommentList {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListCommentsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
 }
 
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
@@ -11131,6 +11203,8 @@ type GetItemTimelineResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *Timeline
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
 }
@@ -11138,6 +11212,11 @@ type GetItemTimelineResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetItemTimelineResponse) GetJSON200() *Timeline {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r GetItemTimelineResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
 }
 
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
@@ -11235,6 +11314,10 @@ type SubmitMutationResponse struct {
 	ApplicationproblemJSON403 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationproblemJSON413 *Problem
+	// ApplicationproblemJSON415 the response for an HTTP 415 `application/problem+json` response
+	ApplicationproblemJSON415 *Problem
 	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationproblemJSON422 *Problem
 	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -11266,6 +11349,16 @@ func (r SubmitMutationResponse) GetApplicationproblemJSON403() *Problem {
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
 func (r SubmitMutationResponse) GetApplicationproblemJSON404() *Problem {
 	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON413 returns the response for an HTTP 413 `application/problem+json` response
+func (r SubmitMutationResponse) GetApplicationproblemJSON413() *Problem {
+	return r.ApplicationproblemJSON413
+}
+
+// GetApplicationproblemJSON415 returns the response for an HTTP 415 `application/problem+json` response
+func (r SubmitMutationResponse) GetApplicationproblemJSON415() *Problem {
+	return r.ApplicationproblemJSON415
 }
 
 // GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
@@ -11317,11 +11410,18 @@ type ListProjectsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ProjectList
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ListProjectsResponse) GetJSON200() *ProjectList {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListProjectsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
 }
 
 // GetBody returns the raw response body bytes
@@ -11406,6 +11506,8 @@ type ListItemsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ItemList
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
 }
@@ -11413,6 +11515,11 @@ type ListItemsResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ListItemsResponse) GetJSON200() *ItemList {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListItemsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
 }
 
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
@@ -11679,11 +11786,25 @@ type SyncEventsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *EventList
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON410 the response for an HTTP 410 `application/problem+json` response
+	ApplicationproblemJSON410 *Problem
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r SyncEventsResponse) GetJSON200() *EventList {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SyncEventsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON410 returns the response for an HTTP 410 `application/problem+json` response
+func (r SyncEventsResponse) GetApplicationproblemJSON410() *Problem {
+	return r.ApplicationproblemJSON410
 }
 
 // GetBody returns the raw response body bytes
@@ -11806,6 +11927,8 @@ func (r SyncStreamResponse) ContentType() string {
 
 // ListAgentsWithResponse List the workspace's agents
 //
+// Ordered by when the agent was created, oldest first, then by id.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /agents (the `ListAgents` operationId).
@@ -11889,6 +12012,8 @@ func (c *ClientWithResponses) GetAgentStatsWithResponse(ctx context.Context, age
 
 // ListAppsWithResponse List installed apps
 //
+// Not paged: returns every installed app, since a workspace has few.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /apps (the `ListApps` operationId).
@@ -11931,7 +12056,7 @@ func (c *ClientWithResponses) InstallAppWithResponse(ctx context.Context, body I
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /apps/{appId} (the `UninstallApp` operationId).
-func (c *ClientWithResponses) UninstallAppWithResponse(ctx context.Context, appId string, reqEditors ...RequestEditorFn) (*UninstallAppResponse, error) {
+func (c *ClientWithResponses) UninstallAppWithResponse(ctx context.Context, appId AppId, reqEditors ...RequestEditorFn) (*UninstallAppResponse, error) {
 	rsp, err := c.UninstallApp(ctx, appId, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -12020,6 +12145,8 @@ func (c *ClientWithResponses) GetItemWithResponse(ctx context.Context, itemId It
 
 // ListCommentsWithResponse List the comments of an item, oldest first
 //
+// Ordered by created_at, then by id.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /items/{itemId}/comments (the `ListComments` operationId).
@@ -12074,8 +12201,10 @@ func (c *ClientWithResponses) GetMeWithResponse(ctx context.Context, reqEditors 
 // answers (401, 429 with Retry-After, 501 and other 5xx), which store
 // nothing; see specs/mutations/README.md. A client_mutation_id older than
 // 90 days without a stored result is rejected with mutation.too_old
-// (400). On the sync socket the same rejection is a result with status
-// rejected.
+// (400). A body over 1 MiB gets 413 problem.too_large and a body that is
+// not JSON 415 problem.unsupported_media_type; neither is stored, and the
+// client drops the mutation. On the sync socket the same rejection is a
+// result with status rejected.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12102,8 +12231,10 @@ func (c *ClientWithResponses) SubmitMutationWithBodyWithResponse(ctx context.Con
 // answers (401, 429 with Retry-After, 501 and other 5xx), which store
 // nothing; see specs/mutations/README.md. A client_mutation_id older than
 // 90 days without a stored result is rejected with mutation.too_old
-// (400). On the sync socket the same rejection is a result with status
-// rejected.
+// (400). A body over 1 MiB gets 413 problem.too_large and a body that is
+// not JSON 415 problem.unsupported_media_type; neither is stored, and the
+// client drops the mutation. On the sync socket the same rejection is a
+// result with status rejected.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12117,6 +12248,8 @@ func (c *ClientWithResponses) SubmitMutationWithResponse(ctx context.Context, bo
 }
 
 // ListProjectsWithResponse List the projects the caller can see
+//
+// Ordered by key, which is unique in the workspace.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12144,6 +12277,8 @@ func (c *ClientWithResponses) GetProjectWithResponse(ctx context.Context, projec
 
 // ListItemsWithResponse List items in a project
 //
+// Ordered by rank, then by number.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /projects/{projectId}/items (the `ListItems` operationId).
@@ -12156,6 +12291,8 @@ func (c *ClientWithResponses) ListItemsWithResponse(ctx context.Context, project
 }
 
 // ListProposalsWithResponse List proposals, newest first
+//
+// Ordered by created_at, newest first, then by id, descending.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12189,7 +12326,9 @@ func (c *ClientWithResponses) GetProposalWithResponse(ctx context.Context, propo
 // ignoring case and accents. No stemming is applied, so results are the
 // same in every language. A q that is an item reference (<project key>-<number>)
 // returns that item first. Results are ordered by relevance, then by
-// updated_at, newest first, then by id. Without q, every item that
+// updated_at, newest first, then by id. Relevance has three tiers: the
+// referenced item, then items with every word in the title, then the
+// rest. q may hold at most 16 words; more get 400 problem.bad_request. Without q, every item that
 // matches the filters is returned, ordered by updated_at, newest first,
 // then by id; this is how an agent lists the items assigned to it in
 // every project. Only items the caller may see are searched.
@@ -12252,6 +12391,8 @@ func (c *ClientWithResponses) FindSimilarItemsWithResponse(ctx context.Context, 
 }
 
 // SyncEventsWithResponse Get events after a sequence number
+//
+// The pull feed. See specs/events.md, Pull feed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12317,6 +12458,13 @@ func ParseListAgentsResponse(rsp *http.Response) (*ListAgentsResponse, error) {
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
 
 	}
 
@@ -12669,6 +12817,13 @@ func ParseListCommentsResponse(rsp *http.Response) (*ListCommentsResponse, error
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -12701,6 +12856,13 @@ func ParseGetItemTimelineResponse(rsp *http.Response) (*GetItemTimelineResponse,
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Problem
@@ -12796,6 +12958,20 @@ func ParseSubmitMutationResponse(rsp *http.Response) (*SubmitMutationResponse, e
 		}
 		response.ApplicationproblemJSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 415:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON415 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -12842,6 +13018,13 @@ func ParseListProjectsResponse(rsp *http.Response) (*ListProjectsResponse, error
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
 
 	}
 
@@ -12901,6 +13084,13 @@ func ParseListItemsResponse(rsp *http.Response) (*ListItemsResponse, error) {
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Problem
@@ -13094,8 +13284,19 @@ func ParseSyncEventsResponse(rsp *http.Response) (*SyncEventsResponse, error) {
 		}
 		response.JSON200 = &dest
 
-	case rsp.StatusCode == 410:
-		break // No content-type
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON410 = &dest
 
 	}
 
