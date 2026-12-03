@@ -79,7 +79,7 @@ func TestDefaultsWithoutToken(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := c.UninstallAppWithResponse(context.Background(), "app"); err != nil {
+	if _, err := c.UninstallAppWithResponse(context.Background(), uuid.MustParse("0193c9e2-0000-7000-8000-0000000000e1")); err != nil {
 		t.Fatal(err)
 	}
 	if gotAuth != "" {
