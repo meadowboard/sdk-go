@@ -21,6 +21,14 @@ type Problem struct {
 	Status    int    `json:"status,omitempty"`
 	Detail    string `json:"detail,omitempty"`
 	ReasonKey string `json:"reason_key,omitempty"`
+	// Instance identifies this occurrence: urn:uuid:<request id>.
+	Instance string `json:"instance,omitempty"`
+
+	// RequestID is the server's id for the request, from the
+	// Meadowboard-Request-Id response header or, failing that, Instance.
+	// Include it in bug reports: operators use it to find the request in
+	// the server logs.
+	RequestID string `json:"-"`
 
 	// RetryAfter is how long the server asked the client to wait before
 	// retrying, from the Retry-After header of a 429 or 503 response. Zero
@@ -64,6 +72,10 @@ func parseRetryAfter(v string, now time.Time) time.Duration {
 	return 0
 }
 
+// RequestIDHeader is the response header that carries the server's id for
+// the request.
+const RequestIDHeader = "Meadowboard-Request-Id"
+
 // maxRetryAfter caps a server's Retry-After, so a bad header cannot stall a
 // client for longer than a day.
 const maxRetryAfter = 24 * time.Hour
@@ -78,6 +90,9 @@ func (p *Problem) Error() string {
 	}
 	if p.Detail != "" {
 		msg += ": " + p.Detail
+	}
+	if p.RequestID != "" {
+		msg += " [request " + p.RequestID + "]"
 	}
 	return msg
 }
@@ -101,6 +116,13 @@ func CheckResponse(resp *http.Response, body []byte) error {
 	p.Status = resp.StatusCode
 	if p.Title == "" {
 		p.Title = http.StatusText(resp.StatusCode)
+	}
+	p.RequestID = strings.TrimSpace(resp.Header.Get(RequestIDHeader))
+	if p.RequestID == "" {
+		p.RequestID = strings.TrimPrefix(p.Instance, "urn:uuid:")
+		if p.RequestID == p.Instance {
+			p.RequestID = "" // not a urn:uuid instance
+		}
 	}
 	if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusServiceUnavailable {
 		p.RetryAfter = parseRetryAfter(resp.Header.Get("Retry-After"), time.Now())
