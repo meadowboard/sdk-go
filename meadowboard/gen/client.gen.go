@@ -3433,7 +3433,10 @@ type AppManifest struct {
 	// Locales Catalogues served at base_url/locales/<locale>.json. Must include en.
 	Locales         []string                   `json:"locales"`
 	ManifestVersion AppManifestManifestVersion `json:"manifest_version"`
-	McpTools        *[]struct {
+
+	// McpToolPrefix Prefix of the app's MCP tool names, which the core MCP server exposes as <mcp_tool_prefix>__<name>. Required when mcp_tools is present. Unique among the apps installed in a workspace. See specs/mcp.md.
+	McpToolPrefix *string `json:"mcp_tool_prefix,omitempty"`
+	McpTools      *[]struct {
 		// DescriptionKey Key in the app's own message catalogue
 		DescriptionKey AppMessageKey `json:"description_key"`
 
@@ -3443,7 +3446,7 @@ type AppManifest struct {
 		// InputSchema JSON Schema 2020-12 for the arguments; must have type object
 		InputSchema map[string]any `json:"input_schema"`
 
-		// Name Exposed by the core MCP server as <app id>.<name>
+		// Name Exposed by the core MCP server as <mcp_tool_prefix>__<name>
 		Name string `json:"name"`
 	} `json:"mcp_tools,omitempty"`
 
@@ -4880,7 +4883,10 @@ type PresenceState string
 
 // Problem RFC 9457 problem details, with a localisable key
 type Problem struct {
-	Detail    *string `json:"detail,omitempty"`
+	Detail *string `json:"detail,omitempty"`
+
+	// Instance urn:uuid:<request id>, the same id as the Meadowboard-Request-Id response header (specs/operations.md)
+	Instance  *string `json:"instance,omitempty"`
 	ReasonKey *string `json:"reason_key,omitempty"`
 	Status    *int    `json:"status,omitempty"`
 	Title     *string `json:"title,omitempty"`
@@ -6013,6 +6019,9 @@ type ListProposalsParams struct {
 	// Item Item id
 	Item *openapi_types.UUID `form:"item,omitempty" json:"item,omitempty"`
 
+	// Proposer Actor id of the proposer, for example an agent listing its own proposals
+	Proposer *openapi_types.UUID `form:"proposer,omitempty" json:"proposer,omitempty"`
+
 	// Cursor Opaque cursor from a previous next_cursor
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
 	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
@@ -6023,12 +6032,15 @@ type ListProposalsParamsStatus string
 
 // SearchItemsParams defines parameters for SearchItems.
 type SearchItemsParams struct {
-	// Q Search text
-	Q string `form:"q" json:"q"`
+	// Q Search text; omit to filter only
+	Q *string `form:"q,omitempty" json:"q,omitempty"`
 
 	// Project Project id; omit to search every project the caller can see
 	Project        *openapi_types.UUID              `form:"project,omitempty" json:"project,omitempty"`
 	StatusCategory *SearchItemsParamsStatusCategory `form:"status_category,omitempty" json:"status_category,omitempty"`
+
+	// Assignee Actor id of the assignee
+	Assignee *openapi_types.UUID `form:"assignee,omitempty" json:"assignee,omitempty"`
 
 	// Cursor Opaque cursor from a previous next_cursor
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -8037,6 +8049,13 @@ type ClientInterface interface {
 	// Corresponds with POST /apps/{appId}/webhook/secret (the `RotateWebhookSecret` operationId).
 	RotateWebhookSecret(ctx context.Context, appId AppId, body RotateWebhookSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetItemByRef Get an item by its reference, such as `MDW-12`, with its links and attachments
+	//
+	// Resolves the item that holds the reference now: the project with this key, case-insensitively, and the item with this number in it. A reference that is malformed, names no item, or names an item the caller cannot see is `item.not_found`. See specs/data-model.md.
+	//
+	// Corresponds with GET /item-refs/{ref} (the `GetItemByRef` operationId).
+	GetItemByRef(ctx context.Context, ref string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetItem Get an item with its links and attachments
 	//
 	// Corresponds with GET /items/{itemId} (the `GetItem` operationId).
@@ -8116,13 +8135,23 @@ type ClientInterface interface {
 	// Corresponds with GET /proposals (the `ListProposals` operationId).
 	ListProposals(ctx context.Context, params *ListProposalsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SearchItems Search items by text across the projects the caller can see
+	// GetProposal Get a proposal, for example to see whether it was approved
+	//
+	// A proposal is visible exactly when its item is (specs/permissions.md); one the caller cannot see is proposal.not_found.
+	//
+	// Corresponds with GET /proposals/{proposalId} (the `GetProposal` operationId).
+	GetProposal(ctx context.Context, proposalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SearchItems Search or filter items across the projects the caller can see
 	//
 	// Matches every word of q as a word prefix in the item's title or body,
 	// ignoring case and accents. No stemming is applied, so results are the
 	// same in every language. A q that is an item reference (<project key>-<number>)
 	// returns that item first. Results are ordered by relevance, then by
-	// updated_at, newest first. Only items the caller may see are searched.
+	// updated_at, newest first, then by id. Without q, every item that
+	// matches the filters is returned, ordered by updated_at, newest first,
+	// then by id; this is how an agent lists the items assigned to it in
+	// every project. Only items the caller may see are searched.
 	//
 	// Corresponds with GET /search/items (the `SearchItems` operationId).
 	SearchItems(ctx context.Context, params *SearchItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8403,6 +8432,23 @@ func (c *Client) RotateWebhookSecret(ctx context.Context, appId AppId, body Rota
 	return c.Client.Do(req)
 }
 
+// GetItemByRef Get an item by its reference, such as `MDW-12`, with its links and attachments
+//
+// Resolves the item that holds the reference now: the project with this key, case-insensitively, and the item with this number in it. A reference that is malformed, names no item, or names an item the caller cannot see is `item.not_found`. See specs/data-model.md.
+//
+// Corresponds with GET /item-refs/{ref} (the `GetItemByRef` operationId).
+func (c *Client) GetItemByRef(ctx context.Context, ref string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetItemByRefRequest(c.Server, ref)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetItem Get an item with its links and attachments
 //
 // Corresponds with GET /items/{itemId} (the `GetItem` operationId).
@@ -8582,13 +8628,33 @@ func (c *Client) ListProposals(ctx context.Context, params *ListProposalsParams,
 	return c.Client.Do(req)
 }
 
-// SearchItems Search items by text across the projects the caller can see
+// GetProposal Get a proposal, for example to see whether it was approved
+//
+// A proposal is visible exactly when its item is (specs/permissions.md); one the caller cannot see is proposal.not_found.
+//
+// Corresponds with GET /proposals/{proposalId} (the `GetProposal` operationId).
+func (c *Client) GetProposal(ctx context.Context, proposalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetProposalRequest(c.Server, proposalId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SearchItems Search or filter items across the projects the caller can see
 //
 // Matches every word of q as a word prefix in the item's title or body,
 // ignoring case and accents. No stemming is applied, so results are the
 // same in every language. A q that is an item reference (<project key>-<number>)
 // returns that item first. Results are ordered by relevance, then by
-// updated_at, newest first. Only items the caller may see are searched.
+// updated_at, newest first, then by id. Without q, every item that
+// matches the filters is returned, ordered by updated_at, newest first,
+// then by id; this is how an agent lists the items assigned to it in
+// every project. Only items the caller may see are searched.
 //
 // Corresponds with GET /search/items (the `SearchItems` operationId).
 func (c *Client) SearchItems(ctx context.Context, params *SearchItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9116,6 +9182,40 @@ func NewRotateWebhookSecretRequestWithBody(server string, appId AppId, contentTy
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetItemByRefRequest constructs an http.Request for the GetItemByRef method
+func NewGetItemByRefRequest(server string, ref string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "ref", ref, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/item-refs/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -9664,6 +9764,18 @@ func NewListProposalsRequest(server string, params *ListProposalsParams) (*http.
 
 		}
 
+		if params.Proposer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proposer", *params.Proposer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Cursor != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -9702,6 +9814,40 @@ func NewListProposalsRequest(server string, params *ListProposalsParams) (*http.
 	return req, nil
 }
 
+// NewGetProposalRequest constructs an http.Request for the GetProposal method
+func NewGetProposalRequest(server string, proposalId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "proposalId", proposalId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/proposals/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewSearchItemsRequest constructs an http.Request for the SearchItems method
 func NewSearchItemsRequest(server string, params *SearchItemsParams) (*http.Request, error) {
 	var err error
@@ -9730,12 +9876,16 @@ func NewSearchItemsRequest(server string, params *SearchItemsParams) (*http.Requ
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
+		if params.Q != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", *params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
 			}
+
 		}
 
 		if params.Project != nil {
@@ -9753,6 +9903,18 @@ func NewSearchItemsRequest(server string, params *SearchItemsParams) (*http.Requ
 		if params.StatusCategory != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status_category", *params.StatusCategory, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Assignee != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "assignee", *params.Assignee, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -10176,6 +10338,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /apps/{appId}/webhook/secret (the `RotateWebhookSecret` operationId).
 	RotateWebhookSecretWithResponse(ctx context.Context, appId AppId, body RotateWebhookSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*RotateWebhookSecretResponse, error)
 
+	// GetItemByRefWithResponse Get an item by its reference, such as `MDW-12`, with its links and attachments
+	//
+	// Resolves the item that holds the reference now: the project with this key, case-insensitively, and the item with this number in it. A reference that is malformed, names no item, or names an item the caller cannot see is `item.not_found`. See specs/data-model.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /item-refs/{ref} (the `GetItemByRef` operationId).
+	GetItemByRefWithResponse(ctx context.Context, ref string, reqEditors ...RequestEditorFn) (*GetItemByRefResponse, error)
+
 	// GetItemWithResponse Get an item with its links and attachments
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -10271,13 +10442,25 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /proposals (the `ListProposals` operationId).
 	ListProposalsWithResponse(ctx context.Context, params *ListProposalsParams, reqEditors ...RequestEditorFn) (*ListProposalsResponse, error)
 
-	// SearchItemsWithResponse Search items by text across the projects the caller can see
+	// GetProposalWithResponse Get a proposal, for example to see whether it was approved
+	//
+	// A proposal is visible exactly when its item is (specs/permissions.md); one the caller cannot see is proposal.not_found.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /proposals/{proposalId} (the `GetProposal` operationId).
+	GetProposalWithResponse(ctx context.Context, proposalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetProposalResponse, error)
+
+	// SearchItemsWithResponse Search or filter items across the projects the caller can see
 	//
 	// Matches every word of q as a word prefix in the item's title or body,
 	// ignoring case and accents. No stemming is applied, so results are the
 	// same in every language. A q that is an item reference (<project key>-<number>)
 	// returns that item first. Results are ordered by relevance, then by
-	// updated_at, newest first. Only items the caller may see are searched.
+	// updated_at, newest first, then by id. Without q, every item that
+	// matches the filters is returned, ordered by updated_at, newest first,
+	// then by id; this is how an agent lists the items assigned to it in
+	// every project. Only items the caller may see are searched.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -10772,6 +10955,54 @@ func (r RotateWebhookSecretResponse) ContentType() string {
 	return ""
 }
 
+type GetItemByRefResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ItemDetail
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetItemByRefResponse) GetJSON200() *ItemDetail {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetItemByRefResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetItemByRefResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetItemByRefResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetItemByRefResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetItemByRefResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetItemResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -11175,11 +11406,18 @@ type ListProposalsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ProposalList
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ListProposalsResponse) GetJSON200() *ProposalList {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListProposalsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
 }
 
 // GetBody returns the raw response body bytes
@@ -11205,6 +11443,58 @@ func (r ListProposalsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListProposalsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetProposalResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Proposal Proposal `json:"proposal"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetProposalResponse) GetJSON200() *struct {
+	Proposal Proposal `json:"proposal"`
+} {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetProposalResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetProposalResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetProposalResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetProposalResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetProposalResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -11652,6 +11942,21 @@ func (c *ClientWithResponses) RotateWebhookSecretWithResponse(ctx context.Contex
 	return ParseRotateWebhookSecretResponse(rsp)
 }
 
+// GetItemByRefWithResponse Get an item by its reference, such as `MDW-12`, with its links and attachments
+//
+// Resolves the item that holds the reference now: the project with this key, case-insensitively, and the item with this number in it. A reference that is malformed, names no item, or names an item the caller cannot see is `item.not_found`. See specs/data-model.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /item-refs/{ref} (the `GetItemByRef` operationId).
+func (c *ClientWithResponses) GetItemByRefWithResponse(ctx context.Context, ref string, reqEditors ...RequestEditorFn) (*GetItemByRefResponse, error) {
+	rsp, err := c.GetItemByRef(ctx, ref, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetItemByRefResponse(rsp)
+}
+
 // GetItemWithResponse Get an item with its links and attachments
 //
 // Returns a wrapper object for the known response body format(s).
@@ -11807,13 +12112,31 @@ func (c *ClientWithResponses) ListProposalsWithResponse(ctx context.Context, par
 	return ParseListProposalsResponse(rsp)
 }
 
-// SearchItemsWithResponse Search items by text across the projects the caller can see
+// GetProposalWithResponse Get a proposal, for example to see whether it was approved
+//
+// A proposal is visible exactly when its item is (specs/permissions.md); one the caller cannot see is proposal.not_found.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /proposals/{proposalId} (the `GetProposal` operationId).
+func (c *ClientWithResponses) GetProposalWithResponse(ctx context.Context, proposalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetProposalResponse, error) {
+	rsp, err := c.GetProposal(ctx, proposalId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetProposalResponse(rsp)
+}
+
+// SearchItemsWithResponse Search or filter items across the projects the caller can see
 //
 // Matches every word of q as a word prefix in the item's title or body,
 // ignoring case and accents. No stemming is applied, so results are the
 // same in every language. A q that is an item reference (<project key>-<number>)
 // returns that item first. Results are ordered by relevance, then by
-// updated_at, newest first. Only items the caller may see are searched.
+// updated_at, newest first, then by id. Without q, every item that
+// matches the filters is returned, ordered by updated_at, newest first,
+// then by id; this is how an agent lists the items assigned to it in
+// every project. Only items the caller may see are searched.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -12203,6 +12526,39 @@ func ParseRotateWebhookSecretResponse(rsp *http.Response) (*RotateWebhookSecretR
 	return response, nil
 }
 
+// ParseGetItemByRefResponse parses an HTTP response from a GetItemByRefWithResponse call
+func ParseGetItemByRefResponse(rsp *http.Response) (*GetItemByRefResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetItemByRefResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ItemDetail
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetItemResponse parses an HTTP response from a GetItemWithResponse call
 func ParseGetItemResponse(rsp *http.Response) (*GetItemResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -12501,6 +12857,48 @@ func ParseListProposalsResponse(rsp *http.Response) (*ListProposalsResponse, err
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetProposalResponse parses an HTTP response from a GetProposalWithResponse call
+func ParseGetProposalResponse(rsp *http.Response) (*GetProposalResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetProposalResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Proposal Proposal `json:"proposal"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	}
 
