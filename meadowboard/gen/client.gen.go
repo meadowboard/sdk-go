@@ -4121,6 +4121,9 @@ type CycleUpdatedPayload struct {
 			To   openapi_types.Date `json:"to"`
 		} `json:"starts_on,omitempty"`
 	} `json:"changes"`
+
+	// Version The cycle version after this change.
+	Version int `json:"version"`
 }
 
 // DeleteCommentArgs Delete a comment. See specs/mutations/deleteComment.md.
@@ -4692,6 +4695,9 @@ type LabelUpdatedPayload struct {
 			To   string `json:"to"`
 		} `json:"name,omitempty"`
 	} `json:"changes"`
+
+	// Version The label version after this change.
+	Version int `json:"version"`
 }
 
 // LabelUpdatedPayloadChangesColorFrom defines model for LabelUpdatedPayload.Changes.Color.From.
@@ -4912,6 +4918,9 @@ type ProjectVisibility string
 // ProjectArchivedPayload Payload of `project.archived`.
 type ProjectArchivedPayload struct {
 	ArchivedAt time.Time `json:"archived_at"`
+
+	// Version The project version after this change.
+	Version int `json:"version"`
 }
 
 // ProjectCreatedPayload Payload of `project.created`. The project with its default statuses.
@@ -4931,7 +4940,10 @@ type ProjectMemberRemovedPayload struct {
 }
 
 // ProjectUnarchivedPayload Payload of `project.unarchived`.
-type ProjectUnarchivedPayload = map[string]any
+type ProjectUnarchivedPayload struct {
+	// Version The project version after this change.
+	Version int `json:"version"`
+}
 
 // ProjectUpdatedPayload Payload of `project.updated`.
 type ProjectUpdatedPayload struct {
@@ -4946,6 +4958,9 @@ type ProjectUpdatedPayload struct {
 			To   ProjectUpdatedPayloadChangesVisibilityTo   `json:"to"`
 		} `json:"visibility,omitempty"`
 	} `json:"changes"`
+
+	// Version The project version after this change.
+	Version int `json:"version"`
 }
 
 // ProjectUpdatedPayloadChangesVisibilityFrom defines model for ProjectUpdatedPayload.Changes.Visibility.From.
@@ -5378,6 +5393,9 @@ type StatusUpdatedPayload struct {
 			To   int `json:"to"`
 		} `json:"position,omitempty"`
 	} `json:"changes"`
+
+	// Version The status version after this change.
+	Version int `json:"version"`
 }
 
 // StatusUpdatedPayloadChangesCategoryFrom defines model for StatusUpdatedPayload.Changes.Category.From.
