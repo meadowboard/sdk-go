@@ -8,9 +8,11 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"net/http"
 	"net/url"
+	"reflect"
 	"strings"
 	"time"
 
@@ -3464,24 +3466,7 @@ type AppManifest struct {
 			// PickerUrl An https URL, or a path relative to base_url
 			PickerUrl AppUrl `json:"picker_url"`
 		} `json:"attachment_source,omitempty"`
-		ItemActions *[]struct {
-			// AllowSameOrigin Iframe only. Adds allow-same-origin to the sandbox; shown to the admin at install as an extra permission.
-			AllowSameOrigin *bool `json:"allow_same_origin,omitempty"`
-
-			// Endpoint An https URL, or a path relative to base_url
-			Endpoint *AppUrl `json:"endpoint,omitempty"`
-			Id       string  `json:"id"`
-
-			// LabelKey Key in the app's own message catalogue
-			LabelKey AppMessageKey                `json:"label_key"`
-			Mode     AppManifestUiItemActionsMode `json:"mode"`
-
-			// Size Iframe dialogs only
-			Size *AppManifestUiItemActionsSize `json:"size,omitempty"`
-
-			// Url An https URL, or a path relative to base_url
-			Url *AppUrl `json:"url,omitempty"`
-		} `json:"item_actions,omitempty"`
+		ItemActions *[]AppManifest_Ui_ItemActions_Item `json:"item_actions,omitempty"`
 
 		// ItemSidePanel A UI extension. declarative: the host calls endpoint and renders the
 		// returned AppUiNode tree. iframe: the host loads url in a sandboxed
@@ -3513,6 +3498,37 @@ type AppManifestUiItemActionsMode string
 
 // AppManifestUiItemActionsSize Iframe dialogs only
 type AppManifestUiItemActionsSize string
+
+// AppManifestUiItemActions0 defines model for AppManifest.Ui.ItemActions.0.
+type AppManifestUiItemActions0 struct {
+	Mode any `json:"mode,omitempty"`
+}
+
+// AppManifestUiItemActions1 defines model for AppManifest.Ui.ItemActions.1.
+type AppManifestUiItemActions1 struct {
+	Mode any `json:"mode,omitempty"`
+}
+
+// AppManifest_Ui_ItemActions_Item defines model for AppManifest.Ui.ItemActions.Item.
+type AppManifest_Ui_ItemActions_Item struct {
+	// AllowSameOrigin Iframe only. Adds allow-same-origin to the sandbox; shown to the admin at install as an extra permission.
+	AllowSameOrigin *bool `json:"allow_same_origin,omitempty"`
+
+	// Endpoint An https URL, or a path relative to base_url
+	Endpoint *AppUrl `json:"endpoint,omitempty"`
+	Id       string  `json:"id"`
+
+	// LabelKey Key in the app's own message catalogue
+	LabelKey AppMessageKey                `json:"label_key"`
+	Mode     AppManifestUiItemActionsMode `json:"mode"`
+
+	// Size Iframe dialogs only
+	Size *AppManifestUiItemActionsSize `json:"size,omitempty"`
+
+	// Url An https URL, or a path relative to base_url
+	Url   *AppUrl `json:"url,omitempty"`
+	union json.RawMessage
+}
 
 // AppMessageKey Key in the app's own message catalogue
 type AppMessageKey = string
@@ -3580,7 +3596,8 @@ type AppUiSlot struct {
 	Size *AppUiSlotSize `json:"size,omitempty"`
 
 	// Url An https URL, or a path relative to base_url
-	Url *AppUrl `json:"url,omitempty"`
+	Url   *AppUrl `json:"url,omitempty"`
+	union json.RawMessage
 }
 
 // AppUiSlotMode defines model for AppUiSlot.Mode.
@@ -3588,6 +3605,16 @@ type AppUiSlotMode string
 
 // AppUiSlotSize Iframe dialogs only
 type AppUiSlotSize string
+
+// AppUiSlot0 defines model for AppUiSlot.0.
+type AppUiSlot0 struct {
+	Mode any `json:"mode,omitempty"`
+}
+
+// AppUiSlot1 defines model for AppUiSlot.1.
+type AppUiSlot1 struct {
+	Mode any `json:"mode,omitempty"`
+}
 
 // AppUninstalledPayload Payload of `app.uninstalled`.
 type AppUninstalledPayload = map[string]any
@@ -6132,6 +6159,424 @@ type FindSimilarItemsJSONRequestBody FindSimilarItemsJSONBody
 
 // ReceiveEventJSONRequestBody defines body for ReceiveEvent for application/json ContentType.
 type ReceiveEventJSONRequestBody = Event
+
+// adoptUnion reconciles AppManifest_Ui_ItemActions_Item's own fields with the union data b that From*
+// or Merge* just put in place of previous.
+// A property that MarshalJSON always writes, and that is unset or still holds the
+// value previous had for it, takes b's value; one the caller has set to something else
+// keeps it. Otherwise a zero value, or an earlier variant's value, would overwrite b's
+// when marshaling.
+func (t *AppManifest_Ui_ItemActions_Item) adoptUnion(previous, b json.RawMessage) {
+	object := make(map[string]json.RawMessage)
+	if runtime.JSONUnmarshal(b, &object) != nil {
+		return
+	}
+	held := make(map[string]json.RawMessage)
+	_ = runtime.JSONUnmarshal(previous, &held)
+	if raw, found := object["id"]; found {
+		var old, next string
+		unchanged := runtime.JSONUnmarshal(held["id"], &old) == nil && reflect.DeepEqual(old, t.Id)
+		current := reflect.ValueOf(t.Id)
+		if (unchanged || !current.IsValid() || current.IsZero()) && runtime.JSONUnmarshal(raw, &next) == nil {
+			t.Id = next
+		}
+	}
+	if raw, found := object["label_key"]; found {
+		var old, next AppMessageKey
+		unchanged := runtime.JSONUnmarshal(held["label_key"], &old) == nil && reflect.DeepEqual(old, t.LabelKey)
+		current := reflect.ValueOf(t.LabelKey)
+		if (unchanged || !current.IsValid() || current.IsZero()) && runtime.JSONUnmarshal(raw, &next) == nil {
+			t.LabelKey = next
+		}
+	}
+	if raw, found := object["mode"]; found {
+		var old, next AppManifestUiItemActionsMode
+		unchanged := runtime.JSONUnmarshal(held["mode"], &old) == nil && reflect.DeepEqual(old, t.Mode)
+		current := reflect.ValueOf(t.Mode)
+		if (unchanged || !current.IsValid() || current.IsZero()) && runtime.JSONUnmarshal(raw, &next) == nil {
+			t.Mode = next
+		}
+	}
+}
+
+// AsAppManifestUiItemActions0 returns the union data inside the AppManifest_Ui_ItemActions_Item as a AppManifestUiItemActions0
+func (t AppManifest_Ui_ItemActions_Item) AsAppManifestUiItemActions0() (AppManifestUiItemActions0, error) {
+	var body AppManifestUiItemActions0
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAppManifestUiItemActions0 overwrites any union data inside the AppManifest_Ui_ItemActions_Item as the provided AppManifestUiItemActions0
+func (t *AppManifest_Ui_ItemActions_Item) FromAppManifestUiItemActions0(v AppManifestUiItemActions0) error {
+	b, err := runtime.JSONMarshal(v)
+	previous := t.union
+	t.union = b
+	if err == nil {
+		t.adoptUnion(previous, b)
+	}
+	return err
+}
+
+// MergeAppManifestUiItemActions0 performs a merge with any union data inside the AppManifest_Ui_ItemActions_Item, using the provided AppManifestUiItemActions0
+func (t *AppManifest_Ui_ItemActions_Item) MergeAppManifestUiItemActions0(v AppManifestUiItemActions0) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	previous := t.union
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	if err == nil {
+		t.adoptUnion(previous, b)
+	}
+	return err
+}
+
+// AsAppManifestUiItemActions1 returns the union data inside the AppManifest_Ui_ItemActions_Item as a AppManifestUiItemActions1
+func (t AppManifest_Ui_ItemActions_Item) AsAppManifestUiItemActions1() (AppManifestUiItemActions1, error) {
+	var body AppManifestUiItemActions1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAppManifestUiItemActions1 overwrites any union data inside the AppManifest_Ui_ItemActions_Item as the provided AppManifestUiItemActions1
+func (t *AppManifest_Ui_ItemActions_Item) FromAppManifestUiItemActions1(v AppManifestUiItemActions1) error {
+	b, err := runtime.JSONMarshal(v)
+	previous := t.union
+	t.union = b
+	if err == nil {
+		t.adoptUnion(previous, b)
+	}
+	return err
+}
+
+// MergeAppManifestUiItemActions1 performs a merge with any union data inside the AppManifest_Ui_ItemActions_Item, using the provided AppManifestUiItemActions1
+func (t *AppManifest_Ui_ItemActions_Item) MergeAppManifestUiItemActions1(v AppManifestUiItemActions1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	previous := t.union
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	if err == nil {
+		t.adoptUnion(previous, b)
+	}
+	return err
+}
+
+func (t AppManifest_Ui_ItemActions_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = runtime.JSONUnmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	if t.AllowSameOrigin != nil {
+		object["allow_same_origin"], err = runtime.JSONMarshal(t.AllowSameOrigin)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'allow_same_origin': %w", err)
+		}
+	}
+
+	if t.Endpoint != nil {
+		object["endpoint"], err = runtime.JSONMarshal(t.Endpoint)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'endpoint': %w", err)
+		}
+	}
+
+	object["id"], err = runtime.JSONMarshal(t.Id)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'id': %w", err)
+	}
+
+	object["label_key"], err = runtime.JSONMarshal(t.LabelKey)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'label_key': %w", err)
+	}
+
+	object["mode"], err = runtime.JSONMarshal(t.Mode)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'mode': %w", err)
+	}
+
+	if t.Size != nil {
+		object["size"], err = runtime.JSONMarshal(t.Size)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'size': %w", err)
+		}
+	}
+
+	if t.Url != nil {
+		object["url"], err = runtime.JSONMarshal(t.Url)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'url': %w", err)
+		}
+	}
+	b, err = runtime.JSONMarshal(object)
+	return b, err
+}
+
+func (t *AppManifest_Ui_ItemActions_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = runtime.JSONUnmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["allow_same_origin"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.AllowSameOrigin)
+		if err != nil {
+			return fmt.Errorf("error reading 'allow_same_origin': %w", err)
+		}
+	}
+
+	if raw, found := object["endpoint"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Endpoint)
+		if err != nil {
+			return fmt.Errorf("error reading 'endpoint': %w", err)
+		}
+	}
+
+	if raw, found := object["id"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Id)
+		if err != nil {
+			return fmt.Errorf("error reading 'id': %w", err)
+		}
+	}
+
+	if raw, found := object["label_key"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.LabelKey)
+		if err != nil {
+			return fmt.Errorf("error reading 'label_key': %w", err)
+		}
+	}
+
+	if raw, found := object["mode"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Mode)
+		if err != nil {
+			return fmt.Errorf("error reading 'mode': %w", err)
+		}
+	}
+
+	if raw, found := object["size"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Size)
+		if err != nil {
+			return fmt.Errorf("error reading 'size': %w", err)
+		}
+	}
+
+	if raw, found := object["url"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Url)
+		if err != nil {
+			return fmt.Errorf("error reading 'url': %w", err)
+		}
+	}
+
+	return err
+}
+
+// adoptUnion reconciles AppUiSlot's own fields with the union data b that From*
+// or Merge* just put in place of previous.
+// A property that MarshalJSON always writes, and that is unset or still holds the
+// value previous had for it, takes b's value; one the caller has set to something else
+// keeps it. Otherwise a zero value, or an earlier variant's value, would overwrite b's
+// when marshaling.
+func (t *AppUiSlot) adoptUnion(previous, b json.RawMessage) {
+	object := make(map[string]json.RawMessage)
+	if runtime.JSONUnmarshal(b, &object) != nil {
+		return
+	}
+	held := make(map[string]json.RawMessage)
+	_ = runtime.JSONUnmarshal(previous, &held)
+	if raw, found := object["mode"]; found {
+		var old, next AppUiSlotMode
+		unchanged := runtime.JSONUnmarshal(held["mode"], &old) == nil && reflect.DeepEqual(old, t.Mode)
+		current := reflect.ValueOf(t.Mode)
+		if (unchanged || !current.IsValid() || current.IsZero()) && runtime.JSONUnmarshal(raw, &next) == nil {
+			t.Mode = next
+		}
+	}
+}
+
+// AsAppUiSlot0 returns the union data inside the AppUiSlot as a AppUiSlot0
+func (t AppUiSlot) AsAppUiSlot0() (AppUiSlot0, error) {
+	var body AppUiSlot0
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAppUiSlot0 overwrites any union data inside the AppUiSlot as the provided AppUiSlot0
+func (t *AppUiSlot) FromAppUiSlot0(v AppUiSlot0) error {
+	b, err := runtime.JSONMarshal(v)
+	previous := t.union
+	t.union = b
+	if err == nil {
+		t.adoptUnion(previous, b)
+	}
+	return err
+}
+
+// MergeAppUiSlot0 performs a merge with any union data inside the AppUiSlot, using the provided AppUiSlot0
+func (t *AppUiSlot) MergeAppUiSlot0(v AppUiSlot0) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	previous := t.union
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	if err == nil {
+		t.adoptUnion(previous, b)
+	}
+	return err
+}
+
+// AsAppUiSlot1 returns the union data inside the AppUiSlot as a AppUiSlot1
+func (t AppUiSlot) AsAppUiSlot1() (AppUiSlot1, error) {
+	var body AppUiSlot1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAppUiSlot1 overwrites any union data inside the AppUiSlot as the provided AppUiSlot1
+func (t *AppUiSlot) FromAppUiSlot1(v AppUiSlot1) error {
+	b, err := runtime.JSONMarshal(v)
+	previous := t.union
+	t.union = b
+	if err == nil {
+		t.adoptUnion(previous, b)
+	}
+	return err
+}
+
+// MergeAppUiSlot1 performs a merge with any union data inside the AppUiSlot, using the provided AppUiSlot1
+func (t *AppUiSlot) MergeAppUiSlot1(v AppUiSlot1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	previous := t.union
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	if err == nil {
+		t.adoptUnion(previous, b)
+	}
+	return err
+}
+
+func (t AppUiSlot) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = runtime.JSONUnmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	if t.AllowSameOrigin != nil {
+		object["allow_same_origin"], err = runtime.JSONMarshal(t.AllowSameOrigin)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'allow_same_origin': %w", err)
+		}
+	}
+
+	if t.Endpoint != nil {
+		object["endpoint"], err = runtime.JSONMarshal(t.Endpoint)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'endpoint': %w", err)
+		}
+	}
+
+	object["mode"], err = runtime.JSONMarshal(t.Mode)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'mode': %w", err)
+	}
+
+	if t.Size != nil {
+		object["size"], err = runtime.JSONMarshal(t.Size)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'size': %w", err)
+		}
+	}
+
+	if t.Url != nil {
+		object["url"], err = runtime.JSONMarshal(t.Url)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'url': %w", err)
+		}
+	}
+	b, err = runtime.JSONMarshal(object)
+	return b, err
+}
+
+func (t *AppUiSlot) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = runtime.JSONUnmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["allow_same_origin"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.AllowSameOrigin)
+		if err != nil {
+			return fmt.Errorf("error reading 'allow_same_origin': %w", err)
+		}
+	}
+
+	if raw, found := object["endpoint"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Endpoint)
+		if err != nil {
+			return fmt.Errorf("error reading 'endpoint': %w", err)
+		}
+	}
+
+	if raw, found := object["mode"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Mode)
+		if err != nil {
+			return fmt.Errorf("error reading 'mode': %w", err)
+		}
+	}
+
+	if raw, found := object["size"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Size)
+		if err != nil {
+			return fmt.Errorf("error reading 'size': %w", err)
+		}
+	}
+
+	if raw, found := object["url"]; found {
+		err = runtime.JSONUnmarshal(raw, &t.Url)
+		if err != nil {
+			return fmt.Errorf("error reading 'url': %w", err)
+		}
+	}
+
+	return err
+}
 
 // AsCreateItemMutation returns the union data inside the Mutation as a CreateItemMutation
 func (t Mutation) AsCreateItemMutation() (CreateItemMutation, error) {
