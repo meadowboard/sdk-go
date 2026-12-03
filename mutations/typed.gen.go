@@ -90,7 +90,7 @@ var Catalog = map[string]Info{
 	NameCreateCycle:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"cycle.dates_invalid": 422, "project.archived": 400, "project.not_found": 404}},
 	NameUpdateCycle:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"cycle.dates_invalid": 422, "cycle.not_found": 404}},
 	NameDeleteCycle:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"cycle.deleted"}, Commutative: true, Risk: "high", Reasons: map[string]int{"cycle.not_found": 404}},
-	NameCreateProposal:      {Version: 1, Scopes: []string{"items:propose"}, Events: []string{"proposal.created"}, Commutative: false, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "mutation.args_invalid": 400, "mutation.unknown": 400, "project.not_found": 404}},
+	NameCreateProposal:      {Version: 1, Scopes: []string{"items:propose"}, Events: []string{"proposal.created", "proposal.superseded"}, Commutative: false, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "mutation.args_invalid": 400, "mutation.unknown": 400, "project.not_found": 404}},
 	NameApproveProposal:     {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.approved", "proposal.conflict"}, Commutative: false, Risk: "high", Reasons: map[string]int{"proposal.not_found": 404, "proposal.not_open": 422, "proposal.reviewer_not_human": 403, "proposal.self_review": 403}},
 	NameRejectProposal:      {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.rejected"}, Commutative: false, Risk: "high", Reasons: map[string]int{"proposal.not_found": 404, "proposal.not_open": 422, "proposal.reviewer_not_human": 403}},
 	NameCreateAgent:         {Version: 1, Scopes: []string{}, Events: []string{"actor.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"agent.grant_not_allowed": 403, "agent.owner_not_human": 422}},
@@ -544,7 +544,7 @@ func (s *Submitter) DeleteCycle(ctx context.Context, args gen.DeleteCycleArgs, o
 // CreateProposal submits createProposal version 1.
 // Propose a mutation for human review instead of applying it. See specs/mutations/createProposal.md.
 //
-// Scopes: items:propose. Events: proposal.created.
+// Scopes: items:propose. Events: proposal.created, proposal.superseded.
 func CreateProposal(ctx context.Context, c *meadowboard.Client, args gen.CreateProposalArgs, opts ...Option) (*Result, error) {
 	return (&Submitter{Client: c}).CreateProposal(ctx, args, opts...)
 }

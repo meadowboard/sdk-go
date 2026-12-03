@@ -4823,7 +4823,7 @@ type Mutation struct {
 
 // MutationBase What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
 type MutationBase struct {
-	// ItemVersion The `version` of the target item the client saw.
+	// ItemVersion The `version` of the target item the client saw. Changes the same actor made for the same principal since then never conflict.
 	ItemVersion *int `json:"item_version,omitempty"`
 }
 
@@ -4858,9 +4858,12 @@ type MutationResult struct {
 	ProposalId *openapi_types.UUID `json:"proposal_id,omitempty"`
 
 	// ReasonKey Localisable reason
-	ReasonKey *string              `json:"reason_key,omitempty"`
-	Seq       *int64               `json:"seq,omitempty"`
-	Status    MutationResultStatus `json:"status"`
+	ReasonKey *string `json:"reason_key,omitempty"`
+
+	// RetryAfterSeconds Only on the sync socket, with status rejected and reason_key problem.rate_limited: resend the mutation with the same client_mutation_id after this many seconds. Nothing was stored.
+	RetryAfterSeconds *int                 `json:"retry_after_seconds,omitempty"`
+	Seq               *int64               `json:"seq,omitempty"`
+	Status            MutationResultStatus `json:"status"`
 }
 
 // MutationResultStatus defines model for MutationResult.Status.
@@ -8088,9 +8091,13 @@ type ClientInterface interface {
 	// mutation.id_conflict and project.archived; 403 for
 	// permission.scope_missing, permission.denied and the mutation's own
 	// permission reasons; 404 for <kind>.not_found; 422 for the mutation's
-	// other validation reasons. Resending a mutation returns the same result
-	// or problem. On the sync socket the same rejection is a result with
-	// status rejected.
+	// other validation reasons; 501 for mutation.not_implemented. Resending a
+	// mutation returns the same result or problem, except for the transient
+	// answers (401, 429 with Retry-After, 501 and other 5xx), which store
+	// nothing; see specs/mutations/README.md. A client_mutation_id older than
+	// 90 days without a stored result is rejected with mutation.too_old
+	// (400). On the sync socket the same rejection is a result with status
+	// rejected.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8106,9 +8113,13 @@ type ClientInterface interface {
 	// mutation.id_conflict and project.archived; 403 for
 	// permission.scope_missing, permission.denied and the mutation's own
 	// permission reasons; 404 for <kind>.not_found; 422 for the mutation's
-	// other validation reasons. Resending a mutation returns the same result
-	// or problem. On the sync socket the same rejection is a result with
-	// status rejected.
+	// other validation reasons; 501 for mutation.not_implemented. Resending a
+	// mutation returns the same result or problem, except for the transient
+	// answers (401, 429 with Retry-After, 501 and other 5xx), which store
+	// nothing; see specs/mutations/README.md. A client_mutation_id older than
+	// 90 days without a stored result is rejected with mutation.too_old
+	// (400). On the sync socket the same rejection is a result with status
+	// rejected.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8521,9 +8532,13 @@ func (c *Client) GetMe(ctx context.Context, reqEditors ...RequestEditorFn) (*htt
 // mutation.id_conflict and project.archived; 403 for
 // permission.scope_missing, permission.denied and the mutation's own
 // permission reasons; 404 for <kind>.not_found; 422 for the mutation's
-// other validation reasons. Resending a mutation returns the same result
-// or problem. On the sync socket the same rejection is a result with
-// status rejected.
+// other validation reasons; 501 for mutation.not_implemented. Resending a
+// mutation returns the same result or problem, except for the transient
+// answers (401, 429 with Retry-After, 501 and other 5xx), which store
+// nothing; see specs/mutations/README.md. A client_mutation_id older than
+// 90 days without a stored result is rejected with mutation.too_old
+// (400). On the sync socket the same rejection is a result with status
+// rejected.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8549,9 +8564,13 @@ func (c *Client) SubmitMutationWithBody(ctx context.Context, contentType string,
 // mutation.id_conflict and project.archived; 403 for
 // permission.scope_missing, permission.denied and the mutation's own
 // permission reasons; 404 for <kind>.not_found; 422 for the mutation's
-// other validation reasons. Resending a mutation returns the same result
-// or problem. On the sync socket the same rejection is a result with
-// status rejected.
+// other validation reasons; 501 for mutation.not_implemented. Resending a
+// mutation returns the same result or problem, except for the transient
+// answers (401, 429 with Retry-After, 501 and other 5xx), which store
+// nothing; see specs/mutations/README.md. A client_mutation_id older than
+// 90 days without a stored result is rejected with mutation.too_old
+// (400). On the sync socket the same rejection is a result with status
+// rejected.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10387,9 +10406,13 @@ type ClientWithResponsesInterface interface {
 	// mutation.id_conflict and project.archived; 403 for
 	// permission.scope_missing, permission.denied and the mutation's own
 	// permission reasons; 404 for <kind>.not_found; 422 for the mutation's
-	// other validation reasons. Resending a mutation returns the same result
-	// or problem. On the sync socket the same rejection is a result with
-	// status rejected.
+	// other validation reasons; 501 for mutation.not_implemented. Resending a
+	// mutation returns the same result or problem, except for the transient
+	// answers (401, 429 with Retry-After, 501 and other 5xx), which store
+	// nothing; see specs/mutations/README.md. A client_mutation_id older than
+	// 90 days without a stored result is rejected with mutation.too_old
+	// (400). On the sync socket the same rejection is a result with status
+	// rejected.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -10405,9 +10428,13 @@ type ClientWithResponsesInterface interface {
 	// mutation.id_conflict and project.archived; 403 for
 	// permission.scope_missing, permission.denied and the mutation's own
 	// permission reasons; 404 for <kind>.not_found; 422 for the mutation's
-	// other validation reasons. Resending a mutation returns the same result
-	// or problem. On the sync socket the same rejection is a result with
-	// status rejected.
+	// other validation reasons; 501 for mutation.not_implemented. Resending a
+	// mutation returns the same result or problem, except for the transient
+	// answers (401, 429 with Retry-After, 501 and other 5xx), which store
+	// nothing; see specs/mutations/README.md. A client_mutation_id older than
+	// 90 days without a stored result is rejected with mutation.too_old
+	// (400). On the sync socket the same rejection is a result with status
+	// rejected.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -11202,12 +11229,18 @@ type SubmitMutationResponse struct {
 	JSON200 *MutationResult
 	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
 	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
 	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationproblemJSON403 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
 	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationproblemJSON422 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+	// ApplicationproblemJSON501 the response for an HTTP 501 `application/problem+json` response
+	ApplicationproblemJSON501 *Problem
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -11218,6 +11251,11 @@ func (r SubmitMutationResponse) GetJSON200() *MutationResult {
 // GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
 func (r SubmitMutationResponse) GetApplicationproblemJSON400() *Problem {
 	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SubmitMutationResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
 }
 
 // GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
@@ -11233,6 +11271,16 @@ func (r SubmitMutationResponse) GetApplicationproblemJSON404() *Problem {
 // GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
 func (r SubmitMutationResponse) GetApplicationproblemJSON422() *Problem {
 	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r SubmitMutationResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON501 returns the response for an HTTP 501 `application/problem+json` response
+func (r SubmitMutationResponse) GetApplicationproblemJSON501() *Problem {
+	return r.ApplicationproblemJSON501
 }
 
 // GetBody returns the raw response body bytes
@@ -12021,9 +12069,13 @@ func (c *ClientWithResponses) GetMeWithResponse(ctx context.Context, reqEditors 
 // mutation.id_conflict and project.archived; 403 for
 // permission.scope_missing, permission.denied and the mutation's own
 // permission reasons; 404 for <kind>.not_found; 422 for the mutation's
-// other validation reasons. Resending a mutation returns the same result
-// or problem. On the sync socket the same rejection is a result with
-// status rejected.
+// other validation reasons; 501 for mutation.not_implemented. Resending a
+// mutation returns the same result or problem, except for the transient
+// answers (401, 429 with Retry-After, 501 and other 5xx), which store
+// nothing; see specs/mutations/README.md. A client_mutation_id older than
+// 90 days without a stored result is rejected with mutation.too_old
+// (400). On the sync socket the same rejection is a result with status
+// rejected.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12045,9 +12097,13 @@ func (c *ClientWithResponses) SubmitMutationWithBodyWithResponse(ctx context.Con
 // mutation.id_conflict and project.archived; 403 for
 // permission.scope_missing, permission.denied and the mutation's own
 // permission reasons; 404 for <kind>.not_found; 422 for the mutation's
-// other validation reasons. Resending a mutation returns the same result
-// or problem. On the sync socket the same rejection is a result with
-// status rejected.
+// other validation reasons; 501 for mutation.not_implemented. Resending a
+// mutation returns the same result or problem, except for the transient
+// answers (401, 429 with Retry-After, 501 and other 5xx), which store
+// nothing; see specs/mutations/README.md. A client_mutation_id older than
+// 90 days without a stored result is rejected with mutation.too_old
+// (400). On the sync socket the same rejection is a result with status
+// rejected.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -12719,6 +12775,13 @@ func ParseSubmitMutationResponse(rsp *http.Response) (*SubmitMutationResponse, e
 		}
 		response.ApplicationproblemJSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -12739,6 +12802,20 @@ func ParseSubmitMutationResponse(rsp *http.Response) (*SubmitMutationResponse, e
 			return nil, err
 		}
 		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 501:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON501 = &dest
 
 	}
 
