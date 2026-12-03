@@ -35,6 +35,8 @@ if errors.As(err, &p) && p.ReasonKey == "item.not_found" {
 }
 ```
 
+Errors are `*meadowboard.Problem`: match on `ReasonKey`, and include `RequestID` in bug reports so operators can find the request in the server logs (`Error()` already contains it).
+
 Every API operation is a method on `Client`. `meadowboard.All` iterates over every item of a paginated list, following `next_cursor` (see [`examples/list-items`](examples/list-items)). Request and response types live in `meadowboard/gen`. The `events` package follows the event feed and `oauth` authenticates agents and apps; see [`examples/`](examples) for runnable programs.
 
 ### Events
