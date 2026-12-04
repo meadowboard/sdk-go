@@ -57,6 +57,7 @@ const (
 	TypeNotificationCreated            = "notification.created"
 	TypeNotificationPreferencesChanged = "notification.preferences_changed"
 	TypeNotificationRead               = "notification.read"
+	TypePreferencesChanged             = "preferences.changed"
 	TypeProjectArchived                = "project.archived"
 	TypeProjectCreated                 = "project.created"
 	TypeProjectMemberAdded             = "project.member_added"
@@ -139,6 +140,7 @@ func Types() []string {
 		TypeNotificationCreated,
 		TypeNotificationPreferencesChanged,
 		TypeNotificationRead,
+		TypePreferencesChanged,
 		TypeProjectArchived,
 		TypeProjectCreated,
 		TypeProjectMemberAdded,
@@ -273,6 +275,8 @@ func newPayload(eventType string) any {
 		return new(gen.NotificationPreferencesChangedPayload)
 	case TypeNotificationRead:
 		return new(gen.NotificationReadPayload)
+	case TypePreferencesChanged:
+		return new(gen.PreferencesChangedPayload)
 	case TypeProjectArchived:
 		return new(gen.ProjectArchivedPayload)
 	case TypeProjectCreated:
