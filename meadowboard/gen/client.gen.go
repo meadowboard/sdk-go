@@ -6519,8 +6519,11 @@ type AppManifest struct {
 		Name    string              `json:"name"`
 		Url     string              `json:"url"`
 	} `json:"publisher"`
-	Scopes []OAuthScope `json:"scopes"`
-	Ui     *struct {
+
+	// RedirectUris Where the authorization code flow may send people back to the app, compared exactly. Each must resolve to an https URL on the base_url host. Without it the app can't use the authorization endpoint. See specs/auth.md.
+	RedirectUris *[]AppUrl    `json:"redirect_uris,omitempty"`
+	Scopes       []OAuthScope `json:"scopes"`
+	Ui           *struct {
 		AttachmentSource *struct {
 			// LabelKey Key in the app's own message catalogue
 			LabelKey AppMessageKey `json:"label_key"`
@@ -7877,8 +7880,11 @@ type Event struct {
 	Actor ActorRef           `json:"actor"`
 	Id    openapi_types.UUID `json:"id"`
 
-	// ImportId Present when the event was written by an import (specs/export.md).
+	// ImportId Present when the event was written by an import, or, with `imported`, brought in by one (specs/export.md).
 	ImportId *openapi_types.UUID `json:"import_id,omitempty"`
+
+	// Imported Present and true on an event from an imported document, which item timelines show as history after the item's own events. Its seq, workspace_id and mutation are those of the workspace it came from; it is never in the event feed (specs/export.md).
+	Imported *bool `json:"imported,omitempty"`
 
 	// Mutation Present when the event came from a named mutation, so a client can confirm its optimistic change.
 	Mutation *struct {
@@ -8950,7 +8956,7 @@ type OAuthClientSummary struct {
 	// AppId Present for installed apps.
 	AppId *string `json:"app_id,omitempty"`
 
-	// ClientHost Host of a metadata document client_id; null for other clients.
+	// ClientHost Host of a metadata document client_id, or of an app's base_url; null for registered clients.
 	ClientHost nullable.Nullable[string] `json:"client_host,omitempty"`
 
 	// ClientId A UUID, or the URL of a client ID metadata document.
@@ -8958,7 +8964,7 @@ type OAuthClientSummary struct {
 	Kind     OAuthClientSummaryKind    `json:"kind"`
 	LogoUri  nullable.Nullable[string] `json:"logo_uri,omitempty"`
 
-	// Name Supplied by the client. Show it together with client_host, never alone.
+	// Name Supplied by the client; for an app, its manifest id. Show it together with client_host, never alone.
 	Name string `json:"name"`
 }
 
@@ -15514,7 +15520,7 @@ type ClientInterface interface {
 
 	// GetItemTimeline Get the audit timeline of an item
 	//
-	// The events about the item, its comments, attachments, proposals and links, newest first. Each event is included only if the caller may receive it in the pull feed (specs/permissions.md and specs/events.md): comment events need comments:read, item.access_* events need explicit access, and link events need the other item to be visible. 404 when the caller cannot see the item, and for every caller once the item is deleted (specs/events.md, Retention).
+	// The events about the item, its comments, attachments, proposals and links, newest first, followed by the history an import brought for it (marked imported; specs/export.md). Each event is included only if the caller may receive it in the pull feed (specs/permissions.md and specs/events.md): comment events need comments:read, item.access_* events need explicit access, and link events need the other item to be visible. 404 when the caller cannot see the item, and for every caller once the item is deleted (specs/events.md, Retention).
 	//
 	// Corresponds with GET /items/{itemId}/events (the `GetItemTimeline` operationId).
 	GetItemTimeline(ctx context.Context, itemId ItemId, params *GetItemTimelineParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -15567,6 +15573,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with DELETE /me/passkeys/{passkeyId} (the `RemovePasskey` operationId).
 	RemovePasskey(ctx context.Context, passkeyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EndAllSessions Sign out everywhere on this workspace
+	//
+	// Ends every one of your sessions on this workspace, including this one, and revokes every connection you approved (see listConnections) with its tokens. The cookie is cleared. See specs/auth.md.
+	//
+	// Corresponds with DELETE /me/sessions (the `EndAllSessions` operationId).
+	EndAllSessions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListSessions List your sessions on this workspace
 	//
@@ -15695,7 +15708,7 @@ type ClientInterface interface {
 
 	// ApproveOAuthRequestWithBody Approve an authorization request
 	//
-	// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required. Returns where to send the browser.
+	// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required; for an installed app, neither is allowed, because the app itself acts. Returns where to send the browser.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -15704,7 +15717,7 @@ type ClientInterface interface {
 
 	// ApproveOAuthRequest Approve an authorization request
 	//
-	// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required. Returns where to send the browser.
+	// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required; for an installed app, neither is allowed, because the app itself acts. Returns where to send the browser.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -16692,7 +16705,7 @@ func (c *Client) ListComments(ctx context.Context, itemId ItemId, params *ListCo
 
 // GetItemTimeline Get the audit timeline of an item
 //
-// The events about the item, its comments, attachments, proposals and links, newest first. Each event is included only if the caller may receive it in the pull feed (specs/permissions.md and specs/events.md): comment events need comments:read, item.access_* events need explicit access, and link events need the other item to be visible. 404 when the caller cannot see the item, and for every caller once the item is deleted (specs/events.md, Retention).
+// The events about the item, its comments, attachments, proposals and links, newest first, followed by the history an import brought for it (marked imported; specs/export.md). Each event is included only if the caller may receive it in the pull feed (specs/permissions.md and specs/events.md): comment events need comments:read, item.access_* events need explicit access, and link events need the other item to be visible. 404 when the caller cannot see the item, and for every caller once the item is deleted (specs/events.md, Retention).
 //
 // Corresponds with GET /items/{itemId}/events (the `GetItemTimeline` operationId).
 func (c *Client) GetItemTimeline(ctx context.Context, itemId ItemId, params *GetItemTimelineParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16826,6 +16839,23 @@ func (c *Client) GetPasskeyRegistrationOptions(ctx context.Context, reqEditors .
 // Corresponds with DELETE /me/passkeys/{passkeyId} (the `RemovePasskey` operationId).
 func (c *Client) RemovePasskey(ctx context.Context, passkeyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRemovePasskeyRequest(c.Server, passkeyId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EndAllSessions Sign out everywhere on this workspace
+//
+// Ends every one of your sessions on this workspace, including this one, and revokes every connection you approved (see listConnections) with its tokens. The cookie is cleared. See specs/auth.md.
+//
+// Corresponds with DELETE /me/sessions (the `EndAllSessions` operationId).
+func (c *Client) EndAllSessions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEndAllSessionsRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -17093,7 +17123,7 @@ func (c *Client) GetOAuthRequest(ctx context.Context, requestId RequestId, reqEd
 
 // ApproveOAuthRequestWithBody Approve an authorization request
 //
-// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required. Returns where to send the browser.
+// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required; for an installed app, neither is allowed, because the app itself acts. Returns where to send the browser.
 //
 // Takes any type of body and a specified content type.
 //
@@ -17112,7 +17142,7 @@ func (c *Client) ApproveOAuthRequestWithBody(ctx context.Context, requestId Requ
 
 // ApproveOAuthRequest Approve an authorization request
 //
-// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required. Returns where to send the browser.
+// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required; for an installed app, neither is allowed, because the app itself acts. Returns where to send the browser.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -19381,6 +19411,33 @@ func NewRemovePasskeyRequest(server string, passkeyId openapi_types.UUID) (*http
 	return req, nil
 }
 
+// NewEndAllSessionsRequest constructs an http.Request for the EndAllSessions method
+func NewEndAllSessionsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/me/sessions"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListSessionsRequest constructs an http.Request for the ListSessions method
 func NewListSessionsRequest(server string) (*http.Request, error) {
 	var err error
@@ -21502,7 +21559,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetItemTimelineWithResponse Get the audit timeline of an item
 	//
-	// The events about the item, its comments, attachments, proposals and links, newest first. Each event is included only if the caller may receive it in the pull feed (specs/permissions.md and specs/events.md): comment events need comments:read, item.access_* events need explicit access, and link events need the other item to be visible. 404 when the caller cannot see the item, and for every caller once the item is deleted (specs/events.md, Retention).
+	// The events about the item, its comments, attachments, proposals and links, newest first, followed by the history an import brought for it (marked imported; specs/export.md). Each event is included only if the caller may receive it in the pull feed (specs/permissions.md and specs/events.md): comment events need comments:read, item.access_* events need explicit access, and link events need the other item to be visible. 404 when the caller cannot see the item, and for every caller once the item is deleted (specs/events.md, Retention).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21569,6 +21626,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with DELETE /me/passkeys/{passkeyId} (the `RemovePasskey` operationId).
 	RemovePasskeyWithResponse(ctx context.Context, passkeyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RemovePasskeyResponse, error)
+
+	// EndAllSessionsWithResponse Sign out everywhere on this workspace
+	//
+	// Ends every one of your sessions on this workspace, including this one, and revokes every connection you approved (see listConnections) with its tokens. The cookie is cleared. See specs/auth.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /me/sessions (the `EndAllSessions` operationId).
+	EndAllSessionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*EndAllSessionsResponse, error)
 
 	// ListSessionsWithResponse List your sessions on this workspace
 	//
@@ -21715,7 +21781,7 @@ type ClientWithResponsesInterface interface {
 
 	// ApproveOAuthRequestWithBodyWithResponse Approve an authorization request
 	//
-	// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required. Returns where to send the browser.
+	// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required; for an installed app, neither is allowed, because the app itself acts. Returns where to send the browser.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21724,7 +21790,7 @@ type ClientWithResponsesInterface interface {
 
 	// ApproveOAuthRequestWithResponse Approve an authorization request
 	//
-	// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required. Returns where to send the browser.
+	// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required; for an installed app, neither is allowed, because the app itself acts. Returns where to send the browser.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -24099,6 +24165,47 @@ func (r RemovePasskeyResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RemovePasskeyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EndAllSessionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r EndAllSessionsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetBody returns the raw response body bytes
+func (r EndAllSessionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EndAllSessionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EndAllSessionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EndAllSessionsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -26626,7 +26733,7 @@ func (c *ClientWithResponses) ListCommentsWithResponse(ctx context.Context, item
 
 // GetItemTimelineWithResponse Get the audit timeline of an item
 //
-// The events about the item, its comments, attachments, proposals and links, newest first. Each event is included only if the caller may receive it in the pull feed (specs/permissions.md and specs/events.md): comment events need comments:read, item.access_* events need explicit access, and link events need the other item to be visible. 404 when the caller cannot see the item, and for every caller once the item is deleted (specs/events.md, Retention).
+// The events about the item, its comments, attachments, proposals and links, newest first, followed by the history an import brought for it (marked imported; specs/export.md). Each event is included only if the caller may receive it in the pull feed (specs/permissions.md and specs/events.md): comment events need comments:read, item.access_* events need explicit access, and link events need the other item to be visible. 404 when the caller cannot see the item, and for every caller once the item is deleted (specs/events.md, Retention).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -26746,6 +26853,21 @@ func (c *ClientWithResponses) RemovePasskeyWithResponse(ctx context.Context, pas
 		return nil, err
 	}
 	return ParseRemovePasskeyResponse(rsp)
+}
+
+// EndAllSessionsWithResponse Sign out everywhere on this workspace
+//
+// Ends every one of your sessions on this workspace, including this one, and revokes every connection you approved (see listConnections) with its tokens. The cookie is cleared. See specs/auth.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /me/sessions (the `EndAllSessions` operationId).
+func (c *ClientWithResponses) EndAllSessionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*EndAllSessionsResponse, error) {
+	rsp, err := c.EndAllSessions(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEndAllSessionsResponse(rsp)
 }
 
 // ListSessionsWithResponse List your sessions on this workspace
@@ -26971,7 +27093,7 @@ func (c *ClientWithResponses) GetOAuthRequestWithResponse(ctx context.Context, r
 
 // ApproveOAuthRequestWithBodyWithResponse Approve an authorization request
 //
-// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required. Returns where to send the browser.
+// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required; for an installed app, neither is allowed, because the app itself acts. Returns where to send the browser.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -26986,7 +27108,7 @@ func (c *ClientWithResponses) ApproveOAuthRequestWithBodyWithResponse(ctx contex
 
 // ApproveOAuthRequestWithResponse Approve an authorization request
 //
-// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required. Returns where to send the browser.
+// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required; for an installed app, neither is allowed, because the app itself acts. Returns where to send the browser.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28906,6 +29028,35 @@ func ParseRemovePasskeyResponse(rsp *http.Response) (*RemovePasskeyResponse, err
 			return nil, err
 		}
 		response.ApplicationproblemJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEndAllSessionsResponse parses an HTTP response from a EndAllSessionsWithResponse call
+func ParseEndAllSessionsResponse(rsp *http.Response) (*EndAllSessionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EndAllSessionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
 
 	}
 
