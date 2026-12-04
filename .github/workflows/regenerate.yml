@@ -3,7 +3,9 @@ name: regenerate
 # Checks meadowboard/server for a newer specs release than SPECS_VERSION. If
 # there is one, regenerates the client, opens or updates a pull request from
 # the specs/update branch, runs CI on that commit and reports the result as a
-# commit status on the pull request.
+# commit status on the pull request: "regenerate / ci" for the whole run, and
+# one status per CI job under its usual check name, so the pull request passes
+# the same required status checks as any other.
 #
 # It uses only this repository's GITHUB_TOKEN and reads the server's public
 # tags; no credential for another repository is involved. Pull requests opened
@@ -109,6 +111,7 @@ jobs:
     if: ${{ always() && needs.regenerate.outputs.sha }}
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       statuses: write
     steps:
       - name: Report CI on the pull request
@@ -123,3 +126,16 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" \
             -f state="$state" -f context="regenerate / ci" \
             -f description="CI $RESULT" -f target_url="$URL" >/dev/null
+
+          # Also report each CI job under the name it has on a normal pull
+          # request ("ci / test" becomes "test"), so the pull request satisfies
+          # the same required status checks as any other.
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" \
+            --jq '.jobs[] | select(.name | startswith("ci / ")) | [(.name | ltrimstr("ci / ")), (.conclusion // "failure"), .html_url] | @tsv' |
+            while IFS=$'\t' read -r name conclusion url; do
+              job_state=failure
+              [[ "$conclusion" == success ]] && job_state=success
+              gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" \
+                -f state="$job_state" -f context="$name" \
+                -f description="$conclusion" -f target_url="$url" >/dev/null
+            done
