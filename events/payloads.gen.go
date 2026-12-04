@@ -31,6 +31,7 @@ const (
 	TypeCycleUpdated                   = "cycle.updated"
 	TypeExportCreated                  = "export.created"
 	TypeExportReady                    = "export.ready"
+	TypeFavoritesChanged               = "favorites.changed"
 	TypeImportCompleted                = "import.completed"
 	TypeInvitationAccepted             = "invitation.accepted"
 	TypeInvitationCreated              = "invitation.created"
@@ -67,11 +68,22 @@ const (
 	TypeProposalCreated                = "proposal.created"
 	TypeProposalRejected               = "proposal.rejected"
 	TypeProposalSuperseded             = "proposal.superseded"
+	TypeReleaseCreated                 = "release.created"
+	TypeReleaseDeleted                 = "release.deleted"
+	TypeReleaseUpdated                 = "release.updated"
 	TypeStatusCreated                  = "status.created"
 	TypeStatusDeleted                  = "status.deleted"
 	TypeStatusUpdated                  = "status.updated"
+	TypeTeamCreated                    = "team.created"
+	TypeTeamDeleted                    = "team.deleted"
+	TypeTeamMemberAdded                = "team.member_added"
+	TypeTeamMemberRemoved              = "team.member_removed"
+	TypeTeamUpdated                    = "team.updated"
 	TypeTokenIssued                    = "token.issued"
 	TypeTokenRevoked                   = "token.revoked"
+	TypeViewCreated                    = "view.created"
+	TypeViewDeleted                    = "view.deleted"
+	TypeViewUpdated                    = "view.updated"
 )
 
 // Types lists every event type in the pinned specs, sorted.
@@ -101,6 +113,7 @@ func Types() []string {
 		TypeCycleUpdated,
 		TypeExportCreated,
 		TypeExportReady,
+		TypeFavoritesChanged,
 		TypeImportCompleted,
 		TypeInvitationAccepted,
 		TypeInvitationCreated,
@@ -137,11 +150,22 @@ func Types() []string {
 		TypeProposalCreated,
 		TypeProposalRejected,
 		TypeProposalSuperseded,
+		TypeReleaseCreated,
+		TypeReleaseDeleted,
+		TypeReleaseUpdated,
 		TypeStatusCreated,
 		TypeStatusDeleted,
 		TypeStatusUpdated,
+		TypeTeamCreated,
+		TypeTeamDeleted,
+		TypeTeamMemberAdded,
+		TypeTeamMemberRemoved,
+		TypeTeamUpdated,
 		TypeTokenIssued,
 		TypeTokenRevoked,
+		TypeViewCreated,
+		TypeViewDeleted,
+		TypeViewUpdated,
 	}
 }
 
@@ -197,6 +221,8 @@ func newPayload(eventType string) any {
 		return new(gen.ExportCreatedPayload)
 	case TypeExportReady:
 		return new(gen.ExportReadyPayload)
+	case TypeFavoritesChanged:
+		return new(gen.FavoritesChangedPayload)
 	case TypeImportCompleted:
 		return new(gen.ImportCompletedPayload)
 	case TypeInvitationAccepted:
@@ -269,16 +295,38 @@ func newPayload(eventType string) any {
 		return new(gen.ProposalRejectedPayload)
 	case TypeProposalSuperseded:
 		return new(gen.ProposalSupersededPayload)
+	case TypeReleaseCreated:
+		return new(gen.ReleaseCreatedPayload)
+	case TypeReleaseDeleted:
+		return new(gen.ReleaseDeletedPayload)
+	case TypeReleaseUpdated:
+		return new(gen.ReleaseUpdatedPayload)
 	case TypeStatusCreated:
 		return new(gen.StatusCreatedPayload)
 	case TypeStatusDeleted:
 		return new(gen.StatusDeletedPayload)
 	case TypeStatusUpdated:
 		return new(gen.StatusUpdatedPayload)
+	case TypeTeamCreated:
+		return new(gen.TeamCreatedPayload)
+	case TypeTeamDeleted:
+		return new(gen.TeamDeletedPayload)
+	case TypeTeamMemberAdded:
+		return new(gen.TeamMemberAddedPayload)
+	case TypeTeamMemberRemoved:
+		return new(gen.TeamMemberRemovedPayload)
+	case TypeTeamUpdated:
+		return new(gen.TeamUpdatedPayload)
 	case TypeTokenIssued:
 		return new(gen.TokenIssuedPayload)
 	case TypeTokenRevoked:
 		return new(gen.TokenRevokedPayload)
+	case TypeViewCreated:
+		return new(gen.ViewCreatedPayload)
+	case TypeViewDeleted:
+		return new(gen.ViewDeletedPayload)
+	case TypeViewUpdated:
+		return new(gen.ViewUpdatedPayload)
 	}
 	return nil
 }
