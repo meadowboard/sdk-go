@@ -74,6 +74,7 @@ const (
 	NameMarkNotificationsRead      = "markNotificationsRead"
 	NameSetNotificationPreferences = "setNotificationPreferences"
 	NameSetFavorites               = "setFavorites"
+	NameSetPreferences             = "setPreferences"
 )
 
 // Catalog describes every mutation in the pinned specs, keyed by name.
@@ -141,6 +142,7 @@ var Catalog = map[string]Info{
 	NameMarkNotificationsRead:      {Version: 1, Scopes: []string{}, Events: []string{"notification.read"}, Commutative: true, Risk: "high", Reasons: map[string]int{}},
 	NameSetNotificationPreferences: {Version: 1, Scopes: []string{}, Events: []string{"notification.preferences_changed"}, Commutative: false, Risk: "high", Reasons: map[string]int{}},
 	NameSetFavorites:               {Version: 1, Scopes: []string{}, Events: []string{"favorites.changed"}, Commutative: false, Risk: "low", Reasons: map[string]int{"favorite.not_found": 422}},
+	NameSetPreferences:             {Version: 1, Scopes: []string{}, Events: []string{"preferences.changed"}, Commutative: true, Risk: "low", Reasons: map[string]int{}},
 }
 
 // CreateItem submits createItem version 1.
@@ -960,4 +962,17 @@ func SetFavorites(ctx context.Context, c *meadowboard.Client, args gen.SetFavori
 // SetFavorites submits setFavorites version 1. See the package-level SetFavorites.
 func (s *Submitter) SetFavorites(ctx context.Context, args gen.SetFavoritesArgs, opts ...Option) (*Result, error) {
 	return s.Submit(ctx, newRequest(NameSetFavorites, 1, args, opts))
+}
+
+// SetPreferences submits setPreferences version 1.
+// Change some of the caller's preferences. See specs/mutations/setPreferences.md.
+//
+// No token scope: only humans signed in with a session may submit it. Events: preferences.changed.
+func SetPreferences(ctx context.Context, c *meadowboard.Client, args gen.SetPreferencesArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).SetPreferences(ctx, args, opts...)
+}
+
+// SetPreferences submits setPreferences version 1. See the package-level SetPreferences.
+func (s *Submitter) SetPreferences(ctx context.Context, args gen.SetPreferencesArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameSetPreferences, 1, args, opts))
 }
