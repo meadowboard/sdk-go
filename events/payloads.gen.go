@@ -7,77 +7,61 @@ import "github.com/meadowboard/sdk-go/meadowboard/gen"
 // Event types in the pinned specs. Servers may send newer types; skip the
 // ones you do not know.
 const (
-	TypeAccessGranted                  = "access.granted"
-	TypeAccessRevoked                  = "access.revoked"
-	TypeActorCreated                   = "actor.created"
-	TypeActorDisabled                  = "actor.disabled"
-	TypeActorEnabled                   = "actor.enabled"
-	TypeAgentClientSecretCreated       = "agent.client_secret_created"
-	TypeAgentUpdated                   = "agent.updated"
-	TypeAppInstalled                   = "app.installed"
-	TypeAppScopesChanged               = "app.scopes_changed"
-	TypeAppUninstalled                 = "app.uninstalled"
-	TypeAppUpdated                     = "app.updated"
-	TypeAppWebhookDisabled             = "app.webhook_disabled"
-	TypeAppWebhookEnabled              = "app.webhook_enabled"
-	TypeAppWebhookSecretRotated        = "app.webhook_secret_rotated"
-	TypeAttachmentAdded                = "attachment.added"
-	TypeAttachmentRemoved              = "attachment.removed"
-	TypeCommentCreated                 = "comment.created"
-	TypeCommentDeleted                 = "comment.deleted"
-	TypeCommentEdited                  = "comment.edited"
-	TypeCycleCreated                   = "cycle.created"
-	TypeCycleDeleted                   = "cycle.deleted"
-	TypeCycleUpdated                   = "cycle.updated"
-	TypeExportCreated                  = "export.created"
-	TypeExportReady                    = "export.ready"
-	TypeImportCompleted                = "import.completed"
-	TypeInvitationAccepted             = "invitation.accepted"
-	TypeInvitationCreated              = "invitation.created"
-	TypeInvitationRevoked              = "invitation.revoked"
-	TypeItemAccessGranted              = "item.access_granted"
-	TypeItemAccessRevoked              = "item.access_revoked"
-	TypeItemConfidentialityChanged     = "item.confidentiality_changed"
-	TypeItemCreated                    = "item.created"
-	TypeItemDeleted                    = "item.deleted"
-	TypeItemEmbargoEnded               = "item.embargo_ended"
-	TypeItemLinkAdded                  = "item.link_added"
-	TypeItemLinkRemoved                = "item.link_removed"
-	TypeItemUpdated                    = "item.updated"
-	TypeItemWatchChanged               = "item.watch_changed"
-	TypeLabelCreated                   = "label.created"
-	TypeLabelDeleted                   = "label.deleted"
-	TypeLabelUpdated                   = "label.updated"
-	TypeMemberAdded                    = "member.added"
-	TypeMemberRemoved                  = "member.removed"
-	TypeMemberRoleChanged              = "member.role_changed"
-	TypeModelProviderRemoved           = "model_provider.removed"
-	TypeModelProviderUpdated           = "model_provider.updated"
-	TypeNotificationCreated            = "notification.created"
-	TypeNotificationPreferencesChanged = "notification.preferences_changed"
-	TypeNotificationRead               = "notification.read"
-	TypeProjectArchived                = "project.archived"
-	TypeProjectCreated                 = "project.created"
-	TypeProjectMemberAdded             = "project.member_added"
-	TypeProjectMemberRemoved           = "project.member_removed"
-	TypeProjectUnarchived              = "project.unarchived"
-	TypeProjectUpdated                 = "project.updated"
-	TypeProposalApproved               = "proposal.approved"
-	TypeProposalConflict               = "proposal.conflict"
-	TypeProposalCreated                = "proposal.created"
-	TypeProposalRejected               = "proposal.rejected"
-	TypeProposalSuperseded             = "proposal.superseded"
-	TypeStatusCreated                  = "status.created"
-	TypeStatusDeleted                  = "status.deleted"
-	TypeStatusUpdated                  = "status.updated"
-	TypeTokenIssued                    = "token.issued"
-	TypeTokenRevoked                   = "token.revoked"
+	TypeAccessRevoked              = "access.revoked"
+	TypeActorCreated               = "actor.created"
+	TypeActorDisabled              = "actor.disabled"
+	TypeActorEnabled               = "actor.enabled"
+	TypeAgentClientSecretCreated   = "agent.client_secret_created"
+	TypeAgentUpdated               = "agent.updated"
+	TypeAppInstalled               = "app.installed"
+	TypeAppScopesChanged           = "app.scopes_changed"
+	TypeAppUninstalled             = "app.uninstalled"
+	TypeAppWebhookDisabled         = "app.webhook_disabled"
+	TypeAppWebhookEnabled          = "app.webhook_enabled"
+	TypeAppWebhookSecretRotated    = "app.webhook_secret_rotated"
+	TypeAttachmentAdded            = "attachment.added"
+	TypeAttachmentRemoved          = "attachment.removed"
+	TypeCommentCreated             = "comment.created"
+	TypeCommentDeleted             = "comment.deleted"
+	TypeCommentEdited              = "comment.edited"
+	TypeCycleCreated               = "cycle.created"
+	TypeCycleDeleted               = "cycle.deleted"
+	TypeCycleUpdated               = "cycle.updated"
+	TypeItemAccessGranted          = "item.access_granted"
+	TypeItemAccessRevoked          = "item.access_revoked"
+	TypeItemConfidentialityChanged = "item.confidentiality_changed"
+	TypeItemCreated                = "item.created"
+	TypeItemDeleted                = "item.deleted"
+	TypeItemLinkAdded              = "item.link_added"
+	TypeItemLinkRemoved            = "item.link_removed"
+	TypeItemUpdated                = "item.updated"
+	TypeLabelCreated               = "label.created"
+	TypeLabelDeleted               = "label.deleted"
+	TypeLabelUpdated               = "label.updated"
+	TypeMemberAdded                = "member.added"
+	TypeMemberRemoved              = "member.removed"
+	TypeMemberRoleChanged          = "member.role_changed"
+	TypeProjectArchived            = "project.archived"
+	TypeProjectCreated             = "project.created"
+	TypeProjectMemberAdded         = "project.member_added"
+	TypeProjectMemberRemoved       = "project.member_removed"
+	TypeProjectUnarchived          = "project.unarchived"
+	TypeProjectUpdated             = "project.updated"
+	TypeProposalApproved           = "proposal.approved"
+	TypeProposalConflict           = "proposal.conflict"
+	TypeProposalCreated            = "proposal.created"
+	TypeProposalRejected           = "proposal.rejected"
+	TypeProposalSuperseded         = "proposal.superseded"
+	TypeStatusCreated              = "status.created"
+	TypeStatusDeleted              = "status.deleted"
+	TypeStatusUpdated              = "status.updated"
+	TypeTokenIssued                = "token.issued"
+	TypeTokenRevoked               = "token.revoked"
 )
 
 // Types lists every event type in the pinned specs, sorted.
 func Types() []string {
 	return []string{
-		TypeAccessGranted,
 		TypeAccessRevoked,
 		TypeActorCreated,
 		TypeActorDisabled,
@@ -87,7 +71,6 @@ func Types() []string {
 		TypeAppInstalled,
 		TypeAppScopesChanged,
 		TypeAppUninstalled,
-		TypeAppUpdated,
 		TypeAppWebhookDisabled,
 		TypeAppWebhookEnabled,
 		TypeAppWebhookSecretRotated,
@@ -99,33 +82,20 @@ func Types() []string {
 		TypeCycleCreated,
 		TypeCycleDeleted,
 		TypeCycleUpdated,
-		TypeExportCreated,
-		TypeExportReady,
-		TypeImportCompleted,
-		TypeInvitationAccepted,
-		TypeInvitationCreated,
-		TypeInvitationRevoked,
 		TypeItemAccessGranted,
 		TypeItemAccessRevoked,
 		TypeItemConfidentialityChanged,
 		TypeItemCreated,
 		TypeItemDeleted,
-		TypeItemEmbargoEnded,
 		TypeItemLinkAdded,
 		TypeItemLinkRemoved,
 		TypeItemUpdated,
-		TypeItemWatchChanged,
 		TypeLabelCreated,
 		TypeLabelDeleted,
 		TypeLabelUpdated,
 		TypeMemberAdded,
 		TypeMemberRemoved,
 		TypeMemberRoleChanged,
-		TypeModelProviderRemoved,
-		TypeModelProviderUpdated,
-		TypeNotificationCreated,
-		TypeNotificationPreferencesChanged,
-		TypeNotificationRead,
 		TypeProjectArchived,
 		TypeProjectCreated,
 		TypeProjectMemberAdded,
@@ -149,8 +119,6 @@ func Types() []string {
 // nil for a type the pinned specs do not define.
 func newPayload(eventType string) any {
 	switch eventType {
-	case TypeAccessGranted:
-		return new(gen.AccessGrantedPayload)
 	case TypeAccessRevoked:
 		return new(gen.AccessRevokedPayload)
 	case TypeActorCreated:
@@ -169,8 +137,6 @@ func newPayload(eventType string) any {
 		return new(gen.AppScopesChangedPayload)
 	case TypeAppUninstalled:
 		return new(gen.AppUninstalledPayload)
-	case TypeAppUpdated:
-		return new(gen.AppUpdatedPayload)
 	case TypeAppWebhookDisabled:
 		return new(gen.AppWebhookDisabledPayload)
 	case TypeAppWebhookEnabled:
@@ -193,18 +159,6 @@ func newPayload(eventType string) any {
 		return new(gen.CycleDeletedPayload)
 	case TypeCycleUpdated:
 		return new(gen.CycleUpdatedPayload)
-	case TypeExportCreated:
-		return new(gen.ExportCreatedPayload)
-	case TypeExportReady:
-		return new(gen.ExportReadyPayload)
-	case TypeImportCompleted:
-		return new(gen.ImportCompletedPayload)
-	case TypeInvitationAccepted:
-		return new(gen.InvitationAcceptedPayload)
-	case TypeInvitationCreated:
-		return new(gen.InvitationCreatedPayload)
-	case TypeInvitationRevoked:
-		return new(gen.InvitationRevokedPayload)
 	case TypeItemAccessGranted:
 		return new(gen.ItemAccessGrantedPayload)
 	case TypeItemAccessRevoked:
@@ -215,16 +169,12 @@ func newPayload(eventType string) any {
 		return new(gen.ItemCreatedPayload)
 	case TypeItemDeleted:
 		return new(gen.ItemDeletedPayload)
-	case TypeItemEmbargoEnded:
-		return new(gen.ItemEmbargoEndedPayload)
 	case TypeItemLinkAdded:
 		return new(gen.ItemLinkAddedPayload)
 	case TypeItemLinkRemoved:
 		return new(gen.ItemLinkRemovedPayload)
 	case TypeItemUpdated:
 		return new(gen.ItemUpdatedPayload)
-	case TypeItemWatchChanged:
-		return new(gen.ItemWatchChangedPayload)
 	case TypeLabelCreated:
 		return new(gen.LabelCreatedPayload)
 	case TypeLabelDeleted:
@@ -237,16 +187,6 @@ func newPayload(eventType string) any {
 		return new(gen.MemberRemovedPayload)
 	case TypeMemberRoleChanged:
 		return new(gen.MemberRoleChangedPayload)
-	case TypeModelProviderRemoved:
-		return new(gen.ModelProviderRemovedPayload)
-	case TypeModelProviderUpdated:
-		return new(gen.ModelProviderUpdatedPayload)
-	case TypeNotificationCreated:
-		return new(gen.NotificationCreatedPayload)
-	case TypeNotificationPreferencesChanged:
-		return new(gen.NotificationPreferencesChangedPayload)
-	case TypeNotificationRead:
-		return new(gen.NotificationReadPayload)
 	case TypeProjectArchived:
 		return new(gen.ProjectArchivedPayload)
 	case TypeProjectCreated:
