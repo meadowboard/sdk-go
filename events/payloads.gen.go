@@ -23,6 +23,14 @@ const (
 	TypeAppWebhookSecretRotated        = "app.webhook_secret_rotated"
 	TypeAttachmentAdded                = "attachment.added"
 	TypeAttachmentRemoved              = "attachment.removed"
+	TypeAutomationCreated              = "automation.created"
+	TypeAutomationDeleted              = "automation.deleted"
+	TypeAutomationFailed               = "automation.failed"
+	TypeAutomationUpdated              = "automation.updated"
+	TypeChangeSetApplied               = "change_set.applied"
+	TypeChangeSetCreated               = "change_set.created"
+	TypeChangeSetDiscarded             = "change_set.discarded"
+	TypeChangeSetUpdated               = "change_set.updated"
 	TypeCommentCreated                 = "comment.created"
 	TypeCommentDeleted                 = "comment.deleted"
 	TypeCommentEdited                  = "comment.edited"
@@ -32,6 +40,10 @@ const (
 	TypeExportCreated                  = "export.created"
 	TypeExportReady                    = "export.ready"
 	TypeFavoritesChanged               = "favorites.changed"
+	TypeFieldArchived                  = "field.archived"
+	TypeFieldCreated                   = "field.created"
+	TypeFieldUnarchived                = "field.unarchived"
+	TypeFieldUpdated                   = "field.updated"
 	TypeImportCompleted                = "import.completed"
 	TypeInvitationAccepted             = "invitation.accepted"
 	TypeInvitationCreated              = "invitation.created"
@@ -72,6 +84,7 @@ const (
 	TypeReleaseCreated                 = "release.created"
 	TypeReleaseDeleted                 = "release.deleted"
 	TypeReleaseUpdated                 = "release.updated"
+	TypeSettingsUpdated                = "settings.updated"
 	TypeStatusCreated                  = "status.created"
 	TypeStatusDeleted                  = "status.deleted"
 	TypeStatusUpdated                  = "status.updated"
@@ -106,6 +119,14 @@ func Types() []string {
 		TypeAppWebhookSecretRotated,
 		TypeAttachmentAdded,
 		TypeAttachmentRemoved,
+		TypeAutomationCreated,
+		TypeAutomationDeleted,
+		TypeAutomationFailed,
+		TypeAutomationUpdated,
+		TypeChangeSetApplied,
+		TypeChangeSetCreated,
+		TypeChangeSetDiscarded,
+		TypeChangeSetUpdated,
 		TypeCommentCreated,
 		TypeCommentDeleted,
 		TypeCommentEdited,
@@ -115,6 +136,10 @@ func Types() []string {
 		TypeExportCreated,
 		TypeExportReady,
 		TypeFavoritesChanged,
+		TypeFieldArchived,
+		TypeFieldCreated,
+		TypeFieldUnarchived,
+		TypeFieldUpdated,
 		TypeImportCompleted,
 		TypeInvitationAccepted,
 		TypeInvitationCreated,
@@ -155,6 +180,7 @@ func Types() []string {
 		TypeReleaseCreated,
 		TypeReleaseDeleted,
 		TypeReleaseUpdated,
+		TypeSettingsUpdated,
 		TypeStatusCreated,
 		TypeStatusDeleted,
 		TypeStatusUpdated,
@@ -207,6 +233,22 @@ func newPayload(eventType string) any {
 		return new(gen.AttachmentAddedPayload)
 	case TypeAttachmentRemoved:
 		return new(gen.AttachmentRemovedPayload)
+	case TypeAutomationCreated:
+		return new(gen.AutomationCreatedPayload)
+	case TypeAutomationDeleted:
+		return new(gen.AutomationDeletedPayload)
+	case TypeAutomationFailed:
+		return new(gen.AutomationFailedPayload)
+	case TypeAutomationUpdated:
+		return new(gen.AutomationUpdatedPayload)
+	case TypeChangeSetApplied:
+		return new(gen.ChangeSetAppliedPayload)
+	case TypeChangeSetCreated:
+		return new(gen.ChangeSetCreatedPayload)
+	case TypeChangeSetDiscarded:
+		return new(gen.ChangeSetDiscardedPayload)
+	case TypeChangeSetUpdated:
+		return new(gen.ChangeSetUpdatedPayload)
 	case TypeCommentCreated:
 		return new(gen.CommentCreatedPayload)
 	case TypeCommentDeleted:
@@ -225,6 +267,14 @@ func newPayload(eventType string) any {
 		return new(gen.ExportReadyPayload)
 	case TypeFavoritesChanged:
 		return new(gen.FavoritesChangedPayload)
+	case TypeFieldArchived:
+		return new(gen.FieldArchivedPayload)
+	case TypeFieldCreated:
+		return new(gen.FieldCreatedPayload)
+	case TypeFieldUnarchived:
+		return new(gen.FieldArchivedPayload)
+	case TypeFieldUpdated:
+		return new(gen.FieldUpdatedPayload)
 	case TypeImportCompleted:
 		return new(gen.ImportCompletedPayload)
 	case TypeInvitationAccepted:
@@ -305,6 +355,8 @@ func newPayload(eventType string) any {
 		return new(gen.ReleaseDeletedPayload)
 	case TypeReleaseUpdated:
 		return new(gen.ReleaseUpdatedPayload)
+	case TypeSettingsUpdated:
+		return new(gen.SettingsUpdatedPayload)
 	case TypeStatusCreated:
 		return new(gen.StatusCreatedPayload)
 	case TypeStatusDeleted:

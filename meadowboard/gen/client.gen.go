@@ -348,6 +348,24 @@ func (e AgentDetailsAutonomyLevel) Valid() bool {
 	}
 }
 
+// Defines values for AgentDetailsBuiltin.
+const (
+	Automations    AgentDetailsBuiltin = "automations"
+	SetupAssistant AgentDetailsBuiltin = "setup_assistant"
+)
+
+// Valid indicates whether the value is a known member of the AgentDetailsBuiltin enum.
+func (e AgentDetailsBuiltin) Valid() bool {
+	switch e {
+	case Automations:
+		return true
+	case SetupAssistant:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgentUpdatedPayloadChangesAutonomyLevelFrom.
 const (
 	AgentUpdatedPayloadChangesAutonomyLevelFromAuto        AgentUpdatedPayloadChangesAutonomyLevelFrom = "auto"
@@ -384,6 +402,36 @@ func (e AgentUpdatedPayloadChangesAutonomyLevelTo) Valid() bool {
 	case AgentUpdatedPayloadChangesAutonomyLevelToAutoLowRisk:
 		return true
 	case AgentUpdatedPayloadChangesAutonomyLevelToPropose:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppCustomFieldsType.
+const (
+	AppCustomFieldsTypeBoolean AppCustomFieldsType = "boolean"
+	AppCustomFieldsTypeDate    AppCustomFieldsType = "date"
+	AppCustomFieldsTypeEnum    AppCustomFieldsType = "enum"
+	AppCustomFieldsTypeNumber  AppCustomFieldsType = "number"
+	AppCustomFieldsTypeString  AppCustomFieldsType = "string"
+	AppCustomFieldsTypeUrl     AppCustomFieldsType = "url"
+)
+
+// Valid indicates whether the value is a known member of the AppCustomFieldsType enum.
+func (e AppCustomFieldsType) Valid() bool {
+	switch e {
+	case AppCustomFieldsTypeBoolean:
+		return true
+	case AppCustomFieldsTypeDate:
+		return true
+	case AppCustomFieldsTypeEnum:
+		return true
+	case AppCustomFieldsTypeNumber:
+		return true
+	case AppCustomFieldsTypeString:
+		return true
+	case AppCustomFieldsTypeUrl:
 		return true
 	default:
 		return false
@@ -1022,16 +1070,46 @@ func (e AppUiSlotSize) Valid() bool {
 
 // Defines values for AppWebhookDisabledPayloadReason.
 const (
-	Failing AppWebhookDisabledPayloadReason = "failing"
-	Gone    AppWebhookDisabledPayloadReason = "gone"
+	AppWebhookDisabledPayloadReasonFailing AppWebhookDisabledPayloadReason = "failing"
+	AppWebhookDisabledPayloadReasonGone    AppWebhookDisabledPayloadReason = "gone"
 )
 
 // Valid indicates whether the value is a known member of the AppWebhookDisabledPayloadReason enum.
 func (e AppWebhookDisabledPayloadReason) Valid() bool {
 	switch e {
-	case Failing:
+	case AppWebhookDisabledPayloadReasonFailing:
 		return true
-	case Gone:
+	case AppWebhookDisabledPayloadReasonGone:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ApplyChangeSetMutationName.
+const (
+	ApplyChangeSetMutationNameApplyChangeSet ApplyChangeSetMutationName = "applyChangeSet"
+)
+
+// Valid indicates whether the value is a known member of the ApplyChangeSetMutationName enum.
+func (e ApplyChangeSetMutationName) Valid() bool {
+	switch e {
+	case ApplyChangeSetMutationNameApplyChangeSet:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ApplyChangeSetMutationVersion.
+const (
+	ApplyChangeSetMutationVersionN1 ApplyChangeSetMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the ApplyChangeSetMutationVersion enum.
+func (e ApplyChangeSetMutationVersion) Valid() bool {
+	switch e {
+	case ApplyChangeSetMutationVersionN1:
 		return true
 	default:
 		return false
@@ -1062,6 +1140,36 @@ const (
 func (e ApproveProposalMutationVersion) Valid() bool {
 	switch e {
 	case ApproveProposalMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ArchiveFieldMutationName.
+const (
+	ArchiveFieldMutationNameArchiveField ArchiveFieldMutationName = "archiveField"
+)
+
+// Valid indicates whether the value is a known member of the ArchiveFieldMutationName enum.
+func (e ArchiveFieldMutationName) Valid() bool {
+	switch e {
+	case ArchiveFieldMutationNameArchiveField:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ArchiveFieldMutationVersion.
+const (
+	ArchiveFieldMutationVersionN1 ArchiveFieldMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the ArchiveFieldMutationVersion enum.
+func (e ArchiveFieldMutationVersion) Valid() bool {
+	switch e {
+	case ArchiveFieldMutationVersionN1:
 		return true
 	default:
 		return false
@@ -1128,6 +1236,96 @@ func (e AssignMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for AssistantMessageRole.
+const (
+	Assistant AssistantMessageRole = "assistant"
+	User      AssistantMessageRole = "user"
+)
+
+// Valid indicates whether the value is a known member of the AssistantMessageRole enum.
+func (e AssistantMessageRole) Valid() bool {
+	switch e {
+	case Assistant:
+		return true
+	case User:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutomationDisabledReason.
+const (
+	AutomationDisabledReasonFailing     AutomationDisabledReason = "failing"
+	AutomationDisabledReasonLessThannil AutomationDisabledReason = "<nil>"
+)
+
+// Valid indicates whether the value is a known member of the AutomationDisabledReason enum.
+func (e AutomationDisabledReason) Valid() bool {
+	switch e {
+	case AutomationDisabledReasonFailing:
+		return true
+	case AutomationDisabledReasonLessThannil:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutomationActionName.
+const (
+	AutomationActionNameAddComment          AutomationActionName = "addComment"
+	AutomationActionNameAddLabel            AutomationActionName = "addLabel"
+	AutomationActionNameAssign              AutomationActionName = "assign"
+	AutomationActionNameRemoveLabel         AutomationActionName = "removeLabel"
+	AutomationActionNameSetCustomFieldValue AutomationActionName = "setCustomFieldValue"
+	AutomationActionNameSetStatus           AutomationActionName = "setStatus"
+	AutomationActionNameUpdateItemFields    AutomationActionName = "updateItemFields"
+)
+
+// Valid indicates whether the value is a known member of the AutomationActionName enum.
+func (e AutomationActionName) Valid() bool {
+	switch e {
+	case AutomationActionNameAddComment:
+		return true
+	case AutomationActionNameAddLabel:
+		return true
+	case AutomationActionNameAssign:
+		return true
+	case AutomationActionNameRemoveLabel:
+		return true
+	case AutomationActionNameSetCustomFieldValue:
+		return true
+	case AutomationActionNameSetStatus:
+		return true
+	case AutomationActionNameUpdateItemFields:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutomationTriggerEvent.
+const (
+	AutomationTriggerEventCommentCreated AutomationTriggerEvent = "comment.created"
+	AutomationTriggerEventItemCreated    AutomationTriggerEvent = "item.created"
+	AutomationTriggerEventItemUpdated    AutomationTriggerEvent = "item.updated"
+)
+
+// Valid indicates whether the value is a known member of the AutomationTriggerEvent enum.
+func (e AutomationTriggerEvent) Valid() bool {
+	switch e {
+	case AutomationTriggerEventCommentCreated:
+		return true
+	case AutomationTriggerEventItemCreated:
+		return true
+	case AutomationTriggerEventItemUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ChangeMemberRoleArgsRole.
 const (
 	ChangeMemberRoleArgsRoleAdmin  ChangeMemberRoleArgsRole = "admin"
@@ -1176,6 +1374,87 @@ const (
 func (e ChangeMemberRoleMutationVersion) Valid() bool {
 	switch e {
 	case ChangeMemberRoleMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ChangeSetStatus.
+const (
+	ChangeSetStatusApplied   ChangeSetStatus = "applied"
+	ChangeSetStatusDiscarded ChangeSetStatus = "discarded"
+	ChangeSetStatusOpen      ChangeSetStatus = "open"
+)
+
+// Valid indicates whether the value is a known member of the ChangeSetStatus enum.
+func (e ChangeSetStatus) Valid() bool {
+	switch e {
+	case ChangeSetStatusApplied:
+		return true
+	case ChangeSetStatusDiscarded:
+		return true
+	case ChangeSetStatusOpen:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ChangeSetStepPreviewStatus.
+const (
+	ChangeSetStepPreviewStatusOk       ChangeSetStepPreviewStatus = "ok"
+	ChangeSetStepPreviewStatusRejected ChangeSetStepPreviewStatus = "rejected"
+)
+
+// Valid indicates whether the value is a known member of the ChangeSetStepPreviewStatus enum.
+func (e ChangeSetStepPreviewStatus) Valid() bool {
+	switch e {
+	case ChangeSetStepPreviewStatusOk:
+		return true
+	case ChangeSetStepPreviewStatusRejected:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConfigSchemaKindsMutationsOp.
+const (
+	ConfigSchemaKindsMutationsOpCreate ConfigSchemaKindsMutationsOp = "create"
+	ConfigSchemaKindsMutationsOpDelete ConfigSchemaKindsMutationsOp = "delete"
+	ConfigSchemaKindsMutationsOpMember ConfigSchemaKindsMutationsOp = "member"
+	ConfigSchemaKindsMutationsOpUpdate ConfigSchemaKindsMutationsOp = "update"
+)
+
+// Valid indicates whether the value is a known member of the ConfigSchemaKindsMutationsOp enum.
+func (e ConfigSchemaKindsMutationsOp) Valid() bool {
+	switch e {
+	case ConfigSchemaKindsMutationsOpCreate:
+		return true
+	case ConfigSchemaKindsMutationsOpDelete:
+		return true
+	case ConfigSchemaKindsMutationsOpMember:
+		return true
+	case ConfigSchemaKindsMutationsOpUpdate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConfigSchemaKindsMutationsRisk.
+const (
+	High ConfigSchemaKindsMutationsRisk = "high"
+	Low  ConfigSchemaKindsMutationsRisk = "low"
+)
+
+// Valid indicates whether the value is a known member of the ConfigSchemaKindsMutationsRisk enum.
+func (e ConfigSchemaKindsMutationsRisk) Valid() bool {
+	switch e {
+	case High:
+		return true
+	case Low:
 		return true
 	default:
 		return false
@@ -1233,6 +1512,66 @@ func (e CreateAgentMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for CreateAutomationMutationName.
+const (
+	CreateAutomationMutationNameCreateAutomation CreateAutomationMutationName = "createAutomation"
+)
+
+// Valid indicates whether the value is a known member of the CreateAutomationMutationName enum.
+func (e CreateAutomationMutationName) Valid() bool {
+	switch e {
+	case CreateAutomationMutationNameCreateAutomation:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateAutomationMutationVersion.
+const (
+	CreateAutomationMutationVersionN1 CreateAutomationMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the CreateAutomationMutationVersion enum.
+func (e CreateAutomationMutationVersion) Valid() bool {
+	switch e {
+	case CreateAutomationMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateChangeSetMutationName.
+const (
+	CreateChangeSetMutationNameCreateChangeSet CreateChangeSetMutationName = "createChangeSet"
+)
+
+// Valid indicates whether the value is a known member of the CreateChangeSetMutationName enum.
+func (e CreateChangeSetMutationName) Valid() bool {
+	switch e {
+	case CreateChangeSetMutationNameCreateChangeSet:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateChangeSetMutationVersion.
+const (
+	CreateChangeSetMutationVersionN1 CreateChangeSetMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the CreateChangeSetMutationVersion enum.
+func (e CreateChangeSetMutationVersion) Valid() bool {
+	switch e {
+	case CreateChangeSetMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateCycleMutationName.
 const (
 	CreateCycleMutationNameCreateCycle CreateCycleMutationName = "createCycle"
@@ -1257,6 +1596,111 @@ const (
 func (e CreateCycleMutationVersion) Valid() bool {
 	switch e {
 	case CreateCycleMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateFieldArgsOptionsColor.
+const (
+	CreateFieldArgsOptionsColorBlue   CreateFieldArgsOptionsColor = "blue"
+	CreateFieldArgsOptionsColorGray   CreateFieldArgsOptionsColor = "gray"
+	CreateFieldArgsOptionsColorGreen  CreateFieldArgsOptionsColor = "green"
+	CreateFieldArgsOptionsColorOrange CreateFieldArgsOptionsColor = "orange"
+	CreateFieldArgsOptionsColorPink   CreateFieldArgsOptionsColor = "pink"
+	CreateFieldArgsOptionsColorPurple CreateFieldArgsOptionsColor = "purple"
+	CreateFieldArgsOptionsColorRed    CreateFieldArgsOptionsColor = "red"
+	CreateFieldArgsOptionsColorTeal   CreateFieldArgsOptionsColor = "teal"
+	CreateFieldArgsOptionsColorYellow CreateFieldArgsOptionsColor = "yellow"
+)
+
+// Valid indicates whether the value is a known member of the CreateFieldArgsOptionsColor enum.
+func (e CreateFieldArgsOptionsColor) Valid() bool {
+	switch e {
+	case CreateFieldArgsOptionsColorBlue:
+		return true
+	case CreateFieldArgsOptionsColorGray:
+		return true
+	case CreateFieldArgsOptionsColorGreen:
+		return true
+	case CreateFieldArgsOptionsColorOrange:
+		return true
+	case CreateFieldArgsOptionsColorPink:
+		return true
+	case CreateFieldArgsOptionsColorPurple:
+		return true
+	case CreateFieldArgsOptionsColorRed:
+		return true
+	case CreateFieldArgsOptionsColorTeal:
+		return true
+	case CreateFieldArgsOptionsColorYellow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateFieldArgsType.
+const (
+	CreateFieldArgsTypeActor       CreateFieldArgsType = "actor"
+	CreateFieldArgsTypeCheckbox    CreateFieldArgsType = "checkbox"
+	CreateFieldArgsTypeDate        CreateFieldArgsType = "date"
+	CreateFieldArgsTypeMultiSelect CreateFieldArgsType = "multi_select"
+	CreateFieldArgsTypeNumber      CreateFieldArgsType = "number"
+	CreateFieldArgsTypeSelect      CreateFieldArgsType = "select"
+	CreateFieldArgsTypeText        CreateFieldArgsType = "text"
+	CreateFieldArgsTypeUrl         CreateFieldArgsType = "url"
+)
+
+// Valid indicates whether the value is a known member of the CreateFieldArgsType enum.
+func (e CreateFieldArgsType) Valid() bool {
+	switch e {
+	case CreateFieldArgsTypeActor:
+		return true
+	case CreateFieldArgsTypeCheckbox:
+		return true
+	case CreateFieldArgsTypeDate:
+		return true
+	case CreateFieldArgsTypeMultiSelect:
+		return true
+	case CreateFieldArgsTypeNumber:
+		return true
+	case CreateFieldArgsTypeSelect:
+		return true
+	case CreateFieldArgsTypeText:
+		return true
+	case CreateFieldArgsTypeUrl:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateFieldMutationName.
+const (
+	CreateFieldMutationNameCreateField CreateFieldMutationName = "createField"
+)
+
+// Valid indicates whether the value is a known member of the CreateFieldMutationName enum.
+func (e CreateFieldMutationName) Valid() bool {
+	switch e {
+	case CreateFieldMutationNameCreateField:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateFieldMutationVersion.
+const (
+	CreateFieldMutationVersionN1 CreateFieldMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the CreateFieldMutationVersion enum.
+func (e CreateFieldMutationVersion) Valid() bool {
+	switch e {
+	case CreateFieldMutationVersionN1:
 		return true
 	default:
 		return false
@@ -1650,6 +2094,36 @@ func (e CreateViewMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for DeleteAutomationMutationName.
+const (
+	DeleteAutomationMutationNameDeleteAutomation DeleteAutomationMutationName = "deleteAutomation"
+)
+
+// Valid indicates whether the value is a known member of the DeleteAutomationMutationName enum.
+func (e DeleteAutomationMutationName) Valid() bool {
+	switch e {
+	case DeleteAutomationMutationNameDeleteAutomation:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteAutomationMutationVersion.
+const (
+	DeleteAutomationMutationVersionN1 DeleteAutomationMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the DeleteAutomationMutationVersion enum.
+func (e DeleteAutomationMutationVersion) Valid() bool {
+	switch e {
+	case DeleteAutomationMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DeleteCommentMutationName.
 const (
 	DeleteCommentMutationNameDeleteComment DeleteCommentMutationName = "deleteComment"
@@ -1920,6 +2394,36 @@ func (e DisableAgentMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for DiscardChangeSetMutationName.
+const (
+	DiscardChangeSetMutationNameDiscardChangeSet DiscardChangeSetMutationName = "discardChangeSet"
+)
+
+// Valid indicates whether the value is a known member of the DiscardChangeSetMutationName enum.
+func (e DiscardChangeSetMutationName) Valid() bool {
+	switch e {
+	case DiscardChangeSetMutationNameDiscardChangeSet:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DiscardChangeSetMutationVersion.
+const (
+	DiscardChangeSetMutationVersionN1 DiscardChangeSetMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the DiscardChangeSetMutationVersion enum.
+func (e DiscardChangeSetMutationVersion) Valid() bool {
+	switch e {
+	case DiscardChangeSetMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EditCommentMutationName.
 const (
 	EditCommentMutationNameEditComment EditCommentMutationName = "editComment"
@@ -1985,9 +2489,12 @@ const (
 	EventSubjectKindActor         EventSubjectKind = "actor"
 	EventSubjectKindApp           EventSubjectKind = "app"
 	EventSubjectKindAttachment    EventSubjectKind = "attachment"
+	EventSubjectKindAutomation    EventSubjectKind = "automation"
+	EventSubjectKindChangeSet     EventSubjectKind = "change_set"
 	EventSubjectKindComment       EventSubjectKind = "comment"
 	EventSubjectKindCycle         EventSubjectKind = "cycle"
 	EventSubjectKindExport        EventSubjectKind = "export"
+	EventSubjectKindField         EventSubjectKind = "field"
 	EventSubjectKindImport        EventSubjectKind = "import"
 	EventSubjectKindInvitation    EventSubjectKind = "invitation"
 	EventSubjectKindItem          EventSubjectKind = "item"
@@ -1997,6 +2504,7 @@ const (
 	EventSubjectKindProject       EventSubjectKind = "project"
 	EventSubjectKindProposal      EventSubjectKind = "proposal"
 	EventSubjectKindRelease       EventSubjectKind = "release"
+	EventSubjectKindSettings      EventSubjectKind = "settings"
 	EventSubjectKindStatus        EventSubjectKind = "status"
 	EventSubjectKindTeam          EventSubjectKind = "team"
 	EventSubjectKindView          EventSubjectKind = "view"
@@ -2011,11 +2519,17 @@ func (e EventSubjectKind) Valid() bool {
 		return true
 	case EventSubjectKindAttachment:
 		return true
+	case EventSubjectKindAutomation:
+		return true
+	case EventSubjectKindChangeSet:
+		return true
 	case EventSubjectKindComment:
 		return true
 	case EventSubjectKindCycle:
 		return true
 	case EventSubjectKindExport:
+		return true
+	case EventSubjectKindField:
 		return true
 	case EventSubjectKindImport:
 		return true
@@ -2035,6 +2549,8 @@ func (e EventSubjectKind) Valid() bool {
 		return true
 	case EventSubjectKindRelease:
 		return true
+	case EventSubjectKindSettings:
+		return true
 	case EventSubjectKindStatus:
 		return true
 	case EventSubjectKindTeam:
@@ -2048,244 +2564,283 @@ func (e EventSubjectKind) Valid() bool {
 
 // Defines values for EventType.
 const (
-	AccessGranted                  EventType = "access.granted"
-	AccessRevoked                  EventType = "access.revoked"
-	ActorCreated                   EventType = "actor.created"
-	ActorDisabled                  EventType = "actor.disabled"
-	ActorEnabled                   EventType = "actor.enabled"
-	AgentClientSecretCreated       EventType = "agent.client_secret_created"
-	AgentUpdated                   EventType = "agent.updated"
-	AppInstalled                   EventType = "app.installed"
-	AppScopesChanged               EventType = "app.scopes_changed"
-	AppUninstalled                 EventType = "app.uninstalled"
-	AppUpdated                     EventType = "app.updated"
-	AppWebhookDisabled             EventType = "app.webhook_disabled"
-	AppWebhookEnabled              EventType = "app.webhook_enabled"
-	AppWebhookSecretRotated        EventType = "app.webhook_secret_rotated"
-	AttachmentAdded                EventType = "attachment.added"
-	AttachmentRemoved              EventType = "attachment.removed"
-	CommentCreated                 EventType = "comment.created"
-	CommentDeleted                 EventType = "comment.deleted"
-	CommentEdited                  EventType = "comment.edited"
-	CycleCreated                   EventType = "cycle.created"
-	CycleDeleted                   EventType = "cycle.deleted"
-	CycleUpdated                   EventType = "cycle.updated"
-	ExportCreated                  EventType = "export.created"
-	ExportReady                    EventType = "export.ready"
-	FavoritesChanged               EventType = "favorites.changed"
-	ImportCompleted                EventType = "import.completed"
-	InvitationAccepted             EventType = "invitation.accepted"
-	InvitationCreated              EventType = "invitation.created"
-	InvitationRevoked              EventType = "invitation.revoked"
-	ItemAccessGranted              EventType = "item.access_granted"
-	ItemAccessRevoked              EventType = "item.access_revoked"
-	ItemConfidentialityChanged     EventType = "item.confidentiality_changed"
-	ItemCreated                    EventType = "item.created"
-	ItemDeleted                    EventType = "item.deleted"
-	ItemEmbargoEnded               EventType = "item.embargo_ended"
-	ItemLinkAdded                  EventType = "item.link_added"
-	ItemLinkRemoved                EventType = "item.link_removed"
-	ItemUpdated                    EventType = "item.updated"
-	ItemWatchChanged               EventType = "item.watch_changed"
-	LabelCreated                   EventType = "label.created"
-	LabelDeleted                   EventType = "label.deleted"
-	LabelUpdated                   EventType = "label.updated"
-	MemberAdded                    EventType = "member.added"
-	MemberRemoved                  EventType = "member.removed"
-	MemberRoleChanged              EventType = "member.role_changed"
-	ModelProviderRemoved           EventType = "model_provider.removed"
-	ModelProviderUpdated           EventType = "model_provider.updated"
-	NotificationCreated            EventType = "notification.created"
-	NotificationPreferencesChanged EventType = "notification.preferences_changed"
-	NotificationRead               EventType = "notification.read"
-	PreferencesChanged             EventType = "preferences.changed"
-	ProjectArchived                EventType = "project.archived"
-	ProjectCreated                 EventType = "project.created"
-	ProjectMemberAdded             EventType = "project.member_added"
-	ProjectMemberRemoved           EventType = "project.member_removed"
-	ProjectUnarchived              EventType = "project.unarchived"
-	ProjectUpdated                 EventType = "project.updated"
-	ProposalApproved               EventType = "proposal.approved"
-	ProposalConflict               EventType = "proposal.conflict"
-	ProposalCreated                EventType = "proposal.created"
-	ProposalRejected               EventType = "proposal.rejected"
-	ProposalSuperseded             EventType = "proposal.superseded"
-	ReleaseCreated                 EventType = "release.created"
-	ReleaseDeleted                 EventType = "release.deleted"
-	ReleaseUpdated                 EventType = "release.updated"
-	StatusCreated                  EventType = "status.created"
-	StatusDeleted                  EventType = "status.deleted"
-	StatusUpdated                  EventType = "status.updated"
-	TeamCreated                    EventType = "team.created"
-	TeamDeleted                    EventType = "team.deleted"
-	TeamMemberAdded                EventType = "team.member_added"
-	TeamMemberRemoved              EventType = "team.member_removed"
-	TeamUpdated                    EventType = "team.updated"
-	TokenIssued                    EventType = "token.issued"
-	TokenRevoked                   EventType = "token.revoked"
-	ViewCreated                    EventType = "view.created"
-	ViewDeleted                    EventType = "view.deleted"
-	ViewUpdated                    EventType = "view.updated"
+	EventTypeAccessGranted                  EventType = "access.granted"
+	EventTypeAccessRevoked                  EventType = "access.revoked"
+	EventTypeActorCreated                   EventType = "actor.created"
+	EventTypeActorDisabled                  EventType = "actor.disabled"
+	EventTypeActorEnabled                   EventType = "actor.enabled"
+	EventTypeAgentClientSecretCreated       EventType = "agent.client_secret_created"
+	EventTypeAgentUpdated                   EventType = "agent.updated"
+	EventTypeAppInstalled                   EventType = "app.installed"
+	EventTypeAppScopesChanged               EventType = "app.scopes_changed"
+	EventTypeAppUninstalled                 EventType = "app.uninstalled"
+	EventTypeAppUpdated                     EventType = "app.updated"
+	EventTypeAppWebhookDisabled             EventType = "app.webhook_disabled"
+	EventTypeAppWebhookEnabled              EventType = "app.webhook_enabled"
+	EventTypeAppWebhookSecretRotated        EventType = "app.webhook_secret_rotated"
+	EventTypeAttachmentAdded                EventType = "attachment.added"
+	EventTypeAttachmentRemoved              EventType = "attachment.removed"
+	EventTypeAutomationCreated              EventType = "automation.created"
+	EventTypeAutomationDeleted              EventType = "automation.deleted"
+	EventTypeAutomationFailed               EventType = "automation.failed"
+	EventTypeAutomationUpdated              EventType = "automation.updated"
+	EventTypeChangeSetApplied               EventType = "change_set.applied"
+	EventTypeChangeSetCreated               EventType = "change_set.created"
+	EventTypeChangeSetDiscarded             EventType = "change_set.discarded"
+	EventTypeChangeSetUpdated               EventType = "change_set.updated"
+	EventTypeCommentCreated                 EventType = "comment.created"
+	EventTypeCommentDeleted                 EventType = "comment.deleted"
+	EventTypeCommentEdited                  EventType = "comment.edited"
+	EventTypeCycleCreated                   EventType = "cycle.created"
+	EventTypeCycleDeleted                   EventType = "cycle.deleted"
+	EventTypeCycleUpdated                   EventType = "cycle.updated"
+	EventTypeExportCreated                  EventType = "export.created"
+	EventTypeExportReady                    EventType = "export.ready"
+	EventTypeFavoritesChanged               EventType = "favorites.changed"
+	EventTypeFieldArchived                  EventType = "field.archived"
+	EventTypeFieldCreated                   EventType = "field.created"
+	EventTypeFieldUnarchived                EventType = "field.unarchived"
+	EventTypeFieldUpdated                   EventType = "field.updated"
+	EventTypeImportCompleted                EventType = "import.completed"
+	EventTypeInvitationAccepted             EventType = "invitation.accepted"
+	EventTypeInvitationCreated              EventType = "invitation.created"
+	EventTypeInvitationRevoked              EventType = "invitation.revoked"
+	EventTypeItemAccessGranted              EventType = "item.access_granted"
+	EventTypeItemAccessRevoked              EventType = "item.access_revoked"
+	EventTypeItemConfidentialityChanged     EventType = "item.confidentiality_changed"
+	EventTypeItemCreated                    EventType = "item.created"
+	EventTypeItemDeleted                    EventType = "item.deleted"
+	EventTypeItemEmbargoEnded               EventType = "item.embargo_ended"
+	EventTypeItemLinkAdded                  EventType = "item.link_added"
+	EventTypeItemLinkRemoved                EventType = "item.link_removed"
+	EventTypeItemUpdated                    EventType = "item.updated"
+	EventTypeItemWatchChanged               EventType = "item.watch_changed"
+	EventTypeLabelCreated                   EventType = "label.created"
+	EventTypeLabelDeleted                   EventType = "label.deleted"
+	EventTypeLabelUpdated                   EventType = "label.updated"
+	EventTypeMemberAdded                    EventType = "member.added"
+	EventTypeMemberRemoved                  EventType = "member.removed"
+	EventTypeMemberRoleChanged              EventType = "member.role_changed"
+	EventTypeModelProviderRemoved           EventType = "model_provider.removed"
+	EventTypeModelProviderUpdated           EventType = "model_provider.updated"
+	EventTypeNotificationCreated            EventType = "notification.created"
+	EventTypeNotificationPreferencesChanged EventType = "notification.preferences_changed"
+	EventTypeNotificationRead               EventType = "notification.read"
+	EventTypePreferencesChanged             EventType = "preferences.changed"
+	EventTypeProjectArchived                EventType = "project.archived"
+	EventTypeProjectCreated                 EventType = "project.created"
+	EventTypeProjectMemberAdded             EventType = "project.member_added"
+	EventTypeProjectMemberRemoved           EventType = "project.member_removed"
+	EventTypeProjectUnarchived              EventType = "project.unarchived"
+	EventTypeProjectUpdated                 EventType = "project.updated"
+	EventTypeProposalApproved               EventType = "proposal.approved"
+	EventTypeProposalConflict               EventType = "proposal.conflict"
+	EventTypeProposalCreated                EventType = "proposal.created"
+	EventTypeProposalRejected               EventType = "proposal.rejected"
+	EventTypeProposalSuperseded             EventType = "proposal.superseded"
+	EventTypeReleaseCreated                 EventType = "release.created"
+	EventTypeReleaseDeleted                 EventType = "release.deleted"
+	EventTypeReleaseUpdated                 EventType = "release.updated"
+	EventTypeSettingsUpdated                EventType = "settings.updated"
+	EventTypeStatusCreated                  EventType = "status.created"
+	EventTypeStatusDeleted                  EventType = "status.deleted"
+	EventTypeStatusUpdated                  EventType = "status.updated"
+	EventTypeTeamCreated                    EventType = "team.created"
+	EventTypeTeamDeleted                    EventType = "team.deleted"
+	EventTypeTeamMemberAdded                EventType = "team.member_added"
+	EventTypeTeamMemberRemoved              EventType = "team.member_removed"
+	EventTypeTeamUpdated                    EventType = "team.updated"
+	EventTypeTokenIssued                    EventType = "token.issued"
+	EventTypeTokenRevoked                   EventType = "token.revoked"
+	EventTypeViewCreated                    EventType = "view.created"
+	EventTypeViewDeleted                    EventType = "view.deleted"
+	EventTypeViewUpdated                    EventType = "view.updated"
 )
 
 // Valid indicates whether the value is a known member of the EventType enum.
 func (e EventType) Valid() bool {
 	switch e {
-	case AccessGranted:
+	case EventTypeAccessGranted:
 		return true
-	case AccessRevoked:
+	case EventTypeAccessRevoked:
 		return true
-	case ActorCreated:
+	case EventTypeActorCreated:
 		return true
-	case ActorDisabled:
+	case EventTypeActorDisabled:
 		return true
-	case ActorEnabled:
+	case EventTypeActorEnabled:
 		return true
-	case AgentClientSecretCreated:
+	case EventTypeAgentClientSecretCreated:
 		return true
-	case AgentUpdated:
+	case EventTypeAgentUpdated:
 		return true
-	case AppInstalled:
+	case EventTypeAppInstalled:
 		return true
-	case AppScopesChanged:
+	case EventTypeAppScopesChanged:
 		return true
-	case AppUninstalled:
+	case EventTypeAppUninstalled:
 		return true
-	case AppUpdated:
+	case EventTypeAppUpdated:
 		return true
-	case AppWebhookDisabled:
+	case EventTypeAppWebhookDisabled:
 		return true
-	case AppWebhookEnabled:
+	case EventTypeAppWebhookEnabled:
 		return true
-	case AppWebhookSecretRotated:
+	case EventTypeAppWebhookSecretRotated:
 		return true
-	case AttachmentAdded:
+	case EventTypeAttachmentAdded:
 		return true
-	case AttachmentRemoved:
+	case EventTypeAttachmentRemoved:
 		return true
-	case CommentCreated:
+	case EventTypeAutomationCreated:
 		return true
-	case CommentDeleted:
+	case EventTypeAutomationDeleted:
 		return true
-	case CommentEdited:
+	case EventTypeAutomationFailed:
 		return true
-	case CycleCreated:
+	case EventTypeAutomationUpdated:
 		return true
-	case CycleDeleted:
+	case EventTypeChangeSetApplied:
 		return true
-	case CycleUpdated:
+	case EventTypeChangeSetCreated:
 		return true
-	case ExportCreated:
+	case EventTypeChangeSetDiscarded:
 		return true
-	case ExportReady:
+	case EventTypeChangeSetUpdated:
 		return true
-	case FavoritesChanged:
+	case EventTypeCommentCreated:
 		return true
-	case ImportCompleted:
+	case EventTypeCommentDeleted:
 		return true
-	case InvitationAccepted:
+	case EventTypeCommentEdited:
 		return true
-	case InvitationCreated:
+	case EventTypeCycleCreated:
 		return true
-	case InvitationRevoked:
+	case EventTypeCycleDeleted:
 		return true
-	case ItemAccessGranted:
+	case EventTypeCycleUpdated:
 		return true
-	case ItemAccessRevoked:
+	case EventTypeExportCreated:
 		return true
-	case ItemConfidentialityChanged:
+	case EventTypeExportReady:
 		return true
-	case ItemCreated:
+	case EventTypeFavoritesChanged:
 		return true
-	case ItemDeleted:
+	case EventTypeFieldArchived:
 		return true
-	case ItemEmbargoEnded:
+	case EventTypeFieldCreated:
 		return true
-	case ItemLinkAdded:
+	case EventTypeFieldUnarchived:
 		return true
-	case ItemLinkRemoved:
+	case EventTypeFieldUpdated:
 		return true
-	case ItemUpdated:
+	case EventTypeImportCompleted:
 		return true
-	case ItemWatchChanged:
+	case EventTypeInvitationAccepted:
 		return true
-	case LabelCreated:
+	case EventTypeInvitationCreated:
 		return true
-	case LabelDeleted:
+	case EventTypeInvitationRevoked:
 		return true
-	case LabelUpdated:
+	case EventTypeItemAccessGranted:
 		return true
-	case MemberAdded:
+	case EventTypeItemAccessRevoked:
 		return true
-	case MemberRemoved:
+	case EventTypeItemConfidentialityChanged:
 		return true
-	case MemberRoleChanged:
+	case EventTypeItemCreated:
 		return true
-	case ModelProviderRemoved:
+	case EventTypeItemDeleted:
 		return true
-	case ModelProviderUpdated:
+	case EventTypeItemEmbargoEnded:
 		return true
-	case NotificationCreated:
+	case EventTypeItemLinkAdded:
 		return true
-	case NotificationPreferencesChanged:
+	case EventTypeItemLinkRemoved:
 		return true
-	case NotificationRead:
+	case EventTypeItemUpdated:
 		return true
-	case PreferencesChanged:
+	case EventTypeItemWatchChanged:
 		return true
-	case ProjectArchived:
+	case EventTypeLabelCreated:
 		return true
-	case ProjectCreated:
+	case EventTypeLabelDeleted:
 		return true
-	case ProjectMemberAdded:
+	case EventTypeLabelUpdated:
 		return true
-	case ProjectMemberRemoved:
+	case EventTypeMemberAdded:
 		return true
-	case ProjectUnarchived:
+	case EventTypeMemberRemoved:
 		return true
-	case ProjectUpdated:
+	case EventTypeMemberRoleChanged:
 		return true
-	case ProposalApproved:
+	case EventTypeModelProviderRemoved:
 		return true
-	case ProposalConflict:
+	case EventTypeModelProviderUpdated:
 		return true
-	case ProposalCreated:
+	case EventTypeNotificationCreated:
 		return true
-	case ProposalRejected:
+	case EventTypeNotificationPreferencesChanged:
 		return true
-	case ProposalSuperseded:
+	case EventTypeNotificationRead:
 		return true
-	case ReleaseCreated:
+	case EventTypePreferencesChanged:
 		return true
-	case ReleaseDeleted:
+	case EventTypeProjectArchived:
 		return true
-	case ReleaseUpdated:
+	case EventTypeProjectCreated:
 		return true
-	case StatusCreated:
+	case EventTypeProjectMemberAdded:
 		return true
-	case StatusDeleted:
+	case EventTypeProjectMemberRemoved:
 		return true
-	case StatusUpdated:
+	case EventTypeProjectUnarchived:
 		return true
-	case TeamCreated:
+	case EventTypeProjectUpdated:
 		return true
-	case TeamDeleted:
+	case EventTypeProposalApproved:
 		return true
-	case TeamMemberAdded:
+	case EventTypeProposalConflict:
 		return true
-	case TeamMemberRemoved:
+	case EventTypeProposalCreated:
 		return true
-	case TeamUpdated:
+	case EventTypeProposalRejected:
 		return true
-	case TokenIssued:
+	case EventTypeProposalSuperseded:
 		return true
-	case TokenRevoked:
+	case EventTypeReleaseCreated:
 		return true
-	case ViewCreated:
+	case EventTypeReleaseDeleted:
 		return true
-	case ViewDeleted:
+	case EventTypeReleaseUpdated:
 		return true
-	case ViewUpdated:
+	case EventTypeSettingsUpdated:
+		return true
+	case EventTypeStatusCreated:
+		return true
+	case EventTypeStatusDeleted:
+		return true
+	case EventTypeStatusUpdated:
+		return true
+	case EventTypeTeamCreated:
+		return true
+	case EventTypeTeamDeleted:
+		return true
+	case EventTypeTeamMemberAdded:
+		return true
+	case EventTypeTeamMemberRemoved:
+		return true
+	case EventTypeTeamUpdated:
+		return true
+	case EventTypeTokenIssued:
+		return true
+	case EventTypeTokenRevoked:
+		return true
+	case EventTypeViewCreated:
+		return true
+	case EventTypeViewDeleted:
+		return true
+	case EventTypeViewUpdated:
 		return true
 	default:
 		return false
@@ -2448,6 +3003,81 @@ func (e FavoriteKind) Valid() bool {
 	case FavoriteKindTeam:
 		return true
 	case FavoriteKindView:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FieldOptionsColor.
+const (
+	FieldOptionsColorBlue   FieldOptionsColor = "blue"
+	FieldOptionsColorGray   FieldOptionsColor = "gray"
+	FieldOptionsColorGreen  FieldOptionsColor = "green"
+	FieldOptionsColorOrange FieldOptionsColor = "orange"
+	FieldOptionsColorPink   FieldOptionsColor = "pink"
+	FieldOptionsColorPurple FieldOptionsColor = "purple"
+	FieldOptionsColorRed    FieldOptionsColor = "red"
+	FieldOptionsColorTeal   FieldOptionsColor = "teal"
+	FieldOptionsColorYellow FieldOptionsColor = "yellow"
+)
+
+// Valid indicates whether the value is a known member of the FieldOptionsColor enum.
+func (e FieldOptionsColor) Valid() bool {
+	switch e {
+	case FieldOptionsColorBlue:
+		return true
+	case FieldOptionsColorGray:
+		return true
+	case FieldOptionsColorGreen:
+		return true
+	case FieldOptionsColorOrange:
+		return true
+	case FieldOptionsColorPink:
+		return true
+	case FieldOptionsColorPurple:
+		return true
+	case FieldOptionsColorRed:
+		return true
+	case FieldOptionsColorTeal:
+		return true
+	case FieldOptionsColorYellow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FieldType.
+const (
+	FieldTypeActor       FieldType = "actor"
+	FieldTypeCheckbox    FieldType = "checkbox"
+	FieldTypeDate        FieldType = "date"
+	FieldTypeMultiSelect FieldType = "multi_select"
+	FieldTypeNumber      FieldType = "number"
+	FieldTypeSelect      FieldType = "select"
+	FieldTypeText        FieldType = "text"
+	FieldTypeUrl         FieldType = "url"
+)
+
+// Valid indicates whether the value is a known member of the FieldType enum.
+func (e FieldType) Valid() bool {
+	switch e {
+	case FieldTypeActor:
+		return true
+	case FieldTypeCheckbox:
+		return true
+	case FieldTypeDate:
+		return true
+	case FieldTypeMultiSelect:
+		return true
+	case FieldTypeNumber:
+		return true
+	case FieldTypeSelect:
+		return true
+	case FieldTypeText:
+		return true
+	case FieldTypeUrl:
 		return true
 	default:
 		return false
@@ -2742,63 +3372,63 @@ func (e InviteMemberMutationVersion) Valid() bool {
 	}
 }
 
-// Defines values for ItemFilterConditionField.
+// Defines values for ItemFilterConditionField0.
 const (
-	ItemFilterConditionFieldAssignee       ItemFilterConditionField = "assignee"
-	ItemFilterConditionFieldConfidential   ItemFilterConditionField = "confidential"
-	ItemFilterConditionFieldCreatedAt      ItemFilterConditionField = "created_at"
-	ItemFilterConditionFieldCreatedBy      ItemFilterConditionField = "created_by"
-	ItemFilterConditionFieldCycle          ItemFilterConditionField = "cycle"
-	ItemFilterConditionFieldDueOn          ItemFilterConditionField = "due_on"
-	ItemFilterConditionFieldEstimate       ItemFilterConditionField = "estimate"
-	ItemFilterConditionFieldLabel          ItemFilterConditionField = "label"
-	ItemFilterConditionFieldParent         ItemFilterConditionField = "parent"
-	ItemFilterConditionFieldPriority       ItemFilterConditionField = "priority"
-	ItemFilterConditionFieldProject        ItemFilterConditionField = "project"
-	ItemFilterConditionFieldRelease        ItemFilterConditionField = "release"
-	ItemFilterConditionFieldStartOn        ItemFilterConditionField = "start_on"
-	ItemFilterConditionFieldStatus         ItemFilterConditionField = "status"
-	ItemFilterConditionFieldStatusCategory ItemFilterConditionField = "status_category"
-	ItemFilterConditionFieldTeam           ItemFilterConditionField = "team"
-	ItemFilterConditionFieldUpdatedAt      ItemFilterConditionField = "updated_at"
+	ItemFilterConditionField0Assignee       ItemFilterConditionField0 = "assignee"
+	ItemFilterConditionField0Confidential   ItemFilterConditionField0 = "confidential"
+	ItemFilterConditionField0CreatedAt      ItemFilterConditionField0 = "created_at"
+	ItemFilterConditionField0CreatedBy      ItemFilterConditionField0 = "created_by"
+	ItemFilterConditionField0Cycle          ItemFilterConditionField0 = "cycle"
+	ItemFilterConditionField0DueOn          ItemFilterConditionField0 = "due_on"
+	ItemFilterConditionField0Estimate       ItemFilterConditionField0 = "estimate"
+	ItemFilterConditionField0Label          ItemFilterConditionField0 = "label"
+	ItemFilterConditionField0Parent         ItemFilterConditionField0 = "parent"
+	ItemFilterConditionField0Priority       ItemFilterConditionField0 = "priority"
+	ItemFilterConditionField0Project        ItemFilterConditionField0 = "project"
+	ItemFilterConditionField0Release        ItemFilterConditionField0 = "release"
+	ItemFilterConditionField0StartOn        ItemFilterConditionField0 = "start_on"
+	ItemFilterConditionField0Status         ItemFilterConditionField0 = "status"
+	ItemFilterConditionField0StatusCategory ItemFilterConditionField0 = "status_category"
+	ItemFilterConditionField0Team           ItemFilterConditionField0 = "team"
+	ItemFilterConditionField0UpdatedAt      ItemFilterConditionField0 = "updated_at"
 )
 
-// Valid indicates whether the value is a known member of the ItemFilterConditionField enum.
-func (e ItemFilterConditionField) Valid() bool {
+// Valid indicates whether the value is a known member of the ItemFilterConditionField0 enum.
+func (e ItemFilterConditionField0) Valid() bool {
 	switch e {
-	case ItemFilterConditionFieldAssignee:
+	case ItemFilterConditionField0Assignee:
 		return true
-	case ItemFilterConditionFieldConfidential:
+	case ItemFilterConditionField0Confidential:
 		return true
-	case ItemFilterConditionFieldCreatedAt:
+	case ItemFilterConditionField0CreatedAt:
 		return true
-	case ItemFilterConditionFieldCreatedBy:
+	case ItemFilterConditionField0CreatedBy:
 		return true
-	case ItemFilterConditionFieldCycle:
+	case ItemFilterConditionField0Cycle:
 		return true
-	case ItemFilterConditionFieldDueOn:
+	case ItemFilterConditionField0DueOn:
 		return true
-	case ItemFilterConditionFieldEstimate:
+	case ItemFilterConditionField0Estimate:
 		return true
-	case ItemFilterConditionFieldLabel:
+	case ItemFilterConditionField0Label:
 		return true
-	case ItemFilterConditionFieldParent:
+	case ItemFilterConditionField0Parent:
 		return true
-	case ItemFilterConditionFieldPriority:
+	case ItemFilterConditionField0Priority:
 		return true
-	case ItemFilterConditionFieldProject:
+	case ItemFilterConditionField0Project:
 		return true
-	case ItemFilterConditionFieldRelease:
+	case ItemFilterConditionField0Release:
 		return true
-	case ItemFilterConditionFieldStartOn:
+	case ItemFilterConditionField0StartOn:
 		return true
-	case ItemFilterConditionFieldStatus:
+	case ItemFilterConditionField0Status:
 		return true
-	case ItemFilterConditionFieldStatusCategory:
+	case ItemFilterConditionField0StatusCategory:
 		return true
-	case ItemFilterConditionFieldTeam:
+	case ItemFilterConditionField0Team:
 		return true
-	case ItemFilterConditionFieldUpdatedAt:
+	case ItemFilterConditionField0UpdatedAt:
 		return true
 	default:
 		return false
@@ -3466,12 +4096,17 @@ const (
 	MutationNameAddLabel                   MutationName = "addLabel"
 	MutationNameAddProjectMember           MutationName = "addProjectMember"
 	MutationNameAddTeamMember              MutationName = "addTeamMember"
+	MutationNameApplyChangeSet             MutationName = "applyChangeSet"
 	MutationNameApproveProposal            MutationName = "approveProposal"
+	MutationNameArchiveField               MutationName = "archiveField"
 	MutationNameArchiveProject             MutationName = "archiveProject"
 	MutationNameAssign                     MutationName = "assign"
 	MutationNameChangeMemberRole           MutationName = "changeMemberRole"
 	MutationNameCreateAgent                MutationName = "createAgent"
+	MutationNameCreateAutomation           MutationName = "createAutomation"
+	MutationNameCreateChangeSet            MutationName = "createChangeSet"
 	MutationNameCreateCycle                MutationName = "createCycle"
+	MutationNameCreateField                MutationName = "createField"
 	MutationNameCreateItem                 MutationName = "createItem"
 	MutationNameCreateLabel                MutationName = "createLabel"
 	MutationNameCreateProject              MutationName = "createProject"
@@ -3480,6 +4115,7 @@ const (
 	MutationNameCreateStatus               MutationName = "createStatus"
 	MutationNameCreateTeam                 MutationName = "createTeam"
 	MutationNameCreateView                 MutationName = "createView"
+	MutationNameDeleteAutomation           MutationName = "deleteAutomation"
 	MutationNameDeleteComment              MutationName = "deleteComment"
 	MutationNameDeleteCycle                MutationName = "deleteCycle"
 	MutationNameDeleteItem                 MutationName = "deleteItem"
@@ -3489,6 +4125,7 @@ const (
 	MutationNameDeleteTeam                 MutationName = "deleteTeam"
 	MutationNameDeleteView                 MutationName = "deleteView"
 	MutationNameDisableAgent               MutationName = "disableAgent"
+	MutationNameDiscardChangeSet           MutationName = "discardChangeSet"
 	MutationNameEditComment                MutationName = "editComment"
 	MutationNameEnableAgent                MutationName = "enableAgent"
 	MutationNameGrantItemAccess            MutationName = "grantItemAccess"
@@ -3503,6 +4140,7 @@ const (
 	MutationNameRemoveProjectMember        MutationName = "removeProjectMember"
 	MutationNameRemoveTeamMember           MutationName = "removeTeamMember"
 	MutationNameReopenRelease              MutationName = "reopenRelease"
+	MutationNameRevertChangeSet            MutationName = "revertChangeSet"
 	MutationNameRevokeInvitation           MutationName = "revokeInvitation"
 	MutationNameRevokeItemAccess           MutationName = "revokeItemAccess"
 	MutationNameSetConfidential            MutationName = "setConfidential"
@@ -3512,11 +4150,15 @@ const (
 	MutationNameSetPreferences             MutationName = "setPreferences"
 	MutationNameSetStatus                  MutationName = "setStatus"
 	MutationNameShipRelease                MutationName = "shipRelease"
+	MutationNameUnarchiveField             MutationName = "unarchiveField"
 	MutationNameUnarchiveProject           MutationName = "unarchiveProject"
 	MutationNameUnlinkItems                MutationName = "unlinkItems"
 	MutationNameUnwatchItem                MutationName = "unwatchItem"
 	MutationNameUpdateAgent                MutationName = "updateAgent"
+	MutationNameUpdateAutomation           MutationName = "updateAutomation"
+	MutationNameUpdateChangeSet            MutationName = "updateChangeSet"
 	MutationNameUpdateCycle                MutationName = "updateCycle"
+	MutationNameUpdateField                MutationName = "updateField"
 	MutationNameUpdateItemFields           MutationName = "updateItemFields"
 	MutationNameUpdateLabel                MutationName = "updateLabel"
 	MutationNameUpdateProject              MutationName = "updateProject"
@@ -3524,6 +4166,7 @@ const (
 	MutationNameUpdateStatus               MutationName = "updateStatus"
 	MutationNameUpdateTeam                 MutationName = "updateTeam"
 	MutationNameUpdateView                 MutationName = "updateView"
+	MutationNameUpdateWorkspaceSettings    MutationName = "updateWorkspaceSettings"
 	MutationNameWatchItem                  MutationName = "watchItem"
 )
 
@@ -3540,7 +4183,11 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameAddTeamMember:
 		return true
+	case MutationNameApplyChangeSet:
+		return true
 	case MutationNameApproveProposal:
+		return true
+	case MutationNameArchiveField:
 		return true
 	case MutationNameArchiveProject:
 		return true
@@ -3550,7 +4197,13 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameCreateAgent:
 		return true
+	case MutationNameCreateAutomation:
+		return true
+	case MutationNameCreateChangeSet:
+		return true
 	case MutationNameCreateCycle:
+		return true
+	case MutationNameCreateField:
 		return true
 	case MutationNameCreateItem:
 		return true
@@ -3567,6 +4220,8 @@ func (e MutationName) Valid() bool {
 	case MutationNameCreateTeam:
 		return true
 	case MutationNameCreateView:
+		return true
+	case MutationNameDeleteAutomation:
 		return true
 	case MutationNameDeleteComment:
 		return true
@@ -3585,6 +4240,8 @@ func (e MutationName) Valid() bool {
 	case MutationNameDeleteView:
 		return true
 	case MutationNameDisableAgent:
+		return true
+	case MutationNameDiscardChangeSet:
 		return true
 	case MutationNameEditComment:
 		return true
@@ -3614,6 +4271,8 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameReopenRelease:
 		return true
+	case MutationNameRevertChangeSet:
+		return true
 	case MutationNameRevokeInvitation:
 		return true
 	case MutationNameRevokeItemAccess:
@@ -3632,6 +4291,8 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameShipRelease:
 		return true
+	case MutationNameUnarchiveField:
+		return true
 	case MutationNameUnarchiveProject:
 		return true
 	case MutationNameUnlinkItems:
@@ -3640,7 +4301,13 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameUpdateAgent:
 		return true
+	case MutationNameUpdateAutomation:
+		return true
+	case MutationNameUpdateChangeSet:
+		return true
 	case MutationNameUpdateCycle:
+		return true
+	case MutationNameUpdateField:
 		return true
 	case MutationNameUpdateItemFields:
 		return true
@@ -3655,6 +4322,8 @@ func (e MutationName) Valid() bool {
 	case MutationNameUpdateTeam:
 		return true
 	case MutationNameUpdateView:
+		return true
+	case MutationNameUpdateWorkspaceSettings:
 		return true
 	case MutationNameWatchItem:
 		return true
@@ -3744,6 +4413,7 @@ const (
 	CommentsRead     OAuthScope = "comments:read"
 	CommentsWrite    OAuthScope = "comments:write"
 	ConfidentialRead OAuthScope = "confidential:read"
+	ConfigPropose    OAuthScope = "config:propose"
 	ItemsPropose     OAuthScope = "items:propose"
 	ItemsRead        OAuthScope = "items:read"
 	ItemsWrite       OAuthScope = "items:write"
@@ -3762,6 +4432,8 @@ func (e OAuthScope) Valid() bool {
 	case CommentsWrite:
 		return true
 	case ConfidentialRead:
+		return true
+	case ConfigPropose:
 		return true
 	case ItemsPropose:
 		return true
@@ -3792,6 +4464,69 @@ func (e OidcProviderSource) Valid() bool {
 	case OidcProviderSourceDeployment:
 		return true
 	case OidcProviderSourceWorkspace:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PlaybookPlaybookVersion.
+const (
+	PlaybookPlaybookVersionN1 PlaybookPlaybookVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the PlaybookPlaybookVersion enum.
+func (e PlaybookPlaybookVersion) Valid() bool {
+	switch e {
+	case PlaybookPlaybookVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PlaybookQuestionsType.
+const (
+	PlaybookQuestionsTypeBoolean  PlaybookQuestionsType = "boolean"
+	PlaybookQuestionsTypeChoice   PlaybookQuestionsType = "choice"
+	PlaybookQuestionsTypeText     PlaybookQuestionsType = "text"
+	PlaybookQuestionsTypeTextList PlaybookQuestionsType = "text_list"
+)
+
+// Valid indicates whether the value is a known member of the PlaybookQuestionsType enum.
+func (e PlaybookQuestionsType) Valid() bool {
+	switch e {
+	case PlaybookQuestionsTypeBoolean:
+		return true
+	case PlaybookQuestionsTypeChoice:
+		return true
+	case PlaybookQuestionsTypeText:
+		return true
+	case PlaybookQuestionsTypeTextList:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PlaybookSummaryQuestionsType.
+const (
+	PlaybookSummaryQuestionsTypeBoolean  PlaybookSummaryQuestionsType = "boolean"
+	PlaybookSummaryQuestionsTypeChoice   PlaybookSummaryQuestionsType = "choice"
+	PlaybookSummaryQuestionsTypeText     PlaybookSummaryQuestionsType = "text"
+	PlaybookSummaryQuestionsTypeTextList PlaybookSummaryQuestionsType = "text_list"
+)
+
+// Valid indicates whether the value is a known member of the PlaybookSummaryQuestionsType enum.
+func (e PlaybookSummaryQuestionsType) Valid() bool {
+	switch e {
+	case PlaybookSummaryQuestionsTypeBoolean:
+		return true
+	case PlaybookSummaryQuestionsTypeChoice:
+		return true
+	case PlaybookSummaryQuestionsTypeText:
+		return true
+	case PlaybookSummaryQuestionsTypeTextList:
 		return true
 	default:
 		return false
@@ -4314,6 +5049,36 @@ const (
 func (e ReopenReleaseMutationVersion) Valid() bool {
 	switch e {
 	case ReopenReleaseMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RevertChangeSetMutationName.
+const (
+	RevertChangeSetMutationNameRevertChangeSet RevertChangeSetMutationName = "revertChangeSet"
+)
+
+// Valid indicates whether the value is a known member of the RevertChangeSetMutationName enum.
+func (e RevertChangeSetMutationName) Valid() bool {
+	switch e {
+	case RevertChangeSetMutationNameRevertChangeSet:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RevertChangeSetMutationVersion.
+const (
+	RevertChangeSetMutationVersionN1 RevertChangeSetMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the RevertChangeSetMutationVersion enum.
+func (e RevertChangeSetMutationVersion) Valid() bool {
+	switch e {
+	case RevertChangeSetMutationVersionN1:
 		return true
 	default:
 		return false
@@ -4902,6 +5667,36 @@ func (e TeamColorToken) Valid() bool {
 	}
 }
 
+// Defines values for UnarchiveFieldMutationName.
+const (
+	UnarchiveFieldMutationNameUnarchiveField UnarchiveFieldMutationName = "unarchiveField"
+)
+
+// Valid indicates whether the value is a known member of the UnarchiveFieldMutationName enum.
+func (e UnarchiveFieldMutationName) Valid() bool {
+	switch e {
+	case UnarchiveFieldMutationNameUnarchiveField:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UnarchiveFieldMutationVersion.
+const (
+	UnarchiveFieldMutationVersionN1 UnarchiveFieldMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the UnarchiveFieldMutationVersion enum.
+func (e UnarchiveFieldMutationVersion) Valid() bool {
+	switch e {
+	case UnarchiveFieldMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UnarchiveProjectMutationName.
 const (
 	UnarchiveProjectMutationNameUnarchiveProject UnarchiveProjectMutationName = "unarchiveProject"
@@ -5064,6 +5859,66 @@ func (e UpdateAgentMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for UpdateAutomationMutationName.
+const (
+	UpdateAutomationMutationNameUpdateAutomation UpdateAutomationMutationName = "updateAutomation"
+)
+
+// Valid indicates whether the value is a known member of the UpdateAutomationMutationName enum.
+func (e UpdateAutomationMutationName) Valid() bool {
+	switch e {
+	case UpdateAutomationMutationNameUpdateAutomation:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateAutomationMutationVersion.
+const (
+	UpdateAutomationMutationVersionN1 UpdateAutomationMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the UpdateAutomationMutationVersion enum.
+func (e UpdateAutomationMutationVersion) Valid() bool {
+	switch e {
+	case UpdateAutomationMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateChangeSetMutationName.
+const (
+	UpdateChangeSetMutationNameUpdateChangeSet UpdateChangeSetMutationName = "updateChangeSet"
+)
+
+// Valid indicates whether the value is a known member of the UpdateChangeSetMutationName enum.
+func (e UpdateChangeSetMutationName) Valid() bool {
+	switch e {
+	case UpdateChangeSetMutationNameUpdateChangeSet:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateChangeSetMutationVersion.
+const (
+	UpdateChangeSetMutationVersionN1 UpdateChangeSetMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the UpdateChangeSetMutationVersion enum.
+func (e UpdateChangeSetMutationVersion) Valid() bool {
+	switch e {
+	case UpdateChangeSetMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UpdateCycleMutationName.
 const (
 	UpdateCycleMutationNameUpdateCycle UpdateCycleMutationName = "updateCycle"
@@ -5088,6 +5943,75 @@ const (
 func (e UpdateCycleMutationVersion) Valid() bool {
 	switch e {
 	case UpdateCycleMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateFieldArgsFieldsOptionsColor.
+const (
+	UpdateFieldArgsFieldsOptionsColorBlue   UpdateFieldArgsFieldsOptionsColor = "blue"
+	UpdateFieldArgsFieldsOptionsColorGray   UpdateFieldArgsFieldsOptionsColor = "gray"
+	UpdateFieldArgsFieldsOptionsColorGreen  UpdateFieldArgsFieldsOptionsColor = "green"
+	UpdateFieldArgsFieldsOptionsColorOrange UpdateFieldArgsFieldsOptionsColor = "orange"
+	UpdateFieldArgsFieldsOptionsColorPink   UpdateFieldArgsFieldsOptionsColor = "pink"
+	UpdateFieldArgsFieldsOptionsColorPurple UpdateFieldArgsFieldsOptionsColor = "purple"
+	UpdateFieldArgsFieldsOptionsColorRed    UpdateFieldArgsFieldsOptionsColor = "red"
+	UpdateFieldArgsFieldsOptionsColorTeal   UpdateFieldArgsFieldsOptionsColor = "teal"
+	UpdateFieldArgsFieldsOptionsColorYellow UpdateFieldArgsFieldsOptionsColor = "yellow"
+)
+
+// Valid indicates whether the value is a known member of the UpdateFieldArgsFieldsOptionsColor enum.
+func (e UpdateFieldArgsFieldsOptionsColor) Valid() bool {
+	switch e {
+	case UpdateFieldArgsFieldsOptionsColorBlue:
+		return true
+	case UpdateFieldArgsFieldsOptionsColorGray:
+		return true
+	case UpdateFieldArgsFieldsOptionsColorGreen:
+		return true
+	case UpdateFieldArgsFieldsOptionsColorOrange:
+		return true
+	case UpdateFieldArgsFieldsOptionsColorPink:
+		return true
+	case UpdateFieldArgsFieldsOptionsColorPurple:
+		return true
+	case UpdateFieldArgsFieldsOptionsColorRed:
+		return true
+	case UpdateFieldArgsFieldsOptionsColorTeal:
+		return true
+	case UpdateFieldArgsFieldsOptionsColorYellow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateFieldMutationName.
+const (
+	UpdateFieldMutationNameUpdateField UpdateFieldMutationName = "updateField"
+)
+
+// Valid indicates whether the value is a known member of the UpdateFieldMutationName enum.
+func (e UpdateFieldMutationName) Valid() bool {
+	switch e {
+	case UpdateFieldMutationNameUpdateField:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateFieldMutationVersion.
+const (
+	UpdateFieldMutationVersionN1 UpdateFieldMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the UpdateFieldMutationVersion enum.
+func (e UpdateFieldMutationVersion) Valid() bool {
+	switch e {
+	case UpdateFieldMutationVersionN1:
 		return true
 	default:
 		return false
@@ -5451,6 +6375,57 @@ func (e UpdateViewMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for UpdateWorkspaceSettingsArgsFieldsWeekStartsOn.
+const (
+	UpdateWorkspaceSettingsArgsFieldsWeekStartsOnMonday   UpdateWorkspaceSettingsArgsFieldsWeekStartsOn = "monday"
+	UpdateWorkspaceSettingsArgsFieldsWeekStartsOnSaturday UpdateWorkspaceSettingsArgsFieldsWeekStartsOn = "saturday"
+	UpdateWorkspaceSettingsArgsFieldsWeekStartsOnSunday   UpdateWorkspaceSettingsArgsFieldsWeekStartsOn = "sunday"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkspaceSettingsArgsFieldsWeekStartsOn enum.
+func (e UpdateWorkspaceSettingsArgsFieldsWeekStartsOn) Valid() bool {
+	switch e {
+	case UpdateWorkspaceSettingsArgsFieldsWeekStartsOnMonday:
+		return true
+	case UpdateWorkspaceSettingsArgsFieldsWeekStartsOnSaturday:
+		return true
+	case UpdateWorkspaceSettingsArgsFieldsWeekStartsOnSunday:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkspaceSettingsMutationName.
+const (
+	UpdateWorkspaceSettingsMutationNameUpdateWorkspaceSettings UpdateWorkspaceSettingsMutationName = "updateWorkspaceSettings"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkspaceSettingsMutationName enum.
+func (e UpdateWorkspaceSettingsMutationName) Valid() bool {
+	switch e {
+	case UpdateWorkspaceSettingsMutationNameUpdateWorkspaceSettings:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateWorkspaceSettingsMutationVersion.
+const (
+	UpdateWorkspaceSettingsMutationVersionN1 UpdateWorkspaceSettingsMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkspaceSettingsMutationVersion enum.
+func (e UpdateWorkspaceSettingsMutationVersion) Valid() bool {
+	switch e {
+	case UpdateWorkspaceSettingsMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ViewOrderByDirection.
 const (
 	ViewOrderByDirectionAsc  ViewOrderByDirection = "asc"
@@ -5490,42 +6465,42 @@ func (e ViewScopeKind) Valid() bool {
 	}
 }
 
-// Defines values for ViewGroupField.
+// Defines values for ViewGroupField0.
 const (
-	ViewGroupFieldAssignee       ViewGroupField = "assignee"
-	ViewGroupFieldCycle          ViewGroupField = "cycle"
-	ViewGroupFieldLabel          ViewGroupField = "label"
-	ViewGroupFieldParent         ViewGroupField = "parent"
-	ViewGroupFieldPriority       ViewGroupField = "priority"
-	ViewGroupFieldProject        ViewGroupField = "project"
-	ViewGroupFieldRelease        ViewGroupField = "release"
-	ViewGroupFieldStatus         ViewGroupField = "status"
-	ViewGroupFieldStatusCategory ViewGroupField = "status_category"
-	ViewGroupFieldTeam           ViewGroupField = "team"
+	ViewGroupField0Assignee       ViewGroupField0 = "assignee"
+	ViewGroupField0Cycle          ViewGroupField0 = "cycle"
+	ViewGroupField0Label          ViewGroupField0 = "label"
+	ViewGroupField0Parent         ViewGroupField0 = "parent"
+	ViewGroupField0Priority       ViewGroupField0 = "priority"
+	ViewGroupField0Project        ViewGroupField0 = "project"
+	ViewGroupField0Release        ViewGroupField0 = "release"
+	ViewGroupField0Status         ViewGroupField0 = "status"
+	ViewGroupField0StatusCategory ViewGroupField0 = "status_category"
+	ViewGroupField0Team           ViewGroupField0 = "team"
 )
 
-// Valid indicates whether the value is a known member of the ViewGroupField enum.
-func (e ViewGroupField) Valid() bool {
+// Valid indicates whether the value is a known member of the ViewGroupField0 enum.
+func (e ViewGroupField0) Valid() bool {
 	switch e {
-	case ViewGroupFieldAssignee:
+	case ViewGroupField0Assignee:
 		return true
-	case ViewGroupFieldCycle:
+	case ViewGroupField0Cycle:
 		return true
-	case ViewGroupFieldLabel:
+	case ViewGroupField0Label:
 		return true
-	case ViewGroupFieldParent:
+	case ViewGroupField0Parent:
 		return true
-	case ViewGroupFieldPriority:
+	case ViewGroupField0Priority:
 		return true
-	case ViewGroupFieldProject:
+	case ViewGroupField0Project:
 		return true
-	case ViewGroupFieldRelease:
+	case ViewGroupField0Release:
 		return true
-	case ViewGroupFieldStatus:
+	case ViewGroupField0Status:
 		return true
-	case ViewGroupFieldStatusCategory:
+	case ViewGroupField0StatusCategory:
 		return true
-	case ViewGroupFieldTeam:
+	case ViewGroupField0Team:
 		return true
 	default:
 		return false
@@ -5556,54 +6531,54 @@ func (e ViewLayout) Valid() bool {
 	}
 }
 
-// Defines values for ViewProperty.
+// Defines values for ViewProperty0.
 const (
-	ViewPropertyAssignee  ViewProperty = "assignee"
-	ViewPropertyCreatedAt ViewProperty = "created_at"
-	ViewPropertyCycle     ViewProperty = "cycle"
-	ViewPropertyDueOn     ViewProperty = "due_on"
-	ViewPropertyEstimate  ViewProperty = "estimate"
-	ViewPropertyKey       ViewProperty = "key"
-	ViewPropertyLabels    ViewProperty = "labels"
-	ViewPropertyParent    ViewProperty = "parent"
-	ViewPropertyPriority  ViewProperty = "priority"
-	ViewPropertyProject   ViewProperty = "project"
-	ViewPropertyRelease   ViewProperty = "release"
-	ViewPropertyStartOn   ViewProperty = "start_on"
-	ViewPropertyStatus    ViewProperty = "status"
-	ViewPropertyUpdatedAt ViewProperty = "updated_at"
+	ViewProperty0Assignee  ViewProperty0 = "assignee"
+	ViewProperty0CreatedAt ViewProperty0 = "created_at"
+	ViewProperty0Cycle     ViewProperty0 = "cycle"
+	ViewProperty0DueOn     ViewProperty0 = "due_on"
+	ViewProperty0Estimate  ViewProperty0 = "estimate"
+	ViewProperty0Key       ViewProperty0 = "key"
+	ViewProperty0Labels    ViewProperty0 = "labels"
+	ViewProperty0Parent    ViewProperty0 = "parent"
+	ViewProperty0Priority  ViewProperty0 = "priority"
+	ViewProperty0Project   ViewProperty0 = "project"
+	ViewProperty0Release   ViewProperty0 = "release"
+	ViewProperty0StartOn   ViewProperty0 = "start_on"
+	ViewProperty0Status    ViewProperty0 = "status"
+	ViewProperty0UpdatedAt ViewProperty0 = "updated_at"
 )
 
-// Valid indicates whether the value is a known member of the ViewProperty enum.
-func (e ViewProperty) Valid() bool {
+// Valid indicates whether the value is a known member of the ViewProperty0 enum.
+func (e ViewProperty0) Valid() bool {
 	switch e {
-	case ViewPropertyAssignee:
+	case ViewProperty0Assignee:
 		return true
-	case ViewPropertyCreatedAt:
+	case ViewProperty0CreatedAt:
 		return true
-	case ViewPropertyCycle:
+	case ViewProperty0Cycle:
 		return true
-	case ViewPropertyDueOn:
+	case ViewProperty0DueOn:
 		return true
-	case ViewPropertyEstimate:
+	case ViewProperty0Estimate:
 		return true
-	case ViewPropertyKey:
+	case ViewProperty0Key:
 		return true
-	case ViewPropertyLabels:
+	case ViewProperty0Labels:
 		return true
-	case ViewPropertyParent:
+	case ViewProperty0Parent:
 		return true
-	case ViewPropertyPriority:
+	case ViewProperty0Priority:
 		return true
-	case ViewPropertyProject:
+	case ViewProperty0Project:
 		return true
-	case ViewPropertyRelease:
+	case ViewProperty0Release:
 		return true
-	case ViewPropertyStartOn:
+	case ViewProperty0StartOn:
 		return true
-	case ViewPropertyStatus:
+	case ViewProperty0Status:
 		return true
-	case ViewPropertyUpdatedAt:
+	case ViewProperty0UpdatedAt:
 		return true
 	default:
 		return false
@@ -5634,6 +6609,27 @@ const (
 func (e WatchItemMutationVersion) Valid() bool {
 	switch e {
 	case WatchItemMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WorkspaceSettingsWeekStartsOn.
+const (
+	WorkspaceSettingsWeekStartsOnMonday   WorkspaceSettingsWeekStartsOn = "monday"
+	WorkspaceSettingsWeekStartsOnSaturday WorkspaceSettingsWeekStartsOn = "saturday"
+	WorkspaceSettingsWeekStartsOnSunday   WorkspaceSettingsWeekStartsOn = "sunday"
+)
+
+// Valid indicates whether the value is a known member of the WorkspaceSettingsWeekStartsOn enum.
+func (e WorkspaceSettingsWeekStartsOn) Valid() bool {
+	switch e {
+	case WorkspaceSettingsWeekStartsOnMonday:
+		return true
+	case WorkspaceSettingsWeekStartsOnSaturday:
+		return true
+	case WorkspaceSettingsWeekStartsOnSunday:
 		return true
 	default:
 		return false
@@ -5673,6 +6669,27 @@ func (e ListAgentsParamsStatus) Valid() bool {
 	case ListAgentsParamsStatusActive:
 		return true
 	case ListAgentsParamsStatusDisabled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListChangeSetsParamsStatus.
+const (
+	ListChangeSetsParamsStatusApplied   ListChangeSetsParamsStatus = "applied"
+	ListChangeSetsParamsStatusDiscarded ListChangeSetsParamsStatus = "discarded"
+	ListChangeSetsParamsStatusOpen      ListChangeSetsParamsStatus = "open"
+)
+
+// Valid indicates whether the value is a known member of the ListChangeSetsParamsStatus enum.
+func (e ListChangeSetsParamsStatus) Valid() bool {
+	switch e {
+	case ListChangeSetsParamsStatusApplied:
+		return true
+	case ListChangeSetsParamsStatusDiscarded:
+		return true
+	case ListChangeSetsParamsStatusOpen:
 		return true
 	default:
 		return false
@@ -6128,6 +7145,9 @@ type AgentClientSecretCreatedPayload struct {
 // AgentDetails defines model for AgentDetails.
 type AgentDetails struct {
 	AutonomyLevel AgentDetailsAutonomyLevel `json:"autonomy_level"`
+
+	// Builtin Present only for an agent the server creates and runs itself, such as a person's setup assistant (specs/assistant.md) or Automations agent (specs/automations.md). A built-in agent can't be changed with updateAgent or get client credentials, but can be disabled and enabled.
+	Builtin       *AgentDetailsBuiltin      `json:"builtin,omitempty"`
 	Description   nullable.Nullable[string] `json:"description"`
 	GrantedScopes []OAuthScope              `json:"granted_scopes"`
 	ModelHint     nullable.Nullable[string] `json:"model_hint"`
@@ -6136,6 +7156,9 @@ type AgentDetails struct {
 
 // AgentDetailsAutonomyLevel defines model for AgentDetails.AutonomyLevel.
 type AgentDetailsAutonomyLevel string
+
+// AgentDetailsBuiltin Present only for an agent the server creates and runs itself, such as a person's setup assistant (specs/assistant.md) or Automations agent (specs/automations.md). A built-in agent can't be changed with updateAgent or get client credentials, but can be disabled and enabled.
+type AgentDetailsBuiltin string
 
 // AgentStats defines model for AgentStats.
 type AgentStats struct {
@@ -6204,6 +7227,24 @@ type App struct {
 		AddedScopes []OAuthScope `json:"added_scopes"`
 		Version     string       `json:"version"`
 	}] `json:"available_update"`
+
+	// CustomFields The custom fields the installed manifest declares, in manifest order, so clients can show and edit their values on items (Item.custom_fields, setCustomFieldValue). Empty when there are none.
+	CustomFields []struct {
+		Key string `json:"key"`
+
+		// Label label_key resolved like App.name; the key when no catalogue has it
+		Label    string `json:"label"`
+		LabelKey string `json:"label_key"`
+
+		// Options Present exactly when type is enum
+		Options *[]struct {
+			// Label label_key resolved like App.name; the value when no catalogue has it
+			Label    string `json:"label"`
+			LabelKey string `json:"label_key"`
+			Value    string `json:"value"`
+		} `json:"options,omitempty"`
+		Type AppCustomFieldsType `json:"type"`
+	} `json:"custom_fields"`
 	GrantedScopes []OAuthScope `json:"granted_scopes"`
 
 	// Id The app actor id
@@ -6216,12 +7257,18 @@ type App struct {
 	// ManifestProblem reason_key of the last failed manifest fetch (app.manifest_unreachable or app.manifest_invalid), or of a newer manifest that was not applied (app.tool_prefix_changed or app.tool_prefix_taken); null once the installed manifest is current.
 	ManifestProblem nullable.Nullable[string] `json:"manifest_problem"`
 	ManifestUrl     string                    `json:"manifest_url"`
-	Version         string                    `json:"version"`
-	Webhook         nullable.Nullable[struct {
+
+	// Name The manifest name_key resolved through the app's catalogues for the request's Accept-Language (specs/app-manifest.md, Localisation); the manifest id when no catalogue has it.
+	Name    string `json:"name"`
+	Version string `json:"version"`
+	Webhook nullable.Nullable[struct {
 		Enabled bool   `json:"enabled"`
 		Url     string `json:"url"`
 	}] `json:"webhook,omitempty"`
 }
+
+// AppCustomFieldsType defines model for App.CustomFields.Type.
+type AppCustomFieldsType string
 
 // AppBridgeAttachmentPick The result of an attachment_source picker, passed to dialog.close.
 type AppBridgeAttachmentPick struct {
@@ -6742,6 +7789,44 @@ type AppWebhookSecretRotatedPayload struct {
 	PreviousSecretExpiresAt nullable.Nullable[time.Time] `json:"previous_secret_expires_at"`
 }
 
+// ApplyChangeSetArgs Apply every step of an open change set at once. See specs/mutations/applyChangeSet.md.
+type ApplyChangeSetArgs struct {
+	// ChangeSetId The change set.
+	ChangeSetId openapi_types.UUID `json:"change_set_id"`
+
+	// ExpectedConfigVersion The `config_version` the caller previewed against. Any other version is a conflict.
+	ExpectedConfigVersion int `json:"expected_config_version"`
+}
+
+// ApplyChangeSetMutation defines model for ApplyChangeSetMutation.
+type ApplyChangeSetMutation struct {
+	// Args Apply every step of an open change set at once. See specs/mutations/applyChangeSet.md.
+	Args ApplyChangeSetArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
+	Name     ApplyChangeSetMutationName    `json:"name"`
+	Version  ApplyChangeSetMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// ApplyChangeSetMutationName defines model for ApplyChangeSetMutation.Name.
+type ApplyChangeSetMutationName string
+
+// ApplyChangeSetMutationVersion defines model for ApplyChangeSetMutation.Version.
+type ApplyChangeSetMutationVersion int
+
 // ApproveProposalArgs Approve an open proposal and apply its mutation. See specs/mutations/approveProposal.md.
 type ApproveProposalArgs struct {
 	// NoteMd Optional note to the proposer.
@@ -6779,6 +7864,40 @@ type ApproveProposalMutationName string
 
 // ApproveProposalMutationVersion defines model for ApproveProposalMutation.Version.
 type ApproveProposalMutationVersion int
+
+// ArchiveFieldArgs Archive a field. See specs/mutations/archiveField.md.
+type ArchiveFieldArgs struct {
+	FieldId openapi_types.UUID `json:"field_id"`
+}
+
+// ArchiveFieldMutation defines model for ArchiveFieldMutation.
+type ArchiveFieldMutation struct {
+	// Args Archive a field. See specs/mutations/archiveField.md.
+	Args ArchiveFieldArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                  `json:"issued_at,omitempty"`
+	Name     ArchiveFieldMutationName    `json:"name"`
+	Version  ArchiveFieldMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// ArchiveFieldMutationName defines model for ArchiveFieldMutation.Name.
+type ArchiveFieldMutationName string
+
+// ArchiveFieldMutationVersion defines model for ArchiveFieldMutation.Version.
+type ArchiveFieldMutationVersion int
 
 // ArchiveProjectArgs Archive a project. See specs/mutations/archiveProject.md.
 type ArchiveProjectArgs struct {
@@ -6853,6 +7972,41 @@ type AssignMutationName string
 // AssignMutationVersion defines model for AssignMutation.Version.
 type AssignMutationVersion int
 
+// AssistantMessage defines model for AssistantMessage.
+type AssistantMessage struct {
+	// Content Plain text. The assistant's text may contain Markdown and is user content, never HTML.
+	Content string               `json:"content"`
+	Role    AssistantMessageRole `json:"role"`
+}
+
+// AssistantMessageRole defines model for AssistantMessage.Role.
+type AssistantMessageRole string
+
+// AssistantSetupRequest defines model for AssistantSetupRequest.
+type AssistantSetupRequest struct {
+	// ChangeSetId The change set an earlier answer returned, so the assistant updates that draft instead of starting a new one.
+	ChangeSetId *openapi_types.UUID `json:"change_set_id,omitempty"`
+
+	// Locale BCP 47 language tag the assistant talks and names things in.
+	Locale string `json:"locale"`
+
+	// Messages The conversation so far, oldest first. The first and the last message are from the user.
+	Messages []AssistantMessage `json:"messages"`
+}
+
+// AssistantSetupResponse defines model for AssistantSetupResponse.
+type AssistantSetupResponse struct {
+	// ChangeSetId The change set this turn last created or updated. Absent when it saved none.
+	ChangeSetId *openapi_types.UUID `json:"change_set_id,omitempty"`
+	Message     AssistantMessage    `json:"message"`
+
+	// ToolCalls How many tools the assistant used in this turn.
+	ToolCalls int `json:"tool_calls"`
+
+	// Truncated True when the assistant ran out of its tool budget before it finished.
+	Truncated bool `json:"truncated"`
+}
+
 // Attachment defines model for Attachment.
 type Attachment struct {
 	CreatedAt        time.Time                             `json:"created_at"`
@@ -6874,6 +8028,93 @@ type AttachmentAddedPayload struct {
 // AttachmentRemovedPayload Payload of `attachment.removed`.
 type AttachmentRemovedPayload struct {
 	ItemId openapi_types.UUID `json:"item_id"`
+}
+
+// Automation A rule that runs item mutations when items change. See specs/automations.md.
+type Automation struct {
+	Actions   []AutomationAction `json:"actions"`
+	CreatedAt time.Time          `json:"created_at"`
+
+	// DisabledReason failing when the server switched it off; null while enabled
+	DisabledReason nullable.Nullable[AutomationDisabledReason] `json:"disabled_reason"`
+	Enabled        bool                                        `json:"enabled"`
+	Id             openapi_types.UUID                          `json:"id"`
+	LastFailure    nullable.Nullable[struct {
+		// Action Index of the action that failed, or null when none was reached
+		Action    nullable.Nullable[int] `json:"action"`
+		At        time.Time              `json:"at"`
+		ReasonKey string                 `json:"reason_key"`
+	}] `json:"last_failure"`
+	Name string `json:"name"`
+
+	// ProjectId null for a workspace-wide automation
+	ProjectId nullable.Nullable[openapi_types.UUID] `json:"project_id"`
+
+	// RunAsActorId The owner or admin the automation runs for: whoever last applied a change to it
+	RunAsActorId openapi_types.UUID `json:"run_as_actor_id"`
+
+	// Trigger What starts an automation. See specs/automations.md, Trigger.
+	Trigger   AutomationTrigger `json:"trigger"`
+	UpdatedAt time.Time         `json:"updated_at"`
+	Version   int64             `json:"version"`
+}
+
+// AutomationDisabledReason failing when the server switched it off; null while enabled
+type AutomationDisabledReason string
+
+// AutomationAction One action: a mutation with literal args, where item_id is always "@item" and "@actor" may stand for the triggering actor. See specs/automations.md, Actions.
+type AutomationAction struct {
+	// Args The named mutation's args, with the placeholders of specs/automations.md. addComment takes no comment_id.
+	Args    map[string]any       `json:"args"`
+	Name    AutomationActionName `json:"name"`
+	Version int                  `json:"version"`
+}
+
+// AutomationActionName defines model for AutomationAction.Name.
+type AutomationActionName string
+
+// AutomationCreatedPayload Payload of `automation.created`. The subject's project is the automation's project, or none for a workspace-wide automation.
+type AutomationCreatedPayload struct {
+	// Automation A rule that runs item mutations when items change. See specs/automations.md.
+	Automation Automation `json:"automation"`
+}
+
+// AutomationDeletedPayload Payload of `automation.deleted`.
+type AutomationDeletedPayload = map[string]any
+
+// AutomationFailedPayload Payload of `automation.failed`. The actor is the Automations agent of the person the automation runs for, on that person's behalf, and the event carries the automation's `automation_id`.
+type AutomationFailedPayload struct {
+	// Action The index of the action that failed, or null when none was reached.
+	Action nullable.Nullable[int] `json:"action"`
+
+	// ReasonKey Why the run failed, a message key (specs/automations.md, Failures).
+	ReasonKey string `json:"reason_key"`
+
+	// TriggerSeq The seq of the event that triggered the run. It names no item; a reader who may see that event can read it from the feed.
+	TriggerSeq int64 `json:"trigger_seq"`
+}
+
+// AutomationTrigger What starts an automation. See specs/automations.md, Trigger.
+type AutomationTrigger struct {
+	// Changed Only with item.updated: the run goes on only when the event changed this field.
+	Changed *string                `json:"changed,omitempty"`
+	Event   AutomationTriggerEvent `json:"event"`
+
+	// Filter An item filter: a group (all, any, not) or a condition. The fields,
+	// operators, values and limits are defined in specs/filters.md; this
+	// schema gives the shape only. Default when omitted: {"all": []},
+	// which matches every item.
+	Filter *ItemFilter `json:"filter,omitempty"`
+}
+
+// AutomationTriggerEvent defines model for AutomationTrigger.Event.
+type AutomationTriggerEvent string
+
+// AutomationUpdatedPayload Payload of `automation.updated`.
+type AutomationUpdatedPayload struct {
+	// Changes The changed properties (name, enabled, trigger, actions, run_as_actor_id, disabled_reason), `{from, to}` each.
+	Changes map[string]map[string]any `json:"changes"`
+	Version int64                     `json:"version"`
 }
 
 // ChangeMemberRoleArgs Change a member's workspace role. See specs/mutations/changeMemberRole.md.
@@ -6915,6 +8156,115 @@ type ChangeMemberRoleMutationName string
 // ChangeMemberRoleMutationVersion defines model for ChangeMemberRoleMutation.Version.
 type ChangeMemberRoleMutationVersion int
 
+// ChangeSet Configuration changes drafted together and applied together. See specs/change-sets.md.
+type ChangeSet struct {
+	// Aliases The id the server chose for each alias.
+	Aliases   map[string]openapi_types.UUID `json:"aliases"`
+	AppliedAt nullable.Nullable[time.Time]  `json:"applied_at"`
+
+	// AppliedByActorId The owner or admin who applied it; null until applied.
+	AppliedByActorId nullable.Nullable[openapi_types.UUID] `json:"applied_by_actor_id"`
+
+	// AppliedConfigVersion The configuration version after it was applied.
+	AppliedConfigVersion nullable.Nullable[int] `json:"applied_config_version"`
+	AuthorActorId        openapi_types.UUID     `json:"author_actor_id"`
+	CreatedAt            time.Time              `json:"created_at"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence          `json:"evidence,omitempty"`
+	Id       openapi_types.UUID `json:"id"`
+
+	// InverseSteps Once applied, the steps that undo it, last step first, as revertChangeSet would draft them. Null until applied.
+	InverseSteps nullable.Nullable[[]ChangeSetStep] `json:"inverse_steps"`
+
+	// OnBehalfOfActorId Null when the author acted for itself.
+	OnBehalfOfActorId nullable.Nullable[openapi_types.UUID] `json:"on_behalf_of_actor_id"`
+	RationaleMd       nullable.Nullable[string]             `json:"rationale_md"`
+
+	// RevertsChangeSetId The applied change set this one undoes, if it was made by revertChangeSet.
+	RevertsChangeSetId nullable.Nullable[openapi_types.UUID] `json:"reverts_change_set_id"`
+	Status             ChangeSetStatus                       `json:"status"`
+
+	// Steps The steps in order, with every `{"$new": alias}` replaced by its id.
+	Steps     []ChangeSetStep `json:"steps"`
+	Title     string          `json:"title"`
+	UpdatedAt time.Time       `json:"updated_at"`
+	Version   int             `json:"version"`
+}
+
+// ChangeSetStatus defines model for ChangeSet.Status.
+type ChangeSetStatus string
+
+// ChangeSetAppliedPayload Payload of `change_set.applied`. Follows the events of every step. Visible to the author, owners and admins only.
+type ChangeSetAppliedPayload struct {
+	AppliedByActorId openapi_types.UUID `json:"applied_by_actor_id"`
+
+	// ConfigVersion The configuration version after the change set.
+	ConfigVersion int `json:"config_version"`
+}
+
+// ChangeSetCreatedPayload Payload of `change_set.created`. Visible to the author, owners and admins only.
+type ChangeSetCreatedPayload struct {
+	// ChangeSet Configuration changes drafted together and applied together. See specs/change-sets.md.
+	ChangeSet ChangeSet `json:"change_set"`
+}
+
+// ChangeSetDiscardedPayload Payload of `change_set.discarded`. Visible to the author, owners and admins only.
+type ChangeSetDiscardedPayload = map[string]any
+
+// ChangeSetPreview What applying a change set would do now. See specs/change-sets.md, Preview.
+type ChangeSetPreview struct {
+	ChangeSetId openapi_types.UUID `json:"change_set_id"`
+
+	// ConfigVersion The configuration version the preview ran against. Applying with a different version is a conflict.
+	ConfigVersion int `json:"config_version"`
+
+	// Ok Whether every step would succeed.
+	Ok    bool                   `json:"ok"`
+	Steps []ChangeSetStepPreview `json:"steps"`
+}
+
+// ChangeSetStep One configuration mutation of a change set, applied in order. `name` must be a mutation whose `x-meadowboard-mutation.config` is not null, and `args` must match its args schema. Wherever an id is expected, `{"$new": "<alias>"}` stands for an id the server chooses when the step is stored; the same alias is the same id in every step. See specs/change-sets.md.
+type ChangeSetStep struct {
+	Args    map[string]any `json:"args"`
+	Name    string         `json:"name"`
+	Version int            `json:"version"`
+}
+
+// ChangeSetStepPreview defines model for ChangeSetStepPreview.
+type ChangeSetStepPreview struct {
+	// Detail The JSON pointer into the step's args a rejection is about, if any.
+	Detail nullable.Nullable[string] `json:"detail"`
+
+	// Effects The configuration events the step would record, in order, with the payloads they would carry. Item events are counted in items_affected instead.
+	Effects []struct {
+		Payload map[string]any `json:"payload"`
+		Subject EventSubject   `json:"subject"`
+		Type    string         `json:"type"`
+	} `json:"effects"`
+	Index int `json:"index"`
+
+	// Irreversible The step's mutation is not reversible (`config.reversible` is false), so reverting the change set cannot undo everything it does.
+	Irreversible bool `json:"irreversible"`
+
+	// ItemsAffected How many items the step would change, for example by moving them off a deleted status.
+	ItemsAffected int    `json:"items_affected"`
+	Name          string `json:"name"`
+
+	// ReasonKey Why the step would be rejected; null when it would succeed.
+	ReasonKey nullable.Nullable[string]  `json:"reason_key"`
+	Status    ChangeSetStepPreviewStatus `json:"status"`
+}
+
+// ChangeSetStepPreviewStatus defines model for ChangeSetStepPreview.Status.
+type ChangeSetStepPreviewStatus string
+
+// ChangeSetUpdatedPayload Payload of `change_set.updated`, with the whole change set after the change. Visible to the author, owners and admins only.
+type ChangeSetUpdatedPayload struct {
+	// ChangeSet Configuration changes drafted together and applied together. See specs/change-sets.md.
+	ChangeSet ChangeSet `json:"change_set"`
+}
+
 // Comment defines model for Comment.
 type Comment struct {
 	AuthorActorId     openapi_types.UUID                    `json:"author_actor_id"`
@@ -6946,6 +8296,46 @@ type CommentEditedPayload struct {
 	} `json:"changes"`
 	EditedAt time.Time `json:"edited_at"`
 }
+
+// ConfigSchema How the workspace can be configured. Generated from this document. See specs/config.md.
+type ConfigSchema struct {
+	// Kinds Configured kinds, in an order they can be built in: a project before what belongs to it
+	Kinds []struct {
+		// EntitySchema JSON Schema of the entity as GET /v1/config returns it, with references inlined
+		EntitySchema map[string]any `json:"entity_schema"`
+
+		// Kind As x-meadowboard-mutation.config.kind
+		Kind string `json:"kind"`
+
+		// Mutations Creates first, then updates, member changes and deletes
+		Mutations []struct {
+			// ArgsSchema JSON Schema of the args, with references inlined
+			ArgsSchema map[string]any `json:"args_schema"`
+
+			// Name Every mutation the server accepts. See specs/mutations/<name>.md.
+			Name MutationName                 `json:"name"`
+			Op   ConfigSchemaKindsMutationsOp `json:"op"`
+
+			// Reasons The mutation's own rejection reason keys
+			Reasons    []string                       `json:"reasons"`
+			Reversible bool                           `json:"reversible"`
+			Risk       ConfigSchemaKindsMutationsRisk `json:"risk"`
+			Scopes     []OAuthScope                   `json:"scopes"`
+
+			// Version The newest version the server accepts
+			Version int `json:"version"`
+		} `json:"mutations"`
+	} `json:"kinds"`
+
+	// SpecsVersion The specs release the server implements
+	SpecsVersion string `json:"specs_version"`
+}
+
+// ConfigSchemaKindsMutationsOp defines model for ConfigSchema.Kinds.Mutations.Op.
+type ConfigSchemaKindsMutationsOp string
+
+// ConfigSchemaKindsMutationsRisk defines model for ConfigSchema.Kinds.Mutations.Risk.
+type ConfigSchemaKindsMutationsRisk string
 
 // CreateAgentArgs Register an agent. See specs/mutations/createAgent.md.
 type CreateAgentArgs struct {
@@ -6999,6 +8389,95 @@ type CreateAgentMutationName string
 // CreateAgentMutationVersion defines model for CreateAgentMutation.Version.
 type CreateAgentMutationVersion int
 
+// CreateAutomationArgs Create an automation for the workspace or one project. See specs/mutations/createAutomation.md.
+type CreateAutomationArgs struct {
+	Actions []AutomationAction `json:"actions"`
+
+	// AutomationId Id of the new automation, a client-generated UUIDv7.
+	AutomationId openapi_types.UUID `json:"automation_id"`
+
+	// Enabled Default true.
+	Enabled *bool  `json:"enabled,omitempty"`
+	Name    string `json:"name"`
+
+	// ProjectId The project it applies to. Absent or null for every project.
+	ProjectId nullable.Nullable[openapi_types.UUID] `json:"project_id,omitempty"`
+
+	// Trigger What starts an automation. See specs/automations.md, Trigger.
+	Trigger AutomationTrigger `json:"trigger"`
+}
+
+// CreateAutomationMutation defines model for CreateAutomationMutation.
+type CreateAutomationMutation struct {
+	// Args Create an automation for the workspace or one project. See specs/mutations/createAutomation.md.
+	Args CreateAutomationArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
+	Name     CreateAutomationMutationName    `json:"name"`
+	Version  CreateAutomationMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// CreateAutomationMutationName defines model for CreateAutomationMutation.Name.
+type CreateAutomationMutationName string
+
+// CreateAutomationMutationVersion defines model for CreateAutomationMutation.Version.
+type CreateAutomationMutationVersion int
+
+// CreateChangeSetArgs Draft configuration changes for an owner or admin to review and apply. See specs/mutations/createChangeSet.md.
+type CreateChangeSetArgs struct {
+	// ChangeSetId Id of the new change set, a client-generated UUIDv7.
+	ChangeSetId openapi_types.UUID `json:"change_set_id"`
+
+	// RationaleMd Why the changes are proposed, for the reviewer.
+	RationaleMd *string         `json:"rationale_md,omitempty"`
+	Steps       []ChangeSetStep `json:"steps"`
+
+	// Title What the change set does, in a few words.
+	Title string `json:"title"`
+}
+
+// CreateChangeSetMutation defines model for CreateChangeSetMutation.
+type CreateChangeSetMutation struct {
+	// Args Draft configuration changes for an owner or admin to review and apply. See specs/mutations/createChangeSet.md.
+	Args CreateChangeSetArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                     `json:"issued_at,omitempty"`
+	Name     CreateChangeSetMutationName    `json:"name"`
+	Version  CreateChangeSetMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// CreateChangeSetMutationName defines model for CreateChangeSetMutation.Name.
+type CreateChangeSetMutationName string
+
+// CreateChangeSetMutationVersion defines model for CreateChangeSetMutation.Version.
+type CreateChangeSetMutationVersion int
+
 // CreateCycleArgs Create a cycle (time box) in a project. See specs/mutations/createCycle.md.
 type CreateCycleArgs struct {
 	// CycleId Id of the new cycle, a client-generated UUIDv7.
@@ -7039,6 +8518,66 @@ type CreateCycleMutationName string
 
 // CreateCycleMutationVersion defines model for CreateCycleMutation.Version.
 type CreateCycleMutationVersion int
+
+// CreateFieldArgs Define a custom field for the workspace or one project. See specs/mutations/createField.md.
+type CreateFieldArgs struct {
+	// FieldId Id of the new field, a client-generated UUIDv7.
+	FieldId openapi_types.UUID `json:"field_id"`
+
+	// Key Stable key of the field in items' custom_fields.workspace and in filters (field:<key>). It never changes.
+	Key  string `json:"key"`
+	Name string `json:"name"`
+
+	// Options The choices, in order. Required, with at least one, for select and multi_select; not allowed for other types.
+	Options *[]struct {
+		Color CreateFieldArgsOptionsColor `json:"color"`
+
+		// Id Client-generated UUIDv7; keep it when renaming an option
+		Id   openapi_types.UUID `json:"id"`
+		Name string             `json:"name"`
+	} `json:"options,omitempty"`
+
+	// ProjectId The project the field belongs to. Absent or null for a workspace-wide field.
+	ProjectId nullable.Nullable[openapi_types.UUID] `json:"project_id,omitempty"`
+
+	// Type It never changes.
+	Type CreateFieldArgsType `json:"type"`
+}
+
+// CreateFieldArgsOptionsColor defines model for CreateFieldArgs.Options.Color.
+type CreateFieldArgsOptionsColor string
+
+// CreateFieldArgsType It never changes.
+type CreateFieldArgsType string
+
+// CreateFieldMutation defines model for CreateFieldMutation.
+type CreateFieldMutation struct {
+	// Args Define a custom field for the workspace or one project. See specs/mutations/createField.md.
+	Args CreateFieldArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
+	Name     CreateFieldMutationName    `json:"name"`
+	Version  CreateFieldMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// CreateFieldMutationName defines model for CreateFieldMutation.Name.
+type CreateFieldMutationName string
+
+// CreateFieldMutationVersion defines model for CreateFieldMutation.Version.
+type CreateFieldMutationVersion int
 
 // CreateItemArgs Create an item in a project. See specs/mutations/createItem.md.
 type CreateItemArgs struct {
@@ -7180,6 +8719,15 @@ type CreateProjectArgs struct {
 
 	// ProjectId Id of the new project, a client-generated UUIDv7.
 	ProjectId openapi_types.UUID `json:"project_id"`
+
+	// StatusIds Ids for the default statuses, client-generated UUIDv7s by category, so that later mutations can refer to them before the server confirms the project. The server chooses the ids of categories left out.
+	StatusIds *struct {
+		Backlog    *openapi_types.UUID `json:"backlog,omitempty"`
+		Cancelled  *openapi_types.UUID `json:"cancelled,omitempty"`
+		Done       *openapi_types.UUID `json:"done,omitempty"`
+		InProgress *openapi_types.UUID `json:"in_progress,omitempty"`
+		Todo       *openapi_types.UUID `json:"todo,omitempty"`
+	} `json:"status_ids,omitempty"`
 
 	// TeamId Default: none. The team the project belongs to. The caller must be a member of it, unless an owner or admin.
 	TeamId nullable.Nullable[openapi_types.UUID] `json:"team_id,omitempty"`
@@ -7469,7 +9017,7 @@ type CreateViewMutationName string
 // CreateViewMutationVersion defines model for CreateViewMutation.Version.
 type CreateViewMutationVersion int
 
-// CustomFieldValue A custom field value. Its type follows the field in the app manifest: string, url, date (YYYY-MM-DD) and enum are strings, number is a number and boolean is a boolean.
+// CustomFieldValue A custom field value. For an app's field its type follows the field in the app manifest: string, url, date (YYYY-MM-DD) and enum are strings, number is a number and boolean is a boolean. For a field defined in the workspace (namespace workspace): text, url, date, select (an option id) and actor (an actor id) are strings, number is a number, checkbox is a boolean and multi_select is an array of option ids.
 type CustomFieldValue = any
 
 // Cycle defines model for Cycle.
@@ -7511,6 +9059,40 @@ type CycleUpdatedPayload struct {
 	// Version The cycle version after this change.
 	Version int `json:"version"`
 }
+
+// DeleteAutomationArgs Delete an automation. See specs/mutations/deleteAutomation.md.
+type DeleteAutomationArgs struct {
+	AutomationId openapi_types.UUID `json:"automation_id"`
+}
+
+// DeleteAutomationMutation defines model for DeleteAutomationMutation.
+type DeleteAutomationMutation struct {
+	// Args Delete an automation. See specs/mutations/deleteAutomation.md.
+	Args DeleteAutomationArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
+	Name     DeleteAutomationMutationName    `json:"name"`
+	Version  DeleteAutomationMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// DeleteAutomationMutationName defines model for DeleteAutomationMutation.Name.
+type DeleteAutomationMutationName string
+
+// DeleteAutomationMutationVersion defines model for DeleteAutomationMutation.Version.
+type DeleteAutomationMutationVersion int
 
 // DeleteCommentArgs Delete a comment. See specs/mutations/deleteComment.md.
 type DeleteCommentArgs struct {
@@ -7830,6 +9412,41 @@ type DisableAgentMutationName string
 // DisableAgentMutationVersion defines model for DisableAgentMutation.Version.
 type DisableAgentMutationVersion int
 
+// DiscardChangeSetArgs Drop an open change set without applying it. See specs/mutations/discardChangeSet.md.
+type DiscardChangeSetArgs struct {
+	// ChangeSetId The change set.
+	ChangeSetId openapi_types.UUID `json:"change_set_id"`
+}
+
+// DiscardChangeSetMutation defines model for DiscardChangeSetMutation.
+type DiscardChangeSetMutation struct {
+	// Args Drop an open change set without applying it. See specs/mutations/discardChangeSet.md.
+	Args DiscardChangeSetArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
+	Name     DiscardChangeSetMutationName    `json:"name"`
+	Version  DiscardChangeSetMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// DiscardChangeSetMutationName defines model for DiscardChangeSetMutation.Name.
+type DiscardChangeSetMutationName string
+
+// DiscardChangeSetMutationVersion defines model for DiscardChangeSetMutation.Version.
+type DiscardChangeSetMutationVersion int
+
 // EditCommentArgs Replace the body of a comment. See specs/mutations/editComment.md.
 type EditCommentArgs struct {
 	// BodyMd CommonMark plus GFM tables and task lists. Raw HTML is stripped on write.
@@ -7905,8 +9522,11 @@ type EnableAgentMutationVersion int
 
 // Event One event. `type` selects the payload schema, listed in x-meadowboard-event-payloads; see specs/events.md. Consumers skip types they do not know.
 type Event struct {
-	Actor ActorRef           `json:"actor"`
-	Id    openapi_types.UUID `json:"id"`
+	Actor ActorRef `json:"actor"`
+
+	// AutomationId Present when an automation's run caused the event (specs/automations.md).
+	AutomationId *openapi_types.UUID `json:"automation_id,omitempty"`
+	Id           openapi_types.UUID  `json:"id"`
 
 	// ImportId Present when the event was written by an import, or, with `imported`, brought in by one (specs/export.md).
 	ImportId *openapi_types.UUID `json:"import_id,omitempty"`
@@ -8091,6 +9711,53 @@ type FavoriteKind string
 type FavoritesChangedPayload struct {
 	// Favorites The whole list after the change.
 	Favorites []Favorite `json:"favorites"`
+}
+
+// Field A custom field defined in the workspace. Values are in Item.custom_fields.workspace under the key. See specs/fields.md.
+type Field struct {
+	ArchivedAt nullable.Nullable[time.Time] `json:"archived_at"`
+	Id         openapi_types.UUID           `json:"id"`
+	Key        string                       `json:"key"`
+	Name       string                       `json:"name"`
+
+	// Options The choices of a select or multi_select field, in order; empty for other types.
+	Options []struct {
+		Color FieldOptionsColor `json:"color"`
+
+		// Id Client-generated UUIDv7; keep it when renaming an option
+		Id   openapi_types.UUID `json:"id"`
+		Name string             `json:"name"`
+	} `json:"options"`
+	Position int `json:"position"`
+
+	// ProjectId null for a workspace-wide field
+	ProjectId nullable.Nullable[openapi_types.UUID] `json:"project_id"`
+	Type      FieldType                             `json:"type"`
+	Version   int64                                 `json:"version"`
+}
+
+// FieldOptionsColor defines model for Field.Options.Color.
+type FieldOptionsColor string
+
+// FieldType defines model for Field.Type.
+type FieldType string
+
+// FieldArchivedPayload Payload of `field.archived` and `field.unarchived`.
+type FieldArchivedPayload struct {
+	Version int64 `json:"version"`
+}
+
+// FieldCreatedPayload Payload of `field.created`. The subject's project is the field's project, or none for a workspace-wide field.
+type FieldCreatedPayload struct {
+	// Field A custom field defined in the workspace. Values are in Item.custom_fields.workspace under the key. See specs/fields.md.
+	Field Field `json:"field"`
+}
+
+// FieldUpdatedPayload Payload of `field.updated`.
+type FieldUpdatedPayload struct {
+	// Changes The changed properties (name, options, position), `{from, to}` each.
+	Changes map[string]map[string]any `json:"changes"`
+	Version int64                     `json:"version"`
 }
 
 // GrantItemAccessArgs Give an actor explicit access to a restricted item. See specs/mutations/grantItemAccess.md.
@@ -8318,7 +9985,7 @@ type Item struct {
 	CreatedAt        time.Time                             `json:"created_at"`
 	CreatedByActorId openapi_types.UUID                    `json:"created_by_actor_id"`
 
-	// CustomFields Values of app-defined custom fields, by the app's manifest id (App.manifest_id), then field key. Empty when there are none. Set with setCustomFieldValue.
+	// CustomFields Values of custom fields by namespace, then field key: an app's manifest id (App.manifest_id) for the app's fields, and workspace for fields defined in the workspace (specs/fields.md). Empty when there are none. Set with setCustomFieldValue.
 	CustomFields map[string]map[string]*CustomFieldValue `json:"custom_fields"`
 	CycleId      nullable.Nullable[openapi_types.UUID]   `json:"cycle_id"`
 
@@ -8424,15 +10091,23 @@ type ItemFilter2 struct {
 
 // ItemFilterCondition One condition of an item filter. See specs/filters.md for which operators and values each field takes.
 type ItemFilterCondition struct {
-	Field ItemFilterConditionField `json:"field"`
-	Op    ItemFilterConditionOp    `json:"op"`
+	Field ItemFilterCondition_Field `json:"field"`
+	Op    ItemFilterConditionOp     `json:"op"`
 
-	// Value A list for in, not_in and the label operators; a date, instant, integer or boolean for comparisons; absent for is_set and is_not_set. Relative values: "@me", "@today+N", "@now-Nd".
+	// Value A list for in, not_in and the label operators; a date, instant, number, string or boolean for comparisons; absent for is_set and is_not_set. Relative values: "@me", "@today+N", "@now-Nd".
 	Value any `json:"value,omitempty"`
 }
 
-// ItemFilterConditionField defines model for ItemFilterCondition.Field.
-type ItemFilterConditionField string
+// ItemFilterConditionField0 defines model for ItemFilterCondition.Field.0.
+type ItemFilterConditionField0 string
+
+// ItemFilterConditionField1 A custom field defined in the workspace, by key (specs/fields.md)
+type ItemFilterConditionField1 = string
+
+// ItemFilterCondition_Field defines model for ItemFilterCondition.Field.
+type ItemFilterCondition_Field struct {
+	union json.RawMessage
+}
 
 // ItemFilterConditionOp defines model for ItemFilterCondition.Op.
 type ItemFilterConditionOp string
@@ -8516,10 +10191,10 @@ type ItemUpdatedPayload struct {
 
 		// CustomFields Changed custom field values by the app's manifest id, then field key. A missing value is null.
 		CustomFields *map[string]map[string]struct {
-			// From A custom field value. Its type follows the field in the app manifest: string, url, date (YYYY-MM-DD) and enum are strings, number is a number and boolean is a boolean.
+			// From A custom field value. For an app's field its type follows the field in the app manifest: string, url, date (YYYY-MM-DD) and enum are strings, number is a number and boolean is a boolean. For a field defined in the workspace (namespace workspace): text, url, date, select (an option id) and actor (an actor id) are strings, number is a number, checkbox is a boolean and multi_select is an array of option ids.
 			From nullable.Nullable[CustomFieldValue] `json:"from"`
 
-			// To A custom field value. Its type follows the field in the app manifest: string, url, date (YYYY-MM-DD) and enum are strings, number is a number and boolean is a boolean.
+			// To A custom field value. For an app's field its type follows the field in the app manifest: string, url, date (YYYY-MM-DD) and enum are strings, number is a number and boolean is a boolean. For a field defined in the workspace (namespace workspace): text, url, date, select (an option id) and actor (an actor id) are strings, number is a number, checkbox is a boolean and multi_select is an array of option ids.
 			To nullable.Nullable[CustomFieldValue] `json:"to"`
 		} `json:"custom_fields,omitempty"`
 		CycleId *struct {
@@ -9074,6 +10749,85 @@ type Passkey struct {
 	Name       string                       `json:"name"`
 }
 
+// Playbook A setup playbook as the server embeds it. Text is given as message keys. See specs/playbooks.md.
+type Playbook struct {
+	DescriptionKey string `json:"description_key"`
+
+	// Id core.<name> for playbooks the server ships
+	Id              string                  `json:"id"`
+	NameKey         string                  `json:"name_key"`
+	PlaybookVersion PlaybookPlaybookVersion `json:"playbook_version"`
+	Questions       []struct {
+		// Default The answer when none is given
+		Default  any     `json:"default,omitempty"`
+		HelpKey  *string `json:"help_key,omitempty"`
+		Id       string  `json:"id"`
+		LabelKey string  `json:"label_key"`
+
+		// Options For choice questions
+		Options *[]struct {
+			Id       string `json:"id"`
+			LabelKey string `json:"label_key"`
+		} `json:"options,omitempty"`
+
+		// Pattern For text questions: a regular expression the answer must match
+		Pattern  *string               `json:"pattern,omitempty"`
+		Required bool                  `json:"required"`
+		Type     PlaybookQuestionsType `json:"type"`
+	} `json:"questions"`
+
+	// RecommendedApps Manifest ids of apps that suit the playbook
+	RecommendedApps []string `json:"recommended_apps"`
+	Steps           []struct {
+		// Args The args, where {"$answer": id}, {"$t": key} and {"$new": alias} stand for values (specs/playbooks.md)
+		Args map[string]any `json:"args"`
+
+		// ForEach A text_list question: the step is made once per entry
+		ForEach *string `json:"for_each,omitempty"`
+
+		// Mutation A configuration mutation
+		Mutation string `json:"mutation"`
+		Version  int    `json:"version"`
+		When     *struct {
+			Answer    string `json:"answer"`
+			Equals    any    `json:"equals,omitempty"`
+			NotEquals any    `json:"not_equals,omitempty"`
+		} `json:"when,omitempty"`
+	} `json:"steps"`
+	Version string `json:"version"`
+}
+
+// PlaybookPlaybookVersion defines model for Playbook.PlaybookVersion.
+type PlaybookPlaybookVersion int
+
+// PlaybookQuestionsType defines model for Playbook.Questions.Type.
+type PlaybookQuestionsType string
+
+// PlaybookSummary A playbook as listPlaybooks shows it, with its text in the caller's language.
+type PlaybookSummary struct {
+	Description string `json:"description"`
+	Id          string `json:"id"`
+	Name        string `json:"name"`
+	Questions   []struct {
+		Default any     `json:"default,omitempty"`
+		Help    *string `json:"help,omitempty"`
+		Id      string  `json:"id"`
+		Label   string  `json:"label"`
+		Options *[]struct {
+			Id    string `json:"id"`
+			Label string `json:"label"`
+		} `json:"options,omitempty"`
+		Pattern  *string                      `json:"pattern,omitempty"`
+		Required bool                         `json:"required"`
+		Type     PlaybookSummaryQuestionsType `json:"type"`
+	} `json:"questions"`
+	RecommendedApps []string `json:"recommended_apps"`
+	Version         string   `json:"version"`
+}
+
+// PlaybookSummaryQuestionsType defines model for PlaybookSummary.Questions.Type.
+type PlaybookSummaryQuestionsType string
+
 // PreferenceContrast defines model for PreferenceContrast.
 type PreferenceContrast string
 
@@ -9586,6 +11340,16 @@ type RemoveTeamMemberMutationName string
 // RemoveTeamMemberMutationVersion defines model for RemoveTeamMemberMutation.Version.
 type RemoveTeamMemberMutationVersion int
 
+// RenderedPlaybook What renderPlaybook returns. Submit it with createChangeSet, adjusted if needed.
+type RenderedPlaybook struct {
+	PlaybookId      string          `json:"playbook_id"`
+	PlaybookVersion string          `json:"playbook_version"`
+	Steps           []ChangeSetStep `json:"steps"`
+
+	// Title A title for the change set, in the workspace's default language
+	Title string `json:"title"`
+}
+
 // ReopenReleaseArgs Mark a released release as not released. See specs/mutations/reopenRelease.md.
 type ReopenReleaseArgs struct {
 	// ReleaseId The release.
@@ -9620,6 +11384,47 @@ type ReopenReleaseMutationName string
 
 // ReopenReleaseMutationVersion defines model for ReopenReleaseMutation.Version.
 type ReopenReleaseMutationVersion int
+
+// RevertChangeSetArgs Draft a change set that undoes an applied one. See specs/mutations/revertChangeSet.md.
+type RevertChangeSetArgs struct {
+	// ChangeSetId The applied change set to undo.
+	ChangeSetId openapi_types.UUID `json:"change_set_id"`
+
+	// RevertChangeSetId Id of the new change set, a client-generated UUIDv7.
+	RevertChangeSetId openapi_types.UUID `json:"revert_change_set_id"`
+
+	// Title Title of the new change set.
+	Title string `json:"title"`
+}
+
+// RevertChangeSetMutation defines model for RevertChangeSetMutation.
+type RevertChangeSetMutation struct {
+	// Args Draft a change set that undoes an applied one. See specs/mutations/revertChangeSet.md.
+	Args RevertChangeSetArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                     `json:"issued_at,omitempty"`
+	Name     RevertChangeSetMutationName    `json:"name"`
+	Version  RevertChangeSetMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// RevertChangeSetMutationName defines model for RevertChangeSetMutation.Name.
+type RevertChangeSetMutationName string
+
+// RevertChangeSetMutationVersion defines model for RevertChangeSetMutation.Version.
+type RevertChangeSetMutationVersion int
 
 // RevokeInvitationArgs Withdraw a pending invitation. See specs/mutations/revokeInvitation.md.
 type RevokeInvitationArgs struct {
@@ -9752,24 +11557,24 @@ type SetConfidentialMutationName string
 // SetConfidentialMutationVersion defines model for SetConfidentialMutation.Version.
 type SetConfidentialMutationVersion int
 
-// SetCustomFieldValueArgs Set or clear the value of an app-defined custom field on an item. See specs/mutations/setCustomFieldValue.md.
+// SetCustomFieldValueArgs Set or clear the value of a custom field on an item, defined by an app or in the workspace. See specs/mutations/setCustomFieldValue.md.
 type SetCustomFieldValueArgs struct {
-	// App The manifest id of the app that defines the field, e.g. `com.example.files`.
+	// App The namespace of the field. The manifest id of the app that defines it, e.g. `com.example.files`, or `workspace` for a field defined in the workspace (specs/fields.md).
 	App string `json:"app"`
 
 	// ItemId The item.
 	ItemId openapi_types.UUID `json:"item_id"`
 
-	// Key The field key from the app's manifest.
+	// Key The field key from the app's manifest, or the key of the workspace's field.
 	Key string `json:"key"`
 
-	// Value The new value, matching the field's type in the app manifest, or null to clear it. string: at most 2000 characters. number: a finite number. boolean. date: `YYYY-MM-DD`. url: an `https` URL of at most 2048 characters. enum: one of the field's option values.
+	// Value The new value, matching the field's type, or null to clear it. App fields (manifest types): string: at most 2000 characters. number: a finite number. boolean. date: `YYYY-MM-DD`. url: an `https` URL of at most 2048 characters. enum: one of the field's option values. Workspace fields: text as string; number; date; checkbox as boolean; url; select: an option id; multi_select: a non-empty array of distinct option ids; actor: an actor id.
 	Value nullable.Nullable[any] `json:"value"`
 }
 
 // SetCustomFieldValueMutation defines model for SetCustomFieldValueMutation.
 type SetCustomFieldValueMutation struct {
-	// Args Set or clear the value of an app-defined custom field on an item. See specs/mutations/setCustomFieldValue.md.
+	// Args Set or clear the value of a custom field on an item, defined by an app or in the workspace. See specs/mutations/setCustomFieldValue.md.
 	Args SetCustomFieldValueArgs `json:"args"`
 
 	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
@@ -9957,6 +11762,18 @@ type SetStatusMutationName string
 // SetStatusMutationVersion defines model for SetStatusMutation.Version.
 type SetStatusMutationVersion int
 
+// SettingsUpdatedPayload Payload of `settings.updated`. The subject is the workspace (kind `settings`, id the workspace id).
+type SettingsUpdatedPayload struct {
+	// Changes The changed settings, `{from, to}` each.
+	Changes map[string]struct {
+		From string `json:"from"`
+		To   string `json:"to"`
+	} `json:"changes"`
+
+	// Settings Workspace-wide settings. See specs/config.md, Settings.
+	Settings WorkspaceSettings `json:"settings"`
+}
+
 // ShipReleaseArgs Mark a release as released, optionally moving its unfinished items to another release. See specs/mutations/shipRelease.md.
 type ShipReleaseArgs struct {
 	// MoveUnfinishedTo An unreleased release of the same project that items not in a done or cancelled status move to. Null takes them out of any release. Omitted: they stay in this release.
@@ -10019,6 +11836,9 @@ type Snapshot struct {
 
 	// Favorites The caller's favourites, in order; empty for agents and apps
 	Favorites []Favorite `json:"favorites"`
+
+	// Fields The workspace-wide custom fields, then those of the requested projects, archived ones included. Always sent; optional so that clients accept snapshots from older servers.
+	Fields    *[]Field   `json:"fields,omitempty"`
 	ItemLinks []ItemLink `json:"item_links"`
 	Items     []Item     `json:"items"`
 	Labels    []Label    `json:"labels"`
@@ -10276,6 +12096,40 @@ type TokenRevokedPayload struct {
 	TokenId openapi_types.UUID `json:"token_id"`
 }
 
+// UnarchiveFieldArgs Bring back an archived field. See specs/mutations/unarchiveField.md.
+type UnarchiveFieldArgs struct {
+	FieldId openapi_types.UUID `json:"field_id"`
+}
+
+// UnarchiveFieldMutation defines model for UnarchiveFieldMutation.
+type UnarchiveFieldMutation struct {
+	// Args Bring back an archived field. See specs/mutations/unarchiveField.md.
+	Args UnarchiveFieldArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
+	Name     UnarchiveFieldMutationName    `json:"name"`
+	Version  UnarchiveFieldMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// UnarchiveFieldMutationName defines model for UnarchiveFieldMutation.Name.
+type UnarchiveFieldMutationName string
+
+// UnarchiveFieldMutationVersion defines model for UnarchiveFieldMutation.Version.
+type UnarchiveFieldMutationVersion int
+
 // UnarchiveProjectArgs Restore an archived project. See specs/mutations/unarchiveProject.md.
 type UnarchiveProjectArgs struct {
 	// ProjectId The project.
@@ -10443,6 +12297,92 @@ type UpdateAgentMutationName string
 // UpdateAgentMutationVersion defines model for UpdateAgentMutation.Version.
 type UpdateAgentMutationVersion int
 
+// UpdateAutomationArgs Change an automation, or take it over. See specs/mutations/updateAutomation.md.
+type UpdateAutomationArgs struct {
+	AutomationId openapi_types.UUID `json:"automation_id"`
+
+	// Fields Only the fields to change; trigger and actions are replaced whole. Empty to take the automation over without changing it.
+	Fields struct {
+		Actions *[]AutomationAction `json:"actions,omitempty"`
+		Enabled *bool               `json:"enabled,omitempty"`
+		Name    *string             `json:"name,omitempty"`
+
+		// Trigger What starts an automation. See specs/automations.md, Trigger.
+		Trigger *AutomationTrigger `json:"trigger,omitempty"`
+	} `json:"fields"`
+}
+
+// UpdateAutomationMutation defines model for UpdateAutomationMutation.
+type UpdateAutomationMutation struct {
+	// Args Change an automation, or take it over. See specs/mutations/updateAutomation.md.
+	Args UpdateAutomationArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
+	Name     UpdateAutomationMutationName    `json:"name"`
+	Version  UpdateAutomationMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// UpdateAutomationMutationName defines model for UpdateAutomationMutation.Name.
+type UpdateAutomationMutationName string
+
+// UpdateAutomationMutationVersion defines model for UpdateAutomationMutation.Version.
+type UpdateAutomationMutationVersion int
+
+// UpdateChangeSetArgs Replace the title, rationale or steps of an open change set. See specs/mutations/updateChangeSet.md.
+type UpdateChangeSetArgs struct {
+	// ChangeSetId The change set.
+	ChangeSetId openapi_types.UUID `json:"change_set_id"`
+	Fields      struct {
+		RationaleMd nullable.Nullable[string] `json:"rationale_md,omitempty"`
+
+		// Steps Replaces every step. Aliases already in the change set keep their ids.
+		Steps *[]ChangeSetStep `json:"steps,omitempty"`
+		Title *string          `json:"title,omitempty"`
+	} `json:"fields"`
+}
+
+// UpdateChangeSetMutation defines model for UpdateChangeSetMutation.
+type UpdateChangeSetMutation struct {
+	// Args Replace the title, rationale or steps of an open change set. See specs/mutations/updateChangeSet.md.
+	Args UpdateChangeSetArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                     `json:"issued_at,omitempty"`
+	Name     UpdateChangeSetMutationName    `json:"name"`
+	Version  UpdateChangeSetMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// UpdateChangeSetMutationName defines model for UpdateChangeSetMutation.Name.
+type UpdateChangeSetMutationName string
+
+// UpdateChangeSetMutationVersion defines model for UpdateChangeSetMutation.Version.
+type UpdateChangeSetMutationVersion int
+
 // UpdateCycleArgs Rename a cycle or change its dates. See specs/mutations/updateCycle.md.
 type UpdateCycleArgs struct {
 	// CycleId The cycle.
@@ -10484,6 +12424,60 @@ type UpdateCycleMutationName string
 
 // UpdateCycleMutationVersion defines model for UpdateCycleMutation.Version.
 type UpdateCycleMutationVersion int
+
+// UpdateFieldArgs Rename a field, change its options or move it. See specs/mutations/updateField.md.
+type UpdateFieldArgs struct {
+	FieldId openapi_types.UUID `json:"field_id"`
+
+	// Fields Only the fields to change.
+	Fields struct {
+		Name *string `json:"name,omitempty"`
+
+		// Options The complete new list of choices, for select and multi_select fields. An option keeps its id when renamed or recoloured.
+		Options *[]struct {
+			Color UpdateFieldArgsFieldsOptionsColor `json:"color"`
+
+			// Id Client-generated UUIDv7; keep it when renaming an option
+			Id   openapi_types.UUID `json:"id"`
+			Name string             `json:"name"`
+		} `json:"options,omitempty"`
+
+		// Position Fields are ordered by position, then id.
+		Position *int `json:"position,omitempty"`
+	} `json:"fields"`
+}
+
+// UpdateFieldArgsFieldsOptionsColor defines model for UpdateFieldArgs.Fields.Options.Color.
+type UpdateFieldArgsFieldsOptionsColor string
+
+// UpdateFieldMutation defines model for UpdateFieldMutation.
+type UpdateFieldMutation struct {
+	// Args Rename a field, change its options or move it. See specs/mutations/updateField.md.
+	Args UpdateFieldArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
+	Name     UpdateFieldMutationName    `json:"name"`
+	Version  UpdateFieldMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// UpdateFieldMutationName defines model for UpdateFieldMutation.Name.
+type UpdateFieldMutationName string
+
+// UpdateFieldMutationVersion defines model for UpdateFieldMutation.Version.
+type UpdateFieldMutationVersion int
 
 // UpdateItemFieldsArgs Change the title, body, priority, cycle, release, parent, dates or estimate of an item. See specs/mutations/updateItemFields.md.
 type UpdateItemFieldsArgs struct {
@@ -10856,6 +12850,50 @@ type UpdateViewMutationName string
 // UpdateViewMutationVersion defines model for UpdateViewMutation.Version.
 type UpdateViewMutationVersion int
 
+// UpdateWorkspaceSettingsArgs Change workspace-wide settings. See specs/mutations/updateWorkspaceSettings.md.
+type UpdateWorkspaceSettingsArgs struct {
+	Fields struct {
+		// DefaultLocale A BCP 47 language tag such as en, cs or pt-BR.
+		DefaultLocale *string `json:"default_locale,omitempty"`
+
+		// Timezone An IANA time zone such as Europe/Prague.
+		Timezone     *string                                        `json:"timezone,omitempty"`
+		WeekStartsOn *UpdateWorkspaceSettingsArgsFieldsWeekStartsOn `json:"week_starts_on,omitempty"`
+	} `json:"fields"`
+}
+
+// UpdateWorkspaceSettingsArgsFieldsWeekStartsOn defines model for UpdateWorkspaceSettingsArgs.Fields.WeekStartsOn.
+type UpdateWorkspaceSettingsArgsFieldsWeekStartsOn string
+
+// UpdateWorkspaceSettingsMutation defines model for UpdateWorkspaceSettingsMutation.
+type UpdateWorkspaceSettingsMutation struct {
+	// Args Change workspace-wide settings. See specs/mutations/updateWorkspaceSettings.md.
+	Args UpdateWorkspaceSettingsArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                             `json:"issued_at,omitempty"`
+	Name     UpdateWorkspaceSettingsMutationName    `json:"name"`
+	Version  UpdateWorkspaceSettingsMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// UpdateWorkspaceSettingsMutationName defines model for UpdateWorkspaceSettingsMutation.Name.
+type UpdateWorkspaceSettingsMutationName string
+
+// UpdateWorkspaceSettingsMutationVersion defines model for UpdateWorkspaceSettingsMutation.Version.
+type UpdateWorkspaceSettingsMutationVersion int
+
 // View A saved view. See specs/views.md.
 type View struct {
 	CreatedAt time.Time `json:"created_at"`
@@ -10904,14 +12942,30 @@ type ViewCreatedPayload struct {
 // ViewDeletedPayload Payload of `view.deleted`.
 type ViewDeletedPayload = map[string]any
 
-// ViewGroupField A field items can be grouped by. Items with several labels appear in the group of each label.
-type ViewGroupField string
+// ViewGroupField A field items can be grouped by. Items with several labels appear in the group of each label. field:<key> groups by a custom field defined in the workspace; see specs/views.md, Custom fields.
+type ViewGroupField struct {
+	union json.RawMessage
+}
+
+// ViewGroupField0 defines model for ViewGroupField.0.
+type ViewGroupField0 string
+
+// ViewGroupField1 defines model for ViewGroupField.1.
+type ViewGroupField1 = string
 
 // ViewLayout How a view shows its items. Default: list.
 type ViewLayout string
 
-// ViewProperty defines model for ViewProperty.
-type ViewProperty string
+// ViewProperty An item property a view shows. field:<key> shows the value of a custom field defined in the workspace.
+type ViewProperty struct {
+	union json.RawMessage
+}
+
+// ViewProperty0 defines model for ViewProperty.0.
+type ViewProperty0 string
+
+// ViewProperty1 defines model for ViewProperty.1.
+type ViewProperty1 = string
 
 // ViewScope Where a view lives: the whole workspace, a team or a project. A team or project scope also limits the items to that team or project.
 type ViewScope struct {
@@ -11024,6 +13078,69 @@ type WebhookSecret struct {
 	Secret string `json:"secret"`
 }
 
+// WorkspaceConfig The workspace configuration the caller may see. See specs/config.md.
+type WorkspaceConfig struct {
+	// Apps Installed apps, ordered by manifest id
+	Apps []struct {
+		// CustomFields As App.custom_fields
+		CustomFields  []map[string]any   `json:"custom_fields"`
+		GrantedScopes []OAuthScope       `json:"granted_scopes"`
+		Id            openapi_types.UUID `json:"id"`
+		ManifestId    string             `json:"manifest_id"`
+		Name          string             `json:"name"`
+		Version       string             `json:"version"`
+	} `json:"apps"`
+
+	// Automations Workspace-wide automations, then those of the projects in projects, each ordered by id (creation order); disabled ones included
+	Automations []Automation `json:"automations"`
+
+	// ConfigVersion How many configuration changes the workspace has had. Goes up by one with every applied mutation whose x-meadowboard-mutation.config is not null and that changed something. See specs/config.md, Version.
+	ConfigVersion int64 `json:"config_version"`
+
+	// Fields Workspace-wide fields, then the fields of the projects in projects, each ordered by position and id; archived ones included
+	Fields []Field `json:"fields"`
+
+	// Projects Every project the caller can see, archived ones included, ordered by key
+	Projects []struct {
+		Cycles []Cycle `json:"cycles"`
+		Labels []Label `json:"labels"`
+
+		// MemberActorIds Explicit project members, sorted by id; see specs/permissions.md
+		MemberActorIds []openapi_types.UUID `json:"member_actor_ids"`
+		Project        Project              `json:"project"`
+		Releases       []Release            `json:"releases"`
+
+		// Statuses Ordered by position
+		Statuses []Status `json:"statuses"`
+	} `json:"projects"`
+
+	// Settings Workspace-wide settings. See specs/config.md, Settings.
+	Settings WorkspaceSettings `json:"settings"`
+
+	// Teams Ordered by key
+	Teams []Team `json:"teams"`
+
+	// Views Shared views the caller can see, oldest first. Personal views are left out.
+	Views []View `json:"views"`
+}
+
+// WorkspaceSettings Workspace-wide settings. See specs/config.md, Settings.
+type WorkspaceSettings struct {
+	// DefaultLocale BCP 47 language tag the workspace uses where no person's language applies, for example names a setup playbook creates. Default en.
+	DefaultLocale string `json:"default_locale"`
+
+	// Timezone IANA time zone the workspace plans in, for example Europe/Prague. Default UTC.
+	Timezone  string    `json:"timezone"`
+	UpdatedAt time.Time `json:"updated_at"`
+	Version   int64     `json:"version"`
+
+	// WeekStartsOn Default monday.
+	WeekStartsOn WorkspaceSettingsWeekStartsOn `json:"week_starts_on"`
+}
+
+// WorkspaceSettingsWeekStartsOn Default monday.
+type WorkspaceSettingsWeekStartsOn string
+
 // AppId defines model for appId.
 type AppId = openapi_types.UUID
 
@@ -11044,6 +13161,12 @@ type RequestId = openapi_types.UUID
 
 // TeamId defines model for teamId.
 type TeamId = openapi_types.UUID
+
+// ChangeSetList defines model for ChangeSetList.
+type ChangeSetList struct {
+	ChangeSets []ChangeSet               `json:"change_sets"`
+	NextCursor nullable.Nullable[string] `json:"next_cursor"`
+}
 
 // CommentList defines model for CommentList.
 type CommentList struct {
@@ -11131,6 +13254,9 @@ type ListActorsParams struct {
 
 	// Project Only members of this project (the caller must see the project)
 	Project *openapi_types.UUID `form:"project,omitempty" json:"project,omitempty"`
+
+	// Item Only actors given explicit access to this item with grantItemAccess. Needs the confidential:read scope, and the caller must see the item.
+	Item *openapi_types.UUID `form:"item,omitempty" json:"item,omitempty"`
 
 	// IncludeDisabled Also list disabled actors
 	IncludeDisabled *bool `form:"include_disabled,omitempty" json:"include_disabled,omitempty"`
@@ -11229,6 +13355,18 @@ type VerifyPasskeySignInJSONBody struct {
 	// Credential WebAuthn Level 3 AuthenticationResponseJSON
 	Credential map[string]any `json:"credential"`
 }
+
+// ListChangeSetsParams defines parameters for ListChangeSets.
+type ListChangeSetsParams struct {
+	Status *ListChangeSetsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// Cursor Opaque cursor from a previous next_cursor
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// ListChangeSetsParamsStatus defines parameters for ListChangeSets.
+type ListChangeSetsParamsStatus string
 
 // CreateExportJSONBody defines body for CreateExport for application/json ContentType.
 type CreateExportJSONBody struct {
@@ -11334,6 +13472,12 @@ type ApproveOAuthRequestJSONBody struct {
 
 	// Scopes At most the requested scopes. The token gets the ones the agent or app is also granted.
 	Scopes []OAuthScope `json:"scopes"`
+}
+
+// RenderPlaybookJSONBody defines body for RenderPlaybook for application/json ContentType.
+type RenderPlaybookJSONBody struct {
+	// Answers Answers by question id. Questions left out take their default.
+	Answers map[string]any `json:"answers"`
 }
 
 // ListProjectsParams defines parameters for ListProjects.
@@ -11519,6 +13663,9 @@ type UpdateAppJSONRequestBody UpdateAppJSONBody
 // RotateWebhookSecretJSONRequestBody defines body for RotateWebhookSecret for application/json ContentType.
 type RotateWebhookSecretJSONRequestBody RotateWebhookSecretJSONBody
 
+// AssistSetupJSONRequestBody defines body for AssistSetup for application/json ContentType.
+type AssistSetupJSONRequestBody = AssistantSetupRequest
+
 // RequestEmailCodeJSONRequestBody defines body for RequestEmailCode for application/json ContentType.
 type RequestEmailCodeJSONRequestBody RequestEmailCodeJSONBody
 
@@ -11560,6 +13707,9 @@ type CreateOidcProviderJSONRequestBody = OidcProviderInput
 
 // UpdateOidcProviderJSONRequestBody defines body for UpdateOidcProvider for application/json ContentType.
 type UpdateOidcProviderJSONRequestBody = OidcProviderInput
+
+// RenderPlaybookJSONRequestBody defines body for RenderPlaybook for application/json ContentType.
+type RenderPlaybookJSONRequestBody RenderPlaybookJSONBody
 
 // CreatePushSubscriptionJSONRequestBody defines body for CreatePushSubscription for application/json ContentType.
 type CreatePushSubscriptionJSONRequestBody CreatePushSubscriptionJSONBody
@@ -12529,6 +14679,85 @@ func (t ItemFilter) MarshalJSON() ([]byte, error) {
 }
 
 func (t *ItemFilter) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsItemFilterConditionField0 returns the union data inside the ItemFilterCondition_Field as a ItemFilterConditionField0
+func (t ItemFilterCondition_Field) AsItemFilterConditionField0() (ItemFilterConditionField0, error) {
+	var body ItemFilterConditionField0
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromItemFilterConditionField0 overwrites any union data inside the ItemFilterCondition_Field as the provided ItemFilterConditionField0
+func (t *ItemFilterCondition_Field) FromItemFilterConditionField0(v ItemFilterConditionField0) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeItemFilterConditionField0 performs a merge with any union data inside the ItemFilterCondition_Field, using the provided ItemFilterConditionField0
+func (t *ItemFilterCondition_Field) MergeItemFilterConditionField0(v ItemFilterConditionField0) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsItemFilterConditionField1 returns the union data inside the ItemFilterCondition_Field as a ItemFilterConditionField1
+func (t ItemFilterCondition_Field) AsItemFilterConditionField1() (ItemFilterConditionField1, error) {
+	var body ItemFilterConditionField1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromItemFilterConditionField1 overwrites any union data inside the ItemFilterCondition_Field as the provided ItemFilterConditionField1
+func (t *ItemFilterCondition_Field) FromItemFilterConditionField1(v ItemFilterConditionField1) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeItemFilterConditionField1 performs a merge with any union data inside the ItemFilterCondition_Field, using the provided ItemFilterConditionField1
+func (t *ItemFilterCondition_Field) MergeItemFilterConditionField1(v ItemFilterConditionField1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// UnmarshalText sets the union from the text of a path, query, header or cookie
+// parameter, which carries no JSON type.
+// The text is taken as a string.
+func (t *ItemFilterCondition_Field) UnmarshalText(text []byte) error {
+	b, err := runtime.JSONMarshal(string(text))
+	if err != nil {
+		return err
+	}
+	t.union = b
+	return nil
+}
+
+// Bind implements runtime.Binder, which binds exploded query parameters; see UnmarshalText.
+func (t *ItemFilterCondition_Field) Bind(src string) error {
+	return t.UnmarshalText([]byte(src))
+}
+
+func (t ItemFilterCondition_Field) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ItemFilterCondition_Field) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -14233,6 +16462,448 @@ func (t *Mutation) MergeRejectProposalMutation(v RejectProposalMutation) error {
 	return err
 }
 
+// AsCreateChangeSetMutation returns the union data inside the Mutation as a CreateChangeSetMutation
+func (t Mutation) AsCreateChangeSetMutation() (CreateChangeSetMutation, error) {
+	var body CreateChangeSetMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateChangeSetMutation overwrites any union data inside the Mutation as the provided CreateChangeSetMutation
+func (t *Mutation) FromCreateChangeSetMutation(v CreateChangeSetMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createChangeSet"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateChangeSetMutation performs a merge with any union data inside the Mutation, using the provided CreateChangeSetMutation
+func (t *Mutation) MergeCreateChangeSetMutation(v CreateChangeSetMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createChangeSet"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateWorkspaceSettingsMutation returns the union data inside the Mutation as a UpdateWorkspaceSettingsMutation
+func (t Mutation) AsUpdateWorkspaceSettingsMutation() (UpdateWorkspaceSettingsMutation, error) {
+	var body UpdateWorkspaceSettingsMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateWorkspaceSettingsMutation overwrites any union data inside the Mutation as the provided UpdateWorkspaceSettingsMutation
+func (t *Mutation) FromUpdateWorkspaceSettingsMutation(v UpdateWorkspaceSettingsMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateWorkspaceSettings"}`))
+	t.union = b
+	return err
+}
+
+// MergeUpdateWorkspaceSettingsMutation performs a merge with any union data inside the Mutation, using the provided UpdateWorkspaceSettingsMutation
+func (t *Mutation) MergeUpdateWorkspaceSettingsMutation(v UpdateWorkspaceSettingsMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateWorkspaceSettings"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateFieldMutation returns the union data inside the Mutation as a CreateFieldMutation
+func (t Mutation) AsCreateFieldMutation() (CreateFieldMutation, error) {
+	var body CreateFieldMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateFieldMutation overwrites any union data inside the Mutation as the provided CreateFieldMutation
+func (t *Mutation) FromCreateFieldMutation(v CreateFieldMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createField"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateFieldMutation performs a merge with any union data inside the Mutation, using the provided CreateFieldMutation
+func (t *Mutation) MergeCreateFieldMutation(v CreateFieldMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createField"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateFieldMutation returns the union data inside the Mutation as a UpdateFieldMutation
+func (t Mutation) AsUpdateFieldMutation() (UpdateFieldMutation, error) {
+	var body UpdateFieldMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateFieldMutation overwrites any union data inside the Mutation as the provided UpdateFieldMutation
+func (t *Mutation) FromUpdateFieldMutation(v UpdateFieldMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateField"}`))
+	t.union = b
+	return err
+}
+
+// MergeUpdateFieldMutation performs a merge with any union data inside the Mutation, using the provided UpdateFieldMutation
+func (t *Mutation) MergeUpdateFieldMutation(v UpdateFieldMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateField"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsArchiveFieldMutation returns the union data inside the Mutation as a ArchiveFieldMutation
+func (t Mutation) AsArchiveFieldMutation() (ArchiveFieldMutation, error) {
+	var body ArchiveFieldMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromArchiveFieldMutation overwrites any union data inside the Mutation as the provided ArchiveFieldMutation
+func (t *Mutation) FromArchiveFieldMutation(v ArchiveFieldMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"archiveField"}`))
+	t.union = b
+	return err
+}
+
+// MergeArchiveFieldMutation performs a merge with any union data inside the Mutation, using the provided ArchiveFieldMutation
+func (t *Mutation) MergeArchiveFieldMutation(v ArchiveFieldMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"archiveField"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUnarchiveFieldMutation returns the union data inside the Mutation as a UnarchiveFieldMutation
+func (t Mutation) AsUnarchiveFieldMutation() (UnarchiveFieldMutation, error) {
+	var body UnarchiveFieldMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUnarchiveFieldMutation overwrites any union data inside the Mutation as the provided UnarchiveFieldMutation
+func (t *Mutation) FromUnarchiveFieldMutation(v UnarchiveFieldMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"unarchiveField"}`))
+	t.union = b
+	return err
+}
+
+// MergeUnarchiveFieldMutation performs a merge with any union data inside the Mutation, using the provided UnarchiveFieldMutation
+func (t *Mutation) MergeUnarchiveFieldMutation(v UnarchiveFieldMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"unarchiveField"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateAutomationMutation returns the union data inside the Mutation as a CreateAutomationMutation
+func (t Mutation) AsCreateAutomationMutation() (CreateAutomationMutation, error) {
+	var body CreateAutomationMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateAutomationMutation overwrites any union data inside the Mutation as the provided CreateAutomationMutation
+func (t *Mutation) FromCreateAutomationMutation(v CreateAutomationMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createAutomation"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateAutomationMutation performs a merge with any union data inside the Mutation, using the provided CreateAutomationMutation
+func (t *Mutation) MergeCreateAutomationMutation(v CreateAutomationMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createAutomation"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateAutomationMutation returns the union data inside the Mutation as a UpdateAutomationMutation
+func (t Mutation) AsUpdateAutomationMutation() (UpdateAutomationMutation, error) {
+	var body UpdateAutomationMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateAutomationMutation overwrites any union data inside the Mutation as the provided UpdateAutomationMutation
+func (t *Mutation) FromUpdateAutomationMutation(v UpdateAutomationMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateAutomation"}`))
+	t.union = b
+	return err
+}
+
+// MergeUpdateAutomationMutation performs a merge with any union data inside the Mutation, using the provided UpdateAutomationMutation
+func (t *Mutation) MergeUpdateAutomationMutation(v UpdateAutomationMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateAutomation"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDeleteAutomationMutation returns the union data inside the Mutation as a DeleteAutomationMutation
+func (t Mutation) AsDeleteAutomationMutation() (DeleteAutomationMutation, error) {
+	var body DeleteAutomationMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDeleteAutomationMutation overwrites any union data inside the Mutation as the provided DeleteAutomationMutation
+func (t *Mutation) FromDeleteAutomationMutation(v DeleteAutomationMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteAutomation"}`))
+	t.union = b
+	return err
+}
+
+// MergeDeleteAutomationMutation performs a merge with any union data inside the Mutation, using the provided DeleteAutomationMutation
+func (t *Mutation) MergeDeleteAutomationMutation(v DeleteAutomationMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteAutomation"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateChangeSetMutation returns the union data inside the Mutation as a UpdateChangeSetMutation
+func (t Mutation) AsUpdateChangeSetMutation() (UpdateChangeSetMutation, error) {
+	var body UpdateChangeSetMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateChangeSetMutation overwrites any union data inside the Mutation as the provided UpdateChangeSetMutation
+func (t *Mutation) FromUpdateChangeSetMutation(v UpdateChangeSetMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateChangeSet"}`))
+	t.union = b
+	return err
+}
+
+// MergeUpdateChangeSetMutation performs a merge with any union data inside the Mutation, using the provided UpdateChangeSetMutation
+func (t *Mutation) MergeUpdateChangeSetMutation(v UpdateChangeSetMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateChangeSet"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDiscardChangeSetMutation returns the union data inside the Mutation as a DiscardChangeSetMutation
+func (t Mutation) AsDiscardChangeSetMutation() (DiscardChangeSetMutation, error) {
+	var body DiscardChangeSetMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDiscardChangeSetMutation overwrites any union data inside the Mutation as the provided DiscardChangeSetMutation
+func (t *Mutation) FromDiscardChangeSetMutation(v DiscardChangeSetMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"discardChangeSet"}`))
+	t.union = b
+	return err
+}
+
+// MergeDiscardChangeSetMutation performs a merge with any union data inside the Mutation, using the provided DiscardChangeSetMutation
+func (t *Mutation) MergeDiscardChangeSetMutation(v DiscardChangeSetMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"discardChangeSet"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApplyChangeSetMutation returns the union data inside the Mutation as a ApplyChangeSetMutation
+func (t Mutation) AsApplyChangeSetMutation() (ApplyChangeSetMutation, error) {
+	var body ApplyChangeSetMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApplyChangeSetMutation overwrites any union data inside the Mutation as the provided ApplyChangeSetMutation
+func (t *Mutation) FromApplyChangeSetMutation(v ApplyChangeSetMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"applyChangeSet"}`))
+	t.union = b
+	return err
+}
+
+// MergeApplyChangeSetMutation performs a merge with any union data inside the Mutation, using the provided ApplyChangeSetMutation
+func (t *Mutation) MergeApplyChangeSetMutation(v ApplyChangeSetMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"applyChangeSet"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRevertChangeSetMutation returns the union data inside the Mutation as a RevertChangeSetMutation
+func (t Mutation) AsRevertChangeSetMutation() (RevertChangeSetMutation, error) {
+	var body RevertChangeSetMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRevertChangeSetMutation overwrites any union data inside the Mutation as the provided RevertChangeSetMutation
+func (t *Mutation) FromRevertChangeSetMutation(v RevertChangeSetMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"revertChangeSet"}`))
+	t.union = b
+	return err
+}
+
+// MergeRevertChangeSetMutation performs a merge with any union data inside the Mutation, using the provided RevertChangeSetMutation
+func (t *Mutation) MergeRevertChangeSetMutation(v RevertChangeSetMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"revertChangeSet"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsCreateAgentMutation returns the union data inside the Mutation as a CreateAgentMutation
 func (t Mutation) AsCreateAgentMutation() (CreateAgentMutation, error) {
 	var body CreateAgentMutation
@@ -14733,8 +17404,12 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsAddProjectMemberMutation()
 	case "addTeamMember":
 		return t.AsAddTeamMemberMutation()
+	case "applyChangeSet":
+		return t.AsApplyChangeSetMutation()
 	case "approveProposal":
 		return t.AsApproveProposalMutation()
+	case "archiveField":
+		return t.AsArchiveFieldMutation()
 	case "archiveProject":
 		return t.AsArchiveProjectMutation()
 	case "assign":
@@ -14743,8 +17418,14 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsChangeMemberRoleMutation()
 	case "createAgent":
 		return t.AsCreateAgentMutation()
+	case "createAutomation":
+		return t.AsCreateAutomationMutation()
+	case "createChangeSet":
+		return t.AsCreateChangeSetMutation()
 	case "createCycle":
 		return t.AsCreateCycleMutation()
+	case "createField":
+		return t.AsCreateFieldMutation()
 	case "createItem":
 		return t.AsCreateItemMutation()
 	case "createLabel":
@@ -14761,6 +17442,8 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsCreateTeamMutation()
 	case "createView":
 		return t.AsCreateViewMutation()
+	case "deleteAutomation":
+		return t.AsDeleteAutomationMutation()
 	case "deleteComment":
 		return t.AsDeleteCommentMutation()
 	case "deleteCycle":
@@ -14779,6 +17462,8 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsDeleteViewMutation()
 	case "disableAgent":
 		return t.AsDisableAgentMutation()
+	case "discardChangeSet":
+		return t.AsDiscardChangeSetMutation()
 	case "editComment":
 		return t.AsEditCommentMutation()
 	case "enableAgent":
@@ -14807,6 +17492,8 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsRemoveTeamMemberMutation()
 	case "reopenRelease":
 		return t.AsReopenReleaseMutation()
+	case "revertChangeSet":
+		return t.AsRevertChangeSetMutation()
 	case "revokeInvitation":
 		return t.AsRevokeInvitationMutation()
 	case "revokeItemAccess":
@@ -14825,6 +17512,8 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsSetStatusMutation()
 	case "shipRelease":
 		return t.AsShipReleaseMutation()
+	case "unarchiveField":
+		return t.AsUnarchiveFieldMutation()
 	case "unarchiveProject":
 		return t.AsUnarchiveProjectMutation()
 	case "unlinkItems":
@@ -14833,8 +17522,14 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsUnwatchItemMutation()
 	case "updateAgent":
 		return t.AsUpdateAgentMutation()
+	case "updateAutomation":
+		return t.AsUpdateAutomationMutation()
+	case "updateChangeSet":
+		return t.AsUpdateChangeSetMutation()
 	case "updateCycle":
 		return t.AsUpdateCycleMutation()
+	case "updateField":
+		return t.AsUpdateFieldMutation()
 	case "updateItemFields":
 		return t.AsUpdateItemFieldsMutation()
 	case "updateLabel":
@@ -14849,6 +17544,8 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsUpdateTeamMutation()
 	case "updateView":
 		return t.AsUpdateViewMutation()
+	case "updateWorkspaceSettings":
+		return t.AsUpdateWorkspaceSettingsMutation()
 	case "watchItem":
 		return t.AsWatchItemMutation()
 	default:
@@ -15146,6 +17843,164 @@ func (t *SyncServerMessage) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsViewGroupField0 returns the union data inside the ViewGroupField as a ViewGroupField0
+func (t ViewGroupField) AsViewGroupField0() (ViewGroupField0, error) {
+	var body ViewGroupField0
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromViewGroupField0 overwrites any union data inside the ViewGroupField as the provided ViewGroupField0
+func (t *ViewGroupField) FromViewGroupField0(v ViewGroupField0) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeViewGroupField0 performs a merge with any union data inside the ViewGroupField, using the provided ViewGroupField0
+func (t *ViewGroupField) MergeViewGroupField0(v ViewGroupField0) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsViewGroupField1 returns the union data inside the ViewGroupField as a ViewGroupField1
+func (t ViewGroupField) AsViewGroupField1() (ViewGroupField1, error) {
+	var body ViewGroupField1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromViewGroupField1 overwrites any union data inside the ViewGroupField as the provided ViewGroupField1
+func (t *ViewGroupField) FromViewGroupField1(v ViewGroupField1) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeViewGroupField1 performs a merge with any union data inside the ViewGroupField, using the provided ViewGroupField1
+func (t *ViewGroupField) MergeViewGroupField1(v ViewGroupField1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// UnmarshalText sets the union from the text of a path, query, header or cookie
+// parameter, which carries no JSON type.
+// The text is taken as a string.
+func (t *ViewGroupField) UnmarshalText(text []byte) error {
+	b, err := runtime.JSONMarshal(string(text))
+	if err != nil {
+		return err
+	}
+	t.union = b
+	return nil
+}
+
+// Bind implements runtime.Binder, which binds exploded query parameters; see UnmarshalText.
+func (t *ViewGroupField) Bind(src string) error {
+	return t.UnmarshalText([]byte(src))
+}
+
+func (t ViewGroupField) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ViewGroupField) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsViewProperty0 returns the union data inside the ViewProperty as a ViewProperty0
+func (t ViewProperty) AsViewProperty0() (ViewProperty0, error) {
+	var body ViewProperty0
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromViewProperty0 overwrites any union data inside the ViewProperty as the provided ViewProperty0
+func (t *ViewProperty) FromViewProperty0(v ViewProperty0) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeViewProperty0 performs a merge with any union data inside the ViewProperty, using the provided ViewProperty0
+func (t *ViewProperty) MergeViewProperty0(v ViewProperty0) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsViewProperty1 returns the union data inside the ViewProperty as a ViewProperty1
+func (t ViewProperty) AsViewProperty1() (ViewProperty1, error) {
+	var body ViewProperty1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromViewProperty1 overwrites any union data inside the ViewProperty as the provided ViewProperty1
+func (t *ViewProperty) FromViewProperty1(v ViewProperty1) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeViewProperty1 performs a merge with any union data inside the ViewProperty, using the provided ViewProperty1
+func (t *ViewProperty) MergeViewProperty1(v ViewProperty1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// UnmarshalText sets the union from the text of a path, query, header or cookie
+// parameter, which carries no JSON type.
+// The text is taken as a string.
+func (t *ViewProperty) UnmarshalText(text []byte) error {
+	b, err := runtime.JSONMarshal(string(text))
+	if err != nil {
+		return err
+	}
+	t.union = b
+	return nil
+}
+
+// Bind implements runtime.Binder, which binds exploded query parameters; see UnmarshalText.
+func (t *ViewProperty) Bind(src string) error {
+	return t.UnmarshalText([]byte(src))
+}
+
+func (t ViewProperty) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ViewProperty) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // RequestEditorFn is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
 
@@ -15226,7 +18081,9 @@ type ClientInterface interface {
 	// assignee or a member to add. Which actors a caller sees is defined in
 	// specs/permissions.md (Actors). Needs the members:read scope, or
 	// items:read when the request gives `id`, so that a sync client can
-	// resolve the actors its items, comments and events refer to.
+	// resolve the actors its items, comments and events refer to. With
+	// `item` it lists who was given access to a confidential or embargoed
+	// item, so that access can be reviewed and revoked.
 	//
 	// Corresponds with GET /actors (the `ListActors` operationId).
 	ListActors(ctx context.Context, params *ListActorsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -15250,6 +18107,7 @@ type ClientInterface interface {
 	// valid until they expire unless revoke_tokens is true. Allowed for the
 	// agent's owner and admins, with a session. The credentials are used at
 	// the token endpoint (specs/auth.md). Emits agent.client_secret_created.
+	// A built-in agent never gets credentials: agent.builtin (403).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -15263,6 +18121,7 @@ type ClientInterface interface {
 	// valid until they expire unless revoke_tokens is true. Allowed for the
 	// agent's owner and admins, with a session. The credentials are used at
 	// the token endpoint (specs/auth.md). Emits agent.client_secret_created.
+	// A built-in agent never gets credentials: agent.builtin (403).
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -15396,6 +18255,32 @@ type ClientInterface interface {
 	// Corresponds with POST /apps/{appId}/webhook/secret (the `RotateWebhookSecret` operationId).
 	RotateWebhookSecret(ctx context.Context, appId AppId, body RotateWebhookSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AssistSetupWithBody Talk to the built-in setup assistant
+	//
+	// One turn of a conversation with the setup assistant, which drafts a
+	// configuration change set from what the person says. Owners and
+	// admins only, with a session. Stateless: the client sends the whole
+	// conversation each turn and gets the assistant's next message. The
+	// assistant never applies anything. See specs/assistant.md.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /assistant/setup (the `AssistSetup` operationId).
+	AssistSetupWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AssistSetup Talk to the built-in setup assistant
+	//
+	// One turn of a conversation with the setup assistant, which drafts a
+	// configuration change set from what the person says. Owners and
+	// admins only, with a session. Stateless: the client sends the whole
+	// conversation each turn and gets the assistant's next message. The
+	// assistant never applies anything. See specs/assistant.md.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /assistant/setup (the `AssistSetup` operationId).
+	AssistSetup(ctx context.Context, body AssistSetupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// RequestEmailCodeWithBody Email a sign-in code
 	//
 	// Always answers 202, whether or not the address belongs to anyone. See specs/auth.md.
@@ -15468,6 +18353,47 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /auth/sign-out (the `SignOut` operationId).
 	SignOut(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListChangeSets List configuration change sets, newest first
+	//
+	// Owners and admins see every change set; others see the ones they wrote, through any agent acting for them. Ordered by created_at, newest first, then by id, descending. See specs/change-sets.md.
+	//
+	// Corresponds with GET /change-sets (the `ListChangeSets` operationId).
+	ListChangeSets(ctx context.Context, params *ListChangeSetsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetChangeSet Get a configuration change set with its steps
+	//
+	// Visible to owners, admins and its author; any other caller gets change_set.not_found. See specs/change-sets.md.
+	//
+	// Corresponds with GET /change-sets/{changeSetId} (the `GetChangeSet` operationId).
+	GetChangeSet(ctx context.Context, changeSetId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewChangeSet Preview what applying a change set would do now
+	//
+	// Runs every step exactly as applying would, as the author with the caller's role, in a transaction that is rolled back, so nothing changes. A rejected step is skipped and the preview goes on. Only open change sets the caller can see; others are change_set.not_found or change_set.not_open. See specs/change-sets.md, Preview.
+	//
+	// Corresponds with POST /change-sets/{changeSetId}/preview (the `PreviewChangeSet` operationId).
+	PreviewChangeSet(ctx context.Context, changeSetId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetConfig Read the workspace configuration
+	//
+	// Everything that shapes how the workspace works, in one document, as
+	// far as the caller may see it: projects with their workflow and
+	// members, teams, shared views and installed apps. Not paged. See
+	// specs/config.md.
+	//
+	// Corresponds with GET /config (the `GetConfig` operationId).
+	GetConfig(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetConfigSchema Describe how the workspace can be configured
+	//
+	// Every kind of configured entity, its schema, and the mutations that
+	// create, change and remove it with their self-contained args
+	// schemas. The same for every workspace on a server version. See
+	// specs/config.md.
+	//
+	// Corresponds with GET /config/schema (the `GetConfigSchema` operationId).
+	GetConfigSchema(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateExportWithBody Start an export of what the caller can see
 	//
@@ -15876,6 +18802,43 @@ type ClientInterface interface {
 	// Corresponds with PUT /oidc-providers/{providerId} (the `UpdateOidcProvider` operationId).
 	UpdateOidcProvider(ctx context.Context, providerId openapi_types.UUID, body UpdateOidcProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListPlaybooks List the setup playbooks
+	//
+	// The playbooks the server offers for setting up a workspace, with
+	// their questions, in the caller's language (Accept-Language). Not
+	// paged. See specs/playbooks.md.
+	//
+	// Corresponds with GET /playbooks (the `ListPlaybooks` operationId).
+	ListPlaybooks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RenderPlaybookWithBody Turn a playbook and answers into change set steps
+	//
+	// Returns the configuration steps the playbook makes for the answers,
+	// ready for createChangeSet. Writes nothing. Names the playbook
+	// creates are in the workspace's default language. Unknown playbooks
+	// are playbook.not_found; answers that don't fit their questions are
+	// playbook.answers_invalid with the answer's JSON pointer in detail.
+	// See specs/playbooks.md.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /playbooks/{playbookId}/render (the `RenderPlaybook` operationId).
+	RenderPlaybookWithBody(ctx context.Context, playbookId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RenderPlaybook Turn a playbook and answers into change set steps
+	//
+	// Returns the configuration steps the playbook makes for the answers,
+	// ready for createChangeSet. Writes nothing. Names the playbook
+	// creates are in the workspace's default language. Unknown playbooks
+	// are playbook.not_found; answers that don't fit their questions are
+	// playbook.answers_invalid with the answer's JSON pointer in detail.
+	// See specs/playbooks.md.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /playbooks/{playbookId}/render (the `RenderPlaybook` operationId).
+	RenderPlaybook(ctx context.Context, playbookId string, body RenderPlaybookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetPreferences Get the caller's preferences
 	//
 	// Humans only. Every key, with system for those never set. Changed with setPreferences. See specs/preferences.md.
@@ -16055,7 +19018,9 @@ type ClientInterface interface {
 // assignee or a member to add. Which actors a caller sees is defined in
 // specs/permissions.md (Actors). Needs the members:read scope, or
 // items:read when the request gives `id`, so that a sync client can
-// resolve the actors its items, comments and events refer to.
+// resolve the actors its items, comments and events refer to. With
+// `item` it lists who was given access to a confidential or embargoed
+// item, so that access can be reviewed and revoked.
 //
 // Corresponds with GET /actors (the `ListActors` operationId).
 func (c *Client) ListActors(ctx context.Context, params *ListActorsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16109,6 +19074,7 @@ func (c *Client) GetAgent(ctx context.Context, agentId openapi_types.UUID, reqEd
 // valid until they expire unless revoke_tokens is true. Allowed for the
 // agent's owner and admins, with a session. The credentials are used at
 // the token endpoint (specs/auth.md). Emits agent.client_secret_created.
+// A built-in agent never gets credentials: agent.builtin (403).
 //
 // Takes any type of body and a specified content type.
 //
@@ -16132,6 +19098,7 @@ func (c *Client) CreateAgentClientSecretWithBody(ctx context.Context, agentId op
 // valid until they expire unless revoke_tokens is true. Allowed for the
 // agent's owner and admins, with a session. The credentials are used at
 // the token endpoint (specs/auth.md). Emits agent.client_secret_created.
+// A built-in agent never gets credentials: agent.builtin (403).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -16405,6 +19372,52 @@ func (c *Client) RotateWebhookSecret(ctx context.Context, appId AppId, body Rota
 	return c.Client.Do(req)
 }
 
+// AssistSetupWithBody Talk to the built-in setup assistant
+//
+// One turn of a conversation with the setup assistant, which drafts a
+// configuration change set from what the person says. Owners and
+// admins only, with a session. Stateless: the client sends the whole
+// conversation each turn and gets the assistant's next message. The
+// assistant never applies anything. See specs/assistant.md.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /assistant/setup (the `AssistSetup` operationId).
+func (c *Client) AssistSetupWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAssistSetupRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AssistSetup Talk to the built-in setup assistant
+//
+// One turn of a conversation with the setup assistant, which drafts a
+// configuration change set from what the person says. Owners and
+// admins only, with a session. Stateless: the client sends the whole
+// conversation each turn and gets the assistant's next message. The
+// assistant never applies anything. See specs/assistant.md.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /assistant/setup (the `AssistSetup` operationId).
+func (c *Client) AssistSetup(ctx context.Context, body AssistSetupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAssistSetupRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // RequestEmailCodeWithBody Email a sign-in code
 //
 // Always answers 202, whether or not the address belongs to anyone. See specs/auth.md.
@@ -16578,6 +19591,97 @@ func (c *Client) VerifyPasskeySignIn(ctx context.Context, body VerifyPasskeySign
 // Corresponds with POST /auth/sign-out (the `SignOut` operationId).
 func (c *Client) SignOut(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSignOutRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListChangeSets List configuration change sets, newest first
+//
+// Owners and admins see every change set; others see the ones they wrote, through any agent acting for them. Ordered by created_at, newest first, then by id, descending. See specs/change-sets.md.
+//
+// Corresponds with GET /change-sets (the `ListChangeSets` operationId).
+func (c *Client) ListChangeSets(ctx context.Context, params *ListChangeSetsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListChangeSetsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetChangeSet Get a configuration change set with its steps
+//
+// Visible to owners, admins and its author; any other caller gets change_set.not_found. See specs/change-sets.md.
+//
+// Corresponds with GET /change-sets/{changeSetId} (the `GetChangeSet` operationId).
+func (c *Client) GetChangeSet(ctx context.Context, changeSetId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetChangeSetRequest(c.Server, changeSetId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewChangeSet Preview what applying a change set would do now
+//
+// Runs every step exactly as applying would, as the author with the caller's role, in a transaction that is rolled back, so nothing changes. A rejected step is skipped and the preview goes on. Only open change sets the caller can see; others are change_set.not_found or change_set.not_open. See specs/change-sets.md, Preview.
+//
+// Corresponds with POST /change-sets/{changeSetId}/preview (the `PreviewChangeSet` operationId).
+func (c *Client) PreviewChangeSet(ctx context.Context, changeSetId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewChangeSetRequest(c.Server, changeSetId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetConfig Read the workspace configuration
+//
+// Everything that shapes how the workspace works, in one document, as
+// far as the caller may see it: projects with their workflow and
+// members, teams, shared views and installed apps. Not paged. See
+// specs/config.md.
+//
+// Corresponds with GET /config (the `GetConfig` operationId).
+func (c *Client) GetConfig(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetConfigRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetConfigSchema Describe how the workspace can be configured
+//
+// Every kind of configured entity, its schema, and the mutations that
+// create, change and remove it with their self-contained args
+// schemas. The same for every workspace on a server version. See
+// specs/config.md.
+//
+// Corresponds with GET /config/schema (the `GetConfigSchema` operationId).
+func (c *Client) GetConfigSchema(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetConfigSchemaRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -17475,6 +20579,73 @@ func (c *Client) UpdateOidcProvider(ctx context.Context, providerId openapi_type
 	return c.Client.Do(req)
 }
 
+// ListPlaybooks List the setup playbooks
+//
+// The playbooks the server offers for setting up a workspace, with
+// their questions, in the caller's language (Accept-Language). Not
+// paged. See specs/playbooks.md.
+//
+// Corresponds with GET /playbooks (the `ListPlaybooks` operationId).
+func (c *Client) ListPlaybooks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListPlaybooksRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RenderPlaybookWithBody Turn a playbook and answers into change set steps
+//
+// Returns the configuration steps the playbook makes for the answers,
+// ready for createChangeSet. Writes nothing. Names the playbook
+// creates are in the workspace's default language. Unknown playbooks
+// are playbook.not_found; answers that don't fit their questions are
+// playbook.answers_invalid with the answer's JSON pointer in detail.
+// See specs/playbooks.md.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /playbooks/{playbookId}/render (the `RenderPlaybook` operationId).
+func (c *Client) RenderPlaybookWithBody(ctx context.Context, playbookId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRenderPlaybookRequestWithBody(c.Server, playbookId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RenderPlaybook Turn a playbook and answers into change set steps
+//
+// Returns the configuration steps the playbook makes for the answers,
+// ready for createChangeSet. Writes nothing. Names the playbook
+// creates are in the workspace's default language. Unknown playbooks
+// are playbook.not_found; answers that don't fit their questions are
+// playbook.answers_invalid with the answer's JSON pointer in detail.
+// See specs/playbooks.md.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /playbooks/{playbookId}/render (the `RenderPlaybook` operationId).
+func (c *Client) RenderPlaybook(ctx context.Context, playbookId string, body RenderPlaybookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRenderPlaybookRequest(c.Server, playbookId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetPreferences Get the caller's preferences
 //
 // Humans only. Every key, with system for those never set. Changed with setPreferences. See specs/preferences.md.
@@ -17912,6 +21083,18 @@ func NewListActorsRequest(server string, params *ListActorsParams) (*http.Reques
 		if params.Project != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project", *params.Project, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Item != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "item", *params.Item, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -18518,6 +21701,46 @@ func NewRotateWebhookSecretRequestWithBody(server string, appId AppId, contentTy
 	return req, nil
 }
 
+// NewAssistSetupRequest calls the generic AssistSetup builder with application/json body
+func NewAssistSetupRequest(server string, body AssistSetupJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAssistSetupRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewAssistSetupRequestWithBody constructs an http.Request for the AssistSetup method, with any body, and a specified content type
+func NewAssistSetupRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/assistant/setup"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewRequestEmailCodeRequest calls the generic RequestEmailCode builder with application/json body
 func NewRequestEmailCodeRequest(server string, body RequestEmailCodeJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -18859,6 +22082,206 @@ func NewSignOutRequest(server string) (*http.Request, error) {
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListChangeSetsRequest constructs an http.Request for the ListChangeSets method
+func NewListChangeSetsRequest(server string, params *ListChangeSetsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/change-sets"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetChangeSetRequest constructs an http.Request for the GetChangeSet method
+func NewGetChangeSetRequest(server string, changeSetId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "changeSetId", changeSetId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/change-sets/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPreviewChangeSetRequest constructs an http.Request for the PreviewChangeSet method
+func NewPreviewChangeSetRequest(server string, changeSetId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "changeSetId", changeSetId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/change-sets/" + pathParam0 + "/preview"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetConfigRequest constructs an http.Request for the GetConfig method
+func NewGetConfigRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/config"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetConfigSchemaRequest constructs an http.Request for the GetConfigSchema method
+func NewGetConfigSchemaRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/config/schema"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -20461,6 +23884,80 @@ func NewUpdateOidcProviderRequestWithBody(server string, providerId openapi_type
 	return req, nil
 }
 
+// NewListPlaybooksRequest constructs an http.Request for the ListPlaybooks method
+func NewListPlaybooksRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/playbooks"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRenderPlaybookRequest calls the generic RenderPlaybook builder with application/json body
+func NewRenderPlaybookRequest(server string, playbookId string, body RenderPlaybookJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRenderPlaybookRequestWithBody(server, playbookId, "application/json", bodyReader)
+}
+
+// NewRenderPlaybookRequestWithBody constructs an http.Request for the RenderPlaybook method, with any body, and a specified content type
+func NewRenderPlaybookRequestWithBody(server string, playbookId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "playbookId", playbookId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/playbooks/" + pathParam0 + "/render"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetPreferencesRequest constructs an http.Request for the GetPreferences method
 func NewGetPreferencesRequest(server string) (*http.Request, error) {
 	var err error
@@ -21639,7 +25136,9 @@ type ClientWithResponsesInterface interface {
 	// assignee or a member to add. Which actors a caller sees is defined in
 	// specs/permissions.md (Actors). Needs the members:read scope, or
 	// items:read when the request gives `id`, so that a sync client can
-	// resolve the actors its items, comments and events refer to.
+	// resolve the actors its items, comments and events refer to. With
+	// `item` it lists who was given access to a confidential or embargoed
+	// item, so that access can be reviewed and revoked.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21669,6 +25168,7 @@ type ClientWithResponsesInterface interface {
 	// valid until they expire unless revoke_tokens is true. Allowed for the
 	// agent's owner and admins, with a session. The credentials are used at
 	// the token endpoint (specs/auth.md). Emits agent.client_secret_created.
+	// A built-in agent never gets credentials: agent.builtin (403).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21682,6 +25182,7 @@ type ClientWithResponsesInterface interface {
 	// valid until they expire unless revoke_tokens is true. Allowed for the
 	// agent's owner and admins, with a session. The credentials are used at
 	// the token endpoint (specs/auth.md). Emits agent.client_secret_created.
+	// A built-in agent never gets credentials: agent.builtin (403).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21825,6 +25326,32 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /apps/{appId}/webhook/secret (the `RotateWebhookSecret` operationId).
 	RotateWebhookSecretWithResponse(ctx context.Context, appId AppId, body RotateWebhookSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*RotateWebhookSecretResponse, error)
 
+	// AssistSetupWithBodyWithResponse Talk to the built-in setup assistant
+	//
+	// One turn of a conversation with the setup assistant, which drafts a
+	// configuration change set from what the person says. Owners and
+	// admins only, with a session. Stateless: the client sends the whole
+	// conversation each turn and gets the assistant's next message. The
+	// assistant never applies anything. See specs/assistant.md.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /assistant/setup (the `AssistSetup` operationId).
+	AssistSetupWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssistSetupResponse, error)
+
+	// AssistSetupWithResponse Talk to the built-in setup assistant
+	//
+	// One turn of a conversation with the setup assistant, which drafts a
+	// configuration change set from what the person says. Owners and
+	// admins only, with a session. Stateless: the client sends the whole
+	// conversation each turn and gets the assistant's next message. The
+	// assistant never applies anything. See specs/assistant.md.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /assistant/setup (the `AssistSetup` operationId).
+	AssistSetupWithResponse(ctx context.Context, body AssistSetupJSONRequestBody, reqEditors ...RequestEditorFn) (*AssistSetupResponse, error)
+
 	// RequestEmailCodeWithBodyWithResponse Email a sign-in code
 	//
 	// Always answers 202, whether or not the address belongs to anyone. See specs/auth.md.
@@ -21907,6 +25434,57 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /auth/sign-out (the `SignOut` operationId).
 	SignOutWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SignOutResponse, error)
+
+	// ListChangeSetsWithResponse List configuration change sets, newest first
+	//
+	// Owners and admins see every change set; others see the ones they wrote, through any agent acting for them. Ordered by created_at, newest first, then by id, descending. See specs/change-sets.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /change-sets (the `ListChangeSets` operationId).
+	ListChangeSetsWithResponse(ctx context.Context, params *ListChangeSetsParams, reqEditors ...RequestEditorFn) (*ListChangeSetsResponse, error)
+
+	// GetChangeSetWithResponse Get a configuration change set with its steps
+	//
+	// Visible to owners, admins and its author; any other caller gets change_set.not_found. See specs/change-sets.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /change-sets/{changeSetId} (the `GetChangeSet` operationId).
+	GetChangeSetWithResponse(ctx context.Context, changeSetId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetChangeSetResponse, error)
+
+	// PreviewChangeSetWithResponse Preview what applying a change set would do now
+	//
+	// Runs every step exactly as applying would, as the author with the caller's role, in a transaction that is rolled back, so nothing changes. A rejected step is skipped and the preview goes on. Only open change sets the caller can see; others are change_set.not_found or change_set.not_open. See specs/change-sets.md, Preview.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /change-sets/{changeSetId}/preview (the `PreviewChangeSet` operationId).
+	PreviewChangeSetWithResponse(ctx context.Context, changeSetId openapi_types.UUID, reqEditors ...RequestEditorFn) (*PreviewChangeSetResponse, error)
+
+	// GetConfigWithResponse Read the workspace configuration
+	//
+	// Everything that shapes how the workspace works, in one document, as
+	// far as the caller may see it: projects with their workflow and
+	// members, teams, shared views and installed apps. Not paged. See
+	// specs/config.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /config (the `GetConfig` operationId).
+	GetConfigWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetConfigResponse, error)
+
+	// GetConfigSchemaWithResponse Describe how the workspace can be configured
+	//
+	// Every kind of configured entity, its schema, and the mutations that
+	// create, change and remove it with their self-contained args
+	// schemas. The same for every workspace on a server version. See
+	// specs/config.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /config/schema (the `GetConfigSchema` operationId).
+	GetConfigSchemaWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetConfigSchemaResponse, error)
 
 	// CreateExportWithBodyWithResponse Start an export of what the caller can see
 	//
@@ -22370,6 +25948,45 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /oidc-providers/{providerId} (the `UpdateOidcProvider` operationId).
 	UpdateOidcProviderWithResponse(ctx context.Context, providerId openapi_types.UUID, body UpdateOidcProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateOidcProviderResponse, error)
+
+	// ListPlaybooksWithResponse List the setup playbooks
+	//
+	// The playbooks the server offers for setting up a workspace, with
+	// their questions, in the caller's language (Accept-Language). Not
+	// paged. See specs/playbooks.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /playbooks (the `ListPlaybooks` operationId).
+	ListPlaybooksWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPlaybooksResponse, error)
+
+	// RenderPlaybookWithBodyWithResponse Turn a playbook and answers into change set steps
+	//
+	// Returns the configuration steps the playbook makes for the answers,
+	// ready for createChangeSet. Writes nothing. Names the playbook
+	// creates are in the workspace's default language. Unknown playbooks
+	// are playbook.not_found; answers that don't fit their questions are
+	// playbook.answers_invalid with the answer's JSON pointer in detail.
+	// See specs/playbooks.md.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /playbooks/{playbookId}/render (the `RenderPlaybook` operationId).
+	RenderPlaybookWithBodyWithResponse(ctx context.Context, playbookId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RenderPlaybookResponse, error)
+
+	// RenderPlaybookWithResponse Turn a playbook and answers into change set steps
+	//
+	// Returns the configuration steps the playbook makes for the answers,
+	// ready for createChangeSet. Writes nothing. Names the playbook
+	// creates are in the workspace's default language. Unknown playbooks
+	// are playbook.not_found; answers that don't fit their questions are
+	// playbook.answers_invalid with the answer's JSON pointer in detail.
+	// See specs/playbooks.md.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /playbooks/{playbookId}/render (the `RenderPlaybook` operationId).
+	RenderPlaybookWithResponse(ctx context.Context, playbookId string, body RenderPlaybookJSONRequestBody, reqEditors ...RequestEditorFn) (*RenderPlaybookResponse, error)
 
 	// GetPreferencesWithResponse Get the caller's preferences
 	//
@@ -23302,6 +26919,96 @@ func (r RotateWebhookSecretResponse) ContentType() string {
 	return ""
 }
 
+type AssistSetupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AssistantSetupResponse
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationproblemJSON413 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+	// ApplicationproblemJSON502 the response for an HTTP 502 `application/problem+json` response
+	ApplicationproblemJSON502 *Problem
+	// ApplicationproblemJSON504 the response for an HTTP 504 `application/problem+json` response
+	ApplicationproblemJSON504 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AssistSetupResponse) GetJSON200() *AssistantSetupResponse {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r AssistSetupResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r AssistSetupResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r AssistSetupResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON413 returns the response for an HTTP 413 `application/problem+json` response
+func (r AssistSetupResponse) GetApplicationproblemJSON413() *Problem {
+	return r.ApplicationproblemJSON413
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r AssistSetupResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON502 returns the response for an HTTP 502 `application/problem+json` response
+func (r AssistSetupResponse) GetApplicationproblemJSON502() *Problem {
+	return r.ApplicationproblemJSON502
+}
+
+// GetApplicationproblemJSON504 returns the response for an HTTP 504 `application/problem+json` response
+func (r AssistSetupResponse) GetApplicationproblemJSON504() *Problem {
+	return r.ApplicationproblemJSON504
+}
+
+// GetBody returns the raw response body bytes
+func (r AssistSetupResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AssistSetupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AssistSetupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AssistSetupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type RequestEmailCodeResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -23684,6 +27391,294 @@ func (r SignOutResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SignOutResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListChangeSetsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ChangeSetList
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListChangeSetsResponse) GetJSON200() *ChangeSetList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListChangeSetsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListChangeSetsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ListChangeSetsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListChangeSetsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListChangeSetsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListChangeSetsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetChangeSetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// ChangeSet Configuration changes drafted together and applied together. See specs/change-sets.md.
+		ChangeSet ChangeSet `json:"change_set"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetChangeSetResponse) GetJSON200() *struct {
+	// ChangeSet Configuration changes drafted together and applied together. See specs/change-sets.md.
+	ChangeSet ChangeSet `json:"change_set"`
+} {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetChangeSetResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetChangeSetResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetChangeSetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetChangeSetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetChangeSetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetChangeSetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PreviewChangeSetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ChangeSetPreview
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PreviewChangeSetResponse) GetJSON200() *ChangeSetPreview {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PreviewChangeSetResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PreviewChangeSetResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r PreviewChangeSetResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r PreviewChangeSetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PreviewChangeSetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PreviewChangeSetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PreviewChangeSetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetConfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceConfig
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetConfigResponse) GetJSON200() *WorkspaceConfig {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetConfigResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetConfigResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r GetConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetConfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetConfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetConfigSchemaResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ConfigSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetConfigSchemaResponse) GetJSON200() *ConfigSchema {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetConfigSchemaResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetConfigSchemaResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r GetConfigSchemaResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetConfigSchemaResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetConfigSchemaResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetConfigSchemaResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -25854,6 +29849,134 @@ func (r UpdateOidcProviderResponse) ContentType() string {
 	return ""
 }
 
+type ListPlaybooksResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Playbooks []PlaybookSummary `json:"playbooks"`
+	}
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListPlaybooksResponse) GetJSON200() *struct {
+	Playbooks []PlaybookSummary `json:"playbooks"`
+} {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListPlaybooksResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListPlaybooksResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ListPlaybooksResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListPlaybooksResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListPlaybooksResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListPlaybooksResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RenderPlaybookResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RenderedPlaybook
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RenderPlaybookResponse) GetJSON200() *RenderedPlaybook {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r RenderPlaybookResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r RenderPlaybookResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r RenderPlaybookResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r RenderPlaybookResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r RenderPlaybookResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RenderPlaybookResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RenderPlaybookResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RenderPlaybookResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetPreferencesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -26946,7 +31069,9 @@ func (r GetViewResponse) ContentType() string {
 // assignee or a member to add. Which actors a caller sees is defined in
 // specs/permissions.md (Actors). Needs the members:read scope, or
 // items:read when the request gives `id`, so that a sync client can
-// resolve the actors its items, comments and events refer to.
+// resolve the actors its items, comments and events refer to. With
+// `item` it lists who was given access to a confidential or embargoed
+// item, so that access can be reviewed and revoked.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -26994,6 +31119,7 @@ func (c *ClientWithResponses) GetAgentWithResponse(ctx context.Context, agentId 
 // valid until they expire unless revoke_tokens is true. Allowed for the
 // agent's owner and admins, with a session. The credentials are used at
 // the token endpoint (specs/auth.md). Emits agent.client_secret_created.
+// A built-in agent never gets credentials: agent.builtin (403).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -27013,6 +31139,7 @@ func (c *ClientWithResponses) CreateAgentClientSecretWithBodyWithResponse(ctx co
 // valid until they expire unless revoke_tokens is true. Allowed for the
 // agent's owner and admins, with a session. The credentials are used at
 // the token endpoint (specs/auth.md). Emits agent.client_secret_created.
+// A built-in agent never gets credentials: agent.builtin (403).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -27240,6 +31367,44 @@ func (c *ClientWithResponses) RotateWebhookSecretWithResponse(ctx context.Contex
 	return ParseRotateWebhookSecretResponse(rsp)
 }
 
+// AssistSetupWithBodyWithResponse Talk to the built-in setup assistant
+//
+// One turn of a conversation with the setup assistant, which drafts a
+// configuration change set from what the person says. Owners and
+// admins only, with a session. Stateless: the client sends the whole
+// conversation each turn and gets the assistant's next message. The
+// assistant never applies anything. See specs/assistant.md.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /assistant/setup (the `AssistSetup` operationId).
+func (c *ClientWithResponses) AssistSetupWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssistSetupResponse, error) {
+	rsp, err := c.AssistSetupWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAssistSetupResponse(rsp)
+}
+
+// AssistSetupWithResponse Talk to the built-in setup assistant
+//
+// One turn of a conversation with the setup assistant, which drafts a
+// configuration change set from what the person says. Owners and
+// admins only, with a session. Stateless: the client sends the whole
+// conversation each turn and gets the assistant's next message. The
+// assistant never applies anything. See specs/assistant.md.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /assistant/setup (the `AssistSetup` operationId).
+func (c *ClientWithResponses) AssistSetupWithResponse(ctx context.Context, body AssistSetupJSONRequestBody, reqEditors ...RequestEditorFn) (*AssistSetupResponse, error) {
+	rsp, err := c.AssistSetup(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAssistSetupResponse(rsp)
+}
+
 // RequestEmailCodeWithBodyWithResponse Email a sign-in code
 //
 // Always answers 202, whether or not the address belongs to anyone. See specs/auth.md.
@@ -27387,6 +31552,87 @@ func (c *ClientWithResponses) SignOutWithResponse(ctx context.Context, reqEditor
 		return nil, err
 	}
 	return ParseSignOutResponse(rsp)
+}
+
+// ListChangeSetsWithResponse List configuration change sets, newest first
+//
+// Owners and admins see every change set; others see the ones they wrote, through any agent acting for them. Ordered by created_at, newest first, then by id, descending. See specs/change-sets.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /change-sets (the `ListChangeSets` operationId).
+func (c *ClientWithResponses) ListChangeSetsWithResponse(ctx context.Context, params *ListChangeSetsParams, reqEditors ...RequestEditorFn) (*ListChangeSetsResponse, error) {
+	rsp, err := c.ListChangeSets(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListChangeSetsResponse(rsp)
+}
+
+// GetChangeSetWithResponse Get a configuration change set with its steps
+//
+// Visible to owners, admins and its author; any other caller gets change_set.not_found. See specs/change-sets.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /change-sets/{changeSetId} (the `GetChangeSet` operationId).
+func (c *ClientWithResponses) GetChangeSetWithResponse(ctx context.Context, changeSetId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetChangeSetResponse, error) {
+	rsp, err := c.GetChangeSet(ctx, changeSetId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetChangeSetResponse(rsp)
+}
+
+// PreviewChangeSetWithResponse Preview what applying a change set would do now
+//
+// Runs every step exactly as applying would, as the author with the caller's role, in a transaction that is rolled back, so nothing changes. A rejected step is skipped and the preview goes on. Only open change sets the caller can see; others are change_set.not_found or change_set.not_open. See specs/change-sets.md, Preview.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /change-sets/{changeSetId}/preview (the `PreviewChangeSet` operationId).
+func (c *ClientWithResponses) PreviewChangeSetWithResponse(ctx context.Context, changeSetId openapi_types.UUID, reqEditors ...RequestEditorFn) (*PreviewChangeSetResponse, error) {
+	rsp, err := c.PreviewChangeSet(ctx, changeSetId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewChangeSetResponse(rsp)
+}
+
+// GetConfigWithResponse Read the workspace configuration
+//
+// Everything that shapes how the workspace works, in one document, as
+// far as the caller may see it: projects with their workflow and
+// members, teams, shared views and installed apps. Not paged. See
+// specs/config.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /config (the `GetConfig` operationId).
+func (c *ClientWithResponses) GetConfigWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetConfigResponse, error) {
+	rsp, err := c.GetConfig(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetConfigResponse(rsp)
+}
+
+// GetConfigSchemaWithResponse Describe how the workspace can be configured
+//
+// Every kind of configured entity, its schema, and the mutations that
+// create, change and remove it with their self-contained args
+// schemas. The same for every workspace on a server version. See
+// specs/config.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /config/schema (the `GetConfigSchema` operationId).
+func (c *ClientWithResponses) GetConfigSchemaWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetConfigSchemaResponse, error) {
+	rsp, err := c.GetConfigSchema(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetConfigSchemaResponse(rsp)
 }
 
 // CreateExportWithBodyWithResponse Start an export of what the caller can see
@@ -28138,6 +32384,63 @@ func (c *ClientWithResponses) UpdateOidcProviderWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseUpdateOidcProviderResponse(rsp)
+}
+
+// ListPlaybooksWithResponse List the setup playbooks
+//
+// The playbooks the server offers for setting up a workspace, with
+// their questions, in the caller's language (Accept-Language). Not
+// paged. See specs/playbooks.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /playbooks (the `ListPlaybooks` operationId).
+func (c *ClientWithResponses) ListPlaybooksWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPlaybooksResponse, error) {
+	rsp, err := c.ListPlaybooks(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListPlaybooksResponse(rsp)
+}
+
+// RenderPlaybookWithBodyWithResponse Turn a playbook and answers into change set steps
+//
+// Returns the configuration steps the playbook makes for the answers,
+// ready for createChangeSet. Writes nothing. Names the playbook
+// creates are in the workspace's default language. Unknown playbooks
+// are playbook.not_found; answers that don't fit their questions are
+// playbook.answers_invalid with the answer's JSON pointer in detail.
+// See specs/playbooks.md.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /playbooks/{playbookId}/render (the `RenderPlaybook` operationId).
+func (c *ClientWithResponses) RenderPlaybookWithBodyWithResponse(ctx context.Context, playbookId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RenderPlaybookResponse, error) {
+	rsp, err := c.RenderPlaybookWithBody(ctx, playbookId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRenderPlaybookResponse(rsp)
+}
+
+// RenderPlaybookWithResponse Turn a playbook and answers into change set steps
+//
+// Returns the configuration steps the playbook makes for the answers,
+// ready for createChangeSet. Writes nothing. Names the playbook
+// creates are in the workspace's default language. Unknown playbooks
+// are playbook.not_found; answers that don't fit their questions are
+// playbook.answers_invalid with the answer's JSON pointer in detail.
+// See specs/playbooks.md.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /playbooks/{playbookId}/render (the `RenderPlaybook` operationId).
+func (c *ClientWithResponses) RenderPlaybookWithResponse(ctx context.Context, playbookId string, body RenderPlaybookJSONRequestBody, reqEditors ...RequestEditorFn) (*RenderPlaybookResponse, error) {
+	rsp, err := c.RenderPlaybook(ctx, playbookId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRenderPlaybookResponse(rsp)
 }
 
 // GetPreferencesWithResponse Get the caller's preferences
@@ -28999,6 +33302,81 @@ func ParseRotateWebhookSecretResponse(rsp *http.Response) (*RotateWebhookSecretR
 	return response, nil
 }
 
+// ParseAssistSetupResponse parses an HTTP response from a AssistSetupWithResponse call
+func ParseAssistSetupResponse(rsp *http.Response) (*AssistSetupResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AssistSetupResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AssistantSetupResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON502 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 504:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON504 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseRequestEmailCodeResponse parses an HTTP response from a RequestEmailCodeWithResponse call
 func ParseRequestEmailCodeResponse(rsp *http.Response) (*RequestEmailCodeResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -29277,6 +33655,216 @@ func ParseSignOutResponse(rsp *http.Response) (*SignOutResponse, error) {
 			return nil, err
 		}
 		response.ApplicationproblemJSON401 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListChangeSetsResponse parses an HTTP response from a ListChangeSetsWithResponse call
+func ParseListChangeSetsResponse(rsp *http.Response) (*ListChangeSetsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListChangeSetsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ChangeSetList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetChangeSetResponse parses an HTTP response from a GetChangeSetWithResponse call
+func ParseGetChangeSetResponse(rsp *http.Response) (*GetChangeSetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetChangeSetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// ChangeSet Configuration changes drafted together and applied together. See specs/change-sets.md.
+			ChangeSet ChangeSet `json:"change_set"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePreviewChangeSetResponse parses an HTTP response from a PreviewChangeSetWithResponse call
+func ParsePreviewChangeSetResponse(rsp *http.Response) (*PreviewChangeSetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PreviewChangeSetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ChangeSetPreview
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetConfigResponse parses an HTTP response from a GetConfigWithResponse call
+func ParseGetConfigResponse(rsp *http.Response) (*GetConfigResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetConfigResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceConfig
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetConfigSchemaResponse parses an HTTP response from a GetConfigSchemaWithResponse call
+func ParseGetConfigSchemaResponse(rsp *http.Response) (*GetConfigSchemaResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetConfigSchemaResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ConfigSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
 
 	}
 
@@ -30859,6 +35447,102 @@ func ParseUpdateOidcProviderResponse(rsp *http.Response) (*UpdateOidcProviderRes
 			return nil, err
 		}
 		response.ApplicationproblemJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListPlaybooksResponse parses an HTTP response from a ListPlaybooksWithResponse call
+func ParseListPlaybooksResponse(rsp *http.Response) (*ListPlaybooksResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListPlaybooksResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Playbooks []PlaybookSummary `json:"playbooks"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRenderPlaybookResponse parses an HTTP response from a RenderPlaybookWithResponse call
+func ParseRenderPlaybookResponse(rsp *http.Response) (*RenderPlaybookResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RenderPlaybookResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RenderedPlaybook
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	}
 
