@@ -61,6 +61,19 @@ const (
 	NameCreateProposal             = "createProposal"
 	NameApproveProposal            = "approveProposal"
 	NameRejectProposal             = "rejectProposal"
+	NameCreateChangeSet            = "createChangeSet"
+	NameUpdateWorkspaceSettings    = "updateWorkspaceSettings"
+	NameCreateField                = "createField"
+	NameUpdateField                = "updateField"
+	NameArchiveField               = "archiveField"
+	NameUnarchiveField             = "unarchiveField"
+	NameCreateAutomation           = "createAutomation"
+	NameUpdateAutomation           = "updateAutomation"
+	NameDeleteAutomation           = "deleteAutomation"
+	NameUpdateChangeSet            = "updateChangeSet"
+	NameDiscardChangeSet           = "discardChangeSet"
+	NameApplyChangeSet             = "applyChangeSet"
+	NameRevertChangeSet            = "revertChangeSet"
 	NameCreateAgent                = "createAgent"
 	NameUpdateAgent                = "updateAgent"
 	NameDisableAgent               = "disableAgent"
@@ -129,8 +142,21 @@ var Catalog = map[string]Info{
 	NameCreateProposal:             {Version: 1, Scopes: []string{"items:propose"}, Events: []string{"proposal.created", "proposal.superseded"}, Commutative: false, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "mutation.args_invalid": 400, "mutation.unknown": 400, "project.not_found": 404}},
 	NameApproveProposal:            {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.approved", "proposal.conflict"}, Commutative: false, Risk: "high", Reasons: map[string]int{"proposal.not_found": 404, "proposal.not_open": 422, "proposal.proposer_not_allowed": 403, "proposal.reviewer_not_human": 403, "proposal.self_review": 403}},
 	NameRejectProposal:             {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.rejected"}, Commutative: false, Risk: "high", Reasons: map[string]int{"proposal.not_found": 404, "proposal.not_open": 422, "proposal.reviewer_not_human": 403}},
+	NameCreateChangeSet:            {Version: 1, Scopes: []string{"config:propose"}, Events: []string{"change_set.created"}, Commutative: false, Risk: "low", Reasons: map[string]int{"mutation.args_invalid": 400, "mutation.unknown": 400}},
+	NameUpdateWorkspaceSettings:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"settings.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{}},
+	NameCreateField:                {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"field.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"field.key_taken": 422, "field.limit_reached": 422, "project.archived": 400, "project.not_found": 404}},
+	NameUpdateField:                {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"field.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"field.not_found": 404, "field.option_in_use": 422, "project.archived": 400}},
+	NameArchiveField:               {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"field.archived"}, Commutative: true, Risk: "high", Reasons: map[string]int{"field.not_found": 404, "project.archived": 400}},
+	NameUnarchiveField:             {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"field.unarchived"}, Commutative: true, Risk: "high", Reasons: map[string]int{"field.not_found": 404, "project.archived": 400}},
+	NameCreateAutomation:           {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"automation.created", "actor.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"automation.action_invalid": 422, "automation.limit_reached": 422, "filter.invalid": 400, "project.archived": 400, "project.not_found": 404}},
+	NameUpdateAutomation:           {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"automation.updated", "actor.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"automation.action_invalid": 422, "automation.not_found": 404, "filter.invalid": 400}},
+	NameDeleteAutomation:           {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"automation.deleted"}, Commutative: true, Risk: "high", Reasons: map[string]int{"automation.not_found": 404}},
+	NameUpdateChangeSet:            {Version: 1, Scopes: []string{"config:propose"}, Events: []string{"change_set.updated"}, Commutative: false, Risk: "low", Reasons: map[string]int{"change_set.not_found": 404, "change_set.not_open": 422, "mutation.args_invalid": 400, "mutation.unknown": 400}},
+	NameDiscardChangeSet:           {Version: 1, Scopes: []string{"config:propose"}, Events: []string{"change_set.discarded"}, Commutative: false, Risk: "low", Reasons: map[string]int{"change_set.not_found": 404, "change_set.not_open": 422}},
+	NameApplyChangeSet:             {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"change_set.applied"}, Commutative: false, Risk: "high", Reasons: map[string]int{"change_set.author_not_allowed": 403, "change_set.not_found": 404, "change_set.not_open": 422, "change_set.step_failed": 422}},
+	NameRevertChangeSet:            {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"change_set.created"}, Commutative: false, Risk: "low", Reasons: map[string]int{"change_set.not_applied": 422, "change_set.not_found": 404, "change_set.nothing_to_revert": 422}},
 	NameCreateAgent:                {Version: 1, Scopes: []string{}, Events: []string{"actor.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"agent.grant_not_allowed": 403, "agent.owner_not_human": 422}},
-	NameUpdateAgent:                {Version: 1, Scopes: []string{}, Events: []string{"agent.updated", "token.revoked"}, Commutative: false, Risk: "high", Reasons: map[string]int{"agent.grant_not_allowed": 403, "agent.not_allowed": 403, "agent.not_found": 404, "agent.owner_not_human": 422}},
+	NameUpdateAgent:                {Version: 1, Scopes: []string{}, Events: []string{"agent.updated", "token.revoked"}, Commutative: false, Risk: "high", Reasons: map[string]int{"agent.builtin": 403, "agent.grant_not_allowed": 403, "agent.not_allowed": 403, "agent.not_found": 404, "agent.owner_not_human": 422}},
 	NameDisableAgent:               {Version: 1, Scopes: []string{}, Events: []string{"actor.disabled", "token.revoked", "proposal.superseded"}, Commutative: true, Risk: "high", Reasons: map[string]int{"agent.not_allowed": 403, "agent.not_found": 404}},
 	NameEnableAgent:                {Version: 1, Scopes: []string{}, Events: []string{"actor.enabled"}, Commutative: true, Risk: "high", Reasons: map[string]int{"agent.not_allowed": 403, "agent.not_found": 404}},
 	NameInviteMember:               {Version: 1, Scopes: []string{}, Events: []string{"invitation.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"invitation.already_pending": 422, "member.already_member": 422}},
@@ -224,7 +250,7 @@ func (s *Submitter) RemoveLabel(ctx context.Context, args gen.RemoveLabelArgs, o
 }
 
 // SetCustomFieldValue submits setCustomFieldValue version 1.
-// Set or clear the value of an app-defined custom field on an item. See specs/mutations/setCustomFieldValue.md.
+// Set or clear the value of a custom field on an item, defined by an app or in the workspace. See specs/mutations/setCustomFieldValue.md.
 //
 // Scopes: items:write. Events: item.updated.
 func SetCustomFieldValue(ctx context.Context, c *meadowboard.Client, args gen.SetCustomFieldValueArgs, opts ...Option) (*Result, error) {
@@ -793,6 +819,175 @@ func RejectProposal(ctx context.Context, c *meadowboard.Client, args gen.RejectP
 // RejectProposal submits rejectProposal version 1. See the package-level RejectProposal.
 func (s *Submitter) RejectProposal(ctx context.Context, args gen.RejectProposalArgs, opts ...Option) (*Result, error) {
 	return s.Submit(ctx, newRequest(NameRejectProposal, 1, args, opts))
+}
+
+// CreateChangeSet submits createChangeSet version 1.
+// Draft configuration changes for an owner or admin to review and apply. See specs/mutations/createChangeSet.md.
+//
+// Scopes: config:propose. Events: change_set.created.
+func CreateChangeSet(ctx context.Context, c *meadowboard.Client, args gen.CreateChangeSetArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).CreateChangeSet(ctx, args, opts...)
+}
+
+// CreateChangeSet submits createChangeSet version 1. See the package-level CreateChangeSet.
+func (s *Submitter) CreateChangeSet(ctx context.Context, args gen.CreateChangeSetArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameCreateChangeSet, 1, args, opts))
+}
+
+// UpdateWorkspaceSettings submits updateWorkspaceSettings version 1.
+// Change workspace-wide settings. See specs/mutations/updateWorkspaceSettings.md.
+//
+// Scopes: projects:write. Events: settings.updated.
+func UpdateWorkspaceSettings(ctx context.Context, c *meadowboard.Client, args gen.UpdateWorkspaceSettingsArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UpdateWorkspaceSettings(ctx, args, opts...)
+}
+
+// UpdateWorkspaceSettings submits updateWorkspaceSettings version 1. See the package-level UpdateWorkspaceSettings.
+func (s *Submitter) UpdateWorkspaceSettings(ctx context.Context, args gen.UpdateWorkspaceSettingsArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUpdateWorkspaceSettings, 1, args, opts))
+}
+
+// CreateField submits createField version 1.
+// Define a custom field for the workspace or one project. See specs/mutations/createField.md.
+//
+// Scopes: projects:write. Events: field.created.
+func CreateField(ctx context.Context, c *meadowboard.Client, args gen.CreateFieldArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).CreateField(ctx, args, opts...)
+}
+
+// CreateField submits createField version 1. See the package-level CreateField.
+func (s *Submitter) CreateField(ctx context.Context, args gen.CreateFieldArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameCreateField, 1, args, opts))
+}
+
+// UpdateField submits updateField version 1.
+// Rename a field, change its options or move it. See specs/mutations/updateField.md.
+//
+// Scopes: projects:write. Events: field.updated.
+func UpdateField(ctx context.Context, c *meadowboard.Client, args gen.UpdateFieldArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UpdateField(ctx, args, opts...)
+}
+
+// UpdateField submits updateField version 1. See the package-level UpdateField.
+func (s *Submitter) UpdateField(ctx context.Context, args gen.UpdateFieldArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUpdateField, 1, args, opts))
+}
+
+// ArchiveField submits archiveField version 1.
+// Archive a field. See specs/mutations/archiveField.md.
+//
+// Scopes: projects:write. Events: field.archived.
+func ArchiveField(ctx context.Context, c *meadowboard.Client, args gen.ArchiveFieldArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).ArchiveField(ctx, args, opts...)
+}
+
+// ArchiveField submits archiveField version 1. See the package-level ArchiveField.
+func (s *Submitter) ArchiveField(ctx context.Context, args gen.ArchiveFieldArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameArchiveField, 1, args, opts))
+}
+
+// UnarchiveField submits unarchiveField version 1.
+// Bring back an archived field. See specs/mutations/unarchiveField.md.
+//
+// Scopes: projects:write. Events: field.unarchived.
+func UnarchiveField(ctx context.Context, c *meadowboard.Client, args gen.UnarchiveFieldArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UnarchiveField(ctx, args, opts...)
+}
+
+// UnarchiveField submits unarchiveField version 1. See the package-level UnarchiveField.
+func (s *Submitter) UnarchiveField(ctx context.Context, args gen.UnarchiveFieldArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUnarchiveField, 1, args, opts))
+}
+
+// CreateAutomation submits createAutomation version 1.
+// Create an automation for the workspace or one project. See specs/mutations/createAutomation.md.
+//
+// Scopes: projects:write. Events: automation.created, actor.created.
+func CreateAutomation(ctx context.Context, c *meadowboard.Client, args gen.CreateAutomationArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).CreateAutomation(ctx, args, opts...)
+}
+
+// CreateAutomation submits createAutomation version 1. See the package-level CreateAutomation.
+func (s *Submitter) CreateAutomation(ctx context.Context, args gen.CreateAutomationArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameCreateAutomation, 1, args, opts))
+}
+
+// UpdateAutomation submits updateAutomation version 1.
+// Change an automation, or take it over. See specs/mutations/updateAutomation.md.
+//
+// Scopes: projects:write. Events: automation.updated, actor.created.
+func UpdateAutomation(ctx context.Context, c *meadowboard.Client, args gen.UpdateAutomationArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UpdateAutomation(ctx, args, opts...)
+}
+
+// UpdateAutomation submits updateAutomation version 1. See the package-level UpdateAutomation.
+func (s *Submitter) UpdateAutomation(ctx context.Context, args gen.UpdateAutomationArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUpdateAutomation, 1, args, opts))
+}
+
+// DeleteAutomation submits deleteAutomation version 1.
+// Delete an automation. See specs/mutations/deleteAutomation.md.
+//
+// Scopes: projects:write. Events: automation.deleted.
+func DeleteAutomation(ctx context.Context, c *meadowboard.Client, args gen.DeleteAutomationArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).DeleteAutomation(ctx, args, opts...)
+}
+
+// DeleteAutomation submits deleteAutomation version 1. See the package-level DeleteAutomation.
+func (s *Submitter) DeleteAutomation(ctx context.Context, args gen.DeleteAutomationArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameDeleteAutomation, 1, args, opts))
+}
+
+// UpdateChangeSet submits updateChangeSet version 1.
+// Replace the title, rationale or steps of an open change set. See specs/mutations/updateChangeSet.md.
+//
+// Scopes: config:propose. Events: change_set.updated.
+func UpdateChangeSet(ctx context.Context, c *meadowboard.Client, args gen.UpdateChangeSetArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UpdateChangeSet(ctx, args, opts...)
+}
+
+// UpdateChangeSet submits updateChangeSet version 1. See the package-level UpdateChangeSet.
+func (s *Submitter) UpdateChangeSet(ctx context.Context, args gen.UpdateChangeSetArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUpdateChangeSet, 1, args, opts))
+}
+
+// DiscardChangeSet submits discardChangeSet version 1.
+// Drop an open change set without applying it. See specs/mutations/discardChangeSet.md.
+//
+// Scopes: config:propose. Events: change_set.discarded.
+func DiscardChangeSet(ctx context.Context, c *meadowboard.Client, args gen.DiscardChangeSetArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).DiscardChangeSet(ctx, args, opts...)
+}
+
+// DiscardChangeSet submits discardChangeSet version 1. See the package-level DiscardChangeSet.
+func (s *Submitter) DiscardChangeSet(ctx context.Context, args gen.DiscardChangeSetArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameDiscardChangeSet, 1, args, opts))
+}
+
+// ApplyChangeSet submits applyChangeSet version 1.
+// Apply every step of an open change set at once. See specs/mutations/applyChangeSet.md.
+//
+// Scopes: projects:write. Events: change_set.applied.
+func ApplyChangeSet(ctx context.Context, c *meadowboard.Client, args gen.ApplyChangeSetArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).ApplyChangeSet(ctx, args, opts...)
+}
+
+// ApplyChangeSet submits applyChangeSet version 1. See the package-level ApplyChangeSet.
+func (s *Submitter) ApplyChangeSet(ctx context.Context, args gen.ApplyChangeSetArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameApplyChangeSet, 1, args, opts))
+}
+
+// RevertChangeSet submits revertChangeSet version 1.
+// Draft a change set that undoes an applied one. See specs/mutations/revertChangeSet.md.
+//
+// Scopes: projects:write. Events: change_set.created.
+func RevertChangeSet(ctx context.Context, c *meadowboard.Client, args gen.RevertChangeSetArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).RevertChangeSet(ctx, args, opts...)
+}
+
+// RevertChangeSet submits revertChangeSet version 1. See the package-level RevertChangeSet.
+func (s *Submitter) RevertChangeSet(ctx context.Context, args gen.RevertChangeSetArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameRevertChangeSet, 1, args, opts))
 }
 
 // CreateAgent submits createAgent version 1.
