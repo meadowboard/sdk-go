@@ -29,6 +29,7 @@ events/               Event-stream consumer and pull-feed client with resume by 
 webhooks/             Webhook signature verification (HMAC-SHA256, timestamped)
 oauth/                OAuth 2.1 client for agents and apps
 extsync/              Two-way sync between items and issues in an external tracker
+devlinks/             Links pull requests, branches and commits on a code forge to the items they name
 examples/             Runnable examples, tested in CI
 SPECS_VERSION         The pinned specs-vX.Y.Z release
 ```
