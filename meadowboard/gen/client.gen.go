@@ -21,57 +21,30 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// Defines values for AccessGrantedPayloadReason.
-const (
-	AccessGrantedPayloadReasonAccessList   AccessGrantedPayloadReason = "access_list"
-	AccessGrantedPayloadReasonConfidential AccessGrantedPayloadReason = "confidential"
-	AccessGrantedPayloadReasonEmbargo      AccessGrantedPayloadReason = "embargo"
-	AccessGrantedPayloadReasonMembership   AccessGrantedPayloadReason = "membership"
-	AccessGrantedPayloadReasonVisibility   AccessGrantedPayloadReason = "visibility"
-)
-
-// Valid indicates whether the value is a known member of the AccessGrantedPayloadReason enum.
-func (e AccessGrantedPayloadReason) Valid() bool {
-	switch e {
-	case AccessGrantedPayloadReasonAccessList:
-		return true
-	case AccessGrantedPayloadReasonConfidential:
-		return true
-	case AccessGrantedPayloadReasonEmbargo:
-		return true
-	case AccessGrantedPayloadReasonMembership:
-		return true
-	case AccessGrantedPayloadReasonVisibility:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for AccessRevokedPayloadReason.
 const (
-	AccessRevokedPayloadReasonConfidential AccessRevokedPayloadReason = "confidential"
-	AccessRevokedPayloadReasonDeleted      AccessRevokedPayloadReason = "deleted"
-	AccessRevokedPayloadReasonEmbargo      AccessRevokedPayloadReason = "embargo"
-	AccessRevokedPayloadReasonMembership   AccessRevokedPayloadReason = "membership"
-	AccessRevokedPayloadReasonScope        AccessRevokedPayloadReason = "scope"
-	AccessRevokedPayloadReasonVisibility   AccessRevokedPayloadReason = "visibility"
+	Confidential AccessRevokedPayloadReason = "confidential"
+	Deleted      AccessRevokedPayloadReason = "deleted"
+	Embargo      AccessRevokedPayloadReason = "embargo"
+	Membership   AccessRevokedPayloadReason = "membership"
+	Scope        AccessRevokedPayloadReason = "scope"
+	Visibility   AccessRevokedPayloadReason = "visibility"
 )
 
 // Valid indicates whether the value is a known member of the AccessRevokedPayloadReason enum.
 func (e AccessRevokedPayloadReason) Valid() bool {
 	switch e {
-	case AccessRevokedPayloadReasonConfidential:
+	case Confidential:
 		return true
-	case AccessRevokedPayloadReasonDeleted:
+	case Deleted:
 		return true
-	case AccessRevokedPayloadReasonEmbargo:
+	case Embargo:
 		return true
-	case AccessRevokedPayloadReasonMembership:
+	case Membership:
 		return true
-	case AccessRevokedPayloadReasonScope:
+	case Scope:
 		return true
-	case AccessRevokedPayloadReasonVisibility:
+	case Visibility:
 		return true
 	default:
 		return false
@@ -93,45 +66,6 @@ func (e ActorKind) Valid() bool {
 	case ActorKindApp:
 		return true
 	case ActorKindHuman:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ActorListEntryKind.
-const (
-	ActorListEntryKindAgent ActorListEntryKind = "agent"
-	ActorListEntryKindApp   ActorListEntryKind = "app"
-	ActorListEntryKindHuman ActorListEntryKind = "human"
-)
-
-// Valid indicates whether the value is a known member of the ActorListEntryKind enum.
-func (e ActorListEntryKind) Valid() bool {
-	switch e {
-	case ActorListEntryKindAgent:
-		return true
-	case ActorListEntryKindApp:
-		return true
-	case ActorListEntryKindHuman:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ActorListEntryStatus.
-const (
-	ActorListEntryStatusActive   ActorListEntryStatus = "active"
-	ActorListEntryStatusDisabled ActorListEntryStatus = "disabled"
-)
-
-// Valid indicates whether the value is a known member of the ActorListEntryStatus enum.
-func (e ActorListEntryStatus) Valid() bool {
-	switch e {
-	case ActorListEntryStatusActive:
-		return true
-	case ActorListEntryStatusDisabled:
 		return true
 	default:
 		return false
@@ -279,36 +213,6 @@ func (e AddProjectMemberMutationVersion) Valid() bool {
 	}
 }
 
-// Defines values for AddTeamMemberMutationName.
-const (
-	AddTeamMemberMutationNameAddTeamMember AddTeamMemberMutationName = "addTeamMember"
-)
-
-// Valid indicates whether the value is a known member of the AddTeamMemberMutationName enum.
-func (e AddTeamMemberMutationName) Valid() bool {
-	switch e {
-	case AddTeamMemberMutationNameAddTeamMember:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AddTeamMemberMutationVersion.
-const (
-	AddTeamMemberMutationVersionN1 AddTeamMemberMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the AddTeamMemberMutationVersion enum.
-func (e AddTeamMemberMutationVersion) Valid() bool {
-	switch e {
-	case AddTeamMemberMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for AgentStatus.
 const (
 	AgentStatusActive   AgentStatus = "active"
@@ -342,24 +246,6 @@ func (e AgentDetailsAutonomyLevel) Valid() bool {
 	case AgentDetailsAutonomyLevelAutoLowRisk:
 		return true
 	case AgentDetailsAutonomyLevelPropose:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AgentDetailsBuiltin.
-const (
-	Automations    AgentDetailsBuiltin = "automations"
-	SetupAssistant AgentDetailsBuiltin = "setup_assistant"
-)
-
-// Valid indicates whether the value is a known member of the AgentDetailsBuiltin enum.
-func (e AgentDetailsBuiltin) Valid() bool {
-	switch e {
-	case Automations:
-		return true
-	case SetupAssistant:
 		return true
 	default:
 		return false
@@ -408,504 +294,30 @@ func (e AgentUpdatedPayloadChangesAutonomyLevelTo) Valid() bool {
 	}
 }
 
-// Defines values for AppCustomFieldsType.
-const (
-	AppCustomFieldsTypeBoolean AppCustomFieldsType = "boolean"
-	AppCustomFieldsTypeDate    AppCustomFieldsType = "date"
-	AppCustomFieldsTypeEnum    AppCustomFieldsType = "enum"
-	AppCustomFieldsTypeNumber  AppCustomFieldsType = "number"
-	AppCustomFieldsTypeString  AppCustomFieldsType = "string"
-	AppCustomFieldsTypeUrl     AppCustomFieldsType = "url"
-)
-
-// Valid indicates whether the value is a known member of the AppCustomFieldsType enum.
-func (e AppCustomFieldsType) Valid() bool {
-	switch e {
-	case AppCustomFieldsTypeBoolean:
-		return true
-	case AppCustomFieldsTypeDate:
-		return true
-	case AppCustomFieldsTypeEnum:
-		return true
-	case AppCustomFieldsTypeNumber:
-		return true
-	case AppCustomFieldsTypeString:
-		return true
-	case AppCustomFieldsTypeUrl:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeConnectMb.
-const (
-	AppBridgeConnectMbAppBridge AppBridgeConnectMb = "app-bridge"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeConnectMb enum.
-func (e AppBridgeConnectMb) Valid() bool {
-	switch e {
-	case AppBridgeConnectMbAppBridge:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeConnectType.
-const (
-	AppBridgeConnectTypeConnect AppBridgeConnectType = "connect"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeConnectType enum.
-func (e AppBridgeConnectType) Valid() bool {
-	switch e {
-	case AppBridgeConnectTypeConnect:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeConnectV.
-const (
-	AppBridgeConnectVN1 AppBridgeConnectV = 1
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeConnectV enum.
-func (e AppBridgeConnectV) Valid() bool {
-	switch e {
-	case AppBridgeConnectVN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeContextSlot.
-const (
-	AttachmentSource AppBridgeContextSlot = "attachment_source"
-	ItemAction       AppBridgeContextSlot = "item_action"
-	ItemSidePanel    AppBridgeContextSlot = "item_side_panel"
-	SettingsPage     AppBridgeContextSlot = "settings_page"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeContextSlot enum.
-func (e AppBridgeContextSlot) Valid() bool {
-	switch e {
-	case AttachmentSource:
-		return true
-	case ItemAction:
-		return true
-	case ItemSidePanel:
-		return true
-	case SettingsPage:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeEventMb.
-const (
-	AppBridgeEventMbAppBridge AppBridgeEventMb = "app-bridge"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeEventMb enum.
-func (e AppBridgeEventMb) Valid() bool {
-	switch e {
-	case AppBridgeEventMbAppBridge:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeEventType.
-const (
-	AppBridgeEventTypeEvent AppBridgeEventType = "event"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeEventType enum.
-func (e AppBridgeEventType) Valid() bool {
-	switch e {
-	case AppBridgeEventTypeEvent:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeEventV.
-const (
-	AppBridgeEventVN1 AppBridgeEventV = 1
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeEventV enum.
-func (e AppBridgeEventV) Valid() bool {
-	switch e {
-	case AppBridgeEventVN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeHeaderMb.
-const (
-	AppBridgeHeaderMbAppBridge AppBridgeHeaderMb = "app-bridge"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeHeaderMb enum.
-func (e AppBridgeHeaderMb) Valid() bool {
-	switch e {
-	case AppBridgeHeaderMbAppBridge:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeHeaderType.
-const (
-	AppBridgeHeaderTypeConnect  AppBridgeHeaderType = "connect"
-	AppBridgeHeaderTypeEvent    AppBridgeHeaderType = "event"
-	AppBridgeHeaderTypeHello    AppBridgeHeaderType = "hello"
-	AppBridgeHeaderTypeReady    AppBridgeHeaderType = "ready"
-	AppBridgeHeaderTypeRequest  AppBridgeHeaderType = "request"
-	AppBridgeHeaderTypeResponse AppBridgeHeaderType = "response"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeHeaderType enum.
-func (e AppBridgeHeaderType) Valid() bool {
-	switch e {
-	case AppBridgeHeaderTypeConnect:
-		return true
-	case AppBridgeHeaderTypeEvent:
-		return true
-	case AppBridgeHeaderTypeHello:
-		return true
-	case AppBridgeHeaderTypeReady:
-		return true
-	case AppBridgeHeaderTypeRequest:
-		return true
-	case AppBridgeHeaderTypeResponse:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeHeaderV.
-const (
-	AppBridgeHeaderVN1 AppBridgeHeaderV = 1
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeHeaderV enum.
-func (e AppBridgeHeaderV) Valid() bool {
-	switch e {
-	case AppBridgeHeaderVN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeHelloMb.
-const (
-	AppBridgeHelloMbAppBridge AppBridgeHelloMb = "app-bridge"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeHelloMb enum.
-func (e AppBridgeHelloMb) Valid() bool {
-	switch e {
-	case AppBridgeHelloMbAppBridge:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeHelloType.
-const (
-	AppBridgeHelloTypeHello AppBridgeHelloType = "hello"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeHelloType enum.
-func (e AppBridgeHelloType) Valid() bool {
-	switch e {
-	case AppBridgeHelloTypeHello:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeHelloV.
-const (
-	AppBridgeHelloVN1 AppBridgeHelloV = 1
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeHelloV enum.
-func (e AppBridgeHelloV) Valid() bool {
-	switch e {
-	case AppBridgeHelloVN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeParamsTone.
-const (
-	AppBridgeParamsToneDanger  AppBridgeParamsTone = "danger"
-	AppBridgeParamsToneInfo    AppBridgeParamsTone = "info"
-	AppBridgeParamsToneSuccess AppBridgeParamsTone = "success"
-	AppBridgeParamsToneWarning AppBridgeParamsTone = "warning"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeParamsTone enum.
-func (e AppBridgeParamsTone) Valid() bool {
-	switch e {
-	case AppBridgeParamsToneDanger:
-		return true
-	case AppBridgeParamsToneInfo:
-		return true
-	case AppBridgeParamsToneSuccess:
-		return true
-	case AppBridgeParamsToneWarning:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeReadyMb.
-const (
-	AppBridgeReadyMbAppBridge AppBridgeReadyMb = "app-bridge"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeReadyMb enum.
-func (e AppBridgeReadyMb) Valid() bool {
-	switch e {
-	case AppBridgeReadyMbAppBridge:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeReadyType.
-const (
-	AppBridgeReadyTypeReady AppBridgeReadyType = "ready"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeReadyType enum.
-func (e AppBridgeReadyType) Valid() bool {
-	switch e {
-	case AppBridgeReadyTypeReady:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeReadyV.
-const (
-	AppBridgeReadyVN1 AppBridgeReadyV = 1
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeReadyV enum.
-func (e AppBridgeReadyV) Valid() bool {
-	switch e {
-	case AppBridgeReadyVN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeRequestMb.
-const (
-	AppBridgeRequestMbAppBridge AppBridgeRequestMb = "app-bridge"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeRequestMb enum.
-func (e AppBridgeRequestMb) Valid() bool {
-	switch e {
-	case AppBridgeRequestMbAppBridge:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeRequestMethod.
-const (
-	CommentsList   AppBridgeRequestMethod = "comments.list"
-	ContextGet     AppBridgeRequestMethod = "context.get"
-	DialogClose    AppBridgeRequestMethod = "dialog.close"
-	ItemGet        AppBridgeRequestMethod = "item.get"
-	ItemsList      AppBridgeRequestMethod = "items.list"
-	MutationSubmit AppBridgeRequestMethod = "mutation.submit"
-	Navigate       AppBridgeRequestMethod = "navigate"
-	Notify         AppBridgeRequestMethod = "notify"
-	ProjectGet     AppBridgeRequestMethod = "project.get"
-	Resize         AppBridgeRequestMethod = "resize"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeRequestMethod enum.
-func (e AppBridgeRequestMethod) Valid() bool {
-	switch e {
-	case CommentsList:
-		return true
-	case ContextGet:
-		return true
-	case DialogClose:
-		return true
-	case ItemGet:
-		return true
-	case ItemsList:
-		return true
-	case MutationSubmit:
-		return true
-	case Navigate:
-		return true
-	case Notify:
-		return true
-	case ProjectGet:
-		return true
-	case Resize:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeRequestType.
-const (
-	AppBridgeRequestTypeRequest AppBridgeRequestType = "request"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeRequestType enum.
-func (e AppBridgeRequestType) Valid() bool {
-	switch e {
-	case AppBridgeRequestTypeRequest:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeRequestV.
-const (
-	AppBridgeRequestVN1 AppBridgeRequestV = 1
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeRequestV enum.
-func (e AppBridgeRequestV) Valid() bool {
-	switch e {
-	case AppBridgeRequestVN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeResponseMb.
-const (
-	AppBridgeResponseMbAppBridge AppBridgeResponseMb = "app-bridge"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeResponseMb enum.
-func (e AppBridgeResponseMb) Valid() bool {
-	switch e {
-	case AppBridgeResponseMbAppBridge:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeResponseType.
-const (
-	AppBridgeResponseTypeResponse AppBridgeResponseType = "response"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeResponseType enum.
-func (e AppBridgeResponseType) Valid() bool {
-	switch e {
-	case AppBridgeResponseTypeResponse:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeResponseV.
-const (
-	AppBridgeResponseVN1 AppBridgeResponseV = 1
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeResponseV enum.
-func (e AppBridgeResponseV) Valid() bool {
-	switch e {
-	case AppBridgeResponseVN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AppBridgeThemeName.
-const (
-	AppBridgeThemeNameDark              AppBridgeThemeName = "dark"
-	AppBridgeThemeNameHighContrastDark  AppBridgeThemeName = "high-contrast-dark"
-	AppBridgeThemeNameHighContrastLight AppBridgeThemeName = "high-contrast-light"
-	AppBridgeThemeNameLight             AppBridgeThemeName = "light"
-)
-
-// Valid indicates whether the value is a known member of the AppBridgeThemeName enum.
-func (e AppBridgeThemeName) Valid() bool {
-	switch e {
-	case AppBridgeThemeNameDark:
-		return true
-	case AppBridgeThemeNameHighContrastDark:
-		return true
-	case AppBridgeThemeNameHighContrastLight:
-		return true
-	case AppBridgeThemeNameLight:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for AppManifestCustomFieldsType.
 const (
-	AppManifestCustomFieldsTypeBoolean AppManifestCustomFieldsType = "boolean"
-	AppManifestCustomFieldsTypeDate    AppManifestCustomFieldsType = "date"
-	AppManifestCustomFieldsTypeEnum    AppManifestCustomFieldsType = "enum"
-	AppManifestCustomFieldsTypeNumber  AppManifestCustomFieldsType = "number"
-	AppManifestCustomFieldsTypeString  AppManifestCustomFieldsType = "string"
-	AppManifestCustomFieldsTypeUrl     AppManifestCustomFieldsType = "url"
+	Boolean AppManifestCustomFieldsType = "boolean"
+	Date    AppManifestCustomFieldsType = "date"
+	Enum    AppManifestCustomFieldsType = "enum"
+	Number  AppManifestCustomFieldsType = "number"
+	String  AppManifestCustomFieldsType = "string"
+	Url     AppManifestCustomFieldsType = "url"
 )
 
 // Valid indicates whether the value is a known member of the AppManifestCustomFieldsType enum.
 func (e AppManifestCustomFieldsType) Valid() bool {
 	switch e {
-	case AppManifestCustomFieldsTypeBoolean:
+	case Boolean:
 		return true
-	case AppManifestCustomFieldsTypeDate:
+	case Date:
 		return true
-	case AppManifestCustomFieldsTypeEnum:
+	case Enum:
 		return true
-	case AppManifestCustomFieldsTypeNumber:
+	case Number:
 		return true
-	case AppManifestCustomFieldsTypeString:
+	case String:
 		return true
-	case AppManifestCustomFieldsTypeUrl:
+	case Url:
 		return true
 	default:
 		return false
@@ -968,25 +380,25 @@ func (e AppManifestUiItemActionsSize) Valid() bool {
 
 // Defines values for AppUiNodeTone.
 const (
-	AppUiNodeToneDanger  AppUiNodeTone = "danger"
-	AppUiNodeToneInfo    AppUiNodeTone = "info"
-	AppUiNodeToneNeutral AppUiNodeTone = "neutral"
-	AppUiNodeToneSuccess AppUiNodeTone = "success"
-	AppUiNodeToneWarning AppUiNodeTone = "warning"
+	Danger  AppUiNodeTone = "danger"
+	Info    AppUiNodeTone = "info"
+	Neutral AppUiNodeTone = "neutral"
+	Success AppUiNodeTone = "success"
+	Warning AppUiNodeTone = "warning"
 )
 
 // Valid indicates whether the value is a known member of the AppUiNodeTone enum.
 func (e AppUiNodeTone) Valid() bool {
 	switch e {
-	case AppUiNodeToneDanger:
+	case Danger:
 		return true
-	case AppUiNodeToneInfo:
+	case Info:
 		return true
-	case AppUiNodeToneNeutral:
+	case Neutral:
 		return true
-	case AppUiNodeToneSuccess:
+	case Success:
 		return true
-	case AppUiNodeToneWarning:
+	case Warning:
 		return true
 	default:
 		return false
@@ -995,34 +407,34 @@ func (e AppUiNodeTone) Valid() bool {
 
 // Defines values for AppUiNodeType.
 const (
-	AppUiNodeTypeBadge   AppUiNodeType = "badge"
-	AppUiNodeTypeButton  AppUiNodeType = "button"
-	AppUiNodeTypeCard    AppUiNodeType = "card"
-	AppUiNodeTypeDivider AppUiNodeType = "divider"
-	AppUiNodeTypeField   AppUiNodeType = "field"
-	AppUiNodeTypeLink    AppUiNodeType = "link"
-	AppUiNodeTypeList    AppUiNodeType = "list"
-	AppUiNodeTypeText    AppUiNodeType = "text"
+	Badge   AppUiNodeType = "badge"
+	Button  AppUiNodeType = "button"
+	Card    AppUiNodeType = "card"
+	Divider AppUiNodeType = "divider"
+	Field   AppUiNodeType = "field"
+	Link    AppUiNodeType = "link"
+	List    AppUiNodeType = "list"
+	Text    AppUiNodeType = "text"
 )
 
 // Valid indicates whether the value is a known member of the AppUiNodeType enum.
 func (e AppUiNodeType) Valid() bool {
 	switch e {
-	case AppUiNodeTypeBadge:
+	case Badge:
 		return true
-	case AppUiNodeTypeButton:
+	case Button:
 		return true
-	case AppUiNodeTypeCard:
+	case Card:
 		return true
-	case AppUiNodeTypeDivider:
+	case Divider:
 		return true
-	case AppUiNodeTypeField:
+	case Field:
 		return true
-	case AppUiNodeTypeLink:
+	case Link:
 		return true
-	case AppUiNodeTypeList:
+	case List:
 		return true
-	case AppUiNodeTypeText:
+	case Text:
 		return true
 	default:
 		return false
@@ -1070,46 +482,16 @@ func (e AppUiSlotSize) Valid() bool {
 
 // Defines values for AppWebhookDisabledPayloadReason.
 const (
-	AppWebhookDisabledPayloadReasonFailing AppWebhookDisabledPayloadReason = "failing"
-	AppWebhookDisabledPayloadReasonGone    AppWebhookDisabledPayloadReason = "gone"
+	Failing AppWebhookDisabledPayloadReason = "failing"
+	Gone    AppWebhookDisabledPayloadReason = "gone"
 )
 
 // Valid indicates whether the value is a known member of the AppWebhookDisabledPayloadReason enum.
 func (e AppWebhookDisabledPayloadReason) Valid() bool {
 	switch e {
-	case AppWebhookDisabledPayloadReasonFailing:
+	case Failing:
 		return true
-	case AppWebhookDisabledPayloadReasonGone:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ApplyChangeSetMutationName.
-const (
-	ApplyChangeSetMutationNameApplyChangeSet ApplyChangeSetMutationName = "applyChangeSet"
-)
-
-// Valid indicates whether the value is a known member of the ApplyChangeSetMutationName enum.
-func (e ApplyChangeSetMutationName) Valid() bool {
-	switch e {
-	case ApplyChangeSetMutationNameApplyChangeSet:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ApplyChangeSetMutationVersion.
-const (
-	ApplyChangeSetMutationVersionN1 ApplyChangeSetMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the ApplyChangeSetMutationVersion enum.
-func (e ApplyChangeSetMutationVersion) Valid() bool {
-	switch e {
-	case ApplyChangeSetMutationVersionN1:
+	case Gone:
 		return true
 	default:
 		return false
@@ -1140,36 +522,6 @@ const (
 func (e ApproveProposalMutationVersion) Valid() bool {
 	switch e {
 	case ApproveProposalMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ArchiveFieldMutationName.
-const (
-	ArchiveFieldMutationNameArchiveField ArchiveFieldMutationName = "archiveField"
-)
-
-// Valid indicates whether the value is a known member of the ArchiveFieldMutationName enum.
-func (e ArchiveFieldMutationName) Valid() bool {
-	switch e {
-	case ArchiveFieldMutationNameArchiveField:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ArchiveFieldMutationVersion.
-const (
-	ArchiveFieldMutationVersionN1 ArchiveFieldMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the ArchiveFieldMutationVersion enum.
-func (e ArchiveFieldMutationVersion) Valid() bool {
-	switch e {
-	case ArchiveFieldMutationVersionN1:
 		return true
 	default:
 		return false
@@ -1236,231 +588,6 @@ func (e AssignMutationVersion) Valid() bool {
 	}
 }
 
-// Defines values for AssistantMessageRole.
-const (
-	Assistant AssistantMessageRole = "assistant"
-	User      AssistantMessageRole = "user"
-)
-
-// Valid indicates whether the value is a known member of the AssistantMessageRole enum.
-func (e AssistantMessageRole) Valid() bool {
-	switch e {
-	case Assistant:
-		return true
-	case User:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AutomationDisabledReason.
-const (
-	AutomationDisabledReasonFailing     AutomationDisabledReason = "failing"
-	AutomationDisabledReasonLessThannil AutomationDisabledReason = "<nil>"
-)
-
-// Valid indicates whether the value is a known member of the AutomationDisabledReason enum.
-func (e AutomationDisabledReason) Valid() bool {
-	switch e {
-	case AutomationDisabledReasonFailing:
-		return true
-	case AutomationDisabledReasonLessThannil:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AutomationActionName.
-const (
-	AutomationActionNameAddComment          AutomationActionName = "addComment"
-	AutomationActionNameAddLabel            AutomationActionName = "addLabel"
-	AutomationActionNameAssign              AutomationActionName = "assign"
-	AutomationActionNameRemoveLabel         AutomationActionName = "removeLabel"
-	AutomationActionNameSetCustomFieldValue AutomationActionName = "setCustomFieldValue"
-	AutomationActionNameSetStatus           AutomationActionName = "setStatus"
-	AutomationActionNameUpdateItemFields    AutomationActionName = "updateItemFields"
-)
-
-// Valid indicates whether the value is a known member of the AutomationActionName enum.
-func (e AutomationActionName) Valid() bool {
-	switch e {
-	case AutomationActionNameAddComment:
-		return true
-	case AutomationActionNameAddLabel:
-		return true
-	case AutomationActionNameAssign:
-		return true
-	case AutomationActionNameRemoveLabel:
-		return true
-	case AutomationActionNameSetCustomFieldValue:
-		return true
-	case AutomationActionNameSetStatus:
-		return true
-	case AutomationActionNameUpdateItemFields:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AutomationTriggerEvent.
-const (
-	AutomationTriggerEventCommentCreated AutomationTriggerEvent = "comment.created"
-	AutomationTriggerEventItemCreated    AutomationTriggerEvent = "item.created"
-	AutomationTriggerEventItemUpdated    AutomationTriggerEvent = "item.updated"
-)
-
-// Valid indicates whether the value is a known member of the AutomationTriggerEvent enum.
-func (e AutomationTriggerEvent) Valid() bool {
-	switch e {
-	case AutomationTriggerEventCommentCreated:
-		return true
-	case AutomationTriggerEventItemCreated:
-		return true
-	case AutomationTriggerEventItemUpdated:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ChangeMemberRoleArgsRole.
-const (
-	ChangeMemberRoleArgsRoleAdmin  ChangeMemberRoleArgsRole = "admin"
-	ChangeMemberRoleArgsRoleGuest  ChangeMemberRoleArgsRole = "guest"
-	ChangeMemberRoleArgsRoleMember ChangeMemberRoleArgsRole = "member"
-	ChangeMemberRoleArgsRoleOwner  ChangeMemberRoleArgsRole = "owner"
-)
-
-// Valid indicates whether the value is a known member of the ChangeMemberRoleArgsRole enum.
-func (e ChangeMemberRoleArgsRole) Valid() bool {
-	switch e {
-	case ChangeMemberRoleArgsRoleAdmin:
-		return true
-	case ChangeMemberRoleArgsRoleGuest:
-		return true
-	case ChangeMemberRoleArgsRoleMember:
-		return true
-	case ChangeMemberRoleArgsRoleOwner:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ChangeMemberRoleMutationName.
-const (
-	ChangeMemberRoleMutationNameChangeMemberRole ChangeMemberRoleMutationName = "changeMemberRole"
-)
-
-// Valid indicates whether the value is a known member of the ChangeMemberRoleMutationName enum.
-func (e ChangeMemberRoleMutationName) Valid() bool {
-	switch e {
-	case ChangeMemberRoleMutationNameChangeMemberRole:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ChangeMemberRoleMutationVersion.
-const (
-	ChangeMemberRoleMutationVersionN1 ChangeMemberRoleMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the ChangeMemberRoleMutationVersion enum.
-func (e ChangeMemberRoleMutationVersion) Valid() bool {
-	switch e {
-	case ChangeMemberRoleMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ChangeSetStatus.
-const (
-	ChangeSetStatusApplied   ChangeSetStatus = "applied"
-	ChangeSetStatusDiscarded ChangeSetStatus = "discarded"
-	ChangeSetStatusOpen      ChangeSetStatus = "open"
-)
-
-// Valid indicates whether the value is a known member of the ChangeSetStatus enum.
-func (e ChangeSetStatus) Valid() bool {
-	switch e {
-	case ChangeSetStatusApplied:
-		return true
-	case ChangeSetStatusDiscarded:
-		return true
-	case ChangeSetStatusOpen:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ChangeSetStepPreviewStatus.
-const (
-	ChangeSetStepPreviewStatusOk       ChangeSetStepPreviewStatus = "ok"
-	ChangeSetStepPreviewStatusRejected ChangeSetStepPreviewStatus = "rejected"
-)
-
-// Valid indicates whether the value is a known member of the ChangeSetStepPreviewStatus enum.
-func (e ChangeSetStepPreviewStatus) Valid() bool {
-	switch e {
-	case ChangeSetStepPreviewStatusOk:
-		return true
-	case ChangeSetStepPreviewStatusRejected:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ConfigSchemaKindsMutationsOp.
-const (
-	ConfigSchemaKindsMutationsOpCreate ConfigSchemaKindsMutationsOp = "create"
-	ConfigSchemaKindsMutationsOpDelete ConfigSchemaKindsMutationsOp = "delete"
-	ConfigSchemaKindsMutationsOpMember ConfigSchemaKindsMutationsOp = "member"
-	ConfigSchemaKindsMutationsOpUpdate ConfigSchemaKindsMutationsOp = "update"
-)
-
-// Valid indicates whether the value is a known member of the ConfigSchemaKindsMutationsOp enum.
-func (e ConfigSchemaKindsMutationsOp) Valid() bool {
-	switch e {
-	case ConfigSchemaKindsMutationsOpCreate:
-		return true
-	case ConfigSchemaKindsMutationsOpDelete:
-		return true
-	case ConfigSchemaKindsMutationsOpMember:
-		return true
-	case ConfigSchemaKindsMutationsOpUpdate:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ConfigSchemaKindsMutationsRisk.
-const (
-	High ConfigSchemaKindsMutationsRisk = "high"
-	Low  ConfigSchemaKindsMutationsRisk = "low"
-)
-
-// Valid indicates whether the value is a known member of the ConfigSchemaKindsMutationsRisk enum.
-func (e ConfigSchemaKindsMutationsRisk) Valid() bool {
-	switch e {
-	case High:
-		return true
-	case Low:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for CreateAgentArgsAutonomyLevel.
 const (
 	CreateAgentArgsAutonomyLevelAuto        CreateAgentArgsAutonomyLevel = "auto"
@@ -1512,66 +639,6 @@ func (e CreateAgentMutationVersion) Valid() bool {
 	}
 }
 
-// Defines values for CreateAutomationMutationName.
-const (
-	CreateAutomationMutationNameCreateAutomation CreateAutomationMutationName = "createAutomation"
-)
-
-// Valid indicates whether the value is a known member of the CreateAutomationMutationName enum.
-func (e CreateAutomationMutationName) Valid() bool {
-	switch e {
-	case CreateAutomationMutationNameCreateAutomation:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateAutomationMutationVersion.
-const (
-	CreateAutomationMutationVersionN1 CreateAutomationMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the CreateAutomationMutationVersion enum.
-func (e CreateAutomationMutationVersion) Valid() bool {
-	switch e {
-	case CreateAutomationMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateChangeSetMutationName.
-const (
-	CreateChangeSetMutationNameCreateChangeSet CreateChangeSetMutationName = "createChangeSet"
-)
-
-// Valid indicates whether the value is a known member of the CreateChangeSetMutationName enum.
-func (e CreateChangeSetMutationName) Valid() bool {
-	switch e {
-	case CreateChangeSetMutationNameCreateChangeSet:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateChangeSetMutationVersion.
-const (
-	CreateChangeSetMutationVersionN1 CreateChangeSetMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the CreateChangeSetMutationVersion enum.
-func (e CreateChangeSetMutationVersion) Valid() bool {
-	switch e {
-	case CreateChangeSetMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for CreateCycleMutationName.
 const (
 	CreateCycleMutationNameCreateCycle CreateCycleMutationName = "createCycle"
@@ -1596,111 +663,6 @@ const (
 func (e CreateCycleMutationVersion) Valid() bool {
 	switch e {
 	case CreateCycleMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateFieldArgsOptionsColor.
-const (
-	CreateFieldArgsOptionsColorBlue   CreateFieldArgsOptionsColor = "blue"
-	CreateFieldArgsOptionsColorGray   CreateFieldArgsOptionsColor = "gray"
-	CreateFieldArgsOptionsColorGreen  CreateFieldArgsOptionsColor = "green"
-	CreateFieldArgsOptionsColorOrange CreateFieldArgsOptionsColor = "orange"
-	CreateFieldArgsOptionsColorPink   CreateFieldArgsOptionsColor = "pink"
-	CreateFieldArgsOptionsColorPurple CreateFieldArgsOptionsColor = "purple"
-	CreateFieldArgsOptionsColorRed    CreateFieldArgsOptionsColor = "red"
-	CreateFieldArgsOptionsColorTeal   CreateFieldArgsOptionsColor = "teal"
-	CreateFieldArgsOptionsColorYellow CreateFieldArgsOptionsColor = "yellow"
-)
-
-// Valid indicates whether the value is a known member of the CreateFieldArgsOptionsColor enum.
-func (e CreateFieldArgsOptionsColor) Valid() bool {
-	switch e {
-	case CreateFieldArgsOptionsColorBlue:
-		return true
-	case CreateFieldArgsOptionsColorGray:
-		return true
-	case CreateFieldArgsOptionsColorGreen:
-		return true
-	case CreateFieldArgsOptionsColorOrange:
-		return true
-	case CreateFieldArgsOptionsColorPink:
-		return true
-	case CreateFieldArgsOptionsColorPurple:
-		return true
-	case CreateFieldArgsOptionsColorRed:
-		return true
-	case CreateFieldArgsOptionsColorTeal:
-		return true
-	case CreateFieldArgsOptionsColorYellow:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateFieldArgsType.
-const (
-	CreateFieldArgsTypeActor       CreateFieldArgsType = "actor"
-	CreateFieldArgsTypeCheckbox    CreateFieldArgsType = "checkbox"
-	CreateFieldArgsTypeDate        CreateFieldArgsType = "date"
-	CreateFieldArgsTypeMultiSelect CreateFieldArgsType = "multi_select"
-	CreateFieldArgsTypeNumber      CreateFieldArgsType = "number"
-	CreateFieldArgsTypeSelect      CreateFieldArgsType = "select"
-	CreateFieldArgsTypeText        CreateFieldArgsType = "text"
-	CreateFieldArgsTypeUrl         CreateFieldArgsType = "url"
-)
-
-// Valid indicates whether the value is a known member of the CreateFieldArgsType enum.
-func (e CreateFieldArgsType) Valid() bool {
-	switch e {
-	case CreateFieldArgsTypeActor:
-		return true
-	case CreateFieldArgsTypeCheckbox:
-		return true
-	case CreateFieldArgsTypeDate:
-		return true
-	case CreateFieldArgsTypeMultiSelect:
-		return true
-	case CreateFieldArgsTypeNumber:
-		return true
-	case CreateFieldArgsTypeSelect:
-		return true
-	case CreateFieldArgsTypeText:
-		return true
-	case CreateFieldArgsTypeUrl:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateFieldMutationName.
-const (
-	CreateFieldMutationNameCreateField CreateFieldMutationName = "createField"
-)
-
-// Valid indicates whether the value is a known member of the CreateFieldMutationName enum.
-func (e CreateFieldMutationName) Valid() bool {
-	switch e {
-	case CreateFieldMutationNameCreateField:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateFieldMutationVersion.
-const (
-	CreateFieldMutationVersionN1 CreateFieldMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the CreateFieldMutationVersion enum.
-func (e CreateFieldMutationVersion) Valid() bool {
-	switch e {
-	case CreateFieldMutationVersionN1:
 		return true
 	default:
 		return false
@@ -1806,27 +768,6 @@ func (e CreateLabelMutationVersion) Valid() bool {
 	}
 }
 
-// Defines values for CreateProjectArgsFeatures.
-const (
-	CreateProjectArgsFeaturesCycles    CreateProjectArgsFeatures = "cycles"
-	CreateProjectArgsFeaturesEstimates CreateProjectArgsFeatures = "estimates"
-	CreateProjectArgsFeaturesReleases  CreateProjectArgsFeatures = "releases"
-)
-
-// Valid indicates whether the value is a known member of the CreateProjectArgsFeatures enum.
-func (e CreateProjectArgsFeatures) Valid() bool {
-	switch e {
-	case CreateProjectArgsFeaturesCycles:
-		return true
-	case CreateProjectArgsFeaturesEstimates:
-		return true
-	case CreateProjectArgsFeaturesReleases:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for CreateProjectArgsVisibility.
 const (
 	CreateProjectArgsVisibilityPrivate   CreateProjectArgsVisibility = "private"
@@ -1908,36 +849,6 @@ func (e CreateProposalMutationVersion) Valid() bool {
 	}
 }
 
-// Defines values for CreateReleaseMutationName.
-const (
-	CreateReleaseMutationNameCreateRelease CreateReleaseMutationName = "createRelease"
-)
-
-// Valid indicates whether the value is a known member of the CreateReleaseMutationName enum.
-func (e CreateReleaseMutationName) Valid() bool {
-	switch e {
-	case CreateReleaseMutationNameCreateRelease:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateReleaseMutationVersion.
-const (
-	CreateReleaseMutationVersionN1 CreateReleaseMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the CreateReleaseMutationVersion enum.
-func (e CreateReleaseMutationVersion) Valid() bool {
-	switch e {
-	case CreateReleaseMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for CreateStatusArgsCategory.
 const (
 	CreateStatusArgsCategoryBacklog    CreateStatusArgsCategory = "backlog"
@@ -1989,135 +900,6 @@ const (
 func (e CreateStatusMutationVersion) Valid() bool {
 	switch e {
 	case CreateStatusMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateTeamArgsColorToken.
-const (
-	CreateTeamArgsColorTokenBlue   CreateTeamArgsColorToken = "blue"
-	CreateTeamArgsColorTokenGray   CreateTeamArgsColorToken = "gray"
-	CreateTeamArgsColorTokenGreen  CreateTeamArgsColorToken = "green"
-	CreateTeamArgsColorTokenOrange CreateTeamArgsColorToken = "orange"
-	CreateTeamArgsColorTokenPink   CreateTeamArgsColorToken = "pink"
-	CreateTeamArgsColorTokenPurple CreateTeamArgsColorToken = "purple"
-	CreateTeamArgsColorTokenRed    CreateTeamArgsColorToken = "red"
-	CreateTeamArgsColorTokenTeal   CreateTeamArgsColorToken = "teal"
-	CreateTeamArgsColorTokenYellow CreateTeamArgsColorToken = "yellow"
-)
-
-// Valid indicates whether the value is a known member of the CreateTeamArgsColorToken enum.
-func (e CreateTeamArgsColorToken) Valid() bool {
-	switch e {
-	case CreateTeamArgsColorTokenBlue:
-		return true
-	case CreateTeamArgsColorTokenGray:
-		return true
-	case CreateTeamArgsColorTokenGreen:
-		return true
-	case CreateTeamArgsColorTokenOrange:
-		return true
-	case CreateTeamArgsColorTokenPink:
-		return true
-	case CreateTeamArgsColorTokenPurple:
-		return true
-	case CreateTeamArgsColorTokenRed:
-		return true
-	case CreateTeamArgsColorTokenTeal:
-		return true
-	case CreateTeamArgsColorTokenYellow:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateTeamMutationName.
-const (
-	CreateTeamMutationNameCreateTeam CreateTeamMutationName = "createTeam"
-)
-
-// Valid indicates whether the value is a known member of the CreateTeamMutationName enum.
-func (e CreateTeamMutationName) Valid() bool {
-	switch e {
-	case CreateTeamMutationNameCreateTeam:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateTeamMutationVersion.
-const (
-	CreateTeamMutationVersionN1 CreateTeamMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the CreateTeamMutationVersion enum.
-func (e CreateTeamMutationVersion) Valid() bool {
-	switch e {
-	case CreateTeamMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateViewMutationName.
-const (
-	CreateViewMutationNameCreateView CreateViewMutationName = "createView"
-)
-
-// Valid indicates whether the value is a known member of the CreateViewMutationName enum.
-func (e CreateViewMutationName) Valid() bool {
-	switch e {
-	case CreateViewMutationNameCreateView:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateViewMutationVersion.
-const (
-	CreateViewMutationVersionN1 CreateViewMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the CreateViewMutationVersion enum.
-func (e CreateViewMutationVersion) Valid() bool {
-	switch e {
-	case CreateViewMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for DeleteAutomationMutationName.
-const (
-	DeleteAutomationMutationNameDeleteAutomation DeleteAutomationMutationName = "deleteAutomation"
-)
-
-// Valid indicates whether the value is a known member of the DeleteAutomationMutationName enum.
-func (e DeleteAutomationMutationName) Valid() bool {
-	switch e {
-	case DeleteAutomationMutationNameDeleteAutomation:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for DeleteAutomationMutationVersion.
-const (
-	DeleteAutomationMutationVersionN1 DeleteAutomationMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the DeleteAutomationMutationVersion enum.
-func (e DeleteAutomationMutationVersion) Valid() bool {
-	switch e {
-	case DeleteAutomationMutationVersionN1:
 		return true
 	default:
 		return false
@@ -2244,36 +1026,6 @@ func (e DeleteLabelMutationVersion) Valid() bool {
 	}
 }
 
-// Defines values for DeleteReleaseMutationName.
-const (
-	DeleteReleaseMutationNameDeleteRelease DeleteReleaseMutationName = "deleteRelease"
-)
-
-// Valid indicates whether the value is a known member of the DeleteReleaseMutationName enum.
-func (e DeleteReleaseMutationName) Valid() bool {
-	switch e {
-	case DeleteReleaseMutationNameDeleteRelease:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for DeleteReleaseMutationVersion.
-const (
-	DeleteReleaseMutationVersionN1 DeleteReleaseMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the DeleteReleaseMutationVersion enum.
-func (e DeleteReleaseMutationVersion) Valid() bool {
-	switch e {
-	case DeleteReleaseMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for DeleteStatusMutationName.
 const (
 	DeleteStatusMutationNameDeleteStatus DeleteStatusMutationName = "deleteStatus"
@@ -2304,66 +1056,6 @@ func (e DeleteStatusMutationVersion) Valid() bool {
 	}
 }
 
-// Defines values for DeleteTeamMutationName.
-const (
-	DeleteTeamMutationNameDeleteTeam DeleteTeamMutationName = "deleteTeam"
-)
-
-// Valid indicates whether the value is a known member of the DeleteTeamMutationName enum.
-func (e DeleteTeamMutationName) Valid() bool {
-	switch e {
-	case DeleteTeamMutationNameDeleteTeam:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for DeleteTeamMutationVersion.
-const (
-	DeleteTeamMutationVersionN1 DeleteTeamMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the DeleteTeamMutationVersion enum.
-func (e DeleteTeamMutationVersion) Valid() bool {
-	switch e {
-	case DeleteTeamMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for DeleteViewMutationName.
-const (
-	DeleteViewMutationNameDeleteView DeleteViewMutationName = "deleteView"
-)
-
-// Valid indicates whether the value is a known member of the DeleteViewMutationName enum.
-func (e DeleteViewMutationName) Valid() bool {
-	switch e {
-	case DeleteViewMutationNameDeleteView:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for DeleteViewMutationVersion.
-const (
-	DeleteViewMutationVersionN1 DeleteViewMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the DeleteViewMutationVersion enum.
-func (e DeleteViewMutationVersion) Valid() bool {
-	switch e {
-	case DeleteViewMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for DisableAgentMutationName.
 const (
 	DisableAgentMutationNameDisableAgent DisableAgentMutationName = "disableAgent"
@@ -2388,36 +1080,6 @@ const (
 func (e DisableAgentMutationVersion) Valid() bool {
 	switch e {
 	case DisableAgentMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for DiscardChangeSetMutationName.
-const (
-	DiscardChangeSetMutationNameDiscardChangeSet DiscardChangeSetMutationName = "discardChangeSet"
-)
-
-// Valid indicates whether the value is a known member of the DiscardChangeSetMutationName enum.
-func (e DiscardChangeSetMutationName) Valid() bool {
-	switch e {
-	case DiscardChangeSetMutationNameDiscardChangeSet:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for DiscardChangeSetMutationVersion.
-const (
-	DiscardChangeSetMutationVersionN1 DiscardChangeSetMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the DiscardChangeSetMutationVersion enum.
-func (e DiscardChangeSetMutationVersion) Valid() bool {
-	switch e {
-	case DiscardChangeSetMutationVersionN1:
 		return true
 	default:
 		return false
@@ -2486,28 +1148,16 @@ func (e EnableAgentMutationVersion) Valid() bool {
 
 // Defines values for EventSubjectKind.
 const (
-	EventSubjectKindActor         EventSubjectKind = "actor"
-	EventSubjectKindApp           EventSubjectKind = "app"
-	EventSubjectKindAttachment    EventSubjectKind = "attachment"
-	EventSubjectKindAutomation    EventSubjectKind = "automation"
-	EventSubjectKindChangeSet     EventSubjectKind = "change_set"
-	EventSubjectKindComment       EventSubjectKind = "comment"
-	EventSubjectKindCycle         EventSubjectKind = "cycle"
-	EventSubjectKindExport        EventSubjectKind = "export"
-	EventSubjectKindField         EventSubjectKind = "field"
-	EventSubjectKindImport        EventSubjectKind = "import"
-	EventSubjectKindInvitation    EventSubjectKind = "invitation"
-	EventSubjectKindItem          EventSubjectKind = "item"
-	EventSubjectKindLabel         EventSubjectKind = "label"
-	EventSubjectKindModelProvider EventSubjectKind = "model_provider"
-	EventSubjectKindNotification  EventSubjectKind = "notification"
-	EventSubjectKindProject       EventSubjectKind = "project"
-	EventSubjectKindProposal      EventSubjectKind = "proposal"
-	EventSubjectKindRelease       EventSubjectKind = "release"
-	EventSubjectKindSettings      EventSubjectKind = "settings"
-	EventSubjectKindStatus        EventSubjectKind = "status"
-	EventSubjectKindTeam          EventSubjectKind = "team"
-	EventSubjectKindView          EventSubjectKind = "view"
+	EventSubjectKindActor      EventSubjectKind = "actor"
+	EventSubjectKindApp        EventSubjectKind = "app"
+	EventSubjectKindAttachment EventSubjectKind = "attachment"
+	EventSubjectKindComment    EventSubjectKind = "comment"
+	EventSubjectKindCycle      EventSubjectKind = "cycle"
+	EventSubjectKindItem       EventSubjectKind = "item"
+	EventSubjectKindLabel      EventSubjectKind = "label"
+	EventSubjectKindProject    EventSubjectKind = "project"
+	EventSubjectKindProposal   EventSubjectKind = "proposal"
+	EventSubjectKindStatus     EventSubjectKind = "status"
 )
 
 // Valid indicates whether the value is a known member of the EventSubjectKind enum.
@@ -2519,43 +1169,19 @@ func (e EventSubjectKind) Valid() bool {
 		return true
 	case EventSubjectKindAttachment:
 		return true
-	case EventSubjectKindAutomation:
-		return true
-	case EventSubjectKindChangeSet:
-		return true
 	case EventSubjectKindComment:
 		return true
 	case EventSubjectKindCycle:
-		return true
-	case EventSubjectKindExport:
-		return true
-	case EventSubjectKindField:
-		return true
-	case EventSubjectKindImport:
-		return true
-	case EventSubjectKindInvitation:
 		return true
 	case EventSubjectKindItem:
 		return true
 	case EventSubjectKindLabel:
 		return true
-	case EventSubjectKindModelProvider:
-		return true
-	case EventSubjectKindNotification:
-		return true
 	case EventSubjectKindProject:
 		return true
 	case EventSubjectKindProposal:
 		return true
-	case EventSubjectKindRelease:
-		return true
-	case EventSubjectKindSettings:
-		return true
 	case EventSubjectKindStatus:
-		return true
-	case EventSubjectKindTeam:
-		return true
-	case EventSubjectKindView:
 		return true
 	default:
 		return false
@@ -2564,283 +1190,160 @@ func (e EventSubjectKind) Valid() bool {
 
 // Defines values for EventType.
 const (
-	EventTypeAccessGranted                  EventType = "access.granted"
-	EventTypeAccessRevoked                  EventType = "access.revoked"
-	EventTypeActorCreated                   EventType = "actor.created"
-	EventTypeActorDisabled                  EventType = "actor.disabled"
-	EventTypeActorEnabled                   EventType = "actor.enabled"
-	EventTypeAgentClientSecretCreated       EventType = "agent.client_secret_created"
-	EventTypeAgentUpdated                   EventType = "agent.updated"
-	EventTypeAppInstalled                   EventType = "app.installed"
-	EventTypeAppScopesChanged               EventType = "app.scopes_changed"
-	EventTypeAppUninstalled                 EventType = "app.uninstalled"
-	EventTypeAppUpdated                     EventType = "app.updated"
-	EventTypeAppWebhookDisabled             EventType = "app.webhook_disabled"
-	EventTypeAppWebhookEnabled              EventType = "app.webhook_enabled"
-	EventTypeAppWebhookSecretRotated        EventType = "app.webhook_secret_rotated"
-	EventTypeAttachmentAdded                EventType = "attachment.added"
-	EventTypeAttachmentRemoved              EventType = "attachment.removed"
-	EventTypeAutomationCreated              EventType = "automation.created"
-	EventTypeAutomationDeleted              EventType = "automation.deleted"
-	EventTypeAutomationFailed               EventType = "automation.failed"
-	EventTypeAutomationUpdated              EventType = "automation.updated"
-	EventTypeChangeSetApplied               EventType = "change_set.applied"
-	EventTypeChangeSetCreated               EventType = "change_set.created"
-	EventTypeChangeSetDiscarded             EventType = "change_set.discarded"
-	EventTypeChangeSetUpdated               EventType = "change_set.updated"
-	EventTypeCommentCreated                 EventType = "comment.created"
-	EventTypeCommentDeleted                 EventType = "comment.deleted"
-	EventTypeCommentEdited                  EventType = "comment.edited"
-	EventTypeCycleCreated                   EventType = "cycle.created"
-	EventTypeCycleDeleted                   EventType = "cycle.deleted"
-	EventTypeCycleUpdated                   EventType = "cycle.updated"
-	EventTypeExportCreated                  EventType = "export.created"
-	EventTypeExportReady                    EventType = "export.ready"
-	EventTypeFavoritesChanged               EventType = "favorites.changed"
-	EventTypeFieldArchived                  EventType = "field.archived"
-	EventTypeFieldCreated                   EventType = "field.created"
-	EventTypeFieldUnarchived                EventType = "field.unarchived"
-	EventTypeFieldUpdated                   EventType = "field.updated"
-	EventTypeImportCompleted                EventType = "import.completed"
-	EventTypeInvitationAccepted             EventType = "invitation.accepted"
-	EventTypeInvitationCreated              EventType = "invitation.created"
-	EventTypeInvitationRevoked              EventType = "invitation.revoked"
-	EventTypeItemAccessGranted              EventType = "item.access_granted"
-	EventTypeItemAccessRevoked              EventType = "item.access_revoked"
-	EventTypeItemConfidentialityChanged     EventType = "item.confidentiality_changed"
-	EventTypeItemCreated                    EventType = "item.created"
-	EventTypeItemDeleted                    EventType = "item.deleted"
-	EventTypeItemEmbargoEnded               EventType = "item.embargo_ended"
-	EventTypeItemLinkAdded                  EventType = "item.link_added"
-	EventTypeItemLinkRemoved                EventType = "item.link_removed"
-	EventTypeItemUpdated                    EventType = "item.updated"
-	EventTypeItemWatchChanged               EventType = "item.watch_changed"
-	EventTypeLabelCreated                   EventType = "label.created"
-	EventTypeLabelDeleted                   EventType = "label.deleted"
-	EventTypeLabelUpdated                   EventType = "label.updated"
-	EventTypeMemberAdded                    EventType = "member.added"
-	EventTypeMemberRemoved                  EventType = "member.removed"
-	EventTypeMemberRoleChanged              EventType = "member.role_changed"
-	EventTypeModelProviderRemoved           EventType = "model_provider.removed"
-	EventTypeModelProviderUpdated           EventType = "model_provider.updated"
-	EventTypeNotificationCreated            EventType = "notification.created"
-	EventTypeNotificationPreferencesChanged EventType = "notification.preferences_changed"
-	EventTypeNotificationRead               EventType = "notification.read"
-	EventTypePreferencesChanged             EventType = "preferences.changed"
-	EventTypeProjectArchived                EventType = "project.archived"
-	EventTypeProjectCreated                 EventType = "project.created"
-	EventTypeProjectMemberAdded             EventType = "project.member_added"
-	EventTypeProjectMemberRemoved           EventType = "project.member_removed"
-	EventTypeProjectUnarchived              EventType = "project.unarchived"
-	EventTypeProjectUpdated                 EventType = "project.updated"
-	EventTypeProposalApproved               EventType = "proposal.approved"
-	EventTypeProposalConflict               EventType = "proposal.conflict"
-	EventTypeProposalCreated                EventType = "proposal.created"
-	EventTypeProposalRejected               EventType = "proposal.rejected"
-	EventTypeProposalSuperseded             EventType = "proposal.superseded"
-	EventTypeReleaseCreated                 EventType = "release.created"
-	EventTypeReleaseDeleted                 EventType = "release.deleted"
-	EventTypeReleaseUpdated                 EventType = "release.updated"
-	EventTypeSettingsUpdated                EventType = "settings.updated"
-	EventTypeStatusCreated                  EventType = "status.created"
-	EventTypeStatusDeleted                  EventType = "status.deleted"
-	EventTypeStatusUpdated                  EventType = "status.updated"
-	EventTypeTeamCreated                    EventType = "team.created"
-	EventTypeTeamDeleted                    EventType = "team.deleted"
-	EventTypeTeamMemberAdded                EventType = "team.member_added"
-	EventTypeTeamMemberRemoved              EventType = "team.member_removed"
-	EventTypeTeamUpdated                    EventType = "team.updated"
-	EventTypeTokenIssued                    EventType = "token.issued"
-	EventTypeTokenRevoked                   EventType = "token.revoked"
-	EventTypeViewCreated                    EventType = "view.created"
-	EventTypeViewDeleted                    EventType = "view.deleted"
-	EventTypeViewUpdated                    EventType = "view.updated"
+	AccessRevoked              EventType = "access.revoked"
+	ActorCreated               EventType = "actor.created"
+	ActorDisabled              EventType = "actor.disabled"
+	ActorEnabled               EventType = "actor.enabled"
+	AgentClientSecretCreated   EventType = "agent.client_secret_created"
+	AgentUpdated               EventType = "agent.updated"
+	AppInstalled               EventType = "app.installed"
+	AppScopesChanged           EventType = "app.scopes_changed"
+	AppUninstalled             EventType = "app.uninstalled"
+	AppWebhookDisabled         EventType = "app.webhook_disabled"
+	AppWebhookEnabled          EventType = "app.webhook_enabled"
+	AppWebhookSecretRotated    EventType = "app.webhook_secret_rotated"
+	AttachmentAdded            EventType = "attachment.added"
+	AttachmentRemoved          EventType = "attachment.removed"
+	CommentCreated             EventType = "comment.created"
+	CommentDeleted             EventType = "comment.deleted"
+	CommentEdited              EventType = "comment.edited"
+	CycleCreated               EventType = "cycle.created"
+	CycleDeleted               EventType = "cycle.deleted"
+	CycleUpdated               EventType = "cycle.updated"
+	ItemAccessGranted          EventType = "item.access_granted"
+	ItemAccessRevoked          EventType = "item.access_revoked"
+	ItemConfidentialityChanged EventType = "item.confidentiality_changed"
+	ItemCreated                EventType = "item.created"
+	ItemDeleted                EventType = "item.deleted"
+	ItemLinkAdded              EventType = "item.link_added"
+	ItemLinkRemoved            EventType = "item.link_removed"
+	ItemUpdated                EventType = "item.updated"
+	LabelCreated               EventType = "label.created"
+	LabelDeleted               EventType = "label.deleted"
+	LabelUpdated               EventType = "label.updated"
+	MemberAdded                EventType = "member.added"
+	MemberRemoved              EventType = "member.removed"
+	MemberRoleChanged          EventType = "member.role_changed"
+	ProjectArchived            EventType = "project.archived"
+	ProjectCreated             EventType = "project.created"
+	ProjectMemberAdded         EventType = "project.member_added"
+	ProjectMemberRemoved       EventType = "project.member_removed"
+	ProjectUnarchived          EventType = "project.unarchived"
+	ProjectUpdated             EventType = "project.updated"
+	ProposalApproved           EventType = "proposal.approved"
+	ProposalConflict           EventType = "proposal.conflict"
+	ProposalCreated            EventType = "proposal.created"
+	ProposalRejected           EventType = "proposal.rejected"
+	ProposalSuperseded         EventType = "proposal.superseded"
+	StatusCreated              EventType = "status.created"
+	StatusDeleted              EventType = "status.deleted"
+	StatusUpdated              EventType = "status.updated"
+	TokenIssued                EventType = "token.issued"
+	TokenRevoked               EventType = "token.revoked"
 )
 
 // Valid indicates whether the value is a known member of the EventType enum.
 func (e EventType) Valid() bool {
 	switch e {
-	case EventTypeAccessGranted:
+	case AccessRevoked:
 		return true
-	case EventTypeAccessRevoked:
+	case ActorCreated:
 		return true
-	case EventTypeActorCreated:
+	case ActorDisabled:
 		return true
-	case EventTypeActorDisabled:
+	case ActorEnabled:
 		return true
-	case EventTypeActorEnabled:
+	case AgentClientSecretCreated:
 		return true
-	case EventTypeAgentClientSecretCreated:
+	case AgentUpdated:
 		return true
-	case EventTypeAgentUpdated:
+	case AppInstalled:
 		return true
-	case EventTypeAppInstalled:
+	case AppScopesChanged:
 		return true
-	case EventTypeAppScopesChanged:
+	case AppUninstalled:
 		return true
-	case EventTypeAppUninstalled:
+	case AppWebhookDisabled:
 		return true
-	case EventTypeAppUpdated:
+	case AppWebhookEnabled:
 		return true
-	case EventTypeAppWebhookDisabled:
+	case AppWebhookSecretRotated:
 		return true
-	case EventTypeAppWebhookEnabled:
+	case AttachmentAdded:
 		return true
-	case EventTypeAppWebhookSecretRotated:
+	case AttachmentRemoved:
 		return true
-	case EventTypeAttachmentAdded:
+	case CommentCreated:
 		return true
-	case EventTypeAttachmentRemoved:
+	case CommentDeleted:
 		return true
-	case EventTypeAutomationCreated:
+	case CommentEdited:
 		return true
-	case EventTypeAutomationDeleted:
+	case CycleCreated:
 		return true
-	case EventTypeAutomationFailed:
+	case CycleDeleted:
 		return true
-	case EventTypeAutomationUpdated:
+	case CycleUpdated:
 		return true
-	case EventTypeChangeSetApplied:
+	case ItemAccessGranted:
 		return true
-	case EventTypeChangeSetCreated:
+	case ItemAccessRevoked:
 		return true
-	case EventTypeChangeSetDiscarded:
+	case ItemConfidentialityChanged:
 		return true
-	case EventTypeChangeSetUpdated:
+	case ItemCreated:
 		return true
-	case EventTypeCommentCreated:
+	case ItemDeleted:
 		return true
-	case EventTypeCommentDeleted:
+	case ItemLinkAdded:
 		return true
-	case EventTypeCommentEdited:
+	case ItemLinkRemoved:
 		return true
-	case EventTypeCycleCreated:
+	case ItemUpdated:
 		return true
-	case EventTypeCycleDeleted:
+	case LabelCreated:
 		return true
-	case EventTypeCycleUpdated:
+	case LabelDeleted:
 		return true
-	case EventTypeExportCreated:
+	case LabelUpdated:
 		return true
-	case EventTypeExportReady:
+	case MemberAdded:
 		return true
-	case EventTypeFavoritesChanged:
+	case MemberRemoved:
 		return true
-	case EventTypeFieldArchived:
+	case MemberRoleChanged:
 		return true
-	case EventTypeFieldCreated:
+	case ProjectArchived:
 		return true
-	case EventTypeFieldUnarchived:
+	case ProjectCreated:
 		return true
-	case EventTypeFieldUpdated:
+	case ProjectMemberAdded:
 		return true
-	case EventTypeImportCompleted:
+	case ProjectMemberRemoved:
 		return true
-	case EventTypeInvitationAccepted:
+	case ProjectUnarchived:
 		return true
-	case EventTypeInvitationCreated:
+	case ProjectUpdated:
 		return true
-	case EventTypeInvitationRevoked:
+	case ProposalApproved:
 		return true
-	case EventTypeItemAccessGranted:
+	case ProposalConflict:
 		return true
-	case EventTypeItemAccessRevoked:
+	case ProposalCreated:
 		return true
-	case EventTypeItemConfidentialityChanged:
+	case ProposalRejected:
 		return true
-	case EventTypeItemCreated:
+	case ProposalSuperseded:
 		return true
-	case EventTypeItemDeleted:
+	case StatusCreated:
 		return true
-	case EventTypeItemEmbargoEnded:
+	case StatusDeleted:
 		return true
-	case EventTypeItemLinkAdded:
+	case StatusUpdated:
 		return true
-	case EventTypeItemLinkRemoved:
+	case TokenIssued:
 		return true
-	case EventTypeItemUpdated:
-		return true
-	case EventTypeItemWatchChanged:
-		return true
-	case EventTypeLabelCreated:
-		return true
-	case EventTypeLabelDeleted:
-		return true
-	case EventTypeLabelUpdated:
-		return true
-	case EventTypeMemberAdded:
-		return true
-	case EventTypeMemberRemoved:
-		return true
-	case EventTypeMemberRoleChanged:
-		return true
-	case EventTypeModelProviderRemoved:
-		return true
-	case EventTypeModelProviderUpdated:
-		return true
-	case EventTypeNotificationCreated:
-		return true
-	case EventTypeNotificationPreferencesChanged:
-		return true
-	case EventTypeNotificationRead:
-		return true
-	case EventTypePreferencesChanged:
-		return true
-	case EventTypeProjectArchived:
-		return true
-	case EventTypeProjectCreated:
-		return true
-	case EventTypeProjectMemberAdded:
-		return true
-	case EventTypeProjectMemberRemoved:
-		return true
-	case EventTypeProjectUnarchived:
-		return true
-	case EventTypeProjectUpdated:
-		return true
-	case EventTypeProposalApproved:
-		return true
-	case EventTypeProposalConflict:
-		return true
-	case EventTypeProposalCreated:
-		return true
-	case EventTypeProposalRejected:
-		return true
-	case EventTypeProposalSuperseded:
-		return true
-	case EventTypeReleaseCreated:
-		return true
-	case EventTypeReleaseDeleted:
-		return true
-	case EventTypeReleaseUpdated:
-		return true
-	case EventTypeSettingsUpdated:
-		return true
-	case EventTypeStatusCreated:
-		return true
-	case EventTypeStatusDeleted:
-		return true
-	case EventTypeStatusUpdated:
-		return true
-	case EventTypeTeamCreated:
-		return true
-	case EventTypeTeamDeleted:
-		return true
-	case EventTypeTeamMemberAdded:
-		return true
-	case EventTypeTeamMemberRemoved:
-		return true
-	case EventTypeTeamUpdated:
-		return true
-	case EventTypeTokenIssued:
-		return true
-	case EventTypeTokenRevoked:
-		return true
-	case EventTypeViewCreated:
-		return true
-	case EventTypeViewDeleted:
-		return true
-	case EventTypeViewUpdated:
+	case TokenRevoked:
 		return true
 	default:
 		return false
@@ -2870,214 +1373,19 @@ func (e EvidencePullRequestsState) Valid() bool {
 
 // Defines values for EvidenceTestResultsStatus.
 const (
-	EvidenceTestResultsStatusFailed  EvidenceTestResultsStatus = "failed"
-	EvidenceTestResultsStatusPassed  EvidenceTestResultsStatus = "passed"
-	EvidenceTestResultsStatusSkipped EvidenceTestResultsStatus = "skipped"
+	Failed  EvidenceTestResultsStatus = "failed"
+	Passed  EvidenceTestResultsStatus = "passed"
+	Skipped EvidenceTestResultsStatus = "skipped"
 )
 
 // Valid indicates whether the value is a known member of the EvidenceTestResultsStatus enum.
 func (e EvidenceTestResultsStatus) Valid() bool {
 	switch e {
-	case EvidenceTestResultsStatusFailed:
+	case Failed:
 		return true
-	case EvidenceTestResultsStatusPassed:
+	case Passed:
 		return true
-	case EvidenceTestResultsStatusSkipped:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ExportDocumentActorsKind.
-const (
-	ExportDocumentActorsKindAgent ExportDocumentActorsKind = "agent"
-	ExportDocumentActorsKindApp   ExportDocumentActorsKind = "app"
-	ExportDocumentActorsKindHuman ExportDocumentActorsKind = "human"
-)
-
-// Valid indicates whether the value is a known member of the ExportDocumentActorsKind enum.
-func (e ExportDocumentActorsKind) Valid() bool {
-	switch e {
-	case ExportDocumentActorsKindAgent:
-		return true
-	case ExportDocumentActorsKindApp:
-		return true
-	case ExportDocumentActorsKindHuman:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ExportDocumentActorsStatus.
-const (
-	ExportDocumentActorsStatusActive   ExportDocumentActorsStatus = "active"
-	ExportDocumentActorsStatusDisabled ExportDocumentActorsStatus = "disabled"
-)
-
-// Valid indicates whether the value is a known member of the ExportDocumentActorsStatus enum.
-func (e ExportDocumentActorsStatus) Valid() bool {
-	switch e {
-	case ExportDocumentActorsStatusActive:
-		return true
-	case ExportDocumentActorsStatusDisabled:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ExportDocumentFormat.
-const (
-	MeadowboardExport ExportDocumentFormat = "meadowboard.export"
-)
-
-// Valid indicates whether the value is a known member of the ExportDocumentFormat enum.
-func (e ExportDocumentFormat) Valid() bool {
-	switch e {
-	case MeadowboardExport:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ExportDocumentFormatVersion.
-const (
-	ExportDocumentFormatVersionN1 ExportDocumentFormatVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the ExportDocumentFormatVersion enum.
-func (e ExportDocumentFormatVersion) Valid() bool {
-	switch e {
-	case ExportDocumentFormatVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ExportJobStatus.
-const (
-	ExportJobStatusExpired ExportJobStatus = "expired"
-	ExportJobStatusFailed  ExportJobStatus = "failed"
-	ExportJobStatusReady   ExportJobStatus = "ready"
-	ExportJobStatusRunning ExportJobStatus = "running"
-)
-
-// Valid indicates whether the value is a known member of the ExportJobStatus enum.
-func (e ExportJobStatus) Valid() bool {
-	switch e {
-	case ExportJobStatusExpired:
-		return true
-	case ExportJobStatusFailed:
-		return true
-	case ExportJobStatusReady:
-		return true
-	case ExportJobStatusRunning:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for FavoriteKind.
-const (
-	FavoriteKindCycle   FavoriteKind = "cycle"
-	FavoriteKindProject FavoriteKind = "project"
-	FavoriteKindRelease FavoriteKind = "release"
-	FavoriteKindTeam    FavoriteKind = "team"
-	FavoriteKindView    FavoriteKind = "view"
-)
-
-// Valid indicates whether the value is a known member of the FavoriteKind enum.
-func (e FavoriteKind) Valid() bool {
-	switch e {
-	case FavoriteKindCycle:
-		return true
-	case FavoriteKindProject:
-		return true
-	case FavoriteKindRelease:
-		return true
-	case FavoriteKindTeam:
-		return true
-	case FavoriteKindView:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for FieldOptionsColor.
-const (
-	FieldOptionsColorBlue   FieldOptionsColor = "blue"
-	FieldOptionsColorGray   FieldOptionsColor = "gray"
-	FieldOptionsColorGreen  FieldOptionsColor = "green"
-	FieldOptionsColorOrange FieldOptionsColor = "orange"
-	FieldOptionsColorPink   FieldOptionsColor = "pink"
-	FieldOptionsColorPurple FieldOptionsColor = "purple"
-	FieldOptionsColorRed    FieldOptionsColor = "red"
-	FieldOptionsColorTeal   FieldOptionsColor = "teal"
-	FieldOptionsColorYellow FieldOptionsColor = "yellow"
-)
-
-// Valid indicates whether the value is a known member of the FieldOptionsColor enum.
-func (e FieldOptionsColor) Valid() bool {
-	switch e {
-	case FieldOptionsColorBlue:
-		return true
-	case FieldOptionsColorGray:
-		return true
-	case FieldOptionsColorGreen:
-		return true
-	case FieldOptionsColorOrange:
-		return true
-	case FieldOptionsColorPink:
-		return true
-	case FieldOptionsColorPurple:
-		return true
-	case FieldOptionsColorRed:
-		return true
-	case FieldOptionsColorTeal:
-		return true
-	case FieldOptionsColorYellow:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for FieldType.
-const (
-	FieldTypeActor       FieldType = "actor"
-	FieldTypeCheckbox    FieldType = "checkbox"
-	FieldTypeDate        FieldType = "date"
-	FieldTypeMultiSelect FieldType = "multi_select"
-	FieldTypeNumber      FieldType = "number"
-	FieldTypeSelect      FieldType = "select"
-	FieldTypeText        FieldType = "text"
-	FieldTypeUrl         FieldType = "url"
-)
-
-// Valid indicates whether the value is a known member of the FieldType enum.
-func (e FieldType) Valid() bool {
-	switch e {
-	case FieldTypeActor:
-		return true
-	case FieldTypeCheckbox:
-		return true
-	case FieldTypeDate:
-		return true
-	case FieldTypeMultiSelect:
-		return true
-	case FieldTypeNumber:
-		return true
-	case FieldTypeSelect:
-		return true
-	case FieldTypeText:
-		return true
-	case FieldTypeUrl:
+	case Skipped:
 		return true
 	default:
 		return false
@@ -3108,387 +1416,6 @@ const (
 func (e GrantItemAccessMutationVersion) Valid() bool {
 	switch e {
 	case GrantItemAccessMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ImportCompletedPayloadIdConflict.
-const (
-	ImportCompletedPayloadIdConflictReject ImportCompletedPayloadIdConflict = "reject"
-	ImportCompletedPayloadIdConflictRemap  ImportCompletedPayloadIdConflict = "remap"
-)
-
-// Valid indicates whether the value is a known member of the ImportCompletedPayloadIdConflict enum.
-func (e ImportCompletedPayloadIdConflict) Valid() bool {
-	switch e {
-	case ImportCompletedPayloadIdConflictReject:
-		return true
-	case ImportCompletedPayloadIdConflictRemap:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ImportJobStatus.
-const (
-	ImportJobStatusApplying   ImportJobStatus = "applying"
-	ImportJobStatusDone       ImportJobStatus = "done"
-	ImportJobStatusFailed     ImportJobStatus = "failed"
-	ImportJobStatusValidating ImportJobStatus = "validating"
-)
-
-// Valid indicates whether the value is a known member of the ImportJobStatus enum.
-func (e ImportJobStatus) Valid() bool {
-	switch e {
-	case ImportJobStatusApplying:
-		return true
-	case ImportJobStatusDone:
-		return true
-	case ImportJobStatusFailed:
-		return true
-	case ImportJobStatusValidating:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InsightQueryChart.
-const (
-	InsightQueryChartBurnUp         InsightQueryChart = "burn_up"
-	InsightQueryChartCumulativeFlow InsightQueryChart = "cumulative_flow"
-	InsightQueryChartCycleTime      InsightQueryChart = "cycle_time"
-)
-
-// Valid indicates whether the value is a known member of the InsightQueryChart enum.
-func (e InsightQueryChart) Valid() bool {
-	switch e {
-	case InsightQueryChartBurnUp:
-		return true
-	case InsightQueryChartCumulativeFlow:
-		return true
-	case InsightQueryChartCycleTime:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InsightQueryInterval.
-const (
-	InsightQueryIntervalDay  InsightQueryInterval = "day"
-	InsightQueryIntervalWeek InsightQueryInterval = "week"
-)
-
-// Valid indicates whether the value is a known member of the InsightQueryInterval enum.
-func (e InsightQueryInterval) Valid() bool {
-	switch e {
-	case InsightQueryIntervalDay:
-		return true
-	case InsightQueryIntervalWeek:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InsightQueryMeasure.
-const (
-	InsightQueryMeasureCount    InsightQueryMeasure = "count"
-	InsightQueryMeasureEstimate InsightQueryMeasure = "estimate"
-)
-
-// Valid indicates whether the value is a known member of the InsightQueryMeasure enum.
-func (e InsightQueryMeasure) Valid() bool {
-	switch e {
-	case InsightQueryMeasureCount:
-		return true
-	case InsightQueryMeasureEstimate:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InsightSeriesChart.
-const (
-	InsightSeriesChartBurnUp         InsightSeriesChart = "burn_up"
-	InsightSeriesChartCumulativeFlow InsightSeriesChart = "cumulative_flow"
-	InsightSeriesChartCycleTime      InsightSeriesChart = "cycle_time"
-)
-
-// Valid indicates whether the value is a known member of the InsightSeriesChart enum.
-func (e InsightSeriesChart) Valid() bool {
-	switch e {
-	case InsightSeriesChartBurnUp:
-		return true
-	case InsightSeriesChartCumulativeFlow:
-		return true
-	case InsightSeriesChartCycleTime:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InsightSeriesInterval.
-const (
-	InsightSeriesIntervalDay  InsightSeriesInterval = "day"
-	InsightSeriesIntervalWeek InsightSeriesInterval = "week"
-)
-
-// Valid indicates whether the value is a known member of the InsightSeriesInterval enum.
-func (e InsightSeriesInterval) Valid() bool {
-	switch e {
-	case InsightSeriesIntervalDay:
-		return true
-	case InsightSeriesIntervalWeek:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InsightSeriesMeasure.
-const (
-	InsightSeriesMeasureCount    InsightSeriesMeasure = "count"
-	InsightSeriesMeasureEstimate InsightSeriesMeasure = "estimate"
-)
-
-// Valid indicates whether the value is a known member of the InsightSeriesMeasure enum.
-func (e InsightSeriesMeasure) Valid() bool {
-	switch e {
-	case InsightSeriesMeasureCount:
-		return true
-	case InsightSeriesMeasureEstimate:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InvitationRole.
-const (
-	InvitationRoleAdmin  InvitationRole = "admin"
-	InvitationRoleGuest  InvitationRole = "guest"
-	InvitationRoleMember InvitationRole = "member"
-	InvitationRoleOwner  InvitationRole = "owner"
-)
-
-// Valid indicates whether the value is a known member of the InvitationRole enum.
-func (e InvitationRole) Valid() bool {
-	switch e {
-	case InvitationRoleAdmin:
-		return true
-	case InvitationRoleGuest:
-		return true
-	case InvitationRoleMember:
-		return true
-	case InvitationRoleOwner:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InvitationCreatedPayloadRole.
-const (
-	InvitationCreatedPayloadRoleAdmin  InvitationCreatedPayloadRole = "admin"
-	InvitationCreatedPayloadRoleGuest  InvitationCreatedPayloadRole = "guest"
-	InvitationCreatedPayloadRoleMember InvitationCreatedPayloadRole = "member"
-	InvitationCreatedPayloadRoleOwner  InvitationCreatedPayloadRole = "owner"
-)
-
-// Valid indicates whether the value is a known member of the InvitationCreatedPayloadRole enum.
-func (e InvitationCreatedPayloadRole) Valid() bool {
-	switch e {
-	case InvitationCreatedPayloadRoleAdmin:
-		return true
-	case InvitationCreatedPayloadRoleGuest:
-		return true
-	case InvitationCreatedPayloadRoleMember:
-		return true
-	case InvitationCreatedPayloadRoleOwner:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InviteMemberArgsRole.
-const (
-	InviteMemberArgsRoleAdmin  InviteMemberArgsRole = "admin"
-	InviteMemberArgsRoleGuest  InviteMemberArgsRole = "guest"
-	InviteMemberArgsRoleMember InviteMemberArgsRole = "member"
-	InviteMemberArgsRoleOwner  InviteMemberArgsRole = "owner"
-)
-
-// Valid indicates whether the value is a known member of the InviteMemberArgsRole enum.
-func (e InviteMemberArgsRole) Valid() bool {
-	switch e {
-	case InviteMemberArgsRoleAdmin:
-		return true
-	case InviteMemberArgsRoleGuest:
-		return true
-	case InviteMemberArgsRoleMember:
-		return true
-	case InviteMemberArgsRoleOwner:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InviteMemberMutationName.
-const (
-	InviteMemberMutationNameInviteMember InviteMemberMutationName = "inviteMember"
-)
-
-// Valid indicates whether the value is a known member of the InviteMemberMutationName enum.
-func (e InviteMemberMutationName) Valid() bool {
-	switch e {
-	case InviteMemberMutationNameInviteMember:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InviteMemberMutationVersion.
-const (
-	InviteMemberMutationVersionN1 InviteMemberMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the InviteMemberMutationVersion enum.
-func (e InviteMemberMutationVersion) Valid() bool {
-	switch e {
-	case InviteMemberMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ItemFilterConditionField0.
-const (
-	ItemFilterConditionField0Assignee       ItemFilterConditionField0 = "assignee"
-	ItemFilterConditionField0Confidential   ItemFilterConditionField0 = "confidential"
-	ItemFilterConditionField0CreatedAt      ItemFilterConditionField0 = "created_at"
-	ItemFilterConditionField0CreatedBy      ItemFilterConditionField0 = "created_by"
-	ItemFilterConditionField0Cycle          ItemFilterConditionField0 = "cycle"
-	ItemFilterConditionField0DueOn          ItemFilterConditionField0 = "due_on"
-	ItemFilterConditionField0Estimate       ItemFilterConditionField0 = "estimate"
-	ItemFilterConditionField0Label          ItemFilterConditionField0 = "label"
-	ItemFilterConditionField0Parent         ItemFilterConditionField0 = "parent"
-	ItemFilterConditionField0Priority       ItemFilterConditionField0 = "priority"
-	ItemFilterConditionField0Project        ItemFilterConditionField0 = "project"
-	ItemFilterConditionField0Release        ItemFilterConditionField0 = "release"
-	ItemFilterConditionField0StartOn        ItemFilterConditionField0 = "start_on"
-	ItemFilterConditionField0Status         ItemFilterConditionField0 = "status"
-	ItemFilterConditionField0StatusCategory ItemFilterConditionField0 = "status_category"
-	ItemFilterConditionField0Team           ItemFilterConditionField0 = "team"
-	ItemFilterConditionField0UpdatedAt      ItemFilterConditionField0 = "updated_at"
-)
-
-// Valid indicates whether the value is a known member of the ItemFilterConditionField0 enum.
-func (e ItemFilterConditionField0) Valid() bool {
-	switch e {
-	case ItemFilterConditionField0Assignee:
-		return true
-	case ItemFilterConditionField0Confidential:
-		return true
-	case ItemFilterConditionField0CreatedAt:
-		return true
-	case ItemFilterConditionField0CreatedBy:
-		return true
-	case ItemFilterConditionField0Cycle:
-		return true
-	case ItemFilterConditionField0DueOn:
-		return true
-	case ItemFilterConditionField0Estimate:
-		return true
-	case ItemFilterConditionField0Label:
-		return true
-	case ItemFilterConditionField0Parent:
-		return true
-	case ItemFilterConditionField0Priority:
-		return true
-	case ItemFilterConditionField0Project:
-		return true
-	case ItemFilterConditionField0Release:
-		return true
-	case ItemFilterConditionField0StartOn:
-		return true
-	case ItemFilterConditionField0Status:
-		return true
-	case ItemFilterConditionField0StatusCategory:
-		return true
-	case ItemFilterConditionField0Team:
-		return true
-	case ItemFilterConditionField0UpdatedAt:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ItemFilterConditionOp.
-const (
-	After      ItemFilterConditionOp = "after"
-	Before     ItemFilterConditionOp = "before"
-	Eq         ItemFilterConditionOp = "eq"
-	Gt         ItemFilterConditionOp = "gt"
-	Gte        ItemFilterConditionOp = "gte"
-	HasAll     ItemFilterConditionOp = "has_all"
-	HasAny     ItemFilterConditionOp = "has_any"
-	HasNone    ItemFilterConditionOp = "has_none"
-	In         ItemFilterConditionOp = "in"
-	IsNotSet   ItemFilterConditionOp = "is_not_set"
-	IsSet      ItemFilterConditionOp = "is_set"
-	Lt         ItemFilterConditionOp = "lt"
-	Lte        ItemFilterConditionOp = "lte"
-	NotIn      ItemFilterConditionOp = "not_in"
-	OnOrAfter  ItemFilterConditionOp = "on_or_after"
-	OnOrBefore ItemFilterConditionOp = "on_or_before"
-)
-
-// Valid indicates whether the value is a known member of the ItemFilterConditionOp enum.
-func (e ItemFilterConditionOp) Valid() bool {
-	switch e {
-	case After:
-		return true
-	case Before:
-		return true
-	case Eq:
-		return true
-	case Gt:
-		return true
-	case Gte:
-		return true
-	case HasAll:
-		return true
-	case HasAny:
-		return true
-	case HasNone:
-		return true
-	case In:
-		return true
-	case IsNotSet:
-		return true
-	case IsSet:
-		return true
-	case Lt:
-		return true
-	case Lte:
-		return true
-	case NotIn:
-		return true
-	case OnOrAfter:
-		return true
-	case OnOrBefore:
 		return true
 	default:
 		return false
@@ -3552,60 +1479,6 @@ func (e ItemLinkRemovedPayloadKind) Valid() bool {
 	case ItemLinkRemovedPayloadKindDuplicates:
 		return true
 	case ItemLinkRemovedPayloadKindRelates:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ItemOrderDirection.
-const (
-	ItemOrderDirectionAsc  ItemOrderDirection = "asc"
-	ItemOrderDirectionDesc ItemOrderDirection = "desc"
-)
-
-// Valid indicates whether the value is a known member of the ItemOrderDirection enum.
-func (e ItemOrderDirection) Valid() bool {
-	switch e {
-	case ItemOrderDirectionAsc:
-		return true
-	case ItemOrderDirectionDesc:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ItemOrderField.
-const (
-	ItemOrderFieldCreatedAt ItemOrderField = "created_at"
-	ItemOrderFieldDueOn     ItemOrderField = "due_on"
-	ItemOrderFieldEstimate  ItemOrderField = "estimate"
-	ItemOrderFieldNumber    ItemOrderField = "number"
-	ItemOrderFieldPriority  ItemOrderField = "priority"
-	ItemOrderFieldRank      ItemOrderField = "rank"
-	ItemOrderFieldStartOn   ItemOrderField = "start_on"
-	ItemOrderFieldUpdatedAt ItemOrderField = "updated_at"
-)
-
-// Valid indicates whether the value is a known member of the ItemOrderField enum.
-func (e ItemOrderField) Valid() bool {
-	switch e {
-	case ItemOrderFieldCreatedAt:
-		return true
-	case ItemOrderFieldDueOn:
-		return true
-	case ItemOrderFieldEstimate:
-		return true
-	case ItemOrderFieldNumber:
-		return true
-	case ItemOrderFieldPriority:
-		return true
-	case ItemOrderFieldRank:
-		return true
-	case ItemOrderFieldStartOn:
-		return true
-	case ItemOrderFieldUpdatedAt:
 		return true
 	default:
 		return false
@@ -3780,105 +1653,6 @@ func (e LinkItemsMutationVersion) Valid() bool {
 	}
 }
 
-// Defines values for MarkNotificationsReadMutationName.
-const (
-	MarkNotificationsReadMutationNameMarkNotificationsRead MarkNotificationsReadMutationName = "markNotificationsRead"
-)
-
-// Valid indicates whether the value is a known member of the MarkNotificationsReadMutationName enum.
-func (e MarkNotificationsReadMutationName) Valid() bool {
-	switch e {
-	case MarkNotificationsReadMutationNameMarkNotificationsRead:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for MarkNotificationsReadMutationVersion.
-const (
-	MarkNotificationsReadMutationVersionN1 MarkNotificationsReadMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the MarkNotificationsReadMutationVersion enum.
-func (e MarkNotificationsReadMutationVersion) Valid() bool {
-	switch e {
-	case MarkNotificationsReadMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for MeAutonomyLevel.
-const (
-	MeAutonomyLevelAuto        MeAutonomyLevel = "auto"
-	MeAutonomyLevelAutoLowRisk MeAutonomyLevel = "auto_low_risk"
-	MeAutonomyLevelPropose     MeAutonomyLevel = "propose"
-)
-
-// Valid indicates whether the value is a known member of the MeAutonomyLevel enum.
-func (e MeAutonomyLevel) Valid() bool {
-	switch e {
-	case MeAutonomyLevelAuto:
-		return true
-	case MeAutonomyLevelAutoLowRisk:
-		return true
-	case MeAutonomyLevelPropose:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for MeRole.
-const (
-	MeRoleAdmin  MeRole = "admin"
-	MeRoleGuest  MeRole = "guest"
-	MeRoleMember MeRole = "member"
-	MeRoleOwner  MeRole = "owner"
-)
-
-// Valid indicates whether the value is a known member of the MeRole enum.
-func (e MeRole) Valid() bool {
-	switch e {
-	case MeRoleAdmin:
-		return true
-	case MeRoleGuest:
-		return true
-	case MeRoleMember:
-		return true
-	case MeRoleOwner:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for MemberRole.
-const (
-	MemberRoleAdmin  MemberRole = "admin"
-	MemberRoleGuest  MemberRole = "guest"
-	MemberRoleMember MemberRole = "member"
-	MemberRoleOwner  MemberRole = "owner"
-)
-
-// Valid indicates whether the value is a known member of the MemberRole enum.
-func (e MemberRole) Valid() bool {
-	switch e {
-	case MemberRoleAdmin:
-		return true
-	case MemberRoleGuest:
-		return true
-	case MemberRoleMember:
-		return true
-	case MemberRoleOwner:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for MemberAddedPayloadRole.
 const (
 	MemberAddedPayloadRoleAdmin  MemberAddedPayloadRole = "admin"
@@ -3951,114 +1725,6 @@ func (e MemberRoleChangedPayloadChangesRoleTo) Valid() bool {
 	}
 }
 
-// Defines values for ModelProviderKind.
-const (
-	ModelProviderKindAnthropic        ModelProviderKind = "anthropic"
-	ModelProviderKindOpenaiCompatible ModelProviderKind = "openai_compatible"
-)
-
-// Valid indicates whether the value is a known member of the ModelProviderKind enum.
-func (e ModelProviderKind) Valid() bool {
-	switch e {
-	case ModelProviderKindAnthropic:
-		return true
-	case ModelProviderKindOpenaiCompatible:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ModelProviderRole.
-const (
-	ModelProviderRoleChat       ModelProviderRole = "chat"
-	ModelProviderRoleEmbeddings ModelProviderRole = "embeddings"
-)
-
-// Valid indicates whether the value is a known member of the ModelProviderRole enum.
-func (e ModelProviderRole) Valid() bool {
-	switch e {
-	case ModelProviderRoleChat:
-		return true
-	case ModelProviderRoleEmbeddings:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ModelProviderInputKind.
-const (
-	ModelProviderInputKindAnthropic        ModelProviderInputKind = "anthropic"
-	ModelProviderInputKindOpenaiCompatible ModelProviderInputKind = "openai_compatible"
-)
-
-// Valid indicates whether the value is a known member of the ModelProviderInputKind enum.
-func (e ModelProviderInputKind) Valid() bool {
-	switch e {
-	case ModelProviderInputKindAnthropic:
-		return true
-	case ModelProviderInputKindOpenaiCompatible:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ModelProviderRemovedPayloadRole.
-const (
-	ModelProviderRemovedPayloadRoleChat       ModelProviderRemovedPayloadRole = "chat"
-	ModelProviderRemovedPayloadRoleEmbeddings ModelProviderRemovedPayloadRole = "embeddings"
-)
-
-// Valid indicates whether the value is a known member of the ModelProviderRemovedPayloadRole enum.
-func (e ModelProviderRemovedPayloadRole) Valid() bool {
-	switch e {
-	case ModelProviderRemovedPayloadRoleChat:
-		return true
-	case ModelProviderRemovedPayloadRoleEmbeddings:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ModelProviderUpdatedPayloadKind.
-const (
-	ModelProviderUpdatedPayloadKindAnthropic        ModelProviderUpdatedPayloadKind = "anthropic"
-	ModelProviderUpdatedPayloadKindOpenaiCompatible ModelProviderUpdatedPayloadKind = "openai_compatible"
-)
-
-// Valid indicates whether the value is a known member of the ModelProviderUpdatedPayloadKind enum.
-func (e ModelProviderUpdatedPayloadKind) Valid() bool {
-	switch e {
-	case ModelProviderUpdatedPayloadKindAnthropic:
-		return true
-	case ModelProviderUpdatedPayloadKindOpenaiCompatible:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ModelProviderUpdatedPayloadRole.
-const (
-	ModelProviderUpdatedPayloadRoleChat       ModelProviderUpdatedPayloadRole = "chat"
-	ModelProviderUpdatedPayloadRoleEmbeddings ModelProviderUpdatedPayloadRole = "embeddings"
-)
-
-// Valid indicates whether the value is a known member of the ModelProviderUpdatedPayloadRole enum.
-func (e ModelProviderUpdatedPayloadRole) Valid() bool {
-	switch e {
-	case ModelProviderUpdatedPayloadRoleChat:
-		return true
-	case ModelProviderUpdatedPayloadRoleEmbeddings:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for MoveItemMutationName.
 const (
 	MoveItemMutationNameMoveItem MoveItemMutationName = "moveItem"
@@ -4091,83 +1757,47 @@ func (e MoveItemMutationVersion) Valid() bool {
 
 // Defines values for MutationName.
 const (
-	MutationNameAddAttachment              MutationName = "addAttachment"
-	MutationNameAddComment                 MutationName = "addComment"
-	MutationNameAddLabel                   MutationName = "addLabel"
-	MutationNameAddProjectMember           MutationName = "addProjectMember"
-	MutationNameAddTeamMember              MutationName = "addTeamMember"
-	MutationNameApplyChangeSet             MutationName = "applyChangeSet"
-	MutationNameApproveProposal            MutationName = "approveProposal"
-	MutationNameArchiveField               MutationName = "archiveField"
-	MutationNameArchiveProject             MutationName = "archiveProject"
-	MutationNameAssign                     MutationName = "assign"
-	MutationNameChangeMemberRole           MutationName = "changeMemberRole"
-	MutationNameCreateAgent                MutationName = "createAgent"
-	MutationNameCreateAutomation           MutationName = "createAutomation"
-	MutationNameCreateChangeSet            MutationName = "createChangeSet"
-	MutationNameCreateCycle                MutationName = "createCycle"
-	MutationNameCreateField                MutationName = "createField"
-	MutationNameCreateItem                 MutationName = "createItem"
-	MutationNameCreateLabel                MutationName = "createLabel"
-	MutationNameCreateProject              MutationName = "createProject"
-	MutationNameCreateProposal             MutationName = "createProposal"
-	MutationNameCreateRelease              MutationName = "createRelease"
-	MutationNameCreateStatus               MutationName = "createStatus"
-	MutationNameCreateTeam                 MutationName = "createTeam"
-	MutationNameCreateView                 MutationName = "createView"
-	MutationNameDeleteAutomation           MutationName = "deleteAutomation"
-	MutationNameDeleteComment              MutationName = "deleteComment"
-	MutationNameDeleteCycle                MutationName = "deleteCycle"
-	MutationNameDeleteItem                 MutationName = "deleteItem"
-	MutationNameDeleteLabel                MutationName = "deleteLabel"
-	MutationNameDeleteRelease              MutationName = "deleteRelease"
-	MutationNameDeleteStatus               MutationName = "deleteStatus"
-	MutationNameDeleteTeam                 MutationName = "deleteTeam"
-	MutationNameDeleteView                 MutationName = "deleteView"
-	MutationNameDisableAgent               MutationName = "disableAgent"
-	MutationNameDiscardChangeSet           MutationName = "discardChangeSet"
-	MutationNameEditComment                MutationName = "editComment"
-	MutationNameEnableAgent                MutationName = "enableAgent"
-	MutationNameGrantItemAccess            MutationName = "grantItemAccess"
-	MutationNameInviteMember               MutationName = "inviteMember"
-	MutationNameLinkItems                  MutationName = "linkItems"
-	MutationNameMarkNotificationsRead      MutationName = "markNotificationsRead"
-	MutationNameMoveItem                   MutationName = "moveItem"
-	MutationNameRejectProposal             MutationName = "rejectProposal"
-	MutationNameRemoveAttachment           MutationName = "removeAttachment"
-	MutationNameRemoveLabel                MutationName = "removeLabel"
-	MutationNameRemoveMember               MutationName = "removeMember"
-	MutationNameRemoveProjectMember        MutationName = "removeProjectMember"
-	MutationNameRemoveTeamMember           MutationName = "removeTeamMember"
-	MutationNameReopenRelease              MutationName = "reopenRelease"
-	MutationNameRevertChangeSet            MutationName = "revertChangeSet"
-	MutationNameRevokeInvitation           MutationName = "revokeInvitation"
-	MutationNameRevokeItemAccess           MutationName = "revokeItemAccess"
-	MutationNameSetConfidential            MutationName = "setConfidential"
-	MutationNameSetCustomFieldValue        MutationName = "setCustomFieldValue"
-	MutationNameSetFavorites               MutationName = "setFavorites"
-	MutationNameSetNotificationPreferences MutationName = "setNotificationPreferences"
-	MutationNameSetPreferences             MutationName = "setPreferences"
-	MutationNameSetStatus                  MutationName = "setStatus"
-	MutationNameShipRelease                MutationName = "shipRelease"
-	MutationNameUnarchiveField             MutationName = "unarchiveField"
-	MutationNameUnarchiveProject           MutationName = "unarchiveProject"
-	MutationNameUnlinkItems                MutationName = "unlinkItems"
-	MutationNameUnwatchItem                MutationName = "unwatchItem"
-	MutationNameUpdateAgent                MutationName = "updateAgent"
-	MutationNameUpdateAutomation           MutationName = "updateAutomation"
-	MutationNameUpdateChangeSet            MutationName = "updateChangeSet"
-	MutationNameUpdateCycle                MutationName = "updateCycle"
-	MutationNameUpdateField                MutationName = "updateField"
-	MutationNameUpdateItemFields           MutationName = "updateItemFields"
-	MutationNameUpdateLabel                MutationName = "updateLabel"
-	MutationNameUpdateProject              MutationName = "updateProject"
-	MutationNameUpdateRelease              MutationName = "updateRelease"
-	MutationNameUpdateStatus               MutationName = "updateStatus"
-	MutationNameUpdateTeam                 MutationName = "updateTeam"
-	MutationNameUpdateView                 MutationName = "updateView"
-	MutationNameUpdateWorkspaceSettings    MutationName = "updateWorkspaceSettings"
-	MutationNameWatchItem                  MutationName = "watchItem"
+	MutationNameAddAttachment       MutationName = "addAttachment"
+	MutationNameAddComment          MutationName = "addComment"
+	MutationNameAddLabel            MutationName = "addLabel"
+	MutationNameAddProjectMember    MutationName = "addProjectMember"
+	MutationNameApproveProposal     MutationName = "approveProposal"
+	MutationNameArchiveProject      MutationName = "archiveProject"
+	MutationNameAssign              MutationName = "assign"
+	MutationNameCreateAgent         MutationName = "createAgent"
+	MutationNameCreateCycle         MutationName = "createCycle"
+	MutationNameCreateItem          MutationName = "createItem"
+	MutationNameCreateLabel         MutationName = "createLabel"
+	MutationNameCreateProject       MutationName = "createProject"
+	MutationNameCreateProposal      MutationName = "createProposal"
+	MutationNameCreateStatus        MutationName = "createStatus"
+	MutationNameDeleteComment       MutationName = "deleteComment"
+	MutationNameDeleteCycle         MutationName = "deleteCycle"
+	MutationNameDeleteItem          MutationName = "deleteItem"
+	MutationNameDeleteLabel         MutationName = "deleteLabel"
+	MutationNameDeleteStatus        MutationName = "deleteStatus"
+	MutationNameDisableAgent        MutationName = "disableAgent"
+	MutationNameEditComment         MutationName = "editComment"
+	MutationNameEnableAgent         MutationName = "enableAgent"
+	MutationNameGrantItemAccess     MutationName = "grantItemAccess"
+	MutationNameLinkItems           MutationName = "linkItems"
+	MutationNameMoveItem            MutationName = "moveItem"
+	MutationNameRejectProposal      MutationName = "rejectProposal"
+	MutationNameRemoveAttachment    MutationName = "removeAttachment"
+	MutationNameRemoveLabel         MutationName = "removeLabel"
+	MutationNameRemoveProjectMember MutationName = "removeProjectMember"
+	MutationNameRevokeItemAccess    MutationName = "revokeItemAccess"
+	MutationNameSetConfidential     MutationName = "setConfidential"
+	MutationNameSetCustomFieldValue MutationName = "setCustomFieldValue"
+	MutationNameSetStatus           MutationName = "setStatus"
+	MutationNameUnarchiveProject    MutationName = "unarchiveProject"
+	MutationNameUnlinkItems         MutationName = "unlinkItems"
+	MutationNameUpdateAgent         MutationName = "updateAgent"
+	MutationNameUpdateCycle         MutationName = "updateCycle"
+	MutationNameUpdateItemFields    MutationName = "updateItemFields"
+	MutationNameUpdateLabel         MutationName = "updateLabel"
+	MutationNameUpdateProject       MutationName = "updateProject"
+	MutationNameUpdateStatus        MutationName = "updateStatus"
 )
 
 // Valid indicates whether the value is a known member of the MutationName enum.
@@ -4181,29 +1811,15 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameAddProjectMember:
 		return true
-	case MutationNameAddTeamMember:
-		return true
-	case MutationNameApplyChangeSet:
-		return true
 	case MutationNameApproveProposal:
-		return true
-	case MutationNameArchiveField:
 		return true
 	case MutationNameArchiveProject:
 		return true
 	case MutationNameAssign:
 		return true
-	case MutationNameChangeMemberRole:
-		return true
 	case MutationNameCreateAgent:
 		return true
-	case MutationNameCreateAutomation:
-		return true
-	case MutationNameCreateChangeSet:
-		return true
 	case MutationNameCreateCycle:
-		return true
-	case MutationNameCreateField:
 		return true
 	case MutationNameCreateItem:
 		return true
@@ -4213,15 +1829,7 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameCreateProposal:
 		return true
-	case MutationNameCreateRelease:
-		return true
 	case MutationNameCreateStatus:
-		return true
-	case MutationNameCreateTeam:
-		return true
-	case MutationNameCreateView:
-		return true
-	case MutationNameDeleteAutomation:
 		return true
 	case MutationNameDeleteComment:
 		return true
@@ -4231,17 +1839,9 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameDeleteLabel:
 		return true
-	case MutationNameDeleteRelease:
-		return true
 	case MutationNameDeleteStatus:
 		return true
-	case MutationNameDeleteTeam:
-		return true
-	case MutationNameDeleteView:
-		return true
 	case MutationNameDisableAgent:
-		return true
-	case MutationNameDiscardChangeSet:
 		return true
 	case MutationNameEditComment:
 		return true
@@ -4249,11 +1849,7 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameGrantItemAccess:
 		return true
-	case MutationNameInviteMember:
-		return true
 	case MutationNameLinkItems:
-		return true
-	case MutationNameMarkNotificationsRead:
 		return true
 	case MutationNameMoveItem:
 		return true
@@ -4263,17 +1859,7 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameRemoveLabel:
 		return true
-	case MutationNameRemoveMember:
-		return true
 	case MutationNameRemoveProjectMember:
-		return true
-	case MutationNameRemoveTeamMember:
-		return true
-	case MutationNameReopenRelease:
-		return true
-	case MutationNameRevertChangeSet:
-		return true
-	case MutationNameRevokeInvitation:
 		return true
 	case MutationNameRevokeItemAccess:
 		return true
@@ -4281,33 +1867,15 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameSetCustomFieldValue:
 		return true
-	case MutationNameSetFavorites:
-		return true
-	case MutationNameSetNotificationPreferences:
-		return true
-	case MutationNameSetPreferences:
-		return true
 	case MutationNameSetStatus:
-		return true
-	case MutationNameShipRelease:
-		return true
-	case MutationNameUnarchiveField:
 		return true
 	case MutationNameUnarchiveProject:
 		return true
 	case MutationNameUnlinkItems:
 		return true
-	case MutationNameUnwatchItem:
-		return true
 	case MutationNameUpdateAgent:
 		return true
-	case MutationNameUpdateAutomation:
-		return true
-	case MutationNameUpdateChangeSet:
-		return true
 	case MutationNameUpdateCycle:
-		return true
-	case MutationNameUpdateField:
 		return true
 	case MutationNameUpdateItemFields:
 		return true
@@ -4315,17 +1883,7 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameUpdateProject:
 		return true
-	case MutationNameUpdateRelease:
-		return true
 	case MutationNameUpdateStatus:
-		return true
-	case MutationNameUpdateTeam:
-		return true
-	case MutationNameUpdateView:
-		return true
-	case MutationNameUpdateWorkspaceSettings:
-		return true
-	case MutationNameWatchItem:
 		return true
 	default:
 		return false
@@ -4356,64 +1914,12 @@ func (e MutationResultStatus) Valid() bool {
 	}
 }
 
-// Defines values for NotificationReason.
-const (
-	Assigned        NotificationReason = "assigned"
-	Commented       NotificationReason = "commented"
-	Mentioned       NotificationReason = "mentioned"
-	ProposalDecided NotificationReason = "proposal_decided"
-	ReviewRequested NotificationReason = "review_requested"
-	StatusChanged   NotificationReason = "status_changed"
-)
-
-// Valid indicates whether the value is a known member of the NotificationReason enum.
-func (e NotificationReason) Valid() bool {
-	switch e {
-	case Assigned:
-		return true
-	case Commented:
-		return true
-	case Mentioned:
-		return true
-	case ProposalDecided:
-		return true
-	case ReviewRequested:
-		return true
-	case StatusChanged:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for OAuthClientSummaryKind.
-const (
-	OAuthClientSummaryKindApp              OAuthClientSummaryKind = "app"
-	OAuthClientSummaryKindMetadataDocument OAuthClientSummaryKind = "metadata_document"
-	OAuthClientSummaryKindRegistered       OAuthClientSummaryKind = "registered"
-)
-
-// Valid indicates whether the value is a known member of the OAuthClientSummaryKind enum.
-func (e OAuthClientSummaryKind) Valid() bool {
-	switch e {
-	case OAuthClientSummaryKindApp:
-		return true
-	case OAuthClientSummaryKindMetadataDocument:
-		return true
-	case OAuthClientSummaryKindRegistered:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for OAuthScope.
 const (
 	AttachmentsWrite OAuthScope = "attachments:write"
 	CommentsRead     OAuthScope = "comments:read"
 	CommentsWrite    OAuthScope = "comments:write"
 	ConfidentialRead OAuthScope = "confidential:read"
-	ConfigPropose    OAuthScope = "config:propose"
 	ItemsPropose     OAuthScope = "items:propose"
 	ItemsRead        OAuthScope = "items:read"
 	ItemsWrite       OAuthScope = "items:write"
@@ -4433,8 +1939,6 @@ func (e OAuthScope) Valid() bool {
 		return true
 	case ConfidentialRead:
 		return true
-	case ConfigPropose:
-		return true
 	case ItemsPropose:
 		return true
 	case ItemsRead:
@@ -4446,189 +1950,6 @@ func (e OAuthScope) Valid() bool {
 	case ProjectsRead:
 		return true
 	case ProjectsWrite:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for OidcProviderSource.
-const (
-	OidcProviderSourceDeployment OidcProviderSource = "deployment"
-	OidcProviderSourceWorkspace  OidcProviderSource = "workspace"
-)
-
-// Valid indicates whether the value is a known member of the OidcProviderSource enum.
-func (e OidcProviderSource) Valid() bool {
-	switch e {
-	case OidcProviderSourceDeployment:
-		return true
-	case OidcProviderSourceWorkspace:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PlaybookPlaybookVersion.
-const (
-	PlaybookPlaybookVersionN1 PlaybookPlaybookVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the PlaybookPlaybookVersion enum.
-func (e PlaybookPlaybookVersion) Valid() bool {
-	switch e {
-	case PlaybookPlaybookVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PlaybookQuestionsType.
-const (
-	PlaybookQuestionsTypeBoolean  PlaybookQuestionsType = "boolean"
-	PlaybookQuestionsTypeChoice   PlaybookQuestionsType = "choice"
-	PlaybookQuestionsTypeText     PlaybookQuestionsType = "text"
-	PlaybookQuestionsTypeTextList PlaybookQuestionsType = "text_list"
-)
-
-// Valid indicates whether the value is a known member of the PlaybookQuestionsType enum.
-func (e PlaybookQuestionsType) Valid() bool {
-	switch e {
-	case PlaybookQuestionsTypeBoolean:
-		return true
-	case PlaybookQuestionsTypeChoice:
-		return true
-	case PlaybookQuestionsTypeText:
-		return true
-	case PlaybookQuestionsTypeTextList:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PlaybookSummaryQuestionsType.
-const (
-	PlaybookSummaryQuestionsTypeBoolean  PlaybookSummaryQuestionsType = "boolean"
-	PlaybookSummaryQuestionsTypeChoice   PlaybookSummaryQuestionsType = "choice"
-	PlaybookSummaryQuestionsTypeText     PlaybookSummaryQuestionsType = "text"
-	PlaybookSummaryQuestionsTypeTextList PlaybookSummaryQuestionsType = "text_list"
-)
-
-// Valid indicates whether the value is a known member of the PlaybookSummaryQuestionsType enum.
-func (e PlaybookSummaryQuestionsType) Valid() bool {
-	switch e {
-	case PlaybookSummaryQuestionsTypeBoolean:
-		return true
-	case PlaybookSummaryQuestionsTypeChoice:
-		return true
-	case PlaybookSummaryQuestionsTypeText:
-		return true
-	case PlaybookSummaryQuestionsTypeTextList:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PreferenceContrast.
-const (
-	PreferenceContrastMore     PreferenceContrast = "more"
-	PreferenceContrastStandard PreferenceContrast = "standard"
-	PreferenceContrastSystem   PreferenceContrast = "system"
-)
-
-// Valid indicates whether the value is a known member of the PreferenceContrast enum.
-func (e PreferenceContrast) Valid() bool {
-	switch e {
-	case PreferenceContrastMore:
-		return true
-	case PreferenceContrastStandard:
-		return true
-	case PreferenceContrastSystem:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PreferenceDensity.
-const (
-	PreferenceDensityComfortable PreferenceDensity = "comfortable"
-	PreferenceDensityCompact     PreferenceDensity = "compact"
-	PreferenceDensitySystem      PreferenceDensity = "system"
-)
-
-// Valid indicates whether the value is a known member of the PreferenceDensity enum.
-func (e PreferenceDensity) Valid() bool {
-	switch e {
-	case PreferenceDensityComfortable:
-		return true
-	case PreferenceDensityCompact:
-		return true
-	case PreferenceDensitySystem:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PreferenceMotion.
-const (
-	PreferenceMotionOff     PreferenceMotion = "off"
-	PreferenceMotionReduced PreferenceMotion = "reduced"
-	PreferenceMotionSystem  PreferenceMotion = "system"
-)
-
-// Valid indicates whether the value is a known member of the PreferenceMotion enum.
-func (e PreferenceMotion) Valid() bool {
-	switch e {
-	case PreferenceMotionOff:
-		return true
-	case PreferenceMotionReduced:
-		return true
-	case PreferenceMotionSystem:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PreferenceSidebar.
-const (
-	End   PreferenceSidebar = "end"
-	Start PreferenceSidebar = "start"
-)
-
-// Valid indicates whether the value is a known member of the PreferenceSidebar enum.
-func (e PreferenceSidebar) Valid() bool {
-	switch e {
-	case End:
-		return true
-	case Start:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PreferenceTheme.
-const (
-	PreferenceThemeDark   PreferenceTheme = "dark"
-	PreferenceThemeLight  PreferenceTheme = "light"
-	PreferenceThemeSystem PreferenceTheme = "system"
-)
-
-// Valid indicates whether the value is a known member of the PreferenceTheme enum.
-func (e PreferenceTheme) Valid() bool {
-	switch e {
-	case PreferenceThemeDark:
-		return true
-	case PreferenceThemeLight:
-		return true
-	case PreferenceThemeSystem:
 		return true
 	default:
 		return false
@@ -4650,27 +1971,6 @@ func (e PresenceState) Valid() bool {
 	case PresenceStateIdle:
 		return true
 	case PresenceStateViewing:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ProjectFeatures.
-const (
-	ProjectFeaturesCycles    ProjectFeatures = "cycles"
-	ProjectFeaturesEstimates ProjectFeatures = "estimates"
-	ProjectFeaturesReleases  ProjectFeatures = "releases"
-)
-
-// Valid indicates whether the value is a known member of the ProjectFeatures enum.
-func (e ProjectFeatures) Valid() bool {
-	switch e {
-	case ProjectFeaturesCycles:
-		return true
-	case ProjectFeaturesEstimates:
-		return true
-	case ProjectFeaturesReleases:
 		return true
 	default:
 		return false
@@ -4830,21 +2130,6 @@ func (e ProposedMutationName) Valid() bool {
 	}
 }
 
-// Defines values for PushSubscriptionChannel.
-const (
-	PushSubscriptionChannelWebPush PushSubscriptionChannel = "web_push"
-)
-
-// Valid indicates whether the value is a known member of the PushSubscriptionChannel enum.
-func (e PushSubscriptionChannel) Valid() bool {
-	switch e {
-	case PushSubscriptionChannelWebPush:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for RejectProposalMutationName.
 const (
 	RejectProposalMutationNameRejectProposal RejectProposalMutationName = "rejectProposal"
@@ -4935,36 +2220,6 @@ func (e RemoveLabelMutationVersion) Valid() bool {
 	}
 }
 
-// Defines values for RemoveMemberMutationName.
-const (
-	RemoveMemberMutationNameRemoveMember RemoveMemberMutationName = "removeMember"
-)
-
-// Valid indicates whether the value is a known member of the RemoveMemberMutationName enum.
-func (e RemoveMemberMutationName) Valid() bool {
-	switch e {
-	case RemoveMemberMutationNameRemoveMember:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for RemoveMemberMutationVersion.
-const (
-	RemoveMemberMutationVersionN1 RemoveMemberMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the RemoveMemberMutationVersion enum.
-func (e RemoveMemberMutationVersion) Valid() bool {
-	switch e {
-	case RemoveMemberMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for RemoveProjectMemberMutationName.
 const (
 	RemoveProjectMemberMutationNameRemoveProjectMember RemoveProjectMemberMutationName = "removeProjectMember"
@@ -4995,126 +2250,6 @@ func (e RemoveProjectMemberMutationVersion) Valid() bool {
 	}
 }
 
-// Defines values for RemoveTeamMemberMutationName.
-const (
-	RemoveTeamMemberMutationNameRemoveTeamMember RemoveTeamMemberMutationName = "removeTeamMember"
-)
-
-// Valid indicates whether the value is a known member of the RemoveTeamMemberMutationName enum.
-func (e RemoveTeamMemberMutationName) Valid() bool {
-	switch e {
-	case RemoveTeamMemberMutationNameRemoveTeamMember:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for RemoveTeamMemberMutationVersion.
-const (
-	RemoveTeamMemberMutationVersionN1 RemoveTeamMemberMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the RemoveTeamMemberMutationVersion enum.
-func (e RemoveTeamMemberMutationVersion) Valid() bool {
-	switch e {
-	case RemoveTeamMemberMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ReopenReleaseMutationName.
-const (
-	ReopenReleaseMutationNameReopenRelease ReopenReleaseMutationName = "reopenRelease"
-)
-
-// Valid indicates whether the value is a known member of the ReopenReleaseMutationName enum.
-func (e ReopenReleaseMutationName) Valid() bool {
-	switch e {
-	case ReopenReleaseMutationNameReopenRelease:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ReopenReleaseMutationVersion.
-const (
-	ReopenReleaseMutationVersionN1 ReopenReleaseMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the ReopenReleaseMutationVersion enum.
-func (e ReopenReleaseMutationVersion) Valid() bool {
-	switch e {
-	case ReopenReleaseMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for RevertChangeSetMutationName.
-const (
-	RevertChangeSetMutationNameRevertChangeSet RevertChangeSetMutationName = "revertChangeSet"
-)
-
-// Valid indicates whether the value is a known member of the RevertChangeSetMutationName enum.
-func (e RevertChangeSetMutationName) Valid() bool {
-	switch e {
-	case RevertChangeSetMutationNameRevertChangeSet:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for RevertChangeSetMutationVersion.
-const (
-	RevertChangeSetMutationVersionN1 RevertChangeSetMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the RevertChangeSetMutationVersion enum.
-func (e RevertChangeSetMutationVersion) Valid() bool {
-	switch e {
-	case RevertChangeSetMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for RevokeInvitationMutationName.
-const (
-	RevokeInvitationMutationNameRevokeInvitation RevokeInvitationMutationName = "revokeInvitation"
-)
-
-// Valid indicates whether the value is a known member of the RevokeInvitationMutationName enum.
-func (e RevokeInvitationMutationName) Valid() bool {
-	switch e {
-	case RevokeInvitationMutationNameRevokeInvitation:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for RevokeInvitationMutationVersion.
-const (
-	RevokeInvitationMutationVersionN1 RevokeInvitationMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the RevokeInvitationMutationVersion enum.
-func (e RevokeInvitationMutationVersion) Valid() bool {
-	switch e {
-	case RevokeInvitationMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for RevokeItemAccessMutationName.
 const (
 	RevokeItemAccessMutationNameRevokeItemAccess RevokeItemAccessMutationName = "revokeItemAccess"
@@ -5139,27 +2274,6 @@ const (
 func (e RevokeItemAccessMutationVersion) Valid() bool {
 	switch e {
 	case RevokeItemAccessMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SessionCredentialKind.
-const (
-	SessionCredentialKindEmailCode SessionCredentialKind = "email_code"
-	SessionCredentialKindOidc      SessionCredentialKind = "oidc"
-	SessionCredentialKindPasskey   SessionCredentialKind = "passkey"
-)
-
-// Valid indicates whether the value is a known member of the SessionCredentialKind enum.
-func (e SessionCredentialKind) Valid() bool {
-	switch e {
-	case SessionCredentialKindEmailCode:
-		return true
-	case SessionCredentialKindOidc:
-		return true
-	case SessionCredentialKindPasskey:
 		return true
 	default:
 		return false
@@ -5226,96 +2340,6 @@ func (e SetCustomFieldValueMutationVersion) Valid() bool {
 	}
 }
 
-// Defines values for SetFavoritesMutationName.
-const (
-	SetFavoritesMutationNameSetFavorites SetFavoritesMutationName = "setFavorites"
-)
-
-// Valid indicates whether the value is a known member of the SetFavoritesMutationName enum.
-func (e SetFavoritesMutationName) Valid() bool {
-	switch e {
-	case SetFavoritesMutationNameSetFavorites:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SetFavoritesMutationVersion.
-const (
-	SetFavoritesMutationVersionN1 SetFavoritesMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the SetFavoritesMutationVersion enum.
-func (e SetFavoritesMutationVersion) Valid() bool {
-	switch e {
-	case SetFavoritesMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SetNotificationPreferencesMutationName.
-const (
-	SetNotificationPreferencesMutationNameSetNotificationPreferences SetNotificationPreferencesMutationName = "setNotificationPreferences"
-)
-
-// Valid indicates whether the value is a known member of the SetNotificationPreferencesMutationName enum.
-func (e SetNotificationPreferencesMutationName) Valid() bool {
-	switch e {
-	case SetNotificationPreferencesMutationNameSetNotificationPreferences:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SetNotificationPreferencesMutationVersion.
-const (
-	SetNotificationPreferencesMutationVersionN1 SetNotificationPreferencesMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the SetNotificationPreferencesMutationVersion enum.
-func (e SetNotificationPreferencesMutationVersion) Valid() bool {
-	switch e {
-	case SetNotificationPreferencesMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SetPreferencesMutationName.
-const (
-	SetPreferencesMutationNameSetPreferences SetPreferencesMutationName = "setPreferences"
-)
-
-// Valid indicates whether the value is a known member of the SetPreferencesMutationName enum.
-func (e SetPreferencesMutationName) Valid() bool {
-	switch e {
-	case SetPreferencesMutationNameSetPreferences:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SetPreferencesMutationVersion.
-const (
-	SetPreferencesMutationVersionN1 SetPreferencesMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the SetPreferencesMutationVersion enum.
-func (e SetPreferencesMutationVersion) Valid() bool {
-	switch e {
-	case SetPreferencesMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for SetStatusMutationName.
 const (
 	SetStatusMutationNameSetStatus SetStatusMutationName = "setStatus"
@@ -5340,36 +2364,6 @@ const (
 func (e SetStatusMutationVersion) Valid() bool {
 	switch e {
 	case SetStatusMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ShipReleaseMutationName.
-const (
-	ShipReleaseMutationNameShipRelease ShipReleaseMutationName = "shipRelease"
-)
-
-// Valid indicates whether the value is a known member of the ShipReleaseMutationName enum.
-func (e ShipReleaseMutationName) Valid() bool {
-	switch e {
-	case ShipReleaseMutationNameShipRelease:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ShipReleaseMutationVersion.
-const (
-	ShipReleaseMutationVersionN1 ShipReleaseMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the ShipReleaseMutationVersion enum.
-func (e ShipReleaseMutationVersion) Valid() bool {
-	switch e {
-	case ShipReleaseMutationVersionN1:
 		return true
 	default:
 		return false
@@ -5525,13 +2519,13 @@ func (e SyncClientMessage2Type) Valid() bool {
 
 // Defines values for SyncServerMessage0Type.
 const (
-	SyncServerMessage0TypeReady SyncServerMessage0Type = "ready"
+	Ready SyncServerMessage0Type = "ready"
 )
 
 // Valid indicates whether the value is a known member of the SyncServerMessage0Type enum.
 func (e SyncServerMessage0Type) Valid() bool {
 	switch e {
-	case SyncServerMessage0TypeReady:
+	case Ready:
 		return true
 	default:
 		return false
@@ -5585,26 +2579,11 @@ func (e SyncServerMessage3Type) Valid() bool {
 
 // Defines values for SyncServerMessage4Type.
 const (
-	Position SyncServerMessage4Type = "position"
+	Pong SyncServerMessage4Type = "pong"
 )
 
 // Valid indicates whether the value is a known member of the SyncServerMessage4Type enum.
 func (e SyncServerMessage4Type) Valid() bool {
-	switch e {
-	case Position:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SyncServerMessage5Type.
-const (
-	Pong SyncServerMessage5Type = "pong"
-)
-
-// Valid indicates whether the value is a known member of the SyncServerMessage5Type enum.
-func (e SyncServerMessage5Type) Valid() bool {
 	switch e {
 	case Pong:
 		return true
@@ -5613,84 +2592,15 @@ func (e SyncServerMessage5Type) Valid() bool {
 	}
 }
 
-// Defines values for SyncServerMessage6Type.
+// Defines values for SyncServerMessage5Type.
 const (
-	Error SyncServerMessage6Type = "error"
+	Error SyncServerMessage5Type = "error"
 )
 
-// Valid indicates whether the value is a known member of the SyncServerMessage6Type enum.
-func (e SyncServerMessage6Type) Valid() bool {
+// Valid indicates whether the value is a known member of the SyncServerMessage5Type enum.
+func (e SyncServerMessage5Type) Valid() bool {
 	switch e {
 	case Error:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for TeamColorToken.
-const (
-	TeamColorTokenBlue   TeamColorToken = "blue"
-	TeamColorTokenGray   TeamColorToken = "gray"
-	TeamColorTokenGreen  TeamColorToken = "green"
-	TeamColorTokenOrange TeamColorToken = "orange"
-	TeamColorTokenPink   TeamColorToken = "pink"
-	TeamColorTokenPurple TeamColorToken = "purple"
-	TeamColorTokenRed    TeamColorToken = "red"
-	TeamColorTokenTeal   TeamColorToken = "teal"
-	TeamColorTokenYellow TeamColorToken = "yellow"
-)
-
-// Valid indicates whether the value is a known member of the TeamColorToken enum.
-func (e TeamColorToken) Valid() bool {
-	switch e {
-	case TeamColorTokenBlue:
-		return true
-	case TeamColorTokenGray:
-		return true
-	case TeamColorTokenGreen:
-		return true
-	case TeamColorTokenOrange:
-		return true
-	case TeamColorTokenPink:
-		return true
-	case TeamColorTokenPurple:
-		return true
-	case TeamColorTokenRed:
-		return true
-	case TeamColorTokenTeal:
-		return true
-	case TeamColorTokenYellow:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UnarchiveFieldMutationName.
-const (
-	UnarchiveFieldMutationNameUnarchiveField UnarchiveFieldMutationName = "unarchiveField"
-)
-
-// Valid indicates whether the value is a known member of the UnarchiveFieldMutationName enum.
-func (e UnarchiveFieldMutationName) Valid() bool {
-	switch e {
-	case UnarchiveFieldMutationNameUnarchiveField:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UnarchiveFieldMutationVersion.
-const (
-	UnarchiveFieldMutationVersionN1 UnarchiveFieldMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the UnarchiveFieldMutationVersion enum.
-func (e UnarchiveFieldMutationVersion) Valid() bool {
-	switch e {
-	case UnarchiveFieldMutationVersionN1:
 		return true
 	default:
 		return false
@@ -5778,36 +2688,6 @@ func (e UnlinkItemsMutationVersion) Valid() bool {
 	}
 }
 
-// Defines values for UnwatchItemMutationName.
-const (
-	UnwatchItemMutationNameUnwatchItem UnwatchItemMutationName = "unwatchItem"
-)
-
-// Valid indicates whether the value is a known member of the UnwatchItemMutationName enum.
-func (e UnwatchItemMutationName) Valid() bool {
-	switch e {
-	case UnwatchItemMutationNameUnwatchItem:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UnwatchItemMutationVersion.
-const (
-	UnwatchItemMutationVersionN1 UnwatchItemMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the UnwatchItemMutationVersion enum.
-func (e UnwatchItemMutationVersion) Valid() bool {
-	switch e {
-	case UnwatchItemMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for UpdateAgentArgsFieldsAutonomyLevel.
 const (
 	UpdateAgentArgsFieldsAutonomyLevelAuto        UpdateAgentArgsFieldsAutonomyLevel = "auto"
@@ -5859,66 +2739,6 @@ func (e UpdateAgentMutationVersion) Valid() bool {
 	}
 }
 
-// Defines values for UpdateAutomationMutationName.
-const (
-	UpdateAutomationMutationNameUpdateAutomation UpdateAutomationMutationName = "updateAutomation"
-)
-
-// Valid indicates whether the value is a known member of the UpdateAutomationMutationName enum.
-func (e UpdateAutomationMutationName) Valid() bool {
-	switch e {
-	case UpdateAutomationMutationNameUpdateAutomation:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateAutomationMutationVersion.
-const (
-	UpdateAutomationMutationVersionN1 UpdateAutomationMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the UpdateAutomationMutationVersion enum.
-func (e UpdateAutomationMutationVersion) Valid() bool {
-	switch e {
-	case UpdateAutomationMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateChangeSetMutationName.
-const (
-	UpdateChangeSetMutationNameUpdateChangeSet UpdateChangeSetMutationName = "updateChangeSet"
-)
-
-// Valid indicates whether the value is a known member of the UpdateChangeSetMutationName enum.
-func (e UpdateChangeSetMutationName) Valid() bool {
-	switch e {
-	case UpdateChangeSetMutationNameUpdateChangeSet:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateChangeSetMutationVersion.
-const (
-	UpdateChangeSetMutationVersionN1 UpdateChangeSetMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the UpdateChangeSetMutationVersion enum.
-func (e UpdateChangeSetMutationVersion) Valid() bool {
-	switch e {
-	case UpdateChangeSetMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for UpdateCycleMutationName.
 const (
 	UpdateCycleMutationNameUpdateCycle UpdateCycleMutationName = "updateCycle"
@@ -5943,75 +2763,6 @@ const (
 func (e UpdateCycleMutationVersion) Valid() bool {
 	switch e {
 	case UpdateCycleMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateFieldArgsFieldsOptionsColor.
-const (
-	UpdateFieldArgsFieldsOptionsColorBlue   UpdateFieldArgsFieldsOptionsColor = "blue"
-	UpdateFieldArgsFieldsOptionsColorGray   UpdateFieldArgsFieldsOptionsColor = "gray"
-	UpdateFieldArgsFieldsOptionsColorGreen  UpdateFieldArgsFieldsOptionsColor = "green"
-	UpdateFieldArgsFieldsOptionsColorOrange UpdateFieldArgsFieldsOptionsColor = "orange"
-	UpdateFieldArgsFieldsOptionsColorPink   UpdateFieldArgsFieldsOptionsColor = "pink"
-	UpdateFieldArgsFieldsOptionsColorPurple UpdateFieldArgsFieldsOptionsColor = "purple"
-	UpdateFieldArgsFieldsOptionsColorRed    UpdateFieldArgsFieldsOptionsColor = "red"
-	UpdateFieldArgsFieldsOptionsColorTeal   UpdateFieldArgsFieldsOptionsColor = "teal"
-	UpdateFieldArgsFieldsOptionsColorYellow UpdateFieldArgsFieldsOptionsColor = "yellow"
-)
-
-// Valid indicates whether the value is a known member of the UpdateFieldArgsFieldsOptionsColor enum.
-func (e UpdateFieldArgsFieldsOptionsColor) Valid() bool {
-	switch e {
-	case UpdateFieldArgsFieldsOptionsColorBlue:
-		return true
-	case UpdateFieldArgsFieldsOptionsColorGray:
-		return true
-	case UpdateFieldArgsFieldsOptionsColorGreen:
-		return true
-	case UpdateFieldArgsFieldsOptionsColorOrange:
-		return true
-	case UpdateFieldArgsFieldsOptionsColorPink:
-		return true
-	case UpdateFieldArgsFieldsOptionsColorPurple:
-		return true
-	case UpdateFieldArgsFieldsOptionsColorRed:
-		return true
-	case UpdateFieldArgsFieldsOptionsColorTeal:
-		return true
-	case UpdateFieldArgsFieldsOptionsColorYellow:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateFieldMutationName.
-const (
-	UpdateFieldMutationNameUpdateField UpdateFieldMutationName = "updateField"
-)
-
-// Valid indicates whether the value is a known member of the UpdateFieldMutationName enum.
-func (e UpdateFieldMutationName) Valid() bool {
-	switch e {
-	case UpdateFieldMutationNameUpdateField:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateFieldMutationVersion.
-const (
-	UpdateFieldMutationVersionN1 UpdateFieldMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the UpdateFieldMutationVersion enum.
-func (e UpdateFieldMutationVersion) Valid() bool {
-	switch e {
-	case UpdateFieldMutationVersionN1:
 		return true
 	default:
 		return false
@@ -6117,27 +2868,6 @@ func (e UpdateLabelMutationVersion) Valid() bool {
 	}
 }
 
-// Defines values for UpdateProjectArgsFieldsFeatures.
-const (
-	UpdateProjectArgsFieldsFeaturesCycles    UpdateProjectArgsFieldsFeatures = "cycles"
-	UpdateProjectArgsFieldsFeaturesEstimates UpdateProjectArgsFieldsFeatures = "estimates"
-	UpdateProjectArgsFieldsFeaturesReleases  UpdateProjectArgsFieldsFeatures = "releases"
-)
-
-// Valid indicates whether the value is a known member of the UpdateProjectArgsFieldsFeatures enum.
-func (e UpdateProjectArgsFieldsFeatures) Valid() bool {
-	switch e {
-	case UpdateProjectArgsFieldsFeaturesCycles:
-		return true
-	case UpdateProjectArgsFieldsFeaturesEstimates:
-		return true
-	case UpdateProjectArgsFieldsFeaturesReleases:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for UpdateProjectArgsFieldsVisibility.
 const (
 	UpdateProjectArgsFieldsVisibilityPrivate   UpdateProjectArgsFieldsVisibility = "private"
@@ -6183,36 +2913,6 @@ const (
 func (e UpdateProjectMutationVersion) Valid() bool {
 	switch e {
 	case UpdateProjectMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateReleaseMutationName.
-const (
-	UpdateReleaseMutationNameUpdateRelease UpdateReleaseMutationName = "updateRelease"
-)
-
-// Valid indicates whether the value is a known member of the UpdateReleaseMutationName enum.
-func (e UpdateReleaseMutationName) Valid() bool {
-	switch e {
-	case UpdateReleaseMutationNameUpdateRelease:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateReleaseMutationVersion.
-const (
-	UpdateReleaseMutationVersionN1 UpdateReleaseMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the UpdateReleaseMutationVersion enum.
-func (e UpdateReleaseMutationVersion) Valid() bool {
-	switch e {
-	case UpdateReleaseMutationVersionN1:
 		return true
 	default:
 		return false
@@ -6276,387 +2976,6 @@ func (e UpdateStatusMutationVersion) Valid() bool {
 	}
 }
 
-// Defines values for UpdateTeamArgsFieldsColorToken.
-const (
-	UpdateTeamArgsFieldsColorTokenBlue   UpdateTeamArgsFieldsColorToken = "blue"
-	UpdateTeamArgsFieldsColorTokenGray   UpdateTeamArgsFieldsColorToken = "gray"
-	UpdateTeamArgsFieldsColorTokenGreen  UpdateTeamArgsFieldsColorToken = "green"
-	UpdateTeamArgsFieldsColorTokenOrange UpdateTeamArgsFieldsColorToken = "orange"
-	UpdateTeamArgsFieldsColorTokenPink   UpdateTeamArgsFieldsColorToken = "pink"
-	UpdateTeamArgsFieldsColorTokenPurple UpdateTeamArgsFieldsColorToken = "purple"
-	UpdateTeamArgsFieldsColorTokenRed    UpdateTeamArgsFieldsColorToken = "red"
-	UpdateTeamArgsFieldsColorTokenTeal   UpdateTeamArgsFieldsColorToken = "teal"
-	UpdateTeamArgsFieldsColorTokenYellow UpdateTeamArgsFieldsColorToken = "yellow"
-)
-
-// Valid indicates whether the value is a known member of the UpdateTeamArgsFieldsColorToken enum.
-func (e UpdateTeamArgsFieldsColorToken) Valid() bool {
-	switch e {
-	case UpdateTeamArgsFieldsColorTokenBlue:
-		return true
-	case UpdateTeamArgsFieldsColorTokenGray:
-		return true
-	case UpdateTeamArgsFieldsColorTokenGreen:
-		return true
-	case UpdateTeamArgsFieldsColorTokenOrange:
-		return true
-	case UpdateTeamArgsFieldsColorTokenPink:
-		return true
-	case UpdateTeamArgsFieldsColorTokenPurple:
-		return true
-	case UpdateTeamArgsFieldsColorTokenRed:
-		return true
-	case UpdateTeamArgsFieldsColorTokenTeal:
-		return true
-	case UpdateTeamArgsFieldsColorTokenYellow:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateTeamMutationName.
-const (
-	UpdateTeamMutationNameUpdateTeam UpdateTeamMutationName = "updateTeam"
-)
-
-// Valid indicates whether the value is a known member of the UpdateTeamMutationName enum.
-func (e UpdateTeamMutationName) Valid() bool {
-	switch e {
-	case UpdateTeamMutationNameUpdateTeam:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateTeamMutationVersion.
-const (
-	UpdateTeamMutationVersionN1 UpdateTeamMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the UpdateTeamMutationVersion enum.
-func (e UpdateTeamMutationVersion) Valid() bool {
-	switch e {
-	case UpdateTeamMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateViewMutationName.
-const (
-	UpdateViewMutationNameUpdateView UpdateViewMutationName = "updateView"
-)
-
-// Valid indicates whether the value is a known member of the UpdateViewMutationName enum.
-func (e UpdateViewMutationName) Valid() bool {
-	switch e {
-	case UpdateViewMutationNameUpdateView:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateViewMutationVersion.
-const (
-	UpdateViewMutationVersionN1 UpdateViewMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the UpdateViewMutationVersion enum.
-func (e UpdateViewMutationVersion) Valid() bool {
-	switch e {
-	case UpdateViewMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateWorkspaceSettingsArgsFieldsWeekStartsOn.
-const (
-	UpdateWorkspaceSettingsArgsFieldsWeekStartsOnMonday   UpdateWorkspaceSettingsArgsFieldsWeekStartsOn = "monday"
-	UpdateWorkspaceSettingsArgsFieldsWeekStartsOnSaturday UpdateWorkspaceSettingsArgsFieldsWeekStartsOn = "saturday"
-	UpdateWorkspaceSettingsArgsFieldsWeekStartsOnSunday   UpdateWorkspaceSettingsArgsFieldsWeekStartsOn = "sunday"
-)
-
-// Valid indicates whether the value is a known member of the UpdateWorkspaceSettingsArgsFieldsWeekStartsOn enum.
-func (e UpdateWorkspaceSettingsArgsFieldsWeekStartsOn) Valid() bool {
-	switch e {
-	case UpdateWorkspaceSettingsArgsFieldsWeekStartsOnMonday:
-		return true
-	case UpdateWorkspaceSettingsArgsFieldsWeekStartsOnSaturday:
-		return true
-	case UpdateWorkspaceSettingsArgsFieldsWeekStartsOnSunday:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateWorkspaceSettingsMutationName.
-const (
-	UpdateWorkspaceSettingsMutationNameUpdateWorkspaceSettings UpdateWorkspaceSettingsMutationName = "updateWorkspaceSettings"
-)
-
-// Valid indicates whether the value is a known member of the UpdateWorkspaceSettingsMutationName enum.
-func (e UpdateWorkspaceSettingsMutationName) Valid() bool {
-	switch e {
-	case UpdateWorkspaceSettingsMutationNameUpdateWorkspaceSettings:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateWorkspaceSettingsMutationVersion.
-const (
-	UpdateWorkspaceSettingsMutationVersionN1 UpdateWorkspaceSettingsMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the UpdateWorkspaceSettingsMutationVersion enum.
-func (e UpdateWorkspaceSettingsMutationVersion) Valid() bool {
-	switch e {
-	case UpdateWorkspaceSettingsMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ViewOrderByDirection.
-const (
-	ViewOrderByDirectionAsc  ViewOrderByDirection = "asc"
-	ViewOrderByDirectionDesc ViewOrderByDirection = "desc"
-)
-
-// Valid indicates whether the value is a known member of the ViewOrderByDirection enum.
-func (e ViewOrderByDirection) Valid() bool {
-	switch e {
-	case ViewOrderByDirectionAsc:
-		return true
-	case ViewOrderByDirectionDesc:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ViewScopeKind.
-const (
-	ViewScopeKindProject   ViewScopeKind = "project"
-	ViewScopeKindTeam      ViewScopeKind = "team"
-	ViewScopeKindWorkspace ViewScopeKind = "workspace"
-)
-
-// Valid indicates whether the value is a known member of the ViewScopeKind enum.
-func (e ViewScopeKind) Valid() bool {
-	switch e {
-	case ViewScopeKindProject:
-		return true
-	case ViewScopeKindTeam:
-		return true
-	case ViewScopeKindWorkspace:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ViewGroupField0.
-const (
-	ViewGroupField0Assignee       ViewGroupField0 = "assignee"
-	ViewGroupField0Cycle          ViewGroupField0 = "cycle"
-	ViewGroupField0Label          ViewGroupField0 = "label"
-	ViewGroupField0Parent         ViewGroupField0 = "parent"
-	ViewGroupField0Priority       ViewGroupField0 = "priority"
-	ViewGroupField0Project        ViewGroupField0 = "project"
-	ViewGroupField0Release        ViewGroupField0 = "release"
-	ViewGroupField0Status         ViewGroupField0 = "status"
-	ViewGroupField0StatusCategory ViewGroupField0 = "status_category"
-	ViewGroupField0Team           ViewGroupField0 = "team"
-)
-
-// Valid indicates whether the value is a known member of the ViewGroupField0 enum.
-func (e ViewGroupField0) Valid() bool {
-	switch e {
-	case ViewGroupField0Assignee:
-		return true
-	case ViewGroupField0Cycle:
-		return true
-	case ViewGroupField0Label:
-		return true
-	case ViewGroupField0Parent:
-		return true
-	case ViewGroupField0Priority:
-		return true
-	case ViewGroupField0Project:
-		return true
-	case ViewGroupField0Release:
-		return true
-	case ViewGroupField0Status:
-		return true
-	case ViewGroupField0StatusCategory:
-		return true
-	case ViewGroupField0Team:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ViewLayout.
-const (
-	ViewLayoutBoard    ViewLayout = "board"
-	ViewLayoutList     ViewLayout = "list"
-	ViewLayoutTable    ViewLayout = "table"
-	ViewLayoutTimeline ViewLayout = "timeline"
-)
-
-// Valid indicates whether the value is a known member of the ViewLayout enum.
-func (e ViewLayout) Valid() bool {
-	switch e {
-	case ViewLayoutBoard:
-		return true
-	case ViewLayoutList:
-		return true
-	case ViewLayoutTable:
-		return true
-	case ViewLayoutTimeline:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ViewProperty0.
-const (
-	ViewProperty0Assignee  ViewProperty0 = "assignee"
-	ViewProperty0CreatedAt ViewProperty0 = "created_at"
-	ViewProperty0Cycle     ViewProperty0 = "cycle"
-	ViewProperty0DueOn     ViewProperty0 = "due_on"
-	ViewProperty0Estimate  ViewProperty0 = "estimate"
-	ViewProperty0Key       ViewProperty0 = "key"
-	ViewProperty0Labels    ViewProperty0 = "labels"
-	ViewProperty0Parent    ViewProperty0 = "parent"
-	ViewProperty0Priority  ViewProperty0 = "priority"
-	ViewProperty0Project   ViewProperty0 = "project"
-	ViewProperty0Release   ViewProperty0 = "release"
-	ViewProperty0StartOn   ViewProperty0 = "start_on"
-	ViewProperty0Status    ViewProperty0 = "status"
-	ViewProperty0UpdatedAt ViewProperty0 = "updated_at"
-)
-
-// Valid indicates whether the value is a known member of the ViewProperty0 enum.
-func (e ViewProperty0) Valid() bool {
-	switch e {
-	case ViewProperty0Assignee:
-		return true
-	case ViewProperty0CreatedAt:
-		return true
-	case ViewProperty0Cycle:
-		return true
-	case ViewProperty0DueOn:
-		return true
-	case ViewProperty0Estimate:
-		return true
-	case ViewProperty0Key:
-		return true
-	case ViewProperty0Labels:
-		return true
-	case ViewProperty0Parent:
-		return true
-	case ViewProperty0Priority:
-		return true
-	case ViewProperty0Project:
-		return true
-	case ViewProperty0Release:
-		return true
-	case ViewProperty0StartOn:
-		return true
-	case ViewProperty0Status:
-		return true
-	case ViewProperty0UpdatedAt:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for WatchItemMutationName.
-const (
-	WatchItemMutationNameWatchItem WatchItemMutationName = "watchItem"
-)
-
-// Valid indicates whether the value is a known member of the WatchItemMutationName enum.
-func (e WatchItemMutationName) Valid() bool {
-	switch e {
-	case WatchItemMutationNameWatchItem:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for WatchItemMutationVersion.
-const (
-	WatchItemMutationVersionN1 WatchItemMutationVersion = 1
-)
-
-// Valid indicates whether the value is a known member of the WatchItemMutationVersion enum.
-func (e WatchItemMutationVersion) Valid() bool {
-	switch e {
-	case WatchItemMutationVersionN1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for WorkspaceSettingsWeekStartsOn.
-const (
-	WorkspaceSettingsWeekStartsOnMonday   WorkspaceSettingsWeekStartsOn = "monday"
-	WorkspaceSettingsWeekStartsOnSaturday WorkspaceSettingsWeekStartsOn = "saturday"
-	WorkspaceSettingsWeekStartsOnSunday   WorkspaceSettingsWeekStartsOn = "sunday"
-)
-
-// Valid indicates whether the value is a known member of the WorkspaceSettingsWeekStartsOn enum.
-func (e WorkspaceSettingsWeekStartsOn) Valid() bool {
-	switch e {
-	case WorkspaceSettingsWeekStartsOnMonday:
-		return true
-	case WorkspaceSettingsWeekStartsOnSaturday:
-		return true
-	case WorkspaceSettingsWeekStartsOnSunday:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListActorsParamsKind.
-const (
-	ListActorsParamsKindAgent ListActorsParamsKind = "agent"
-	ListActorsParamsKindApp   ListActorsParamsKind = "app"
-	ListActorsParamsKindHuman ListActorsParamsKind = "human"
-)
-
-// Valid indicates whether the value is a known member of the ListActorsParamsKind enum.
-func (e ListActorsParamsKind) Valid() bool {
-	switch e {
-	case ListActorsParamsKindAgent:
-		return true
-	case ListActorsParamsKindApp:
-		return true
-	case ListActorsParamsKindHuman:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for ListAgentsParamsStatus.
 const (
 	ListAgentsParamsStatusActive   ListAgentsParamsStatus = "active"
@@ -6669,69 +2988,6 @@ func (e ListAgentsParamsStatus) Valid() bool {
 	case ListAgentsParamsStatusActive:
 		return true
 	case ListAgentsParamsStatusDisabled:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListChangeSetsParamsStatus.
-const (
-	ListChangeSetsParamsStatusApplied   ListChangeSetsParamsStatus = "applied"
-	ListChangeSetsParamsStatusDiscarded ListChangeSetsParamsStatus = "discarded"
-	ListChangeSetsParamsStatusOpen      ListChangeSetsParamsStatus = "open"
-)
-
-// Valid indicates whether the value is a known member of the ListChangeSetsParamsStatus enum.
-func (e ListChangeSetsParamsStatus) Valid() bool {
-	switch e {
-	case ListChangeSetsParamsStatusApplied:
-		return true
-	case ListChangeSetsParamsStatusDiscarded:
-		return true
-	case ListChangeSetsParamsStatusOpen:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateImportParamsIdConflict.
-const (
-	CreateImportParamsIdConflictReject CreateImportParamsIdConflict = "reject"
-	CreateImportParamsIdConflictRemap  CreateImportParamsIdConflict = "remap"
-)
-
-// Valid indicates whether the value is a known member of the CreateImportParamsIdConflict enum.
-func (e CreateImportParamsIdConflict) Valid() bool {
-	switch e {
-	case CreateImportParamsIdConflictReject:
-		return true
-	case CreateImportParamsIdConflictRemap:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListMembersParamsRole.
-const (
-	ListMembersParamsRoleAdmin  ListMembersParamsRole = "admin"
-	ListMembersParamsRoleGuest  ListMembersParamsRole = "guest"
-	ListMembersParamsRoleMember ListMembersParamsRole = "member"
-	ListMembersParamsRoleOwner  ListMembersParamsRole = "owner"
-)
-
-// Valid indicates whether the value is a known member of the ListMembersParamsRole enum.
-func (e ListMembersParamsRole) Valid() bool {
-	switch e {
-	case ListMembersParamsRoleAdmin:
-		return true
-	case ListMembersParamsRoleGuest:
-		return true
-	case ListMembersParamsRoleMember:
-		return true
-	case ListMembersParamsRoleOwner:
 		return true
 	default:
 		return false
@@ -6792,21 +3048,6 @@ func (e ListProposalsParamsStatus) Valid() bool {
 	}
 }
 
-// Defines values for CreatePushSubscriptionJSONBodyChannel.
-const (
-	CreatePushSubscriptionJSONBodyChannelWebPush CreatePushSubscriptionJSONBodyChannel = "web_push"
-)
-
-// Valid indicates whether the value is a known member of the CreatePushSubscriptionJSONBodyChannel enum.
-func (e CreatePushSubscriptionJSONBodyChannel) Valid() bool {
-	switch e {
-	case CreatePushSubscriptionJSONBodyChannelWebPush:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for SearchItemsParamsStatusCategory.
 const (
 	SearchItemsParamsStatusCategoryBacklog    SearchItemsParamsStatusCategory = "backlog"
@@ -6834,36 +3075,7 @@ func (e SearchItemsParamsStatusCategory) Valid() bool {
 	}
 }
 
-// Defines values for ListViewsParamsScopeKind.
-const (
-	ListViewsParamsScopeKindProject   ListViewsParamsScopeKind = "project"
-	ListViewsParamsScopeKindTeam      ListViewsParamsScopeKind = "team"
-	ListViewsParamsScopeKindWorkspace ListViewsParamsScopeKind = "workspace"
-)
-
-// Valid indicates whether the value is a known member of the ListViewsParamsScopeKind enum.
-func (e ListViewsParamsScopeKind) Valid() bool {
-	switch e {
-	case ListViewsParamsScopeKindProject:
-		return true
-	case ListViewsParamsScopeKindTeam:
-		return true
-	case ListViewsParamsScopeKindWorkspace:
-		return true
-	default:
-		return false
-	}
-}
-
-// AccessGrantedPayload Payload of `access.granted`. Per recipient, derived at delivery and never stored (specs/events.md). The recipient now may see the subject and loads it through the API.
-type AccessGrantedPayload struct {
-	Reason AccessGrantedPayloadReason `json:"reason"`
-}
-
-// AccessGrantedPayloadReason defines model for AccessGrantedPayload.Reason.
-type AccessGrantedPayloadReason string
-
-// AccessRevokedPayload Payload of `access.revoked`. Per recipient, derived at delivery and never stored (specs/events.md). The recipient deletes the subject and everything under it from local state.
+// AccessRevokedPayload Payload of `access.revoked`. Per recipient. The recipient deletes the subject and everything under it from local state.
 type AccessRevokedPayload struct {
 	Reason AccessRevokedPayloadReason `json:"reason"`
 }
@@ -6892,20 +3104,6 @@ type ActorDisabledPayload = map[string]any
 
 // ActorEnabledPayload Payload of `actor.enabled`.
 type ActorEnabledPayload = map[string]any
-
-// ActorListEntry defines model for ActorListEntry.
-type ActorListEntry struct {
-	DisplayName string               `json:"display_name"`
-	Id          openapi_types.UUID   `json:"id"`
-	Kind        ActorListEntryKind   `json:"kind"`
-	Status      ActorListEntryStatus `json:"status"`
-}
-
-// ActorListEntryKind defines model for ActorListEntry.Kind.
-type ActorListEntryKind string
-
-// ActorListEntryStatus defines model for ActorListEntry.Status.
-type ActorListEntryStatus string
 
 // ActorRef defines model for ActorRef.
 type ActorRef struct {
@@ -6949,9 +3147,6 @@ type AddAttachmentMutation struct {
 	IssuedAt *time.Time                   `json:"issued_at,omitempty"`
 	Name     AddAttachmentMutationName    `json:"name"`
 	Version  AddAttachmentMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // AddAttachmentMutationName defines model for AddAttachmentMutation.Name.
@@ -6990,9 +3185,6 @@ type AddCommentMutation struct {
 	IssuedAt *time.Time                `json:"issued_at,omitempty"`
 	Name     AddCommentMutationName    `json:"name"`
 	Version  AddCommentMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // AddCommentMutationName defines model for AddCommentMutation.Name.
@@ -7028,9 +3220,6 @@ type AddLabelMutation struct {
 	IssuedAt *time.Time              `json:"issued_at,omitempty"`
 	Name     AddLabelMutationName    `json:"name"`
 	Version  AddLabelMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // AddLabelMutationName defines model for AddLabelMutation.Name.
@@ -7066,9 +3255,6 @@ type AddProjectMemberMutation struct {
 	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
 	Name     AddProjectMemberMutationName    `json:"name"`
 	Version  AddProjectMemberMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // AddProjectMemberMutationName defines model for AddProjectMemberMutation.Name.
@@ -7076,44 +3262,6 @@ type AddProjectMemberMutationName string
 
 // AddProjectMemberMutationVersion defines model for AddProjectMemberMutation.Version.
 type AddProjectMemberMutationVersion int
-
-// AddTeamMemberArgs Add a person or agent to a team. See specs/mutations/addTeamMember.md.
-type AddTeamMemberArgs struct {
-	// ActorId An active person or agent of the workspace.
-	ActorId openapi_types.UUID `json:"actor_id"`
-
-	// TeamId The team.
-	TeamId openapi_types.UUID `json:"team_id"`
-}
-
-// AddTeamMemberMutation defines model for AddTeamMemberMutation.
-type AddTeamMemberMutation struct {
-	// Args Add a person or agent to a team. See specs/mutations/addTeamMember.md.
-	Args AddTeamMemberArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                   `json:"issued_at,omitempty"`
-	Name     AddTeamMemberMutationName    `json:"name"`
-	Version  AddTeamMemberMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// AddTeamMemberMutationName defines model for AddTeamMemberMutation.Name.
-type AddTeamMemberMutationName string
-
-// AddTeamMemberMutationVersion defines model for AddTeamMemberMutation.Version.
-type AddTeamMemberMutationVersion int
 
 // Agent defines model for Agent.
 type Agent struct {
@@ -7145,9 +3293,6 @@ type AgentClientSecretCreatedPayload struct {
 // AgentDetails defines model for AgentDetails.
 type AgentDetails struct {
 	AutonomyLevel AgentDetailsAutonomyLevel `json:"autonomy_level"`
-
-	// Builtin Present only for an agent the server creates and runs itself, such as a person's setup assistant (specs/assistant.md) or Automations agent (specs/automations.md). A built-in agent can't be changed with updateAgent or get client credentials, but can be disabled and enabled.
-	Builtin       *AgentDetailsBuiltin      `json:"builtin,omitempty"`
 	Description   nullable.Nullable[string] `json:"description"`
 	GrantedScopes []OAuthScope              `json:"granted_scopes"`
 	ModelHint     nullable.Nullable[string] `json:"model_hint"`
@@ -7156,9 +3301,6 @@ type AgentDetails struct {
 
 // AgentDetailsAutonomyLevel defines model for AgentDetails.AutonomyLevel.
 type AgentDetailsAutonomyLevel string
-
-// AgentDetailsBuiltin Present only for an agent the server creates and runs itself, such as a person's setup assistant (specs/assistant.md) or Automations agent (specs/automations.md). A built-in agent can't be changed with updateAgent or get client credentials, but can be disabled and enabled.
-type AgentDetailsBuiltin string
 
 // AgentStats defines model for AgentStats.
 type AgentStats struct {
@@ -7222,29 +3364,6 @@ type AgentUpdatedPayloadChangesAutonomyLevelTo string
 
 // App defines model for App.
 type App struct {
-	// AvailableUpdate A newer manifest version that needs scopes the app does not have yet. Applied with updateApp and granted_scopes.
-	AvailableUpdate nullable.Nullable[struct {
-		AddedScopes []OAuthScope `json:"added_scopes"`
-		Version     string       `json:"version"`
-	}] `json:"available_update"`
-
-	// CustomFields The custom fields the installed manifest declares, in manifest order, so clients can show and edit their values on items (Item.custom_fields, setCustomFieldValue). Empty when there are none.
-	CustomFields []struct {
-		Key string `json:"key"`
-
-		// Label label_key resolved like App.name; the key when no catalogue has it
-		Label    string `json:"label"`
-		LabelKey string `json:"label_key"`
-
-		// Options Present exactly when type is enum
-		Options *[]struct {
-			// Label label_key resolved like App.name; the value when no catalogue has it
-			Label    string `json:"label"`
-			LabelKey string `json:"label_key"`
-			Value    string `json:"value"`
-		} `json:"options,omitempty"`
-		Type AppCustomFieldsType `json:"type"`
-	} `json:"custom_fields"`
 	GrantedScopes []OAuthScope `json:"granted_scopes"`
 
 	// Id The app actor id
@@ -7253,266 +3372,20 @@ type App struct {
 
 	// ManifestId Reverse-DNS id from the manifest
 	ManifestId string `json:"manifest_id"`
-
-	// ManifestProblem reason_key of the last failed manifest fetch (app.manifest_unreachable or app.manifest_invalid), or of a newer manifest that was not applied (app.tool_prefix_changed or app.tool_prefix_taken); null once the installed manifest is current.
-	ManifestProblem nullable.Nullable[string] `json:"manifest_problem"`
-	ManifestUrl     string                    `json:"manifest_url"`
-
-	// Name The manifest name_key resolved through the app's catalogues for the request's Accept-Language (specs/app-manifest.md, Localisation); the manifest id when no catalogue has it.
-	Name    string `json:"name"`
-	Version string `json:"version"`
-	Webhook nullable.Nullable[struct {
+	Version    string `json:"version"`
+	Webhook    nullable.Nullable[struct {
 		Enabled bool   `json:"enabled"`
 		Url     string `json:"url"`
 	}] `json:"webhook,omitempty"`
 }
-
-// AppCustomFieldsType defines model for App.CustomFields.Type.
-type AppCustomFieldsType string
-
-// AppBridgeAttachmentPick The result of an attachment_source picker, passed to dialog.close.
-type AppBridgeAttachmentPick struct {
-	MimeType   string  `json:"mime_type"`
-	Name       string  `json:"name"`
-	PreviewUrl *string `json:"preview_url,omitempty"`
-	Url        string  `json:"url"`
-}
-
-// AppBridgeConnect Host to app, with a MessagePort transferred alongside. Every later message goes over that port.
-type AppBridgeConnect struct {
-	App *struct {
-		// Id The app actor id
-		Id         openapi_types.UUID `json:"id"`
-		ManifestId string             `json:"manifest_id"`
-	} `json:"app,omitempty"`
-	Context *AppBridgeContext  `json:"context,omitempty"`
-	Locale  *string            `json:"locale,omitempty"`
-	Mb      AppBridgeConnectMb `json:"mb"`
-
-	// Scopes The app's granted scopes
-	Scopes *[]OAuthScope        `json:"scopes,omitempty"`
-	Theme  *AppBridgeTheme      `json:"theme,omitempty"`
-	Type   AppBridgeConnectType `json:"type"`
-	V      AppBridgeConnectV    `json:"v"`
-
-	// Version The agreed version; null when the two sides share none, and then no port is sent
-	Version nullable.Nullable[int] `json:"version"`
-}
-
-// AppBridgeConnectMb defines model for AppBridgeConnect.Mb.
-type AppBridgeConnectMb string
-
-// AppBridgeConnectType defines model for AppBridgeConnect.Type.
-type AppBridgeConnectType string
-
-// AppBridgeConnectV defines model for AppBridgeConnect.V.
-type AppBridgeConnectV int
-
-// AppBridgeContext defines model for AppBridgeContext.
-type AppBridgeContext struct {
-	// ActionId item_action only: the id from the manifest
-	ActionId *string `json:"action_id,omitempty"`
-
-	// ActorId The signed-in user
-	ActorId      openapi_types.UUID                    `json:"actor_id"`
-	ItemId       nullable.Nullable[openapi_types.UUID] `json:"item_id,omitempty"`
-	ProjectId    nullable.Nullable[openapi_types.UUID] `json:"project_id,omitempty"`
-	Slot         AppBridgeContextSlot                  `json:"slot"`
-	WorkspaceUrl string                                `json:"workspace_url"`
-}
-
-// AppBridgeContextSlot defines model for AppBridgeContext.Slot.
-type AppBridgeContextSlot string
-
-// AppBridgeError defines model for AppBridgeError.
-type AppBridgeError struct {
-	// Detail English, for developers
-	Detail *string `json:"detail,omitempty"`
-
-	// ReasonKey A bridge.* key or a reason_key passed through from the API
-	ReasonKey string `json:"reason_key"`
-
-	// Scope OAuth scope for agents and apps. See specs/app-manifest.md.
-	Scope *OAuthScope `json:"scope,omitempty"`
-}
-
-// AppBridgeEvent Host to app. Needs no response.
-type AppBridgeEvent struct {
-	// Data AppBridgeContext, AppBridgeTheme, {locale}, Item, {item_id} or {visible}
-	Data map[string]any `json:"data"`
-
-	// Event context.changed, theme.changed, locale.changed, item.updated, item.removed or visibility.changed. Apps ignore names they do not know.
-	Event string             `json:"event"`
-	Mb    AppBridgeEventMb   `json:"mb"`
-	Type  AppBridgeEventType `json:"type"`
-	V     AppBridgeEventV    `json:"v"`
-}
-
-// AppBridgeEventMb defines model for AppBridgeEvent.Mb.
-type AppBridgeEventMb string
-
-// AppBridgeEventType defines model for AppBridgeEvent.Type.
-type AppBridgeEventType string
-
-// AppBridgeEventV defines model for AppBridgeEvent.V.
-type AppBridgeEventV int
-
-// AppBridgeHeader defines model for AppBridgeHeader.
-type AppBridgeHeader struct {
-	Mb   AppBridgeHeaderMb   `json:"mb"`
-	Type AppBridgeHeaderType `json:"type"`
-	V    AppBridgeHeaderV    `json:"v"`
-}
-
-// AppBridgeHeaderMb defines model for AppBridgeHeader.Mb.
-type AppBridgeHeaderMb string
-
-// AppBridgeHeaderType defines model for AppBridgeHeader.Type.
-type AppBridgeHeaderType string
-
-// AppBridgeHeaderV defines model for AppBridgeHeader.V.
-type AppBridgeHeaderV int
-
-// AppBridgeHello App to host, posted to window.parent. Starts the handshake.
-type AppBridgeHello struct {
-	Mb   AppBridgeHelloMb   `json:"mb"`
-	Type AppBridgeHelloType `json:"type"`
-	V    AppBridgeHelloV    `json:"v"`
-
-	// Versions Protocol versions the app supports
-	Versions []int `json:"versions"`
-}
-
-// AppBridgeHelloMb defines model for AppBridgeHello.Mb.
-type AppBridgeHelloMb string
-
-// AppBridgeHelloType defines model for AppBridgeHello.Type.
-type AppBridgeHelloType string
-
-// AppBridgeHelloV defines model for AppBridgeHello.V.
-type AppBridgeHelloV int
-
-// AppBridgeMessage One message between the host and an app iframe. See specs/app-bridge.md.
-// Both sides ignore unknown types and properties.
-type AppBridgeMessage struct {
-	union json.RawMessage
-}
-
-// AppBridgeParams Parameters of an AppBridgeRequest; which ones apply depends on method
-// (see specs/app-bridge.md). items.list also takes the query parameters
-// of listItems.
-type AppBridgeParams struct {
-	Cursor *string             `json:"cursor,omitempty"`
-	Height *float32            `json:"height,omitempty"`
-	ItemId *openapi_types.UUID `json:"item_id,omitempty"`
-	Limit  *int                `json:"limit,omitempty"`
-
-	// Message notify: plain text, already localised
-	Message *string `json:"message,omitempty"`
-
-	// Mutation One named mutation. The `name` selects the args schema.
-	Mutation  *Mutation           `json:"mutation,omitempty"`
-	ProjectId *openapi_types.UUID `json:"project_id,omitempty"`
-
-	// Result dialog.close: any JSON value up to 64 KiB; an AppBridgeAttachmentPick for attachment_source
-	Result               any                  `json:"result,omitempty"`
-	Tone                 *AppBridgeParamsTone `json:"tone,omitempty"`
-	AdditionalProperties map[string]any       `json:"-"`
-}
-
-// AppBridgeParamsTone defines model for AppBridgeParams.Tone.
-type AppBridgeParamsTone string
-
-// AppBridgeReady App to host, once the app can handle messages.
-type AppBridgeReady struct {
-	Mb   AppBridgeReadyMb   `json:"mb"`
-	Type AppBridgeReadyType `json:"type"`
-	V    AppBridgeReadyV    `json:"v"`
-}
-
-// AppBridgeReadyMb defines model for AppBridgeReady.Mb.
-type AppBridgeReadyMb string
-
-// AppBridgeReadyType defines model for AppBridgeReady.Type.
-type AppBridgeReadyType string
-
-// AppBridgeReadyV defines model for AppBridgeReady.V.
-type AppBridgeReadyV int
-
-// AppBridgeRequest App to host. The host answers with one AppBridgeResponse whose reply_to is id.
-type AppBridgeRequest struct {
-	Id     string                 `json:"id"`
-	Mb     AppBridgeRequestMb     `json:"mb"`
-	Method AppBridgeRequestMethod `json:"method"`
-
-	// Params Parameters of an AppBridgeRequest; which ones apply depends on method
-	// (see specs/app-bridge.md). items.list also takes the query parameters
-	// of listItems.
-	Params *AppBridgeParams     `json:"params,omitempty"`
-	Type   AppBridgeRequestType `json:"type"`
-	V      AppBridgeRequestV    `json:"v"`
-}
-
-// AppBridgeRequestMb defines model for AppBridgeRequest.Mb.
-type AppBridgeRequestMb string
-
-// AppBridgeRequestMethod defines model for AppBridgeRequest.Method.
-type AppBridgeRequestMethod string
-
-// AppBridgeRequestType defines model for AppBridgeRequest.Type.
-type AppBridgeRequestType string
-
-// AppBridgeRequestV defines model for AppBridgeRequest.V.
-type AppBridgeRequestV int
-
-// AppBridgeResponse Host to app. ok true carries result, ok false carries error.
-type AppBridgeResponse struct {
-	Error   *AppBridgeError     `json:"error,omitempty"`
-	Mb      AppBridgeResponseMb `json:"mb"`
-	Ok      bool                `json:"ok"`
-	ReplyTo string              `json:"reply_to"`
-
-	// Result The method result, see specs/app-bridge.md
-	Result any                   `json:"result,omitempty"`
-	Type   AppBridgeResponseType `json:"type"`
-	V      AppBridgeResponseV    `json:"v"`
-}
-
-// AppBridgeResponseMb defines model for AppBridgeResponse.Mb.
-type AppBridgeResponseMb string
-
-// AppBridgeResponseType defines model for AppBridgeResponse.Type.
-type AppBridgeResponseType string
-
-// AppBridgeResponseV defines model for AppBridgeResponse.V.
-type AppBridgeResponseV int
-
-// AppBridgeTheme defines model for AppBridgeTheme.
-type AppBridgeTheme struct {
-	Name AppBridgeThemeName `json:"name"`
-
-	// Tokens CSS custom properties to set on the app's root element. The set may change between versions.
-	Tokens map[string]string `json:"tokens"`
-}
-
-// AppBridgeThemeName defines model for AppBridgeTheme.Name.
-type AppBridgeThemeName string
 
 // AppInstallation defines model for AppInstallation.
 type AppInstallation struct {
 	// AppId The app actor id (App.id)
 	AppId openapi_types.UUID `json:"app_id"`
 
-	// OauthClient The app's OAuth client (specs/auth.md). The secret is returned only here.
-	OauthClient struct {
-		ClientId openapi_types.UUID `json:"client_id"`
-
-		// ClientSecret Starts with mbcs_.
-		ClientSecret string `json:"client_secret"`
-	} `json:"oauth_client"`
-
-	// WebhookSecret The app's signing secret, for webhooks, MCP tool calls and UI action posts. Every app gets one, with or without a webhook.
-	WebhookSecret WebhookSecret `json:"webhook_secret"`
+	// WebhookSecret Present when the manifest declares a webhook
+	WebhookSecret *WebhookSecret `json:"webhook_secret,omitempty"`
 }
 
 // AppInstalledPayload Payload of `app.installed`.
@@ -7584,11 +3457,8 @@ type AppManifest struct {
 		Name    string              `json:"name"`
 		Url     string              `json:"url"`
 	} `json:"publisher"`
-
-	// RedirectUris Where the authorization code flow may send people back to the app, compared exactly. Each must resolve to an https URL on the base_url host. Without it the app can't use the authorization endpoint. See specs/auth.md.
-	RedirectUris *[]AppUrl    `json:"redirect_uris,omitempty"`
-	Scopes       []OAuthScope `json:"scopes"`
-	Ui           *struct {
+	Scopes []OAuthScope `json:"scopes"`
+	Ui     *struct {
 		AttachmentSource *struct {
 			// LabelKey Key in the app's own message catalogue
 			LabelKey AppMessageKey `json:"label_key"`
@@ -7658,16 +3528,6 @@ type AppManifest_Ui_ItemActions_Item struct {
 	// Url An https URL, or a path relative to base_url
 	Url   *AppUrl `json:"url,omitempty"`
 	union json.RawMessage
-}
-
-// AppManifestPreview defines model for AppManifestPreview.
-type AppManifestPreview struct {
-	// InstalledAppId The installed app with this manifest id, if any; installing it again is refused with app.already_installed
-	InstalledAppId nullable.Nullable[openapi_types.UUID] `json:"installed_app_id"`
-
-	// Manifest The manifest an app serves at its manifest URL. See specs/app-manifest.md.
-	// A manifest_version the host does not know is rejected.
-	Manifest AppManifest `json:"manifest"`
 }
 
 // AppMessageKey Key in the app's own message catalogue
@@ -7759,17 +3619,6 @@ type AppUiSlot1 struct {
 // AppUninstalledPayload Payload of `app.uninstalled`.
 type AppUninstalledPayload = map[string]any
 
-// AppUpdatedPayload Payload of `app.updated`. The installed manifest changed. See specs/apps.md.
-type AppUpdatedPayload struct {
-	// Changes Only the fields that changed, each with its value before and after.
-	Changes struct {
-		Version *struct {
-			From string `json:"from"`
-			To   string `json:"to"`
-		} `json:"version,omitempty"`
-	} `json:"changes"`
-}
-
 // AppUrl An https URL, or a path relative to base_url
 type AppUrl = string
 
@@ -7788,44 +3637,6 @@ type AppWebhookEnabledPayload = map[string]any
 type AppWebhookSecretRotatedPayload struct {
 	PreviousSecretExpiresAt nullable.Nullable[time.Time] `json:"previous_secret_expires_at"`
 }
-
-// ApplyChangeSetArgs Apply every step of an open change set at once. See specs/mutations/applyChangeSet.md.
-type ApplyChangeSetArgs struct {
-	// ChangeSetId The change set.
-	ChangeSetId openapi_types.UUID `json:"change_set_id"`
-
-	// ExpectedConfigVersion The `config_version` the caller previewed against. Any other version is a conflict.
-	ExpectedConfigVersion int `json:"expected_config_version"`
-}
-
-// ApplyChangeSetMutation defines model for ApplyChangeSetMutation.
-type ApplyChangeSetMutation struct {
-	// Args Apply every step of an open change set at once. See specs/mutations/applyChangeSet.md.
-	Args ApplyChangeSetArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
-	Name     ApplyChangeSetMutationName    `json:"name"`
-	Version  ApplyChangeSetMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// ApplyChangeSetMutationName defines model for ApplyChangeSetMutation.Name.
-type ApplyChangeSetMutationName string
-
-// ApplyChangeSetMutationVersion defines model for ApplyChangeSetMutation.Version.
-type ApplyChangeSetMutationVersion int
 
 // ApproveProposalArgs Approve an open proposal and apply its mutation. See specs/mutations/approveProposal.md.
 type ApproveProposalArgs struct {
@@ -7854,9 +3665,6 @@ type ApproveProposalMutation struct {
 	IssuedAt *time.Time                     `json:"issued_at,omitempty"`
 	Name     ApproveProposalMutationName    `json:"name"`
 	Version  ApproveProposalMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // ApproveProposalMutationName defines model for ApproveProposalMutation.Name.
@@ -7864,40 +3672,6 @@ type ApproveProposalMutationName string
 
 // ApproveProposalMutationVersion defines model for ApproveProposalMutation.Version.
 type ApproveProposalMutationVersion int
-
-// ArchiveFieldArgs Archive a field. See specs/mutations/archiveField.md.
-type ArchiveFieldArgs struct {
-	FieldId openapi_types.UUID `json:"field_id"`
-}
-
-// ArchiveFieldMutation defines model for ArchiveFieldMutation.
-type ArchiveFieldMutation struct {
-	// Args Archive a field. See specs/mutations/archiveField.md.
-	Args ArchiveFieldArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                  `json:"issued_at,omitempty"`
-	Name     ArchiveFieldMutationName    `json:"name"`
-	Version  ArchiveFieldMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// ArchiveFieldMutationName defines model for ArchiveFieldMutation.Name.
-type ArchiveFieldMutationName string
-
-// ArchiveFieldMutationVersion defines model for ArchiveFieldMutation.Version.
-type ArchiveFieldMutationVersion int
 
 // ArchiveProjectArgs Archive a project. See specs/mutations/archiveProject.md.
 type ArchiveProjectArgs struct {
@@ -7923,9 +3697,6 @@ type ArchiveProjectMutation struct {
 	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
 	Name     ArchiveProjectMutationName    `json:"name"`
 	Version  ArchiveProjectMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // ArchiveProjectMutationName defines model for ArchiveProjectMutation.Name.
@@ -7961,9 +3732,6 @@ type AssignMutation struct {
 	IssuedAt *time.Time            `json:"issued_at,omitempty"`
 	Name     AssignMutationName    `json:"name"`
 	Version  AssignMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // AssignMutationName defines model for AssignMutation.Name.
@@ -7971,41 +3739,6 @@ type AssignMutationName string
 
 // AssignMutationVersion defines model for AssignMutation.Version.
 type AssignMutationVersion int
-
-// AssistantMessage defines model for AssistantMessage.
-type AssistantMessage struct {
-	// Content Plain text. The assistant's text may contain Markdown and is user content, never HTML.
-	Content string               `json:"content"`
-	Role    AssistantMessageRole `json:"role"`
-}
-
-// AssistantMessageRole defines model for AssistantMessage.Role.
-type AssistantMessageRole string
-
-// AssistantSetupRequest defines model for AssistantSetupRequest.
-type AssistantSetupRequest struct {
-	// ChangeSetId The change set an earlier answer returned, so the assistant updates that draft instead of starting a new one.
-	ChangeSetId *openapi_types.UUID `json:"change_set_id,omitempty"`
-
-	// Locale BCP 47 language tag the assistant talks and names things in.
-	Locale string `json:"locale"`
-
-	// Messages The conversation so far, oldest first. The first and the last message are from the user.
-	Messages []AssistantMessage `json:"messages"`
-}
-
-// AssistantSetupResponse defines model for AssistantSetupResponse.
-type AssistantSetupResponse struct {
-	// ChangeSetId The change set this turn last created or updated. Absent when it saved none.
-	ChangeSetId *openapi_types.UUID `json:"change_set_id,omitempty"`
-	Message     AssistantMessage    `json:"message"`
-
-	// ToolCalls How many tools the assistant used in this turn.
-	ToolCalls int `json:"tool_calls"`
-
-	// Truncated True when the assistant ran out of its tool budget before it finished.
-	Truncated bool `json:"truncated"`
-}
 
 // Attachment defines model for Attachment.
 type Attachment struct {
@@ -8028,241 +3761,6 @@ type AttachmentAddedPayload struct {
 // AttachmentRemovedPayload Payload of `attachment.removed`.
 type AttachmentRemovedPayload struct {
 	ItemId openapi_types.UUID `json:"item_id"`
-}
-
-// Automation A rule that runs item mutations when items change. See specs/automations.md.
-type Automation struct {
-	Actions   []AutomationAction `json:"actions"`
-	CreatedAt time.Time          `json:"created_at"`
-
-	// DisabledReason failing when the server switched it off; null while enabled
-	DisabledReason nullable.Nullable[AutomationDisabledReason] `json:"disabled_reason"`
-	Enabled        bool                                        `json:"enabled"`
-	Id             openapi_types.UUID                          `json:"id"`
-	LastFailure    nullable.Nullable[struct {
-		// Action Index of the action that failed, or null when none was reached
-		Action    nullable.Nullable[int] `json:"action"`
-		At        time.Time              `json:"at"`
-		ReasonKey string                 `json:"reason_key"`
-	}] `json:"last_failure"`
-	Name string `json:"name"`
-
-	// ProjectId null for a workspace-wide automation
-	ProjectId nullable.Nullable[openapi_types.UUID] `json:"project_id"`
-
-	// RunAsActorId The owner or admin the automation runs for: whoever last applied a change to it
-	RunAsActorId openapi_types.UUID `json:"run_as_actor_id"`
-
-	// Trigger What starts an automation. See specs/automations.md, Trigger.
-	Trigger   AutomationTrigger `json:"trigger"`
-	UpdatedAt time.Time         `json:"updated_at"`
-	Version   int64             `json:"version"`
-}
-
-// AutomationDisabledReason failing when the server switched it off; null while enabled
-type AutomationDisabledReason string
-
-// AutomationAction One action: a mutation with literal args, where item_id is always "@item" and "@actor" may stand for the triggering actor. See specs/automations.md, Actions.
-type AutomationAction struct {
-	// Args The named mutation's args, with the placeholders of specs/automations.md. addComment takes no comment_id.
-	Args    map[string]any       `json:"args"`
-	Name    AutomationActionName `json:"name"`
-	Version int                  `json:"version"`
-}
-
-// AutomationActionName defines model for AutomationAction.Name.
-type AutomationActionName string
-
-// AutomationCreatedPayload Payload of `automation.created`. The subject's project is the automation's project, or none for a workspace-wide automation.
-type AutomationCreatedPayload struct {
-	// Automation A rule that runs item mutations when items change. See specs/automations.md.
-	Automation Automation `json:"automation"`
-}
-
-// AutomationDeletedPayload Payload of `automation.deleted`.
-type AutomationDeletedPayload = map[string]any
-
-// AutomationFailedPayload Payload of `automation.failed`. The actor is the Automations agent of the person the automation runs for, on that person's behalf, and the event carries the automation's `automation_id`.
-type AutomationFailedPayload struct {
-	// Action The index of the action that failed, or null when none was reached.
-	Action nullable.Nullable[int] `json:"action"`
-
-	// ReasonKey Why the run failed, a message key (specs/automations.md, Failures).
-	ReasonKey string `json:"reason_key"`
-
-	// TriggerSeq The seq of the event that triggered the run. It names no item; a reader who may see that event can read it from the feed.
-	TriggerSeq int64 `json:"trigger_seq"`
-}
-
-// AutomationTrigger What starts an automation. See specs/automations.md, Trigger.
-type AutomationTrigger struct {
-	// Changed Only with item.updated: the run goes on only when the event changed this field.
-	Changed *string                `json:"changed,omitempty"`
-	Event   AutomationTriggerEvent `json:"event"`
-
-	// Filter An item filter: a group (all, any, not) or a condition. The fields,
-	// operators, values and limits are defined in specs/filters.md; this
-	// schema gives the shape only. Default when omitted: {"all": []},
-	// which matches every item.
-	Filter *ItemFilter `json:"filter,omitempty"`
-}
-
-// AutomationTriggerEvent defines model for AutomationTrigger.Event.
-type AutomationTriggerEvent string
-
-// AutomationUpdatedPayload Payload of `automation.updated`.
-type AutomationUpdatedPayload struct {
-	// Changes The changed properties (name, enabled, trigger, actions, run_as_actor_id, disabled_reason), `{from, to}` each.
-	Changes map[string]map[string]any `json:"changes"`
-	Version int64                     `json:"version"`
-}
-
-// ChangeMemberRoleArgs Change a member's workspace role. See specs/mutations/changeMemberRole.md.
-type ChangeMemberRoleArgs struct {
-	// ActorId The human actor.
-	ActorId openapi_types.UUID       `json:"actor_id"`
-	Role    ChangeMemberRoleArgsRole `json:"role"`
-}
-
-// ChangeMemberRoleArgsRole defines model for ChangeMemberRoleArgs.Role.
-type ChangeMemberRoleArgsRole string
-
-// ChangeMemberRoleMutation defines model for ChangeMemberRoleMutation.
-type ChangeMemberRoleMutation struct {
-	// Args Change a member's workspace role. See specs/mutations/changeMemberRole.md.
-	Args ChangeMemberRoleArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
-	Name     ChangeMemberRoleMutationName    `json:"name"`
-	Version  ChangeMemberRoleMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// ChangeMemberRoleMutationName defines model for ChangeMemberRoleMutation.Name.
-type ChangeMemberRoleMutationName string
-
-// ChangeMemberRoleMutationVersion defines model for ChangeMemberRoleMutation.Version.
-type ChangeMemberRoleMutationVersion int
-
-// ChangeSet Configuration changes drafted together and applied together. See specs/change-sets.md.
-type ChangeSet struct {
-	// Aliases The id the server chose for each alias.
-	Aliases   map[string]openapi_types.UUID `json:"aliases"`
-	AppliedAt nullable.Nullable[time.Time]  `json:"applied_at"`
-
-	// AppliedByActorId The owner or admin who applied it; null until applied.
-	AppliedByActorId nullable.Nullable[openapi_types.UUID] `json:"applied_by_actor_id"`
-
-	// AppliedConfigVersion The configuration version after it was applied.
-	AppliedConfigVersion nullable.Nullable[int] `json:"applied_config_version"`
-	AuthorActorId        openapi_types.UUID     `json:"author_actor_id"`
-	CreatedAt            time.Time              `json:"created_at"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence          `json:"evidence,omitempty"`
-	Id       openapi_types.UUID `json:"id"`
-
-	// InverseSteps Once applied, the steps that undo it, last step first, as revertChangeSet would draft them. Null until applied.
-	InverseSteps nullable.Nullable[[]ChangeSetStep] `json:"inverse_steps"`
-
-	// OnBehalfOfActorId Null when the author acted for itself.
-	OnBehalfOfActorId nullable.Nullable[openapi_types.UUID] `json:"on_behalf_of_actor_id"`
-	RationaleMd       nullable.Nullable[string]             `json:"rationale_md"`
-
-	// RevertsChangeSetId The applied change set this one undoes, if it was made by revertChangeSet.
-	RevertsChangeSetId nullable.Nullable[openapi_types.UUID] `json:"reverts_change_set_id"`
-	Status             ChangeSetStatus                       `json:"status"`
-
-	// Steps The steps in order, with every `{"$new": alias}` replaced by its id.
-	Steps     []ChangeSetStep `json:"steps"`
-	Title     string          `json:"title"`
-	UpdatedAt time.Time       `json:"updated_at"`
-	Version   int             `json:"version"`
-}
-
-// ChangeSetStatus defines model for ChangeSet.Status.
-type ChangeSetStatus string
-
-// ChangeSetAppliedPayload Payload of `change_set.applied`. Follows the events of every step. Visible to the author, owners and admins only.
-type ChangeSetAppliedPayload struct {
-	AppliedByActorId openapi_types.UUID `json:"applied_by_actor_id"`
-
-	// ConfigVersion The configuration version after the change set.
-	ConfigVersion int `json:"config_version"`
-}
-
-// ChangeSetCreatedPayload Payload of `change_set.created`. Visible to the author, owners and admins only.
-type ChangeSetCreatedPayload struct {
-	// ChangeSet Configuration changes drafted together and applied together. See specs/change-sets.md.
-	ChangeSet ChangeSet `json:"change_set"`
-}
-
-// ChangeSetDiscardedPayload Payload of `change_set.discarded`. Visible to the author, owners and admins only.
-type ChangeSetDiscardedPayload = map[string]any
-
-// ChangeSetPreview What applying a change set would do now. See specs/change-sets.md, Preview.
-type ChangeSetPreview struct {
-	ChangeSetId openapi_types.UUID `json:"change_set_id"`
-
-	// ConfigVersion The configuration version the preview ran against. Applying with a different version is a conflict.
-	ConfigVersion int `json:"config_version"`
-
-	// Ok Whether every step would succeed.
-	Ok    bool                   `json:"ok"`
-	Steps []ChangeSetStepPreview `json:"steps"`
-}
-
-// ChangeSetStep One configuration mutation of a change set, applied in order. `name` must be a mutation whose `x-meadowboard-mutation.config` is not null, and `args` must match its args schema. Wherever an id is expected, `{"$new": "<alias>"}` stands for an id the server chooses when the step is stored; the same alias is the same id in every step. See specs/change-sets.md.
-type ChangeSetStep struct {
-	Args    map[string]any `json:"args"`
-	Name    string         `json:"name"`
-	Version int            `json:"version"`
-}
-
-// ChangeSetStepPreview defines model for ChangeSetStepPreview.
-type ChangeSetStepPreview struct {
-	// Detail The JSON pointer into the step's args a rejection is about, if any.
-	Detail nullable.Nullable[string] `json:"detail"`
-
-	// Effects The configuration events the step would record, in order, with the payloads they would carry. Item events are counted in items_affected instead.
-	Effects []struct {
-		Payload map[string]any `json:"payload"`
-		Subject EventSubject   `json:"subject"`
-		Type    string         `json:"type"`
-	} `json:"effects"`
-	Index int `json:"index"`
-
-	// Irreversible The step's mutation is not reversible (`config.reversible` is false), so reverting the change set cannot undo everything it does.
-	Irreversible bool `json:"irreversible"`
-
-	// ItemsAffected How many items the step would change, for example by moving them off a deleted status.
-	ItemsAffected int    `json:"items_affected"`
-	Name          string `json:"name"`
-
-	// ReasonKey Why the step would be rejected; null when it would succeed.
-	ReasonKey nullable.Nullable[string]  `json:"reason_key"`
-	Status    ChangeSetStepPreviewStatus `json:"status"`
-}
-
-// ChangeSetStepPreviewStatus defines model for ChangeSetStepPreview.Status.
-type ChangeSetStepPreviewStatus string
-
-// ChangeSetUpdatedPayload Payload of `change_set.updated`, with the whole change set after the change. Visible to the author, owners and admins only.
-type ChangeSetUpdatedPayload struct {
-	// ChangeSet Configuration changes drafted together and applied together. See specs/change-sets.md.
-	ChangeSet ChangeSet `json:"change_set"`
 }
 
 // Comment defines model for Comment.
@@ -8296,46 +3794,6 @@ type CommentEditedPayload struct {
 	} `json:"changes"`
 	EditedAt time.Time `json:"edited_at"`
 }
-
-// ConfigSchema How the workspace can be configured. Generated from this document. See specs/config.md.
-type ConfigSchema struct {
-	// Kinds Configured kinds, in an order they can be built in: a project before what belongs to it
-	Kinds []struct {
-		// EntitySchema JSON Schema of the entity as GET /v1/config returns it, with references inlined
-		EntitySchema map[string]any `json:"entity_schema"`
-
-		// Kind As x-meadowboard-mutation.config.kind
-		Kind string `json:"kind"`
-
-		// Mutations Creates first, then updates, member changes and deletes
-		Mutations []struct {
-			// ArgsSchema JSON Schema of the args, with references inlined
-			ArgsSchema map[string]any `json:"args_schema"`
-
-			// Name Every mutation the server accepts. See specs/mutations/<name>.md.
-			Name MutationName                 `json:"name"`
-			Op   ConfigSchemaKindsMutationsOp `json:"op"`
-
-			// Reasons The mutation's own rejection reason keys
-			Reasons    []string                       `json:"reasons"`
-			Reversible bool                           `json:"reversible"`
-			Risk       ConfigSchemaKindsMutationsRisk `json:"risk"`
-			Scopes     []OAuthScope                   `json:"scopes"`
-
-			// Version The newest version the server accepts
-			Version int `json:"version"`
-		} `json:"mutations"`
-	} `json:"kinds"`
-
-	// SpecsVersion The specs release the server implements
-	SpecsVersion string `json:"specs_version"`
-}
-
-// ConfigSchemaKindsMutationsOp defines model for ConfigSchema.Kinds.Mutations.Op.
-type ConfigSchemaKindsMutationsOp string
-
-// ConfigSchemaKindsMutationsRisk defines model for ConfigSchema.Kinds.Mutations.Risk.
-type ConfigSchemaKindsMutationsRisk string
 
 // CreateAgentArgs Register an agent. See specs/mutations/createAgent.md.
 type CreateAgentArgs struct {
@@ -8378,9 +3836,6 @@ type CreateAgentMutation struct {
 	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
 	Name     CreateAgentMutationName    `json:"name"`
 	Version  CreateAgentMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // CreateAgentMutationName defines model for CreateAgentMutation.Name.
@@ -8388,95 +3843,6 @@ type CreateAgentMutationName string
 
 // CreateAgentMutationVersion defines model for CreateAgentMutation.Version.
 type CreateAgentMutationVersion int
-
-// CreateAutomationArgs Create an automation for the workspace or one project. See specs/mutations/createAutomation.md.
-type CreateAutomationArgs struct {
-	Actions []AutomationAction `json:"actions"`
-
-	// AutomationId Id of the new automation, a client-generated UUIDv7.
-	AutomationId openapi_types.UUID `json:"automation_id"`
-
-	// Enabled Default true.
-	Enabled *bool  `json:"enabled,omitempty"`
-	Name    string `json:"name"`
-
-	// ProjectId The project it applies to. Absent or null for every project.
-	ProjectId nullable.Nullable[openapi_types.UUID] `json:"project_id,omitempty"`
-
-	// Trigger What starts an automation. See specs/automations.md, Trigger.
-	Trigger AutomationTrigger `json:"trigger"`
-}
-
-// CreateAutomationMutation defines model for CreateAutomationMutation.
-type CreateAutomationMutation struct {
-	// Args Create an automation for the workspace or one project. See specs/mutations/createAutomation.md.
-	Args CreateAutomationArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
-	Name     CreateAutomationMutationName    `json:"name"`
-	Version  CreateAutomationMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// CreateAutomationMutationName defines model for CreateAutomationMutation.Name.
-type CreateAutomationMutationName string
-
-// CreateAutomationMutationVersion defines model for CreateAutomationMutation.Version.
-type CreateAutomationMutationVersion int
-
-// CreateChangeSetArgs Draft configuration changes for an owner or admin to review and apply. See specs/mutations/createChangeSet.md.
-type CreateChangeSetArgs struct {
-	// ChangeSetId Id of the new change set, a client-generated UUIDv7.
-	ChangeSetId openapi_types.UUID `json:"change_set_id"`
-
-	// RationaleMd Why the changes are proposed, for the reviewer.
-	RationaleMd *string         `json:"rationale_md,omitempty"`
-	Steps       []ChangeSetStep `json:"steps"`
-
-	// Title What the change set does, in a few words.
-	Title string `json:"title"`
-}
-
-// CreateChangeSetMutation defines model for CreateChangeSetMutation.
-type CreateChangeSetMutation struct {
-	// Args Draft configuration changes for an owner or admin to review and apply. See specs/mutations/createChangeSet.md.
-	Args CreateChangeSetArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                     `json:"issued_at,omitempty"`
-	Name     CreateChangeSetMutationName    `json:"name"`
-	Version  CreateChangeSetMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// CreateChangeSetMutationName defines model for CreateChangeSetMutation.Name.
-type CreateChangeSetMutationName string
-
-// CreateChangeSetMutationVersion defines model for CreateChangeSetMutation.Version.
-type CreateChangeSetMutationVersion int
 
 // CreateCycleArgs Create a cycle (time box) in a project. See specs/mutations/createCycle.md.
 type CreateCycleArgs struct {
@@ -8508,9 +3874,6 @@ type CreateCycleMutation struct {
 	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
 	Name     CreateCycleMutationName    `json:"name"`
 	Version  CreateCycleMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // CreateCycleMutationName defines model for CreateCycleMutation.Name.
@@ -8518,66 +3881,6 @@ type CreateCycleMutationName string
 
 // CreateCycleMutationVersion defines model for CreateCycleMutation.Version.
 type CreateCycleMutationVersion int
-
-// CreateFieldArgs Define a custom field for the workspace or one project. See specs/mutations/createField.md.
-type CreateFieldArgs struct {
-	// FieldId Id of the new field, a client-generated UUIDv7.
-	FieldId openapi_types.UUID `json:"field_id"`
-
-	// Key Stable key of the field in items' custom_fields.workspace and in filters (field:<key>). It never changes.
-	Key  string `json:"key"`
-	Name string `json:"name"`
-
-	// Options The choices, in order. Required, with at least one, for select and multi_select; not allowed for other types.
-	Options *[]struct {
-		Color CreateFieldArgsOptionsColor `json:"color"`
-
-		// Id Client-generated UUIDv7; keep it when renaming an option
-		Id   openapi_types.UUID `json:"id"`
-		Name string             `json:"name"`
-	} `json:"options,omitempty"`
-
-	// ProjectId The project the field belongs to. Absent or null for a workspace-wide field.
-	ProjectId nullable.Nullable[openapi_types.UUID] `json:"project_id,omitempty"`
-
-	// Type It never changes.
-	Type CreateFieldArgsType `json:"type"`
-}
-
-// CreateFieldArgsOptionsColor defines model for CreateFieldArgs.Options.Color.
-type CreateFieldArgsOptionsColor string
-
-// CreateFieldArgsType It never changes.
-type CreateFieldArgsType string
-
-// CreateFieldMutation defines model for CreateFieldMutation.
-type CreateFieldMutation struct {
-	// Args Define a custom field for the workspace or one project. See specs/mutations/createField.md.
-	Args CreateFieldArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
-	Name     CreateFieldMutationName    `json:"name"`
-	Version  CreateFieldMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// CreateFieldMutationName defines model for CreateFieldMutation.Name.
-type CreateFieldMutationName string
-
-// CreateFieldMutationVersion defines model for CreateFieldMutation.Version.
-type CreateFieldMutationVersion int
 
 // CreateItemArgs Create an item in a project. See specs/mutations/createItem.md.
 type CreateItemArgs struct {
@@ -8591,14 +3894,8 @@ type CreateItemArgs struct {
 	// CycleId Cycle of the same project. Default: none.
 	CycleId nullable.Nullable[openapi_types.UUID] `json:"cycle_id,omitempty"`
 
-	// DueOn Due day, not before start_on. Default: none.
-	DueOn nullable.Nullable[openapi_types.Date] `json:"due_on,omitempty"`
-
 	// EmbargoUntil Hide the item from actors without explicit access until this time.
 	EmbargoUntil nullable.Nullable[time.Time] `json:"embargo_until,omitempty"`
-
-	// Estimate Estimated size in the project's own units. Default: none.
-	Estimate nullable.Nullable[int] `json:"estimate,omitempty"`
 
 	// ItemId Id of the new item, a UUIDv7 generated by the client so later mutations can refer to it before the server confirms.
 	ItemId openapi_types.UUID `json:"item_id"`
@@ -8614,12 +3911,6 @@ type CreateItemArgs struct {
 
 	// ProjectId Project the item is created in.
 	ProjectId openapi_types.UUID `json:"project_id"`
-
-	// ReleaseId Release of the same project. Default: none.
-	ReleaseId nullable.Nullable[openapi_types.UUID] `json:"release_id,omitempty"`
-
-	// StartOn Planned start day. Default: none.
-	StartOn nullable.Nullable[openapi_types.Date] `json:"start_on,omitempty"`
 
 	// StatusId Initial status; must belong to the project. Default: the project's first status in category `backlog`, else `todo`.
 	StatusId *openapi_types.UUID `json:"status_id,omitempty"`
@@ -8646,9 +3937,6 @@ type CreateItemMutation struct {
 	IssuedAt *time.Time                `json:"issued_at,omitempty"`
 	Name     CreateItemMutationName    `json:"name"`
 	Version  CreateItemMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // CreateItemMutationName defines model for CreateItemMutation.Name.
@@ -8691,9 +3979,6 @@ type CreateLabelMutation struct {
 	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
 	Name     CreateLabelMutationName    `json:"name"`
 	Version  CreateLabelMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // CreateLabelMutationName defines model for CreateLabelMutation.Name.
@@ -8704,40 +3989,16 @@ type CreateLabelMutationVersion int
 
 // CreateProjectArgs Create a project with the default statuses. See specs/mutations/createProject.md.
 type CreateProjectArgs struct {
-	// DescriptionMd What the project is for. CommonMark plus GFM tables and task lists.
-	DescriptionMd *string `json:"description_md,omitempty"`
-
-	// Features Optional parts of the project that clients show. They never limit what the API accepts. See specs/data-model.md.
-	Features *[]CreateProjectArgsFeatures `json:"features,omitempty"`
-
 	// Key Short project key used in item references such as `MDW-12`: 2–10 upper-case letters or digits, starting with a letter. Unique in the workspace.
-	Key string `json:"key"`
-
-	// LeadActorId The person or agent who leads the project. Default: none. Must be an active member of the workspace who can see the project.
-	LeadActorId nullable.Nullable[openapi_types.UUID] `json:"lead_actor_id,omitempty"`
-	Name        string                                `json:"name"`
+	Key  string `json:"key"`
+	Name string `json:"name"`
 
 	// ProjectId Id of the new project, a client-generated UUIDv7.
 	ProjectId openapi_types.UUID `json:"project_id"`
 
-	// StatusIds Ids for the default statuses, client-generated UUIDv7s by category, so that later mutations can refer to them before the server confirms the project. The server chooses the ids of categories left out.
-	StatusIds *struct {
-		Backlog    *openapi_types.UUID `json:"backlog,omitempty"`
-		Cancelled  *openapi_types.UUID `json:"cancelled,omitempty"`
-		Done       *openapi_types.UUID `json:"done,omitempty"`
-		InProgress *openapi_types.UUID `json:"in_progress,omitempty"`
-		Todo       *openapi_types.UUID `json:"todo,omitempty"`
-	} `json:"status_ids,omitempty"`
-
-	// TeamId Default: none. The team the project belongs to. The caller must be a member of it, unless an owner or admin.
-	TeamId nullable.Nullable[openapi_types.UUID] `json:"team_id,omitempty"`
-
 	// Visibility `workspace`: every member. `private`: members added to the project. `public`: also readable without signing in.
 	Visibility *CreateProjectArgsVisibility `json:"visibility,omitempty"`
 }
-
-// CreateProjectArgsFeatures defines model for CreateProjectArgs.Features.
-type CreateProjectArgsFeatures string
 
 // CreateProjectArgsVisibility `workspace`: every member. `private`: members added to the project. `public`: also readable without signing in.
 type CreateProjectArgsVisibility string
@@ -8760,9 +4021,6 @@ type CreateProjectMutation struct {
 	IssuedAt *time.Time                   `json:"issued_at,omitempty"`
 	Name     CreateProjectMutationName    `json:"name"`
 	Version  CreateProjectMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // CreateProjectMutationName defines model for CreateProjectMutation.Name.
@@ -8801,9 +4059,6 @@ type CreateProposalMutation struct {
 	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
 	Name     CreateProposalMutationName    `json:"name"`
 	Version  CreateProposalMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // CreateProposalMutationName defines model for CreateProposalMutation.Name.
@@ -8811,56 +4066,6 @@ type CreateProposalMutationName string
 
 // CreateProposalMutationVersion defines model for CreateProposalMutation.Version.
 type CreateProposalMutationVersion int
-
-// CreateReleaseArgs Create a release in a project. See specs/mutations/createRelease.md.
-type CreateReleaseArgs struct {
-	// DescriptionMd CommonMark plus GFM tables and task lists. Default: empty.
-	DescriptionMd *string `json:"description_md,omitempty"`
-
-	// Name Unique in the project, ignoring case, such as 1.4 or Spring launch.
-	Name string `json:"name"`
-
-	// ProjectId The project.
-	ProjectId openapi_types.UUID `json:"project_id"`
-
-	// ReleaseId Id of the new release, a client-generated UUIDv7.
-	ReleaseId openapi_types.UUID `json:"release_id"`
-
-	// StartsOn When work on the release starts. Default: none.
-	StartsOn nullable.Nullable[openapi_types.Date] `json:"starts_on,omitempty"`
-
-	// TargetOn The planned release day, not before starts_on. Default: none.
-	TargetOn nullable.Nullable[openapi_types.Date] `json:"target_on,omitempty"`
-}
-
-// CreateReleaseMutation defines model for CreateReleaseMutation.
-type CreateReleaseMutation struct {
-	// Args Create a release in a project. See specs/mutations/createRelease.md.
-	Args CreateReleaseArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                   `json:"issued_at,omitempty"`
-	Name     CreateReleaseMutationName    `json:"name"`
-	Version  CreateReleaseMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// CreateReleaseMutationName defines model for CreateReleaseMutation.Name.
-type CreateReleaseMutationName string
-
-// CreateReleaseMutationVersion defines model for CreateReleaseMutation.Version.
-type CreateReleaseMutationVersion int
 
 // CreateStatusArgs Add a status to a project's workflow. See specs/mutations/createStatus.md.
 type CreateStatusArgs struct {
@@ -8897,9 +4102,6 @@ type CreateStatusMutation struct {
 	IssuedAt *time.Time                  `json:"issued_at,omitempty"`
 	Name     CreateStatusMutationName    `json:"name"`
 	Version  CreateStatusMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // CreateStatusMutationName defines model for CreateStatusMutation.Name.
@@ -8908,116 +4110,7 @@ type CreateStatusMutationName string
 // CreateStatusMutationVersion defines model for CreateStatusMutation.Version.
 type CreateStatusMutationVersion int
 
-// CreateTeamArgs Create a team. See specs/mutations/createTeam.md.
-type CreateTeamArgs struct {
-	// ColorToken Default: gray.
-	ColorToken *CreateTeamArgsColorToken `json:"color_token,omitempty"`
-
-	// DescriptionMd What the team does. Default: empty.
-	DescriptionMd *string `json:"description_md,omitempty"`
-
-	// Key Short key used in addresses such as /teams/WEB: 2–10 upper-case letters or digits, starting with a letter. Unique among teams.
-	Key  string `json:"key"`
-	Name string `json:"name"`
-
-	// TeamId Id of the new team, a client-generated UUIDv7.
-	TeamId openapi_types.UUID `json:"team_id"`
-}
-
-// CreateTeamArgsColorToken Default: gray.
-type CreateTeamArgsColorToken string
-
-// CreateTeamMutation defines model for CreateTeamMutation.
-type CreateTeamMutation struct {
-	// Args Create a team. See specs/mutations/createTeam.md.
-	Args CreateTeamArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                `json:"issued_at,omitempty"`
-	Name     CreateTeamMutationName    `json:"name"`
-	Version  CreateTeamMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// CreateTeamMutationName defines model for CreateTeamMutation.Name.
-type CreateTeamMutationName string
-
-// CreateTeamMutationVersion defines model for CreateTeamMutation.Version.
-type CreateTeamMutationVersion int
-
-// CreateViewArgs Save a view. See specs/mutations/createView.md. Defaults: personal (shared false), layout list, filter {"all": []}, no grouping, order by rank, and the properties key, status, priority and assignee.
-type CreateViewArgs struct {
-	// Filter An item filter: a group (all, any, not) or a condition. The fields,
-	// operators, values and limits are defined in specs/filters.md; this
-	// schema gives the shape only. Default when omitted: {"all": []},
-	// which matches every item.
-	Filter  *ItemFilter                       `json:"filter,omitempty"`
-	GroupBy nullable.Nullable[ViewGroupField] `json:"group_by,omitempty"`
-
-	// Layout How a view shows its items. Default: list.
-	Layout *ViewLayout `json:"layout,omitempty"`
-	Name   string      `json:"name"`
-
-	// OrderBy How items are ordered (specs/filters.md, Order). Ties are broken by item id. Default: rank, ascending.
-	OrderBy *ItemOrder `json:"order_by,omitempty"`
-
-	// Properties The item properties the view shows, in order.
-	Properties *[]ViewProperty `json:"properties,omitempty"`
-
-	// Scope Where a view lives: the whole workspace, a team or a project. A team or project scope also limits the items to that team or project.
-	Scope ViewScope `json:"scope"`
-
-	// Shared Shared views are visible to everyone who can see the scope; personal views only to their owner.
-	Shared *bool `json:"shared,omitempty"`
-
-	// SubGroupBy Swimlanes on a board, or a second level of groups in a list. Needs group_by and differs from it.
-	SubGroupBy nullable.Nullable[ViewGroupField] `json:"sub_group_by,omitempty"`
-
-	// ViewId Id of the new view, a client-generated UUIDv7.
-	ViewId openapi_types.UUID `json:"view_id"`
-}
-
-// CreateViewMutation defines model for CreateViewMutation.
-type CreateViewMutation struct {
-	// Args Save a view. See specs/mutations/createView.md. Defaults: personal (shared false), layout list, filter {"all": []}, no grouping, order by rank, and the properties key, status, priority and assignee.
-	Args CreateViewArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                `json:"issued_at,omitempty"`
-	Name     CreateViewMutationName    `json:"name"`
-	Version  CreateViewMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// CreateViewMutationName defines model for CreateViewMutation.Name.
-type CreateViewMutationName string
-
-// CreateViewMutationVersion defines model for CreateViewMutation.Version.
-type CreateViewMutationVersion int
-
-// CustomFieldValue A custom field value. For an app's field its type follows the field in the app manifest: string, url, date (YYYY-MM-DD) and enum are strings, number is a number and boolean is a boolean. For a field defined in the workspace (namespace workspace): text, url, date, select (an option id) and actor (an actor id) are strings, number is a number, checkbox is a boolean and multi_select is an array of option ids.
+// CustomFieldValue A custom field value. Its type follows the field in the app manifest: string, url, date (YYYY-MM-DD) and enum are strings, number is a number and boolean is a boolean.
 type CustomFieldValue = any
 
 // Cycle defines model for Cycle.
@@ -9060,40 +4153,6 @@ type CycleUpdatedPayload struct {
 	Version int `json:"version"`
 }
 
-// DeleteAutomationArgs Delete an automation. See specs/mutations/deleteAutomation.md.
-type DeleteAutomationArgs struct {
-	AutomationId openapi_types.UUID `json:"automation_id"`
-}
-
-// DeleteAutomationMutation defines model for DeleteAutomationMutation.
-type DeleteAutomationMutation struct {
-	// Args Delete an automation. See specs/mutations/deleteAutomation.md.
-	Args DeleteAutomationArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
-	Name     DeleteAutomationMutationName    `json:"name"`
-	Version  DeleteAutomationMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// DeleteAutomationMutationName defines model for DeleteAutomationMutation.Name.
-type DeleteAutomationMutationName string
-
-// DeleteAutomationMutationVersion defines model for DeleteAutomationMutation.Version.
-type DeleteAutomationMutationVersion int
-
 // DeleteCommentArgs Delete a comment. See specs/mutations/deleteComment.md.
 type DeleteCommentArgs struct {
 	// CommentId The comment.
@@ -9118,9 +4177,6 @@ type DeleteCommentMutation struct {
 	IssuedAt *time.Time                   `json:"issued_at,omitempty"`
 	Name     DeleteCommentMutationName    `json:"name"`
 	Version  DeleteCommentMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // DeleteCommentMutationName defines model for DeleteCommentMutation.Name.
@@ -9153,9 +4209,6 @@ type DeleteCycleMutation struct {
 	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
 	Name     DeleteCycleMutationName    `json:"name"`
 	Version  DeleteCycleMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // DeleteCycleMutationName defines model for DeleteCycleMutation.Name.
@@ -9188,9 +4241,6 @@ type DeleteItemMutation struct {
 	IssuedAt *time.Time                `json:"issued_at,omitempty"`
 	Name     DeleteItemMutationName    `json:"name"`
 	Version  DeleteItemMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // DeleteItemMutationName defines model for DeleteItemMutation.Name.
@@ -9223,9 +4273,6 @@ type DeleteLabelMutation struct {
 	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
 	Name     DeleteLabelMutationName    `json:"name"`
 	Version  DeleteLabelMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // DeleteLabelMutationName defines model for DeleteLabelMutation.Name.
@@ -9233,41 +4280,6 @@ type DeleteLabelMutationName string
 
 // DeleteLabelMutationVersion defines model for DeleteLabelMutation.Version.
 type DeleteLabelMutationVersion int
-
-// DeleteReleaseArgs Delete a release and take its items out of it. See specs/mutations/deleteRelease.md.
-type DeleteReleaseArgs struct {
-	// ReleaseId The release.
-	ReleaseId openapi_types.UUID `json:"release_id"`
-}
-
-// DeleteReleaseMutation defines model for DeleteReleaseMutation.
-type DeleteReleaseMutation struct {
-	// Args Delete a release and take its items out of it. See specs/mutations/deleteRelease.md.
-	Args DeleteReleaseArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                   `json:"issued_at,omitempty"`
-	Name     DeleteReleaseMutationName    `json:"name"`
-	Version  DeleteReleaseMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// DeleteReleaseMutationName defines model for DeleteReleaseMutation.Name.
-type DeleteReleaseMutationName string
-
-// DeleteReleaseMutationVersion defines model for DeleteReleaseMutation.Version.
-type DeleteReleaseMutationVersion int
 
 // DeleteStatusArgs Delete a status and move its items to another one. See specs/mutations/deleteStatus.md.
 type DeleteStatusArgs struct {
@@ -9296,9 +4308,6 @@ type DeleteStatusMutation struct {
 	IssuedAt *time.Time                  `json:"issued_at,omitempty"`
 	Name     DeleteStatusMutationName    `json:"name"`
 	Version  DeleteStatusMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // DeleteStatusMutationName defines model for DeleteStatusMutation.Name.
@@ -9306,76 +4315,6 @@ type DeleteStatusMutationName string
 
 // DeleteStatusMutationVersion defines model for DeleteStatusMutation.Version.
 type DeleteStatusMutationVersion int
-
-// DeleteTeamArgs Delete a team that has no projects. See specs/mutations/deleteTeam.md.
-type DeleteTeamArgs struct {
-	// TeamId The team.
-	TeamId openapi_types.UUID `json:"team_id"`
-}
-
-// DeleteTeamMutation defines model for DeleteTeamMutation.
-type DeleteTeamMutation struct {
-	// Args Delete a team that has no projects. See specs/mutations/deleteTeam.md.
-	Args DeleteTeamArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                `json:"issued_at,omitempty"`
-	Name     DeleteTeamMutationName    `json:"name"`
-	Version  DeleteTeamMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// DeleteTeamMutationName defines model for DeleteTeamMutation.Name.
-type DeleteTeamMutationName string
-
-// DeleteTeamMutationVersion defines model for DeleteTeamMutation.Version.
-type DeleteTeamMutationVersion int
-
-// DeleteViewArgs Delete a saved view. See specs/mutations/deleteView.md.
-type DeleteViewArgs struct {
-	// ViewId The view.
-	ViewId openapi_types.UUID `json:"view_id"`
-}
-
-// DeleteViewMutation defines model for DeleteViewMutation.
-type DeleteViewMutation struct {
-	// Args Delete a saved view. See specs/mutations/deleteView.md.
-	Args DeleteViewArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                `json:"issued_at,omitempty"`
-	Name     DeleteViewMutationName    `json:"name"`
-	Version  DeleteViewMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// DeleteViewMutationName defines model for DeleteViewMutation.Name.
-type DeleteViewMutationName string
-
-// DeleteViewMutationVersion defines model for DeleteViewMutation.Version.
-type DeleteViewMutationVersion int
 
 // DisableAgentArgs Disable an agent and revoke its credentials. See specs/mutations/disableAgent.md.
 type DisableAgentArgs struct {
@@ -9401,9 +4340,6 @@ type DisableAgentMutation struct {
 	IssuedAt *time.Time                  `json:"issued_at,omitempty"`
 	Name     DisableAgentMutationName    `json:"name"`
 	Version  DisableAgentMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // DisableAgentMutationName defines model for DisableAgentMutation.Name.
@@ -9411,41 +4347,6 @@ type DisableAgentMutationName string
 
 // DisableAgentMutationVersion defines model for DisableAgentMutation.Version.
 type DisableAgentMutationVersion int
-
-// DiscardChangeSetArgs Drop an open change set without applying it. See specs/mutations/discardChangeSet.md.
-type DiscardChangeSetArgs struct {
-	// ChangeSetId The change set.
-	ChangeSetId openapi_types.UUID `json:"change_set_id"`
-}
-
-// DiscardChangeSetMutation defines model for DiscardChangeSetMutation.
-type DiscardChangeSetMutation struct {
-	// Args Drop an open change set without applying it. See specs/mutations/discardChangeSet.md.
-	Args DiscardChangeSetArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
-	Name     DiscardChangeSetMutationName    `json:"name"`
-	Version  DiscardChangeSetMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// DiscardChangeSetMutationName defines model for DiscardChangeSetMutation.Name.
-type DiscardChangeSetMutationName string
-
-// DiscardChangeSetMutationVersion defines model for DiscardChangeSetMutation.Version.
-type DiscardChangeSetMutationVersion int
 
 // EditCommentArgs Replace the body of a comment. See specs/mutations/editComment.md.
 type EditCommentArgs struct {
@@ -9474,9 +4375,6 @@ type EditCommentMutation struct {
 	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
 	Name     EditCommentMutationName    `json:"name"`
 	Version  EditCommentMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // EditCommentMutationName defines model for EditCommentMutation.Name.
@@ -9509,9 +4407,6 @@ type EnableAgentMutation struct {
 	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
 	Name     EnableAgentMutationName    `json:"name"`
 	Version  EnableAgentMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // EnableAgentMutationName defines model for EnableAgentMutation.Name.
@@ -9522,17 +4417,8 @@ type EnableAgentMutationVersion int
 
 // Event One event. `type` selects the payload schema, listed in x-meadowboard-event-payloads; see specs/events.md. Consumers skip types they do not know.
 type Event struct {
-	Actor ActorRef `json:"actor"`
-
-	// AutomationId Present when an automation's run caused the event (specs/automations.md).
-	AutomationId *openapi_types.UUID `json:"automation_id,omitempty"`
-	Id           openapi_types.UUID  `json:"id"`
-
-	// ImportId Present when the event was written by an import, or, with `imported`, brought in by one (specs/export.md).
-	ImportId *openapi_types.UUID `json:"import_id,omitempty"`
-
-	// Imported Present and true on an event from an imported document, which item timelines show as history after the item's own events. Its seq, workspace_id and mutation are those of the workspace it came from; it is never in the event feed (specs/export.md).
-	Imported *bool `json:"imported,omitempty"`
+	Actor ActorRef           `json:"actor"`
+	Id    openapi_types.UUID `json:"id"`
 
 	// Mutation Present when the event came from a named mutation, so a client can confirm its optimistic change.
 	Mutation *struct {
@@ -9548,7 +4434,7 @@ type Event struct {
 	Payload       map[string]any `json:"payload"`
 	SchemaVersion int            `json:"schema_version"`
 
-	// Seq Strictly increasing per workspace; the only cursor. Derived access.revoked events share the seq of the event that caused them.
+	// Seq Strictly increasing per workspace; the only cursor.
 	Seq     int64        `json:"seq"`
 	Subject EventSubject `json:"subject"`
 
@@ -9604,162 +4490,6 @@ type EvidencePullRequestsState string
 // EvidenceTestResultsStatus defines model for Evidence.TestResults.Status.
 type EvidenceTestResultsStatus string
 
-// ExportCreatedPayload Payload of `export.created`. Visible to the exporting actor, owners and admins only.
-type ExportCreatedPayload struct {
-	IncludeEvents bool `json:"include_events"`
-
-	// Projects null for every project the caller could see
-	Projects nullable.Nullable[[]openapi_types.UUID] `json:"projects"`
-}
-
-// ExportDocument A lossless, versioned export of what one caller could see. See specs/export.md.
-type ExportDocument struct {
-	// Actors Every actor the document refers to. Never emails, credentials or secrets.
-	Actors []struct {
-		DisplayName string                     `json:"display_name"`
-		Id          openapi_types.UUID         `json:"id"`
-		Kind        ExportDocumentActorsKind   `json:"kind"`
-		Status      ExportDocumentActorsStatus `json:"status"`
-	} `json:"actors"`
-	Attachments []Attachment `json:"attachments"`
-	Comments    []Comment    `json:"comments"`
-	Cycles      []Cycle      `json:"cycles"`
-
-	// Events Present only with include_events
-	Events        *[]Event                    `json:"events,omitempty"`
-	ExportedAt    time.Time                   `json:"exported_at"`
-	Format        ExportDocumentFormat        `json:"format"`
-	FormatVersion ExportDocumentFormatVersion `json:"format_version"`
-	ItemAccess    []struct {
-		ActorId openapi_types.UUID `json:"actor_id"`
-		ItemId  openapi_types.UUID `json:"item_id"`
-	} `json:"item_access"`
-	ItemLinks      []ItemLink `json:"item_links"`
-	Items          []Item     `json:"items"`
-	Labels         []Label    `json:"labels"`
-	ProjectMembers []struct {
-		ActorId   openapi_types.UUID `json:"actor_id"`
-		ProjectId openapi_types.UUID `json:"project_id"`
-	} `json:"project_members"`
-	Projects  []Project  `json:"projects"`
-	Proposals []Proposal `json:"proposals"`
-
-	// Releases Absent in documents from before releases existed
-	Releases *[]Release `json:"releases,omitempty"`
-
-	// Seq The seq the export reflects
-	Seq    int64 `json:"seq"`
-	Source struct {
-		ServerVersion *string            `json:"server_version,omitempty"`
-		WorkspaceId   openapi_types.UUID `json:"workspace_id"`
-	} `json:"source"`
-	Statuses []Status `json:"statuses"`
-
-	// Teams The teams of the exported projects. Absent in documents from before teams existed
-	Teams *[]Team `json:"teams,omitempty"`
-}
-
-// ExportDocumentActorsKind defines model for ExportDocument.Actors.Kind.
-type ExportDocumentActorsKind string
-
-// ExportDocumentActorsStatus defines model for ExportDocument.Actors.Status.
-type ExportDocumentActorsStatus string
-
-// ExportDocumentFormat defines model for ExportDocument.Format.
-type ExportDocumentFormat string
-
-// ExportDocumentFormatVersion defines model for ExportDocument.FormatVersion.
-type ExportDocumentFormatVersion int
-
-// ExportJob defines model for ExportJob.
-type ExportJob struct {
-	Counts    *map[string]int `json:"counts,omitempty"`
-	CreatedAt time.Time       `json:"created_at"`
-
-	// DownloadUrl Signed, valid for 24 hours; present when ready
-	DownloadUrl nullable.Nullable[string] `json:"download_url,omitempty"`
-
-	// ExpiresAt When the file is deleted
-	ExpiresAt nullable.Nullable[time.Time] `json:"expires_at,omitempty"`
-	Id        openapi_types.UUID           `json:"id"`
-	Seq       nullable.Nullable[int64]     `json:"seq,omitempty"`
-	Status    ExportJobStatus              `json:"status"`
-}
-
-// ExportJobStatus defines model for ExportJob.Status.
-type ExportJobStatus string
-
-// ExportReadyPayload Payload of `export.ready`. Visible to the exporting actor, owners and admins only.
-type ExportReadyPayload struct {
-	// Counts Number of entities by kind, e.g. items, comments.
-	Counts map[string]int `json:"counts"`
-
-	// Seq The seq the export reflects.
-	Seq int64 `json:"seq"`
-}
-
-// Favorite Something pinned to a person's sidebar.
-type Favorite struct {
-	Id   openapi_types.UUID `json:"id"`
-	Kind FavoriteKind       `json:"kind"`
-}
-
-// FavoriteKind defines model for Favorite.Kind.
-type FavoriteKind string
-
-// FavoritesChangedPayload Payload of `favorites.changed`. Delivered only to the person.
-type FavoritesChangedPayload struct {
-	// Favorites The whole list after the change.
-	Favorites []Favorite `json:"favorites"`
-}
-
-// Field A custom field defined in the workspace. Values are in Item.custom_fields.workspace under the key. See specs/fields.md.
-type Field struct {
-	ArchivedAt nullable.Nullable[time.Time] `json:"archived_at"`
-	Id         openapi_types.UUID           `json:"id"`
-	Key        string                       `json:"key"`
-	Name       string                       `json:"name"`
-
-	// Options The choices of a select or multi_select field, in order; empty for other types.
-	Options []struct {
-		Color FieldOptionsColor `json:"color"`
-
-		// Id Client-generated UUIDv7; keep it when renaming an option
-		Id   openapi_types.UUID `json:"id"`
-		Name string             `json:"name"`
-	} `json:"options"`
-	Position int `json:"position"`
-
-	// ProjectId null for a workspace-wide field
-	ProjectId nullable.Nullable[openapi_types.UUID] `json:"project_id"`
-	Type      FieldType                             `json:"type"`
-	Version   int64                                 `json:"version"`
-}
-
-// FieldOptionsColor defines model for Field.Options.Color.
-type FieldOptionsColor string
-
-// FieldType defines model for Field.Type.
-type FieldType string
-
-// FieldArchivedPayload Payload of `field.archived` and `field.unarchived`.
-type FieldArchivedPayload struct {
-	Version int64 `json:"version"`
-}
-
-// FieldCreatedPayload Payload of `field.created`. The subject's project is the field's project, or none for a workspace-wide field.
-type FieldCreatedPayload struct {
-	// Field A custom field defined in the workspace. Values are in Item.custom_fields.workspace under the key. See specs/fields.md.
-	Field Field `json:"field"`
-}
-
-// FieldUpdatedPayload Payload of `field.updated`.
-type FieldUpdatedPayload struct {
-	// Changes The changed properties (name, options, position), `{from, to}` each.
-	Changes map[string]map[string]any `json:"changes"`
-	Version int64                     `json:"version"`
-}
-
 // GrantItemAccessArgs Give an actor explicit access to a restricted item. See specs/mutations/grantItemAccess.md.
 type GrantItemAccessArgs struct {
 	// ActorId A human, agent or app of the workspace.
@@ -9787,9 +4517,6 @@ type GrantItemAccessMutation struct {
 	IssuedAt *time.Time                     `json:"issued_at,omitempty"`
 	Name     GrantItemAccessMutationName    `json:"name"`
 	Version  GrantItemAccessMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // GrantItemAccessMutationName defines model for GrantItemAccessMutation.Name.
@@ -9797,185 +4524,6 @@ type GrantItemAccessMutationName string
 
 // GrantItemAccessMutationVersion defines model for GrantItemAccessMutation.Version.
 type GrantItemAccessMutationVersion int
-
-// ImportCompletedPayload Payload of `import.completed`. After every creation event of the import. Visible to owners and admins only.
-type ImportCompletedPayload struct {
-	// Counts Number of entities by kind, e.g. items, comments.
-	Counts     map[string]int                   `json:"counts"`
-	IdConflict ImportCompletedPayloadIdConflict `json:"id_conflict"`
-}
-
-// ImportCompletedPayloadIdConflict defines model for ImportCompletedPayload.IdConflict.
-type ImportCompletedPayloadIdConflict string
-
-// ImportJob defines model for ImportJob.
-type ImportJob struct {
-	// Counts Entities written, or that would be written in a dry run, by kind
-	Counts     map[string]int               `json:"counts"`
-	CreatedAt  time.Time                    `json:"created_at"`
-	DryRun     bool                         `json:"dry_run"`
-	FinishedAt nullable.Nullable[time.Time] `json:"finished_at,omitempty"`
-	Id         openapi_types.UUID           `json:"id"`
-	Problems   []ImportProblem              `json:"problems"`
-	Status     ImportJobStatus              `json:"status"`
-}
-
-// ImportJobStatus defines model for ImportJob.Status.
-type ImportJobStatus string
-
-// ImportProblem defines model for ImportProblem.
-type ImportProblem struct {
-	// Detail English, for developers
-	Detail *string `json:"detail,omitempty"`
-
-	// Pointer JSON pointer into the document
-	Pointer string `json:"pointer"`
-
-	// ReasonKey An import.* key from specs/export.md
-	ReasonKey string `json:"reason_key"`
-}
-
-// InsightPoint defines model for InsightPoint.
-type InsightPoint struct {
-	// Date The first day of the bucket.
-	Date openapi_types.Date `json:"date"`
-
-	// Values The chart's values for the bucket, by name: scope and completed (burn_up); backlog, todo, in_progress, done and cancelled (cumulative_flow); completed, p50_hours and p85_hours (cycle_time).
-	Values map[string]*float32 `json:"values"`
-}
-
-// InsightQuery A query for POST /v1/insights/series. See specs/insights.md.
-type InsightQuery struct {
-	Chart InsightQueryChart `json:"chart"`
-
-	// Filter An item filter: a group (all, any, not) or a condition. The fields,
-	// operators, values and limits are defined in specs/filters.md; this
-	// schema gives the shape only. Default when omitted: {"all": []},
-	// which matches every item.
-	Filter *ItemFilter `json:"filter,omitempty"`
-
-	// From The first day charted.
-	From openapi_types.Date `json:"from"`
-
-	// IncludeArchived Include items of archived projects.
-	IncludeArchived *bool                 `json:"include_archived,omitempty"`
-	Interval        *InsightQueryInterval `json:"interval,omitempty"`
-
-	// Measure Count items, or sum their estimates. Ignored by cycle_time.
-	Measure *InsightQueryMeasure `json:"measure,omitempty"`
-
-	// TimeZone IANA time zone name that decides where days begin.
-	TimeZone *string `json:"time_zone,omitempty"`
-
-	// To The last day charted, inclusive.
-	To openapi_types.Date `json:"to"`
-
-	// Today The caller's current date, for relative dates in the filter. Default: today in time_zone.
-	Today *openapi_types.Date `json:"today,omitempty"`
-}
-
-// InsightQueryChart defines model for InsightQuery.Chart.
-type InsightQueryChart string
-
-// InsightQueryInterval defines model for InsightQuery.Interval.
-type InsightQueryInterval string
-
-// InsightQueryMeasure Count items, or sum their estimates. Ignored by cycle_time.
-type InsightQueryMeasure string
-
-// InsightSeries A chart series (specs/insights.md).
-type InsightSeries struct {
-	Chart    InsightSeriesChart    `json:"chart"`
-	Interval InsightSeriesInterval `json:"interval"`
-
-	// Items The number of items charted.
-	Items    int                  `json:"items"`
-	Measure  InsightSeriesMeasure `json:"measure"`
-	Points   []InsightPoint       `json:"points"`
-	TimeZone string               `json:"time_zone"`
-}
-
-// InsightSeriesChart defines model for InsightSeries.Chart.
-type InsightSeriesChart string
-
-// InsightSeriesInterval defines model for InsightSeries.Interval.
-type InsightSeriesInterval string
-
-// InsightSeriesMeasure defines model for InsightSeries.Measure.
-type InsightSeriesMeasure string
-
-// Invitation defines model for Invitation.
-type Invitation struct {
-	CreatedAt        time.Time           `json:"created_at"`
-	Email            openapi_types.Email `json:"email"`
-	ExpiresAt        time.Time           `json:"expires_at"`
-	Id               openapi_types.UUID  `json:"id"`
-	InvitedByActorId openapi_types.UUID  `json:"invited_by_actor_id"`
-	Role             InvitationRole      `json:"role"`
-}
-
-// InvitationRole defines model for Invitation.Role.
-type InvitationRole string
-
-// InvitationAcceptedPayload Payload of `invitation.accepted`. The actor is the person who accepted. Visible to owners and admins only.
-type InvitationAcceptedPayload struct {
-	ActorId openapi_types.UUID `json:"actor_id"`
-}
-
-// InvitationCreatedPayload Payload of `invitation.created`. Visible to owners and admins only, because it contains an email address.
-type InvitationCreatedPayload struct {
-	Email     openapi_types.Email          `json:"email"`
-	ExpiresAt time.Time                    `json:"expires_at"`
-	Role      InvitationCreatedPayloadRole `json:"role"`
-}
-
-// InvitationCreatedPayloadRole defines model for InvitationCreatedPayload.Role.
-type InvitationCreatedPayloadRole string
-
-// InvitationRevokedPayload Payload of `invitation.revoked`. Visible to owners and admins only.
-type InvitationRevokedPayload = map[string]any
-
-// InviteMemberArgs Invite a person to the workspace by email. See specs/mutations/inviteMember.md.
-type InviteMemberArgs struct {
-	// Email Compared case-insensitively.
-	Email openapi_types.Email `json:"email"`
-
-	// InvitationId Id of the new invitation, a client-generated UUIDv7.
-	InvitationId openapi_types.UUID   `json:"invitation_id"`
-	Role         InviteMemberArgsRole `json:"role"`
-}
-
-// InviteMemberArgsRole defines model for InviteMemberArgs.Role.
-type InviteMemberArgsRole string
-
-// InviteMemberMutation defines model for InviteMemberMutation.
-type InviteMemberMutation struct {
-	// Args Invite a person to the workspace by email. See specs/mutations/inviteMember.md.
-	Args InviteMemberArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                  `json:"issued_at,omitempty"`
-	Name     InviteMemberMutationName    `json:"name"`
-	Version  InviteMemberMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// InviteMemberMutationName defines model for InviteMemberMutation.Name.
-type InviteMemberMutationName string
-
-// InviteMemberMutationVersion defines model for InviteMemberMutation.Version.
-type InviteMemberMutationVersion int
 
 // Item defines model for Item.
 type Item struct {
@@ -9985,18 +4533,12 @@ type Item struct {
 	CreatedAt        time.Time                             `json:"created_at"`
 	CreatedByActorId openapi_types.UUID                    `json:"created_by_actor_id"`
 
-	// CustomFields Values of custom fields by namespace, then field key: an app's manifest id (App.manifest_id) for the app's fields, and workspace for fields defined in the workspace (specs/fields.md). Empty when there are none. Set with setCustomFieldValue.
+	// CustomFields Values of app-defined custom fields, by the app's manifest id (App.manifest_id), then field key. Empty when there are none. Set with setCustomFieldValue.
 	CustomFields map[string]map[string]*CustomFieldValue `json:"custom_fields"`
 	CycleId      nullable.Nullable[openapi_types.UUID]   `json:"cycle_id"`
-
-	// DueOn The day the item is due; never before start_on. Null when it has no due date.
-	DueOn        nullable.Nullable[openapi_types.Date] `json:"due_on"`
-	EmbargoUntil nullable.Nullable[time.Time]          `json:"embargo_until"`
-
-	// Estimate Estimated size in the project's own units (such as points); null when not estimated.
-	Estimate nullable.Nullable[int] `json:"estimate"`
-	Id       openapi_types.UUID     `json:"id"`
-	LabelIds []openapi_types.UUID   `json:"label_ids"`
+	EmbargoUntil nullable.Nullable[time.Time]            `json:"embargo_until"`
+	Id           openapi_types.UUID                      `json:"id"`
+	LabelIds     []openapi_types.UUID                    `json:"label_ids"`
 
 	// Number Per-project sequence; the item reference is <project key>-<number>
 	Number       int                                   `json:"number"`
@@ -10007,17 +4549,11 @@ type Item struct {
 	ProjectId openapi_types.UUID `json:"project_id"`
 
 	// Rank Position within the project, compared as a byte string. Computed by the server; see moveItem.
-	Rank string `json:"rank"`
-
-	// ReleaseId The release of the item's project it is planned for
-	ReleaseId nullable.Nullable[openapi_types.UUID] `json:"release_id"`
-
-	// StartOn The day work is planned to start, in the workspace's calendar; null when not planned.
-	StartOn   nullable.Nullable[openapi_types.Date] `json:"start_on"`
-	StatusId  openapi_types.UUID                    `json:"status_id"`
-	Title     string                                `json:"title"`
-	UpdatedAt time.Time                             `json:"updated_at"`
-	Version   int                                   `json:"version"`
+	Rank      string             `json:"rank"`
+	StatusId  openapi_types.UUID `json:"status_id"`
+	Title     string             `json:"title"`
+	UpdatedAt time.Time          `json:"updated_at"`
+	Version   int                `json:"version"`
 }
 
 // ItemAccessGrantedPayload Payload of `item.access_granted`. Visible to viewers with explicit access to the item.
@@ -10056,62 +4592,6 @@ type ItemCreatedPayload struct {
 // ItemDeletedPayload Payload of `item.deleted`. Tombstone. Carries no content.
 type ItemDeletedPayload = map[string]any
 
-// ItemEmbargoEndedPayload Payload of `item.embargo_ended`. Written by the server when an item's embargo passes, attributed to the actor who set the embargo; it has no `mutation`.
-type ItemEmbargoEndedPayload struct {
-	// EmbargoUntil The embargo that ended. The item itself is unchanged, so its version stays the same.
-	EmbargoUntil time.Time `json:"embargo_until"`
-}
-
-// ItemFilter An item filter: a group (all, any, not) or a condition. The fields,
-// operators, values and limits are defined in specs/filters.md; this
-// schema gives the shape only. Default when omitted: {"all": []},
-// which matches every item.
-type ItemFilter struct {
-	union json.RawMessage
-}
-
-// ItemFilter0 defines model for ItemFilter.0.
-type ItemFilter0 struct {
-	All []ItemFilter `json:"all"`
-}
-
-// ItemFilter1 defines model for ItemFilter.1.
-type ItemFilter1 struct {
-	Any []ItemFilter `json:"any"`
-}
-
-// ItemFilter2 defines model for ItemFilter.2.
-type ItemFilter2 struct {
-	// Not An item filter: a group (all, any, not) or a condition. The fields,
-	// operators, values and limits are defined in specs/filters.md; this
-	// schema gives the shape only. Default when omitted: {"all": []},
-	// which matches every item.
-	Not ItemFilter `json:"not"`
-}
-
-// ItemFilterCondition One condition of an item filter. See specs/filters.md for which operators and values each field takes.
-type ItemFilterCondition struct {
-	Field ItemFilterCondition_Field `json:"field"`
-	Op    ItemFilterConditionOp     `json:"op"`
-
-	// Value A list for in, not_in and the label operators; a date, instant, number, string or boolean for comparisons; absent for is_set and is_not_set. Relative values: "@me", "@today+N", "@now-Nd".
-	Value any `json:"value,omitempty"`
-}
-
-// ItemFilterConditionField0 defines model for ItemFilterCondition.Field.0.
-type ItemFilterConditionField0 string
-
-// ItemFilterConditionField1 A custom field defined in the workspace, by key (specs/fields.md)
-type ItemFilterConditionField1 = string
-
-// ItemFilterCondition_Field defines model for ItemFilterCondition.Field.
-type ItemFilterCondition_Field struct {
-	union json.RawMessage
-}
-
-// ItemFilterConditionOp defines model for ItemFilterCondition.Op.
-type ItemFilterConditionOp string
-
 // ItemLink defines model for ItemLink.
 type ItemLink struct {
 	FromItemId openapi_types.UUID `json:"from_item_id"`
@@ -10146,36 +4626,6 @@ type ItemLinkRemovedPayload struct {
 // ItemLinkRemovedPayloadKind defines model for ItemLinkRemovedPayload.Kind.
 type ItemLinkRemovedPayloadKind string
 
-// ItemOrder How items are ordered (specs/filters.md, Order). Ties are broken by item id. Default: rank, ascending.
-type ItemOrder struct {
-	Direction *ItemOrderDirection `json:"direction,omitempty"`
-	Field     ItemOrderField      `json:"field"`
-}
-
-// ItemOrderDirection defines model for ItemOrder.Direction.
-type ItemOrderDirection string
-
-// ItemOrderField defines model for ItemOrder.Field.
-type ItemOrderField string
-
-// ItemQuery A query for POST /v1/items/query. See specs/filters.md.
-type ItemQuery struct {
-	// Filter An item filter: a group (all, any, not) or a condition. The fields,
-	// operators, values and limits are defined in specs/filters.md; this
-	// schema gives the shape only. Default when omitted: {"all": []},
-	// which matches every item.
-	Filter *ItemFilter `json:"filter,omitempty"`
-
-	// IncludeArchived Include items of archived projects.
-	IncludeArchived *bool `json:"include_archived,omitempty"`
-
-	// OrderBy How items are ordered (specs/filters.md, Order). Ties are broken by item id. Default: rank, ascending.
-	OrderBy *ItemOrder `json:"order_by,omitempty"`
-
-	// Today The caller's current date, for relative dates such as @today+7. Default: the UTC date.
-	Today *openapi_types.Date `json:"today,omitempty"`
-}
-
 // ItemUpdatedPayload Payload of `item.updated`.
 type ItemUpdatedPayload struct {
 	// Changes Only the fields that changed. label_ids records the set change instead of before and after; custom_fields is nested by app and key.
@@ -10191,24 +4641,16 @@ type ItemUpdatedPayload struct {
 
 		// CustomFields Changed custom field values by the app's manifest id, then field key. A missing value is null.
 		CustomFields *map[string]map[string]struct {
-			// From A custom field value. For an app's field its type follows the field in the app manifest: string, url, date (YYYY-MM-DD) and enum are strings, number is a number and boolean is a boolean. For a field defined in the workspace (namespace workspace): text, url, date, select (an option id) and actor (an actor id) are strings, number is a number, checkbox is a boolean and multi_select is an array of option ids.
+			// From A custom field value. Its type follows the field in the app manifest: string, url, date (YYYY-MM-DD) and enum are strings, number is a number and boolean is a boolean.
 			From nullable.Nullable[CustomFieldValue] `json:"from"`
 
-			// To A custom field value. For an app's field its type follows the field in the app manifest: string, url, date (YYYY-MM-DD) and enum are strings, number is a number and boolean is a boolean. For a field defined in the workspace (namespace workspace): text, url, date, select (an option id) and actor (an actor id) are strings, number is a number, checkbox is a boolean and multi_select is an array of option ids.
+			// To A custom field value. Its type follows the field in the app manifest: string, url, date (YYYY-MM-DD) and enum are strings, number is a number and boolean is a boolean.
 			To nullable.Nullable[CustomFieldValue] `json:"to"`
 		} `json:"custom_fields,omitempty"`
 		CycleId *struct {
 			From nullable.Nullable[openapi_types.UUID] `json:"from"`
 			To   nullable.Nullable[openapi_types.UUID] `json:"to"`
 		} `json:"cycle_id,omitempty"`
-		DueOn *struct {
-			From nullable.Nullable[openapi_types.Date] `json:"from"`
-			To   nullable.Nullable[openapi_types.Date] `json:"to"`
-		} `json:"due_on,omitempty"`
-		Estimate *struct {
-			From nullable.Nullable[int] `json:"from"`
-			To   nullable.Nullable[int] `json:"to"`
-		} `json:"estimate,omitempty"`
 		LabelIds *struct {
 			Added   *[]openapi_types.UUID `json:"added,omitempty"`
 			Removed *[]openapi_types.UUID `json:"removed,omitempty"`
@@ -10233,14 +4675,6 @@ type ItemUpdatedPayload struct {
 			From string `json:"from"`
 			To   string `json:"to"`
 		} `json:"rank,omitempty"`
-		ReleaseId *struct {
-			From nullable.Nullable[openapi_types.UUID] `json:"from"`
-			To   nullable.Nullable[openapi_types.UUID] `json:"to"`
-		} `json:"release_id,omitempty"`
-		StartOn *struct {
-			From nullable.Nullable[openapi_types.Date] `json:"from"`
-			To   nullable.Nullable[openapi_types.Date] `json:"to"`
-		} `json:"start_on,omitempty"`
 		StatusId *struct {
 			From openapi_types.UUID `json:"from"`
 			To   openapi_types.UUID `json:"to"`
@@ -10253,11 +4687,6 @@ type ItemUpdatedPayload struct {
 
 	// Version The item version after this change.
 	Version int `json:"version"`
-}
-
-// ItemWatchChangedPayload Payload of `item.watch_changed`. Delivered only to the person whose watch state changed.
-type ItemWatchChangedPayload struct {
-	Watching bool `json:"watching"`
 }
 
 // Label defines model for Label.
@@ -10337,9 +4766,6 @@ type LinkItemsMutation struct {
 	IssuedAt *time.Time               `json:"issued_at,omitempty"`
 	Name     LinkItemsMutationName    `json:"name"`
 	Version  LinkItemsMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // LinkItemsMutationName defines model for LinkItemsMutation.Name.
@@ -10348,77 +4774,12 @@ type LinkItemsMutationName string
 // LinkItemsMutationVersion defines model for LinkItemsMutation.Version.
 type LinkItemsMutationVersion int
 
-// MarkNotificationsReadArgs Mark the caller's notifications as read. See specs/mutations/markNotificationsRead.md.
-type MarkNotificationsReadArgs struct {
-	// NotificationIds Notifications to mark. Ids that are unknown, not the caller's or already read are ignored.
-	NotificationIds *[]openapi_types.UUID `json:"notification_ids,omitempty"`
-
-	// UpTo Mark every notification created at or before this time. Use instead of `notification_ids`.
-	UpTo *time.Time `json:"up_to,omitempty"`
-}
-
-// MarkNotificationsReadMutation defines model for MarkNotificationsReadMutation.
-type MarkNotificationsReadMutation struct {
-	// Args Mark the caller's notifications as read. See specs/mutations/markNotificationsRead.md.
-	Args MarkNotificationsReadArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                           `json:"issued_at,omitempty"`
-	Name     MarkNotificationsReadMutationName    `json:"name"`
-	Version  MarkNotificationsReadMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// MarkNotificationsReadMutationName defines model for MarkNotificationsReadMutation.Name.
-type MarkNotificationsReadMutationName string
-
-// MarkNotificationsReadMutationVersion defines model for MarkNotificationsReadMutation.Version.
-type MarkNotificationsReadMutationVersion int
-
 // Me defines model for Me.
 type Me struct {
-	Actor Actor `json:"actor"`
-
-	// AutonomyLevel The agent's autonomy level. Present only when the actor is an agent.
-	AutonomyLevel *MeAutonomyLevel `json:"autonomy_level,omitempty"`
-	OnBehalfOf    *Actor           `json:"on_behalf_of,omitempty"`
-
-	// Role The workspace role the request acts with (specs/permissions.md, The caller)
-	Role MeRole `json:"role"`
-
-	// Scopes The scopes the request may use. A session has every scope.
-	Scopes []OAuthScope `json:"scopes"`
+	Actor      Actor    `json:"actor"`
+	OnBehalfOf *Actor   `json:"on_behalf_of,omitempty"`
+	Scopes     []string `json:"scopes"`
 }
-
-// MeAutonomyLevel The agent's autonomy level. Present only when the actor is an agent.
-type MeAutonomyLevel string
-
-// MeRole The workspace role the request acts with (specs/permissions.md, The caller)
-type MeRole string
-
-// Member defines model for Member.
-type Member struct {
-	Actor Actor `json:"actor"`
-
-	// Email Present only when the caller is an owner or admin.
-	Email    *openapi_types.Email `json:"email,omitempty"`
-	JoinedAt time.Time            `json:"joined_at"`
-	Role     MemberRole           `json:"role"`
-}
-
-// MemberRole defines model for Member.Role.
-type MemberRole string
 
 // MemberAddedPayload Payload of `member.added`.
 type MemberAddedPayload struct {
@@ -10447,70 +4808,6 @@ type MemberRoleChangedPayloadChangesRoleFrom string
 
 // MemberRoleChangedPayloadChangesRoleTo defines model for MemberRoleChangedPayload.Changes.Role.To.
 type MemberRoleChangedPayloadChangesRoleTo string
-
-// ModelProvider defines model for ModelProvider.
-type ModelProvider struct {
-	BaseUrl    string                 `json:"base_url"`
-	Dimensions nullable.Nullable[int] `json:"dimensions,omitempty"`
-	HasApiKey  bool                   `json:"has_api_key"`
-	Kind       ModelProviderKind      `json:"kind"`
-	Model      string                 `json:"model"`
-
-	// Reembed embeddings only: progress of the re-embed job after a model change; null when none is running
-	Reembed nullable.Nullable[struct {
-		Done  int `json:"done"`
-		Total int `json:"total"`
-	}] `json:"reembed,omitempty"`
-	Role      ModelProviderRole `json:"role"`
-	UpdatedAt time.Time         `json:"updated_at"`
-}
-
-// ModelProviderKind defines model for ModelProvider.Kind.
-type ModelProviderKind string
-
-// ModelProviderRole defines model for ModelProvider.Role.
-type ModelProviderRole string
-
-// ModelProviderInput defines model for ModelProviderInput.
-type ModelProviderInput struct {
-	// ApiKey Write-only. Omit to keep the stored key (same kind and base_url only); null to clear it.
-	ApiKey nullable.Nullable[string] `json:"api_key,omitempty"`
-
-	// BaseUrl https only, unless the operator allows http
-	BaseUrl string `json:"base_url"`
-
-	// Dimensions embeddings only: the vector size to request, when the model supports choosing it
-	Dimensions *int                   `json:"dimensions,omitempty"`
-	Kind       ModelProviderInputKind `json:"kind"`
-	Model      string                 `json:"model"`
-}
-
-// ModelProviderInputKind defines model for ModelProviderInput.Kind.
-type ModelProviderInputKind string
-
-// ModelProviderRemovedPayload Payload of `model_provider.removed`. Visible to owners and admins only.
-type ModelProviderRemovedPayload struct {
-	Role ModelProviderRemovedPayloadRole `json:"role"`
-}
-
-// ModelProviderRemovedPayloadRole defines model for ModelProviderRemovedPayload.Role.
-type ModelProviderRemovedPayloadRole string
-
-// ModelProviderUpdatedPayload Payload of `model_provider.updated`. Never contains the API key. Visible to owners and admins only.
-type ModelProviderUpdatedPayload struct {
-	ApiKeyChanged bool                            `json:"api_key_changed"`
-	BaseUrl       string                          `json:"base_url"`
-	Dimensions    nullable.Nullable[int]          `json:"dimensions"`
-	Kind          ModelProviderUpdatedPayloadKind `json:"kind"`
-	Model         string                          `json:"model"`
-	Role          ModelProviderUpdatedPayloadRole `json:"role"`
-}
-
-// ModelProviderUpdatedPayloadKind defines model for ModelProviderUpdatedPayload.Kind.
-type ModelProviderUpdatedPayloadKind string
-
-// ModelProviderUpdatedPayloadRole defines model for ModelProviderUpdatedPayload.Role.
-type ModelProviderUpdatedPayloadRole string
 
 // MoveItemArgs Move an item to another project, or to another position in the ordering. See specs/mutations/moveItem.md.
 type MoveItemArgs struct {
@@ -10542,9 +4839,6 @@ type MoveItemMutation struct {
 	IssuedAt *time.Time              `json:"issued_at,omitempty"`
 	Name     MoveItemMutationName    `json:"name"`
 	Version  MoveItemMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // MoveItemMutationName defines model for MoveItemMutation.Name.
@@ -10583,9 +4877,6 @@ type MutationEnvelope struct {
 	// Name Every mutation the server accepts. See specs/mutations/<name>.md.
 	Name    MutationName `json:"name"`
 	Version int          `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // MutationName Every mutation the server accepts. See specs/mutations/<name>.md.
@@ -10609,262 +4900,8 @@ type MutationResult struct {
 // MutationResultStatus defines model for MutationResult.Status.
 type MutationResultStatus string
 
-// Notification One inbox entry. See specs/notifications.md. Text is built by the client from reason and event.
-type Notification struct {
-	CreatedAt time.Time `json:"created_at"`
-
-	// Event One event. `type` selects the payload schema, listed in x-meadowboard-event-payloads; see specs/events.md. Consumers skip types they do not know.
-	Event  Event                                 `json:"event"`
-	Id     openapi_types.UUID                    `json:"id"`
-	ItemId nullable.Nullable[openapi_types.UUID] `json:"item_id"`
-	ReadAt nullable.Nullable[time.Time]          `json:"read_at"`
-	Reason NotificationReason                    `json:"reason"`
-}
-
-// NotificationReason defines model for Notification.Reason.
-type NotificationReason string
-
-// NotificationCreatedPayload Payload of `notification.created`. Delivered only to the recipient. Never sent to apps or webhooks.
-type NotificationCreatedPayload struct {
-	// Notification One inbox entry. See specs/notifications.md. Text is built by the client from reason and event.
-	Notification Notification `json:"notification"`
-}
-
-// NotificationPreferences Whether each kind of notification is also pushed to the person's devices. In-app notifications can't be turned off.
-type NotificationPreferences struct {
-	Push struct {
-		Assigned        bool `json:"assigned"`
-		Commented       bool `json:"commented"`
-		Mentioned       bool `json:"mentioned"`
-		ProposalDecided bool `json:"proposal_decided"`
-		ReviewRequested bool `json:"review_requested"`
-		StatusChanged   bool `json:"status_changed"`
-	} `json:"push"`
-}
-
-// NotificationPreferencesChangedPayload Payload of `notification.preferences_changed`. Delivered only to the person.
-type NotificationPreferencesChangedPayload struct {
-	// Push The full push setting per reason after the change.
-	Push map[string]bool `json:"push"`
-}
-
-// NotificationReadPayload Payload of `notification.read`. Delivered only to the recipient. The subject is the first notification in the list.
-type NotificationReadPayload struct {
-	NotificationIds []openapi_types.UUID `json:"notification_ids"`
-	ReadAt          time.Time            `json:"read_at"`
-}
-
-// OAuthClientSummary defines model for OAuthClientSummary.
-type OAuthClientSummary struct {
-	// AppId Present for installed apps.
-	AppId *string `json:"app_id,omitempty"`
-
-	// ClientHost Host of a metadata document client_id, or of an app's base_url; null for registered clients.
-	ClientHost nullable.Nullable[string] `json:"client_host,omitempty"`
-
-	// ClientId A UUID, or the URL of a client ID metadata document.
-	ClientId string                    `json:"client_id"`
-	Kind     OAuthClientSummaryKind    `json:"kind"`
-	LogoUri  nullable.Nullable[string] `json:"logo_uri,omitempty"`
-
-	// Name Supplied by the client; for an app, its manifest id. Show it together with client_host, never alone.
-	Name string `json:"name"`
-}
-
-// OAuthClientSummaryKind defines model for OAuthClientSummary.Kind.
-type OAuthClientSummaryKind string
-
-// OAuthGrant defines model for OAuthGrant.
-type OAuthGrant struct {
-	// ActorId The agent or app the client acts as.
-	ActorId    openapi_types.UUID           `json:"actor_id"`
-	Client     OAuthClientSummary           `json:"client"`
-	CreatedAt  time.Time                    `json:"created_at"`
-	Id         openapi_types.UUID           `json:"id"`
-	LastUsedAt nullable.Nullable[time.Time] `json:"last_used_at"`
-	Scopes     []OAuthScope                 `json:"scopes"`
-}
-
-// OAuthRequest defines model for OAuthRequest.
-type OAuthRequest struct {
-	Client    OAuthClientSummary `json:"client"`
-	ExpiresAt time.Time          `json:"expires_at"`
-	Id        openapi_types.UUID `json:"id"`
-
-	// RedirectHost Host of the redirect_uri, or "localhost" for loopback and the scheme for private-use schemes.
-	RedirectHost string `json:"redirect_host"`
-	Resource     string `json:"resource"`
-
-	// Scopes Requested scopes, or every scope when the client asked for none.
-	Scopes []OAuthScope `json:"scopes"`
-}
-
 // OAuthScope OAuth scope for agents and apps. See specs/app-manifest.md.
 type OAuthScope string
-
-// OidcProvider defines model for OidcProvider.
-type OidcProvider struct {
-	ClientId  string    `json:"client_id"`
-	CreatedAt time.Time `json:"created_at"`
-
-	// HasClientSecret Whether a client secret is stored. The secret itself is never returned. Always false for deployment providers, whose secret stays in the configuration.
-	HasClientSecret bool               `json:"has_client_secret"`
-	Id              openapi_types.UUID `json:"id"`
-	Issuer          string             `json:"issuer"`
-	Name            string             `json:"name"`
-
-	// Source deployment: configured with MB_OIDC_PROVIDERS and read-only here
-	Source    OidcProviderSource `json:"source"`
-	UpdatedAt time.Time          `json:"updated_at"`
-}
-
-// OidcProviderSource deployment: configured with MB_OIDC_PROVIDERS and read-only here
-type OidcProviderSource string
-
-// OidcProviderInput defines model for OidcProviderInput.
-type OidcProviderInput struct {
-	ClientId string `json:"client_id"`
-
-	// ClientSecret A string sets it and null removes it. Left out, a stored secret is kept while the issuer is unchanged.
-	ClientSecret nullable.Nullable[string] `json:"client_secret,omitempty"`
-
-	// Issuer https at a public address, unless the operator sets MB_OIDC_ALLOW_HTTP
-	Issuer string `json:"issuer"`
-	Name   string `json:"name"`
-}
-
-// OidcProviderSummary defines model for OidcProviderSummary.
-type OidcProviderSummary struct {
-	Id openapi_types.UUID `json:"id"`
-
-	// Name Display name, set by whoever configured the provider.
-	Name string `json:"name"`
-}
-
-// Passkey defines model for Passkey.
-type Passkey struct {
-	CreatedAt  time.Time                    `json:"created_at"`
-	Id         openapi_types.UUID           `json:"id"`
-	LastUsedAt nullable.Nullable[time.Time] `json:"last_used_at"`
-	Name       string                       `json:"name"`
-}
-
-// Playbook A setup playbook as the server embeds it. Text is given as message keys. See specs/playbooks.md.
-type Playbook struct {
-	DescriptionKey string `json:"description_key"`
-
-	// Id core.<name> for playbooks the server ships
-	Id              string                  `json:"id"`
-	NameKey         string                  `json:"name_key"`
-	PlaybookVersion PlaybookPlaybookVersion `json:"playbook_version"`
-	Questions       []struct {
-		// Default The answer when none is given
-		Default  any     `json:"default,omitempty"`
-		HelpKey  *string `json:"help_key,omitempty"`
-		Id       string  `json:"id"`
-		LabelKey string  `json:"label_key"`
-
-		// Options For choice questions
-		Options *[]struct {
-			Id       string `json:"id"`
-			LabelKey string `json:"label_key"`
-		} `json:"options,omitempty"`
-
-		// Pattern For text questions: a regular expression the answer must match
-		Pattern  *string               `json:"pattern,omitempty"`
-		Required bool                  `json:"required"`
-		Type     PlaybookQuestionsType `json:"type"`
-	} `json:"questions"`
-
-	// RecommendedApps Manifest ids of apps that suit the playbook
-	RecommendedApps []string `json:"recommended_apps"`
-	Steps           []struct {
-		// Args The args, where {"$answer": id}, {"$t": key} and {"$new": alias} stand for values (specs/playbooks.md)
-		Args map[string]any `json:"args"`
-
-		// ForEach A text_list question: the step is made once per entry
-		ForEach *string `json:"for_each,omitempty"`
-
-		// Mutation A configuration mutation
-		Mutation string `json:"mutation"`
-		Version  int    `json:"version"`
-		When     *struct {
-			Answer    string `json:"answer"`
-			Equals    any    `json:"equals,omitempty"`
-			NotEquals any    `json:"not_equals,omitempty"`
-		} `json:"when,omitempty"`
-	} `json:"steps"`
-	Version string `json:"version"`
-}
-
-// PlaybookPlaybookVersion defines model for Playbook.PlaybookVersion.
-type PlaybookPlaybookVersion int
-
-// PlaybookQuestionsType defines model for Playbook.Questions.Type.
-type PlaybookQuestionsType string
-
-// PlaybookSummary A playbook as listPlaybooks shows it, with its text in the caller's language.
-type PlaybookSummary struct {
-	Description string `json:"description"`
-	Id          string `json:"id"`
-	Name        string `json:"name"`
-	Questions   []struct {
-		Default any     `json:"default,omitempty"`
-		Help    *string `json:"help,omitempty"`
-		Id      string  `json:"id"`
-		Label   string  `json:"label"`
-		Options *[]struct {
-			Id    string `json:"id"`
-			Label string `json:"label"`
-		} `json:"options,omitempty"`
-		Pattern  *string                      `json:"pattern,omitempty"`
-		Required bool                         `json:"required"`
-		Type     PlaybookSummaryQuestionsType `json:"type"`
-	} `json:"questions"`
-	RecommendedApps []string `json:"recommended_apps"`
-	Version         string   `json:"version"`
-}
-
-// PlaybookSummaryQuestionsType defines model for PlaybookSummary.Questions.Type.
-type PlaybookSummaryQuestionsType string
-
-// PreferenceContrast defines model for PreferenceContrast.
-type PreferenceContrast string
-
-// PreferenceDensity defines model for PreferenceDensity.
-type PreferenceDensity string
-
-// PreferenceLanguage system, or a BCP 47 language tag such as cs or de-AT.
-type PreferenceLanguage = string
-
-// PreferenceMotion defines model for PreferenceMotion.
-type PreferenceMotion string
-
-// PreferenceSidebar The side of the navigation sidebar, in the writing direction. start is left in left-to-right languages.
-type PreferenceSidebar string
-
-// PreferenceTheme defines model for PreferenceTheme.
-type PreferenceTheme string
-
-// Preferences How a person likes the client to look and read (specs/preferences.md). system follows the operating system or browser.
-type Preferences struct {
-	Contrast PreferenceContrast `json:"contrast"`
-	Density  PreferenceDensity  `json:"density"`
-
-	// Language system, or a BCP 47 language tag such as cs or de-AT.
-	Language PreferenceLanguage `json:"language"`
-	Motion   PreferenceMotion   `json:"motion"`
-
-	// Sidebar The side of the navigation sidebar, in the writing direction. start is left in left-to-right languages.
-	Sidebar PreferenceSidebar `json:"sidebar"`
-	Theme   PreferenceTheme   `json:"theme"`
-}
-
-// PreferencesChangedPayload Payload of `preferences.changed`, with every key after the change. Delivered only to the person.
-type PreferencesChangedPayload struct {
-	// Preferences How a person likes the client to look and read (specs/preferences.md). system follows the operating system or browser.
-	Preferences Preferences `json:"preferences"`
-}
 
 // Presence Ephemeral presence of another viewer on an item. See specs/sync/stream.md.
 type Presence struct {
@@ -10892,26 +4929,15 @@ type Problem struct {
 
 // Project defines model for Project.
 type Project struct {
-	ArchivedAt    nullable.Nullable[time.Time] `json:"archived_at"`
-	CreatedAt     time.Time                    `json:"created_at"`
-	DescriptionMd string                       `json:"description_md"`
-
-	// Features Optional parts of the project that clients show: cycles, releases, estimates.
-	Features    []ProjectFeatures                     `json:"features"`
-	Id          openapi_types.UUID                    `json:"id"`
-	Key         string                                `json:"key"`
-	LeadActorId nullable.Nullable[openapi_types.UUID] `json:"lead_actor_id"`
-	Name        string                                `json:"name"`
-
-	// TeamId The team the project belongs to, if any.
-	TeamId     nullable.Nullable[openapi_types.UUID] `json:"team_id"`
-	UpdatedAt  time.Time                             `json:"updated_at"`
-	Version    int                                   `json:"version"`
-	Visibility ProjectVisibility                     `json:"visibility"`
+	ArchivedAt nullable.Nullable[time.Time] `json:"archived_at"`
+	CreatedAt  time.Time                    `json:"created_at"`
+	Id         openapi_types.UUID           `json:"id"`
+	Key        string                       `json:"key"`
+	Name       string                       `json:"name"`
+	UpdatedAt  time.Time                    `json:"updated_at"`
+	Version    int                          `json:"version"`
+	Visibility ProjectVisibility            `json:"visibility"`
 }
-
-// ProjectFeatures defines model for Project.Features.
-type ProjectFeatures string
 
 // ProjectVisibility defines model for Project.Visibility.
 type ProjectVisibility string
@@ -10950,26 +4976,10 @@ type ProjectUnarchivedPayload struct {
 type ProjectUpdatedPayload struct {
 	// Changes Only the fields that changed, each with its value before and after.
 	Changes struct {
-		DescriptionMd *struct {
-			From string `json:"from"`
-			To   string `json:"to"`
-		} `json:"description_md,omitempty"`
-		Features *struct {
-			From []string `json:"from"`
-			To   []string `json:"to"`
-		} `json:"features,omitempty"`
-		LeadActorId *struct {
-			From nullable.Nullable[openapi_types.UUID] `json:"from"`
-			To   nullable.Nullable[openapi_types.UUID] `json:"to"`
-		} `json:"lead_actor_id,omitempty"`
 		Name *struct {
 			From string `json:"from"`
 			To   string `json:"to"`
 		} `json:"name,omitempty"`
-		TeamId *struct {
-			From nullable.Nullable[openapi_types.UUID] `json:"from"`
-			To   nullable.Nullable[openapi_types.UUID] `json:"to"`
-		} `json:"team_id,omitempty"`
 		Visibility *struct {
 			From ProjectUpdatedPayloadChangesVisibilityFrom `json:"from"`
 			To   ProjectUpdatedPayloadChangesVisibilityTo   `json:"to"`
@@ -11051,18 +5061,6 @@ type ProposedMutation struct {
 // ProposedMutationName defines model for ProposedMutation.Name.
 type ProposedMutationName string
 
-// PushSubscription defines model for PushSubscription.
-type PushSubscription struct {
-	Channel     PushSubscriptionChannel      `json:"channel"`
-	CreatedAt   time.Time                    `json:"created_at"`
-	DeviceLabel nullable.Nullable[string]    `json:"device_label,omitempty"`
-	Id          openapi_types.UUID           `json:"id"`
-	LastUsedAt  nullable.Nullable[time.Time] `json:"last_used_at,omitempty"`
-}
-
-// PushSubscriptionChannel defines model for PushSubscription.Channel.
-type PushSubscriptionChannel string
-
 // RejectProposalArgs Reject an open proposal. See specs/mutations/rejectProposal.md.
 type RejectProposalArgs struct {
 	// ProposalId The proposal.
@@ -11090,9 +5088,6 @@ type RejectProposalMutation struct {
 	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
 	Name     RejectProposalMutationName    `json:"name"`
 	Version  RejectProposalMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // RejectProposalMutationName defines model for RejectProposalMutation.Name.
@@ -11100,61 +5095,6 @@ type RejectProposalMutationName string
 
 // RejectProposalMutationVersion defines model for RejectProposalMutation.Version.
 type RejectProposalMutationVersion int
-
-// Release A named delivery of a project, such as a version. See specs/data-model.md.
-type Release struct {
-	DescriptionMd string             `json:"description_md"`
-	Id            openapi_types.UUID `json:"id"`
-	Name          string             `json:"name"`
-	ProjectId     openapi_types.UUID `json:"project_id"`
-
-	// ReleasedAt When it was marked as released; null while unreleased
-	ReleasedAt nullable.Nullable[time.Time]          `json:"released_at"`
-	StartsOn   nullable.Nullable[openapi_types.Date] `json:"starts_on"`
-
-	// TargetOn The planned release day
-	TargetOn nullable.Nullable[openapi_types.Date] `json:"target_on"`
-	Version  int                                   `json:"version"`
-}
-
-// ReleaseCreatedPayload Payload of `release.created`.
-type ReleaseCreatedPayload struct {
-	// Release A named delivery of a project, such as a version. See specs/data-model.md.
-	Release Release `json:"release"`
-}
-
-// ReleaseDeletedPayload Payload of `release.deleted`. Implies clearing the release on every item.
-type ReleaseDeletedPayload = map[string]any
-
-// ReleaseUpdatedPayload Payload of `release.updated`.
-type ReleaseUpdatedPayload struct {
-	// Changes Only the fields that changed, each with its value before and after. shipRelease and reopenRelease change released_at.
-	Changes struct {
-		DescriptionMd *struct {
-			From string `json:"from"`
-			To   string `json:"to"`
-		} `json:"description_md,omitempty"`
-		Name *struct {
-			From string `json:"from"`
-			To   string `json:"to"`
-		} `json:"name,omitempty"`
-		ReleasedAt *struct {
-			From nullable.Nullable[time.Time] `json:"from"`
-			To   nullable.Nullable[time.Time] `json:"to"`
-		} `json:"released_at,omitempty"`
-		StartsOn *struct {
-			From nullable.Nullable[openapi_types.Date] `json:"from"`
-			To   nullable.Nullable[openapi_types.Date] `json:"to"`
-		} `json:"starts_on,omitempty"`
-		TargetOn *struct {
-			From nullable.Nullable[openapi_types.Date] `json:"from"`
-			To   nullable.Nullable[openapi_types.Date] `json:"to"`
-		} `json:"target_on,omitempty"`
-	} `json:"changes"`
-
-	// Version The release version after this change.
-	Version int `json:"version"`
-}
 
 // RemoveAttachmentArgs Remove an attachment link from an item. See specs/mutations/removeAttachment.md.
 type RemoveAttachmentArgs struct {
@@ -11180,9 +5120,6 @@ type RemoveAttachmentMutation struct {
 	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
 	Name     RemoveAttachmentMutationName    `json:"name"`
 	Version  RemoveAttachmentMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // RemoveAttachmentMutationName defines model for RemoveAttachmentMutation.Name.
@@ -11218,9 +5155,6 @@ type RemoveLabelMutation struct {
 	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
 	Name     RemoveLabelMutationName    `json:"name"`
 	Version  RemoveLabelMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // RemoveLabelMutationName defines model for RemoveLabelMutation.Name.
@@ -11228,41 +5162,6 @@ type RemoveLabelMutationName string
 
 // RemoveLabelMutationVersion defines model for RemoveLabelMutation.Version.
 type RemoveLabelMutationVersion int
-
-// RemoveMemberArgs Remove a person from the workspace. See specs/mutations/removeMember.md.
-type RemoveMemberArgs struct {
-	// ActorId The human actor.
-	ActorId openapi_types.UUID `json:"actor_id"`
-}
-
-// RemoveMemberMutation defines model for RemoveMemberMutation.
-type RemoveMemberMutation struct {
-	// Args Remove a person from the workspace. See specs/mutations/removeMember.md.
-	Args RemoveMemberArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                  `json:"issued_at,omitempty"`
-	Name     RemoveMemberMutationName    `json:"name"`
-	Version  RemoveMemberMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// RemoveMemberMutationName defines model for RemoveMemberMutation.Name.
-type RemoveMemberMutationName string
-
-// RemoveMemberMutationVersion defines model for RemoveMemberMutation.Version.
-type RemoveMemberMutationVersion int
 
 // RemoveProjectMemberArgs Remove an actor from a project's members. See specs/mutations/removeProjectMember.md.
 type RemoveProjectMemberArgs struct {
@@ -11291,9 +5190,6 @@ type RemoveProjectMemberMutation struct {
 	IssuedAt *time.Time                         `json:"issued_at,omitempty"`
 	Name     RemoveProjectMemberMutationName    `json:"name"`
 	Version  RemoveProjectMemberMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // RemoveProjectMemberMutationName defines model for RemoveProjectMemberMutation.Name.
@@ -11301,165 +5197,6 @@ type RemoveProjectMemberMutationName string
 
 // RemoveProjectMemberMutationVersion defines model for RemoveProjectMemberMutation.Version.
 type RemoveProjectMemberMutationVersion int
-
-// RemoveTeamMemberArgs Remove a person or agent from a team. See specs/mutations/removeTeamMember.md.
-type RemoveTeamMemberArgs struct {
-	// ActorId The member to remove.
-	ActorId openapi_types.UUID `json:"actor_id"`
-
-	// TeamId The team.
-	TeamId openapi_types.UUID `json:"team_id"`
-}
-
-// RemoveTeamMemberMutation defines model for RemoveTeamMemberMutation.
-type RemoveTeamMemberMutation struct {
-	// Args Remove a person or agent from a team. See specs/mutations/removeTeamMember.md.
-	Args RemoveTeamMemberArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
-	Name     RemoveTeamMemberMutationName    `json:"name"`
-	Version  RemoveTeamMemberMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// RemoveTeamMemberMutationName defines model for RemoveTeamMemberMutation.Name.
-type RemoveTeamMemberMutationName string
-
-// RemoveTeamMemberMutationVersion defines model for RemoveTeamMemberMutation.Version.
-type RemoveTeamMemberMutationVersion int
-
-// RenderedPlaybook What renderPlaybook returns. Submit it with createChangeSet, adjusted if needed.
-type RenderedPlaybook struct {
-	PlaybookId      string          `json:"playbook_id"`
-	PlaybookVersion string          `json:"playbook_version"`
-	Steps           []ChangeSetStep `json:"steps"`
-
-	// Title A title for the change set, in the workspace's default language
-	Title string `json:"title"`
-}
-
-// ReopenReleaseArgs Mark a released release as not released. See specs/mutations/reopenRelease.md.
-type ReopenReleaseArgs struct {
-	// ReleaseId The release.
-	ReleaseId openapi_types.UUID `json:"release_id"`
-}
-
-// ReopenReleaseMutation defines model for ReopenReleaseMutation.
-type ReopenReleaseMutation struct {
-	// Args Mark a released release as not released. See specs/mutations/reopenRelease.md.
-	Args ReopenReleaseArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                   `json:"issued_at,omitempty"`
-	Name     ReopenReleaseMutationName    `json:"name"`
-	Version  ReopenReleaseMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// ReopenReleaseMutationName defines model for ReopenReleaseMutation.Name.
-type ReopenReleaseMutationName string
-
-// ReopenReleaseMutationVersion defines model for ReopenReleaseMutation.Version.
-type ReopenReleaseMutationVersion int
-
-// RevertChangeSetArgs Draft a change set that undoes an applied one. See specs/mutations/revertChangeSet.md.
-type RevertChangeSetArgs struct {
-	// ChangeSetId The applied change set to undo.
-	ChangeSetId openapi_types.UUID `json:"change_set_id"`
-
-	// RevertChangeSetId Id of the new change set, a client-generated UUIDv7.
-	RevertChangeSetId openapi_types.UUID `json:"revert_change_set_id"`
-
-	// Title Title of the new change set.
-	Title string `json:"title"`
-}
-
-// RevertChangeSetMutation defines model for RevertChangeSetMutation.
-type RevertChangeSetMutation struct {
-	// Args Draft a change set that undoes an applied one. See specs/mutations/revertChangeSet.md.
-	Args RevertChangeSetArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                     `json:"issued_at,omitempty"`
-	Name     RevertChangeSetMutationName    `json:"name"`
-	Version  RevertChangeSetMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// RevertChangeSetMutationName defines model for RevertChangeSetMutation.Name.
-type RevertChangeSetMutationName string
-
-// RevertChangeSetMutationVersion defines model for RevertChangeSetMutation.Version.
-type RevertChangeSetMutationVersion int
-
-// RevokeInvitationArgs Withdraw a pending invitation. See specs/mutations/revokeInvitation.md.
-type RevokeInvitationArgs struct {
-	// InvitationId The invitation.
-	InvitationId openapi_types.UUID `json:"invitation_id"`
-}
-
-// RevokeInvitationMutation defines model for RevokeInvitationMutation.
-type RevokeInvitationMutation struct {
-	// Args Withdraw a pending invitation. See specs/mutations/revokeInvitation.md.
-	Args RevokeInvitationArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
-	Name     RevokeInvitationMutationName    `json:"name"`
-	Version  RevokeInvitationMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// RevokeInvitationMutationName defines model for RevokeInvitationMutation.Name.
-type RevokeInvitationMutationName string
-
-// RevokeInvitationMutationVersion defines model for RevokeInvitationMutation.Version.
-type RevokeInvitationMutationVersion int
 
 // RevokeItemAccessArgs Take an actor's explicit access to an item away. See specs/mutations/revokeItemAccess.md.
 type RevokeItemAccessArgs struct {
@@ -11488,9 +5225,6 @@ type RevokeItemAccessMutation struct {
 	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
 	Name     RevokeItemAccessMutationName    `json:"name"`
 	Version  RevokeItemAccessMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // RevokeItemAccessMutationName defines model for RevokeItemAccessMutation.Name.
@@ -11498,24 +5232,6 @@ type RevokeItemAccessMutationName string
 
 // RevokeItemAccessMutationVersion defines model for RevokeItemAccessMutation.Version.
 type RevokeItemAccessMutationVersion int
-
-// Session defines model for Session.
-type Session struct {
-	CreatedAt time.Time `json:"created_at"`
-
-	// CredentialKind How the session signed in
-	CredentialKind SessionCredentialKind `json:"credential_kind"`
-
-	// Current Whether this is the session making the request
-	Current    bool                      `json:"current"`
-	ExpiresAt  time.Time                 `json:"expires_at"`
-	Id         openapi_types.UUID        `json:"id"`
-	LastSeenAt time.Time                 `json:"last_seen_at"`
-	UserAgent  nullable.Nullable[string] `json:"user_agent,omitempty"`
-}
-
-// SessionCredentialKind How the session signed in
-type SessionCredentialKind string
 
 // SetConfidentialArgs Make an item confidential or embargoed, or lift it. See specs/mutations/setConfidential.md.
 type SetConfidentialArgs struct {
@@ -11546,9 +5262,6 @@ type SetConfidentialMutation struct {
 	IssuedAt *time.Time                     `json:"issued_at,omitempty"`
 	Name     SetConfidentialMutationName    `json:"name"`
 	Version  SetConfidentialMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // SetConfidentialMutationName defines model for SetConfidentialMutation.Name.
@@ -11557,24 +5270,24 @@ type SetConfidentialMutationName string
 // SetConfidentialMutationVersion defines model for SetConfidentialMutation.Version.
 type SetConfidentialMutationVersion int
 
-// SetCustomFieldValueArgs Set or clear the value of a custom field on an item, defined by an app or in the workspace. See specs/mutations/setCustomFieldValue.md.
+// SetCustomFieldValueArgs Set or clear the value of an app-defined custom field on an item. See specs/mutations/setCustomFieldValue.md.
 type SetCustomFieldValueArgs struct {
-	// App The namespace of the field. The manifest id of the app that defines it, e.g. `com.example.files`, or `workspace` for a field defined in the workspace (specs/fields.md).
+	// App The manifest id of the app that defines the field, e.g. `com.example.files`.
 	App string `json:"app"`
 
 	// ItemId The item.
 	ItemId openapi_types.UUID `json:"item_id"`
 
-	// Key The field key from the app's manifest, or the key of the workspace's field.
+	// Key The field key from the app's manifest.
 	Key string `json:"key"`
 
-	// Value The new value, matching the field's type, or null to clear it. App fields (manifest types): string: at most 2000 characters. number: a finite number. boolean. date: `YYYY-MM-DD`. url: an `https` URL of at most 2048 characters. enum: one of the field's option values. Workspace fields: text as string; number; date; checkbox as boolean; url; select: an option id; multi_select: a non-empty array of distinct option ids; actor: an actor id.
+	// Value The new value, matching the field's type in the app manifest, or null to clear it. string: at most 2000 characters. number: a finite number. boolean. date: `YYYY-MM-DD`. url: an `https` URL of at most 2048 characters. enum: one of the field's option values.
 	Value nullable.Nullable[any] `json:"value"`
 }
 
 // SetCustomFieldValueMutation defines model for SetCustomFieldValueMutation.
 type SetCustomFieldValueMutation struct {
-	// Args Set or clear the value of a custom field on an item, defined by an app or in the workspace. See specs/mutations/setCustomFieldValue.md.
+	// Args Set or clear the value of an app-defined custom field on an item. See specs/mutations/setCustomFieldValue.md.
 	Args SetCustomFieldValueArgs `json:"args"`
 
 	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
@@ -11590,9 +5303,6 @@ type SetCustomFieldValueMutation struct {
 	IssuedAt *time.Time                         `json:"issued_at,omitempty"`
 	Name     SetCustomFieldValueMutationName    `json:"name"`
 	Version  SetCustomFieldValueMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // SetCustomFieldValueMutationName defines model for SetCustomFieldValueMutation.Name.
@@ -11600,129 +5310,6 @@ type SetCustomFieldValueMutationName string
 
 // SetCustomFieldValueMutationVersion defines model for SetCustomFieldValueMutation.Version.
 type SetCustomFieldValueMutationVersion int
-
-// SetFavoritesArgs Replace the caller's favourites. See specs/mutations/setFavorites.md.
-type SetFavoritesArgs struct {
-	// Favorites The whole list, in the order the sidebar shows it. An empty list removes every favourite.
-	Favorites []Favorite `json:"favorites"`
-}
-
-// SetFavoritesMutation defines model for SetFavoritesMutation.
-type SetFavoritesMutation struct {
-	// Args Replace the caller's favourites. See specs/mutations/setFavorites.md.
-	Args SetFavoritesArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                  `json:"issued_at,omitempty"`
-	Name     SetFavoritesMutationName    `json:"name"`
-	Version  SetFavoritesMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// SetFavoritesMutationName defines model for SetFavoritesMutation.Name.
-type SetFavoritesMutationName string
-
-// SetFavoritesMutationVersion defines model for SetFavoritesMutation.Version.
-type SetFavoritesMutationVersion int
-
-// SetNotificationPreferencesArgs Choose which notifications are also pushed to the caller's devices. See specs/mutations/setNotificationPreferences.md.
-type SetNotificationPreferencesArgs struct {
-	// Push Per reason, whether to push. Reasons not given keep their current setting.
-	Push struct {
-		Assigned        *bool `json:"assigned,omitempty"`
-		Commented       *bool `json:"commented,omitempty"`
-		Mentioned       *bool `json:"mentioned,omitempty"`
-		ProposalDecided *bool `json:"proposal_decided,omitempty"`
-		ReviewRequested *bool `json:"review_requested,omitempty"`
-		StatusChanged   *bool `json:"status_changed,omitempty"`
-	} `json:"push"`
-}
-
-// SetNotificationPreferencesMutation defines model for SetNotificationPreferencesMutation.
-type SetNotificationPreferencesMutation struct {
-	// Args Choose which notifications are also pushed to the caller's devices. See specs/mutations/setNotificationPreferences.md.
-	Args SetNotificationPreferencesArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                                `json:"issued_at,omitempty"`
-	Name     SetNotificationPreferencesMutationName    `json:"name"`
-	Version  SetNotificationPreferencesMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// SetNotificationPreferencesMutationName defines model for SetNotificationPreferencesMutation.Name.
-type SetNotificationPreferencesMutationName string
-
-// SetNotificationPreferencesMutationVersion defines model for SetNotificationPreferencesMutation.Version.
-type SetNotificationPreferencesMutationVersion int
-
-// SetPreferencesArgs Change some of the caller's preferences. See specs/mutations/setPreferences.md.
-type SetPreferencesArgs struct {
-	// Preferences The keys to change. A key's default (system, or start for sidebar) resets it.
-	Preferences struct {
-		Contrast *PreferenceContrast `json:"contrast,omitempty"`
-		Density  *PreferenceDensity  `json:"density,omitempty"`
-
-		// Language system, or a BCP 47 language tag such as cs or de-AT.
-		Language *PreferenceLanguage `json:"language,omitempty"`
-		Motion   *PreferenceMotion   `json:"motion,omitempty"`
-
-		// Sidebar The side of the navigation sidebar, in the writing direction. start is left in left-to-right languages.
-		Sidebar *PreferenceSidebar `json:"sidebar,omitempty"`
-		Theme   *PreferenceTheme   `json:"theme,omitempty"`
-	} `json:"preferences"`
-}
-
-// SetPreferencesMutation defines model for SetPreferencesMutation.
-type SetPreferencesMutation struct {
-	// Args Change some of the caller's preferences. See specs/mutations/setPreferences.md.
-	Args SetPreferencesArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
-	Name     SetPreferencesMutationName    `json:"name"`
-	Version  SetPreferencesMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// SetPreferencesMutationName defines model for SetPreferencesMutation.Name.
-type SetPreferencesMutationName string
-
-// SetPreferencesMutationVersion defines model for SetPreferencesMutation.Version.
-type SetPreferencesMutationVersion int
 
 // SetStatusArgs Move an item to another status of its project. See specs/mutations/setStatus.md.
 type SetStatusArgs struct {
@@ -11751,9 +5338,6 @@ type SetStatusMutation struct {
 	IssuedAt *time.Time               `json:"issued_at,omitempty"`
 	Name     SetStatusMutationName    `json:"name"`
 	Version  SetStatusMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // SetStatusMutationName defines model for SetStatusMutation.Name.
@@ -11761,56 +5345,6 @@ type SetStatusMutationName string
 
 // SetStatusMutationVersion defines model for SetStatusMutation.Version.
 type SetStatusMutationVersion int
-
-// SettingsUpdatedPayload Payload of `settings.updated`. The subject is the workspace (kind `settings`, id the workspace id).
-type SettingsUpdatedPayload struct {
-	// Changes The changed settings, `{from, to}` each.
-	Changes map[string]struct {
-		From string `json:"from"`
-		To   string `json:"to"`
-	} `json:"changes"`
-
-	// Settings Workspace-wide settings. See specs/config.md, Settings.
-	Settings WorkspaceSettings `json:"settings"`
-}
-
-// ShipReleaseArgs Mark a release as released, optionally moving its unfinished items to another release. See specs/mutations/shipRelease.md.
-type ShipReleaseArgs struct {
-	// MoveUnfinishedTo An unreleased release of the same project that items not in a done or cancelled status move to. Null takes them out of any release. Omitted: they stay in this release.
-	MoveUnfinishedTo nullable.Nullable[openapi_types.UUID] `json:"move_unfinished_to,omitempty"`
-
-	// ReleaseId The release.
-	ReleaseId openapi_types.UUID `json:"release_id"`
-}
-
-// ShipReleaseMutation defines model for ShipReleaseMutation.
-type ShipReleaseMutation struct {
-	// Args Mark a release as released, optionally moving its unfinished items to another release. See specs/mutations/shipRelease.md.
-	Args ShipReleaseArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
-	Name     ShipReleaseMutationName    `json:"name"`
-	Version  ShipReleaseMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// ShipReleaseMutationName defines model for ShipReleaseMutation.Name.
-type ShipReleaseMutationName string
-
-// ShipReleaseMutationVersion defines model for ShipReleaseMutation.Version.
-type ShipReleaseMutationVersion int
 
 // SimilarItem defines model for SimilarItem.
 type SimilarItem struct {
@@ -11822,35 +5356,19 @@ type SimilarItem struct {
 
 // Snapshot Everything the caller may see in the requested projects at `seq`.
 // Apply events with a greater seq on top. Comments are included only
-// for items in the snapshot. Teams, views and favourites are
-// workspace-wide: every team the caller can see, the views it can see
-// except views of projects outside the requested ones, and its own
-// favourites and preferences, so saved views, the sidebar and display
-// settings work offline.
+// for items in the snapshot.
 type Snapshot struct {
 	// Actors Every actor referenced by the rest of the snapshot
 	Actors      []Actor      `json:"actors"`
 	Attachments []Attachment `json:"attachments"`
 	Comments    []Comment    `json:"comments"`
 	Cycles      []Cycle      `json:"cycles"`
-
-	// Favorites The caller's favourites, in order; empty for agents and apps
-	Favorites []Favorite `json:"favorites"`
-
-	// Fields The workspace-wide custom fields, then those of the requested projects, archived ones included. Always sent; optional so that clients accept snapshots from older servers.
-	Fields    *[]Field   `json:"fields,omitempty"`
-	ItemLinks []ItemLink `json:"item_links"`
-	Items     []Item     `json:"items"`
-	Labels    []Label    `json:"labels"`
-
-	// Preferences How a person likes the client to look and read (specs/preferences.md). system follows the operating system or browser.
-	Preferences Preferences `json:"preferences"`
-	Projects    []Project   `json:"projects"`
-	Releases    []Release   `json:"releases"`
-	Seq         int64       `json:"seq"`
-	Statuses    []Status    `json:"statuses"`
-	Teams       []Team      `json:"teams"`
-	Views       []View      `json:"views"`
+	ItemLinks   []ItemLink   `json:"item_links"`
+	Items       []Item       `json:"items"`
+	Labels      []Label      `json:"labels"`
+	Projects    []Project    `json:"projects"`
+	Seq         int64        `json:"seq"`
+	Statuses    []Status     `json:"statuses"`
 }
 
 // Status defines model for Status.
@@ -11998,9 +5516,8 @@ type SyncServerMessage3Type string
 
 // SyncServerMessage4 defines model for SyncServerMessage.4.
 type SyncServerMessage4 struct {
-	// Seq Every event up to seq that this connection carries has been sent
-	Seq  int64                  `json:"seq"`
-	Type SyncServerMessage4Type `json:"type"`
+	Nonce string                 `json:"nonce"`
+	Type  SyncServerMessage4Type `json:"type"`
 }
 
 // SyncServerMessage4Type defines model for SyncServerMessage.4.Type.
@@ -12008,81 +5525,13 @@ type SyncServerMessage4Type string
 
 // SyncServerMessage5 defines model for SyncServerMessage.5.
 type SyncServerMessage5 struct {
-	Nonce string                 `json:"nonce"`
-	Type  SyncServerMessage5Type `json:"type"`
+	Detail    *string                `json:"detail,omitempty"`
+	ReasonKey string                 `json:"reason_key"`
+	Type      SyncServerMessage5Type `json:"type"`
 }
 
 // SyncServerMessage5Type defines model for SyncServerMessage.5.Type.
 type SyncServerMessage5Type string
-
-// SyncServerMessage6 defines model for SyncServerMessage.6.
-type SyncServerMessage6 struct {
-	Detail    *string                `json:"detail,omitempty"`
-	ReasonKey string                 `json:"reason_key"`
-	Type      SyncServerMessage6Type `json:"type"`
-}
-
-// SyncServerMessage6Type defines model for SyncServerMessage.6.Type.
-type SyncServerMessage6Type string
-
-// Team A group of people and agents with the projects they work on. See specs/teams.md.
-type Team struct {
-	ColorToken    TeamColorToken     `json:"color_token"`
-	CreatedAt     time.Time          `json:"created_at"`
-	DescriptionMd string             `json:"description_md"`
-	Id            openapi_types.UUID `json:"id"`
-	Key           string             `json:"key"`
-
-	// MemberActorIds People and agents in the team, sorted by id
-	MemberActorIds []openapi_types.UUID `json:"member_actor_ids"`
-	Name           string               `json:"name"`
-	UpdatedAt      time.Time            `json:"updated_at"`
-	Version        int                  `json:"version"`
-}
-
-// TeamColorToken defines model for Team.ColorToken.
-type TeamColorToken string
-
-// TeamCreatedPayload Payload of `team.created`. The creator is already a member.
-type TeamCreatedPayload struct {
-	// Team A group of people and agents with the projects they work on. See specs/teams.md.
-	Team Team `json:"team"`
-}
-
-// TeamDeletedPayload Payload of `team.deleted`.
-type TeamDeletedPayload = map[string]any
-
-// TeamMemberAddedPayload Payload of `team.member_added`.
-type TeamMemberAddedPayload struct {
-	ActorId openapi_types.UUID `json:"actor_id"`
-}
-
-// TeamMemberRemovedPayload Payload of `team.member_removed`.
-type TeamMemberRemovedPayload struct {
-	ActorId openapi_types.UUID `json:"actor_id"`
-}
-
-// TeamUpdatedPayload Payload of `team.updated`.
-type TeamUpdatedPayload struct {
-	// Changes Only the fields that changed, each with its value before and after.
-	Changes struct {
-		ColorToken *struct {
-			From string `json:"from"`
-			To   string `json:"to"`
-		} `json:"color_token,omitempty"`
-		DescriptionMd *struct {
-			From string `json:"from"`
-			To   string `json:"to"`
-		} `json:"description_md,omitempty"`
-		Name *struct {
-			From string `json:"from"`
-			To   string `json:"to"`
-		} `json:"name,omitempty"`
-	} `json:"changes"`
-
-	// Version The team version after this change.
-	Version int `json:"version"`
-}
 
 // TokenIssuedPayload Payload of `token.issued`. Never contains the token. Visible to admins only.
 type TokenIssuedPayload struct {
@@ -12095,40 +5544,6 @@ type TokenIssuedPayload struct {
 type TokenRevokedPayload struct {
 	TokenId openapi_types.UUID `json:"token_id"`
 }
-
-// UnarchiveFieldArgs Bring back an archived field. See specs/mutations/unarchiveField.md.
-type UnarchiveFieldArgs struct {
-	FieldId openapi_types.UUID `json:"field_id"`
-}
-
-// UnarchiveFieldMutation defines model for UnarchiveFieldMutation.
-type UnarchiveFieldMutation struct {
-	// Args Bring back an archived field. See specs/mutations/unarchiveField.md.
-	Args UnarchiveFieldArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
-	Name     UnarchiveFieldMutationName    `json:"name"`
-	Version  UnarchiveFieldMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// UnarchiveFieldMutationName defines model for UnarchiveFieldMutation.Name.
-type UnarchiveFieldMutationName string
-
-// UnarchiveFieldMutationVersion defines model for UnarchiveFieldMutation.Version.
-type UnarchiveFieldMutationVersion int
 
 // UnarchiveProjectArgs Restore an archived project. See specs/mutations/unarchiveProject.md.
 type UnarchiveProjectArgs struct {
@@ -12154,9 +5569,6 @@ type UnarchiveProjectMutation struct {
 	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
 	Name     UnarchiveProjectMutationName    `json:"name"`
 	Version  UnarchiveProjectMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // UnarchiveProjectMutationName defines model for UnarchiveProjectMutation.Name.
@@ -12198,9 +5610,6 @@ type UnlinkItemsMutation struct {
 	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
 	Name     UnlinkItemsMutationName    `json:"name"`
 	Version  UnlinkItemsMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // UnlinkItemsMutationName defines model for UnlinkItemsMutation.Name.
@@ -12208,41 +5617,6 @@ type UnlinkItemsMutationName string
 
 // UnlinkItemsMutationVersion defines model for UnlinkItemsMutation.Version.
 type UnlinkItemsMutationVersion int
-
-// UnwatchItemArgs Stop watching an item. See specs/mutations/unwatchItem.md.
-type UnwatchItemArgs struct {
-	// ItemId The item.
-	ItemId openapi_types.UUID `json:"item_id"`
-}
-
-// UnwatchItemMutation defines model for UnwatchItemMutation.
-type UnwatchItemMutation struct {
-	// Args Stop watching an item. See specs/mutations/unwatchItem.md.
-	Args UnwatchItemArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
-	Name     UnwatchItemMutationName    `json:"name"`
-	Version  UnwatchItemMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// UnwatchItemMutationName defines model for UnwatchItemMutation.Name.
-type UnwatchItemMutationName string
-
-// UnwatchItemMutationVersion defines model for UnwatchItemMutation.Version.
-type UnwatchItemMutationVersion int
 
 // UpdateAgentArgs Change an agent's name, description, owner, autonomy or scopes. See specs/mutations/updateAgent.md.
 type UpdateAgentArgs struct {
@@ -12286,9 +5660,6 @@ type UpdateAgentMutation struct {
 	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
 	Name     UpdateAgentMutationName    `json:"name"`
 	Version  UpdateAgentMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // UpdateAgentMutationName defines model for UpdateAgentMutation.Name.
@@ -12296,92 +5667,6 @@ type UpdateAgentMutationName string
 
 // UpdateAgentMutationVersion defines model for UpdateAgentMutation.Version.
 type UpdateAgentMutationVersion int
-
-// UpdateAutomationArgs Change an automation, or take it over. See specs/mutations/updateAutomation.md.
-type UpdateAutomationArgs struct {
-	AutomationId openapi_types.UUID `json:"automation_id"`
-
-	// Fields Only the fields to change; trigger and actions are replaced whole. Empty to take the automation over without changing it.
-	Fields struct {
-		Actions *[]AutomationAction `json:"actions,omitempty"`
-		Enabled *bool               `json:"enabled,omitempty"`
-		Name    *string             `json:"name,omitempty"`
-
-		// Trigger What starts an automation. See specs/automations.md, Trigger.
-		Trigger *AutomationTrigger `json:"trigger,omitempty"`
-	} `json:"fields"`
-}
-
-// UpdateAutomationMutation defines model for UpdateAutomationMutation.
-type UpdateAutomationMutation struct {
-	// Args Change an automation, or take it over. See specs/mutations/updateAutomation.md.
-	Args UpdateAutomationArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
-	Name     UpdateAutomationMutationName    `json:"name"`
-	Version  UpdateAutomationMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// UpdateAutomationMutationName defines model for UpdateAutomationMutation.Name.
-type UpdateAutomationMutationName string
-
-// UpdateAutomationMutationVersion defines model for UpdateAutomationMutation.Version.
-type UpdateAutomationMutationVersion int
-
-// UpdateChangeSetArgs Replace the title, rationale or steps of an open change set. See specs/mutations/updateChangeSet.md.
-type UpdateChangeSetArgs struct {
-	// ChangeSetId The change set.
-	ChangeSetId openapi_types.UUID `json:"change_set_id"`
-	Fields      struct {
-		RationaleMd nullable.Nullable[string] `json:"rationale_md,omitempty"`
-
-		// Steps Replaces every step. Aliases already in the change set keep their ids.
-		Steps *[]ChangeSetStep `json:"steps,omitempty"`
-		Title *string          `json:"title,omitempty"`
-	} `json:"fields"`
-}
-
-// UpdateChangeSetMutation defines model for UpdateChangeSetMutation.
-type UpdateChangeSetMutation struct {
-	// Args Replace the title, rationale or steps of an open change set. See specs/mutations/updateChangeSet.md.
-	Args UpdateChangeSetArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                     `json:"issued_at,omitempty"`
-	Name     UpdateChangeSetMutationName    `json:"name"`
-	Version  UpdateChangeSetMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// UpdateChangeSetMutationName defines model for UpdateChangeSetMutation.Name.
-type UpdateChangeSetMutationName string
-
-// UpdateChangeSetMutationVersion defines model for UpdateChangeSetMutation.Version.
-type UpdateChangeSetMutationVersion int
 
 // UpdateCycleArgs Rename a cycle or change its dates. See specs/mutations/updateCycle.md.
 type UpdateCycleArgs struct {
@@ -12414,9 +5699,6 @@ type UpdateCycleMutation struct {
 	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
 	Name     UpdateCycleMutationName    `json:"name"`
 	Version  UpdateCycleMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // UpdateCycleMutationName defines model for UpdateCycleMutation.Name.
@@ -12425,61 +5707,7 @@ type UpdateCycleMutationName string
 // UpdateCycleMutationVersion defines model for UpdateCycleMutation.Version.
 type UpdateCycleMutationVersion int
 
-// UpdateFieldArgs Rename a field, change its options or move it. See specs/mutations/updateField.md.
-type UpdateFieldArgs struct {
-	FieldId openapi_types.UUID `json:"field_id"`
-
-	// Fields Only the fields to change.
-	Fields struct {
-		Name *string `json:"name,omitempty"`
-
-		// Options The complete new list of choices, for select and multi_select fields. An option keeps its id when renamed or recoloured.
-		Options *[]struct {
-			Color UpdateFieldArgsFieldsOptionsColor `json:"color"`
-
-			// Id Client-generated UUIDv7; keep it when renaming an option
-			Id   openapi_types.UUID `json:"id"`
-			Name string             `json:"name"`
-		} `json:"options,omitempty"`
-
-		// Position Fields are ordered by position, then id.
-		Position *int `json:"position,omitempty"`
-	} `json:"fields"`
-}
-
-// UpdateFieldArgsFieldsOptionsColor defines model for UpdateFieldArgs.Fields.Options.Color.
-type UpdateFieldArgsFieldsOptionsColor string
-
-// UpdateFieldMutation defines model for UpdateFieldMutation.
-type UpdateFieldMutation struct {
-	// Args Rename a field, change its options or move it. See specs/mutations/updateField.md.
-	Args UpdateFieldArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
-	Name     UpdateFieldMutationName    `json:"name"`
-	Version  UpdateFieldMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// UpdateFieldMutationName defines model for UpdateFieldMutation.Name.
-type UpdateFieldMutationName string
-
-// UpdateFieldMutationVersion defines model for UpdateFieldMutation.Version.
-type UpdateFieldMutationVersion int
-
-// UpdateItemFieldsArgs Change the title, body, priority, cycle, release, parent, dates or estimate of an item. See specs/mutations/updateItemFields.md.
+// UpdateItemFieldsArgs Change the title, body, priority, cycle or parent of an item. See specs/mutations/updateItemFields.md.
 type UpdateItemFieldsArgs struct {
 	// Fields Only the fields to change. `null` clears a nullable field.
 	Fields struct {
@@ -12489,23 +5717,11 @@ type UpdateItemFieldsArgs struct {
 		// CycleId Cycle of the item's project, or null to clear.
 		CycleId nullable.Nullable[openapi_types.UUID] `json:"cycle_id,omitempty"`
 
-		// DueOn Due day, or null to clear. Must not be before the item's start day after the change.
-		DueOn nullable.Nullable[openapi_types.Date] `json:"due_on,omitempty"`
-
-		// Estimate Estimated size in the project's own units, or null to clear.
-		Estimate nullable.Nullable[int] `json:"estimate,omitempty"`
-
 		// ParentItemId Parent in the same project, or null to clear.
 		ParentItemId nullable.Nullable[openapi_types.UUID] `json:"parent_item_id,omitempty"`
 
 		// Priority 0 none, 1 urgent, 2 high, 3 medium, 4 low.
 		Priority *int `json:"priority,omitempty"`
-
-		// ReleaseId Release of the item's project, or null to clear.
-		ReleaseId nullable.Nullable[openapi_types.UUID] `json:"release_id,omitempty"`
-
-		// StartOn Planned start day, or null to clear.
-		StartOn nullable.Nullable[openapi_types.Date] `json:"start_on,omitempty"`
 
 		// Title Plain text. Leading and trailing whitespace is trimmed; the result must not be empty.
 		Title *string `json:"title,omitempty"`
@@ -12517,7 +5733,7 @@ type UpdateItemFieldsArgs struct {
 
 // UpdateItemFieldsMutation defines model for UpdateItemFieldsMutation.
 type UpdateItemFieldsMutation struct {
-	// Args Change the title, body, priority, cycle, release, parent, dates or estimate of an item. See specs/mutations/updateItemFields.md.
+	// Args Change the title, body, priority, cycle or parent of an item. See specs/mutations/updateItemFields.md.
 	Args UpdateItemFieldsArgs `json:"args"`
 
 	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
@@ -12533,9 +5749,6 @@ type UpdateItemFieldsMutation struct {
 	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
 	Name     UpdateItemFieldsMutationName    `json:"name"`
 	Version  UpdateItemFieldsMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // UpdateItemFieldsMutationName defines model for UpdateItemFieldsMutation.Name.
@@ -12578,9 +5791,6 @@ type UpdateLabelMutation struct {
 	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
 	Name     UpdateLabelMutationName    `json:"name"`
 	Version  UpdateLabelMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // UpdateLabelMutationName defines model for UpdateLabelMutation.Name.
@@ -12589,22 +5799,11 @@ type UpdateLabelMutationName string
 // UpdateLabelMutationVersion defines model for UpdateLabelMutation.Version.
 type UpdateLabelMutationVersion int
 
-// UpdateProjectArgs Rename a project or change its visibility, description, lead, features or team. See specs/mutations/updateProject.md.
+// UpdateProjectArgs Rename a project or change its visibility. See specs/mutations/updateProject.md.
 type UpdateProjectArgs struct {
 	// Fields Only the fields to change.
 	Fields struct {
-		// DescriptionMd What the project is for. CommonMark plus GFM tables and task lists.
-		DescriptionMd *string `json:"description_md,omitempty"`
-
-		// Features Optional parts of the project that clients show. They never limit what the API accepts. See specs/data-model.md.
-		Features *[]UpdateProjectArgsFieldsFeatures `json:"features,omitempty"`
-
-		// LeadActorId The person or agent who leads the project. Must be an active member of the workspace who can see the project.
-		LeadActorId nullable.Nullable[openapi_types.UUID] `json:"lead_actor_id,omitempty"`
-		Name        *string                               `json:"name,omitempty"`
-
-		// TeamId Null for none. The team the project belongs to. The caller must be a member of it, unless an owner or admin.
-		TeamId nullable.Nullable[openapi_types.UUID] `json:"team_id,omitempty"`
+		Name *string `json:"name,omitempty"`
 
 		// Visibility `workspace`: every member. `private`: members added to the project. `public`: also readable without signing in.
 		Visibility *UpdateProjectArgsFieldsVisibility `json:"visibility,omitempty"`
@@ -12614,15 +5813,12 @@ type UpdateProjectArgs struct {
 	ProjectId openapi_types.UUID `json:"project_id"`
 }
 
-// UpdateProjectArgsFieldsFeatures defines model for UpdateProjectArgs.Fields.Features.
-type UpdateProjectArgsFieldsFeatures string
-
 // UpdateProjectArgsFieldsVisibility `workspace`: every member. `private`: members added to the project. `public`: also readable without signing in.
 type UpdateProjectArgsFieldsVisibility string
 
 // UpdateProjectMutation defines model for UpdateProjectMutation.
 type UpdateProjectMutation struct {
-	// Args Rename a project or change its visibility, description, lead, features or team. See specs/mutations/updateProject.md.
+	// Args Rename a project or change its visibility. See specs/mutations/updateProject.md.
 	Args UpdateProjectArgs `json:"args"`
 
 	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
@@ -12638,9 +5834,6 @@ type UpdateProjectMutation struct {
 	IssuedAt *time.Time                   `json:"issued_at,omitempty"`
 	Name     UpdateProjectMutationName    `json:"name"`
 	Version  UpdateProjectMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // UpdateProjectMutationName defines model for UpdateProjectMutation.Name.
@@ -12648,53 +5841,6 @@ type UpdateProjectMutationName string
 
 // UpdateProjectMutationVersion defines model for UpdateProjectMutation.Version.
 type UpdateProjectMutationVersion int
-
-// UpdateReleaseArgs Rename a release or change its description or dates. See specs/mutations/updateRelease.md.
-type UpdateReleaseArgs struct {
-	// Fields Only the fields to change. `null` clears a date.
-	Fields struct {
-		DescriptionMd *string `json:"description_md,omitempty"`
-		Name          *string `json:"name,omitempty"`
-
-		// StartsOn Start day, or null to clear.
-		StartsOn nullable.Nullable[openapi_types.Date] `json:"starts_on,omitempty"`
-
-		// TargetOn Planned release day, or null to clear.
-		TargetOn nullable.Nullable[openapi_types.Date] `json:"target_on,omitempty"`
-	} `json:"fields"`
-
-	// ReleaseId The release.
-	ReleaseId openapi_types.UUID `json:"release_id"`
-}
-
-// UpdateReleaseMutation defines model for UpdateReleaseMutation.
-type UpdateReleaseMutation struct {
-	// Args Rename a release or change its description or dates. See specs/mutations/updateRelease.md.
-	Args UpdateReleaseArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                   `json:"issued_at,omitempty"`
-	Name     UpdateReleaseMutationName    `json:"name"`
-	Version  UpdateReleaseMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// UpdateReleaseMutationName defines model for UpdateReleaseMutation.Name.
-type UpdateReleaseMutationName string
-
-// UpdateReleaseMutationVersion defines model for UpdateReleaseMutation.Version.
-type UpdateReleaseMutationVersion int
 
 // UpdateStatusArgs Rename, recategorise or reorder a status. See specs/mutations/updateStatus.md.
 type UpdateStatusArgs struct {
@@ -12733,9 +5879,6 @@ type UpdateStatusMutation struct {
 	IssuedAt *time.Time                  `json:"issued_at,omitempty"`
 	Name     UpdateStatusMutationName    `json:"name"`
 	Version  UpdateStatusMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
 }
 
 // UpdateStatusMutationName defines model for UpdateStatusMutation.Name.
@@ -12743,331 +5886,6 @@ type UpdateStatusMutationName string
 
 // UpdateStatusMutationVersion defines model for UpdateStatusMutation.Version.
 type UpdateStatusMutationVersion int
-
-// UpdateTeamArgs Rename a team or change its description or colour. See specs/mutations/updateTeam.md.
-type UpdateTeamArgs struct {
-	// Fields Only the fields to change.
-	Fields struct {
-		ColorToken    *UpdateTeamArgsFieldsColorToken `json:"color_token,omitempty"`
-		DescriptionMd *string                         `json:"description_md,omitempty"`
-		Name          *string                         `json:"name,omitempty"`
-	} `json:"fields"`
-
-	// TeamId The team.
-	TeamId openapi_types.UUID `json:"team_id"`
-}
-
-// UpdateTeamArgsFieldsColorToken defines model for UpdateTeamArgs.Fields.ColorToken.
-type UpdateTeamArgsFieldsColorToken string
-
-// UpdateTeamMutation defines model for UpdateTeamMutation.
-type UpdateTeamMutation struct {
-	// Args Rename a team or change its description or colour. See specs/mutations/updateTeam.md.
-	Args UpdateTeamArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                `json:"issued_at,omitempty"`
-	Name     UpdateTeamMutationName    `json:"name"`
-	Version  UpdateTeamMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// UpdateTeamMutationName defines model for UpdateTeamMutation.Name.
-type UpdateTeamMutationName string
-
-// UpdateTeamMutationVersion defines model for UpdateTeamMutation.Version.
-type UpdateTeamMutationVersion int
-
-// UpdateViewArgs Change a saved view. Its scope never changes. See specs/mutations/updateView.md.
-type UpdateViewArgs struct {
-	// Fields Only the fields to change.
-	Fields struct {
-		// Filter An item filter: a group (all, any, not) or a condition. The fields,
-		// operators, values and limits are defined in specs/filters.md; this
-		// schema gives the shape only. Default when omitted: {"all": []},
-		// which matches every item.
-		Filter  *ItemFilter                       `json:"filter,omitempty"`
-		GroupBy nullable.Nullable[ViewGroupField] `json:"group_by,omitempty"`
-
-		// Layout How a view shows its items. Default: list.
-		Layout *ViewLayout `json:"layout,omitempty"`
-		Name   *string     `json:"name,omitempty"`
-
-		// OrderBy How items are ordered (specs/filters.md, Order). Ties are broken by item id. Default: rank, ascending.
-		OrderBy *ItemOrder `json:"order_by,omitempty"`
-
-		// Properties The item properties the view shows, in order.
-		Properties *[]ViewProperty `json:"properties,omitempty"`
-
-		// Shared Shared views are visible to everyone who can see the scope; personal views only to their owner.
-		Shared *bool `json:"shared,omitempty"`
-
-		// SubGroupBy Swimlanes on a board, or a second level of groups in a list. Needs group_by and differs from it.
-		SubGroupBy nullable.Nullable[ViewGroupField] `json:"sub_group_by,omitempty"`
-	} `json:"fields"`
-
-	// ViewId The view.
-	ViewId openapi_types.UUID `json:"view_id"`
-}
-
-// UpdateViewMutation defines model for UpdateViewMutation.
-type UpdateViewMutation struct {
-	// Args Change a saved view. Its scope never changes. See specs/mutations/updateView.md.
-	Args UpdateViewArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                `json:"issued_at,omitempty"`
-	Name     UpdateViewMutationName    `json:"name"`
-	Version  UpdateViewMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// UpdateViewMutationName defines model for UpdateViewMutation.Name.
-type UpdateViewMutationName string
-
-// UpdateViewMutationVersion defines model for UpdateViewMutation.Version.
-type UpdateViewMutationVersion int
-
-// UpdateWorkspaceSettingsArgs Change workspace-wide settings. See specs/mutations/updateWorkspaceSettings.md.
-type UpdateWorkspaceSettingsArgs struct {
-	Fields struct {
-		// DefaultLocale A BCP 47 language tag such as en, cs or pt-BR.
-		DefaultLocale *string `json:"default_locale,omitempty"`
-
-		// Timezone An IANA time zone such as Europe/Prague.
-		Timezone     *string                                        `json:"timezone,omitempty"`
-		WeekStartsOn *UpdateWorkspaceSettingsArgsFieldsWeekStartsOn `json:"week_starts_on,omitempty"`
-	} `json:"fields"`
-}
-
-// UpdateWorkspaceSettingsArgsFieldsWeekStartsOn defines model for UpdateWorkspaceSettingsArgs.Fields.WeekStartsOn.
-type UpdateWorkspaceSettingsArgsFieldsWeekStartsOn string
-
-// UpdateWorkspaceSettingsMutation defines model for UpdateWorkspaceSettingsMutation.
-type UpdateWorkspaceSettingsMutation struct {
-	// Args Change workspace-wide settings. See specs/mutations/updateWorkspaceSettings.md.
-	Args UpdateWorkspaceSettingsArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time                             `json:"issued_at,omitempty"`
-	Name     UpdateWorkspaceSettingsMutationName    `json:"name"`
-	Version  UpdateWorkspaceSettingsMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// UpdateWorkspaceSettingsMutationName defines model for UpdateWorkspaceSettingsMutation.Name.
-type UpdateWorkspaceSettingsMutationName string
-
-// UpdateWorkspaceSettingsMutationVersion defines model for UpdateWorkspaceSettingsMutation.Version.
-type UpdateWorkspaceSettingsMutationVersion int
-
-// View A saved view. See specs/views.md.
-type View struct {
-	CreatedAt time.Time `json:"created_at"`
-
-	// Filter An item filter: a group (all, any, not) or a condition. The fields,
-	// operators, values and limits are defined in specs/filters.md; this
-	// schema gives the shape only. Default when omitted: {"all": []},
-	// which matches every item.
-	Filter  ItemFilter                        `json:"filter"`
-	GroupBy nullable.Nullable[ViewGroupField] `json:"group_by"`
-	Id      openapi_types.UUID                `json:"id"`
-
-	// Layout How a view shows its items. Default: list.
-	Layout  ViewLayout `json:"layout"`
-	Name    string     `json:"name"`
-	OrderBy struct {
-		Direction ViewOrderByDirection `json:"direction"`
-		Field     string               `json:"field"`
-	} `json:"order_by"`
-
-	// OwnerActorId The person who created the view.
-	OwnerActorId openapi_types.UUID `json:"owner_actor_id"`
-	Properties   []ViewProperty     `json:"properties"`
-	Scope        struct {
-		Id   nullable.Nullable[openapi_types.UUID] `json:"id"`
-		Kind ViewScopeKind                         `json:"kind"`
-	} `json:"scope"`
-	Shared     bool                              `json:"shared"`
-	SubGroupBy nullable.Nullable[ViewGroupField] `json:"sub_group_by"`
-	UpdatedAt  time.Time                         `json:"updated_at"`
-	Version    int                               `json:"version"`
-}
-
-// ViewOrderByDirection defines model for View.OrderBy.Direction.
-type ViewOrderByDirection string
-
-// ViewScopeKind defines model for View.Scope.Kind.
-type ViewScopeKind string
-
-// ViewCreatedPayload Payload of `view.created`.
-type ViewCreatedPayload struct {
-	// View A saved view. See specs/views.md.
-	View View `json:"view"`
-}
-
-// ViewDeletedPayload Payload of `view.deleted`.
-type ViewDeletedPayload = map[string]any
-
-// ViewGroupField A field items can be grouped by. Items with several labels appear in the group of each label. field:<key> groups by a custom field defined in the workspace; see specs/views.md, Custom fields.
-type ViewGroupField struct {
-	union json.RawMessage
-}
-
-// ViewGroupField0 defines model for ViewGroupField.0.
-type ViewGroupField0 string
-
-// ViewGroupField1 defines model for ViewGroupField.1.
-type ViewGroupField1 = string
-
-// ViewLayout How a view shows its items. Default: list.
-type ViewLayout string
-
-// ViewProperty An item property a view shows. field:<key> shows the value of a custom field defined in the workspace.
-type ViewProperty struct {
-	union json.RawMessage
-}
-
-// ViewProperty0 defines model for ViewProperty.0.
-type ViewProperty0 string
-
-// ViewProperty1 defines model for ViewProperty.1.
-type ViewProperty1 = string
-
-// ViewScope Where a view lives: the whole workspace, a team or a project. A team or project scope also limits the items to that team or project.
-type ViewScope struct {
-	// Id The team or project; absent or null for the workspace.
-	Id   nullable.Nullable[openapi_types.UUID] `json:"id,omitempty"`
-	Kind ViewScopeKind                         `json:"kind"`
-}
-
-// ViewUpdatedPayload Payload of `view.updated`.
-type ViewUpdatedPayload struct {
-	// Changes Only the fields that changed, each with its value before and after.
-	Changes struct {
-		Filter *struct {
-			// From An item filter: a group (all, any, not) or a condition. The fields,
-			// operators, values and limits are defined in specs/filters.md; this
-			// schema gives the shape only. Default when omitted: {"all": []},
-			// which matches every item.
-			From ItemFilter `json:"from"`
-
-			// To An item filter: a group (all, any, not) or a condition. The fields,
-			// operators, values and limits are defined in specs/filters.md; this
-			// schema gives the shape only. Default when omitted: {"all": []},
-			// which matches every item.
-			To ItemFilter `json:"to"`
-		} `json:"filter,omitempty"`
-		GroupBy *struct {
-			From nullable.Nullable[string] `json:"from"`
-			To   nullable.Nullable[string] `json:"to"`
-		} `json:"group_by,omitempty"`
-		Layout *struct {
-			From string `json:"from"`
-			To   string `json:"to"`
-		} `json:"layout,omitempty"`
-		Name *struct {
-			From string `json:"from"`
-			To   string `json:"to"`
-		} `json:"name,omitempty"`
-		OrderBy *struct {
-			From map[string]any `json:"from"`
-			To   map[string]any `json:"to"`
-		} `json:"order_by,omitempty"`
-		Properties *struct {
-			From []string `json:"from"`
-			To   []string `json:"to"`
-		} `json:"properties,omitempty"`
-		Shared *struct {
-			From bool `json:"from"`
-			To   bool `json:"to"`
-		} `json:"shared,omitempty"`
-		SubGroupBy *struct {
-			From nullable.Nullable[string] `json:"from"`
-			To   nullable.Nullable[string] `json:"to"`
-		} `json:"sub_group_by,omitempty"`
-	} `json:"changes"`
-
-	// Version The view version after this change.
-	Version int `json:"version"`
-}
-
-// WatchItemArgs Watch an item to be notified about its comments and status changes. See specs/mutations/watchItem.md.
-type WatchItemArgs struct {
-	// ItemId The item.
-	ItemId openapi_types.UUID `json:"item_id"`
-}
-
-// WatchItemMutation defines model for WatchItemMutation.
-type WatchItemMutation struct {
-	// Args Watch an item to be notified about its comments and status changes. See specs/mutations/watchItem.md.
-	Args WatchItemArgs `json:"args"`
-
-	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
-	Base *MutationBase `json:"base,omitempty"`
-
-	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
-	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
-
-	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
-	Evidence *Evidence `json:"evidence,omitempty"`
-
-	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
-	IssuedAt *time.Time               `json:"issued_at,omitempty"`
-	Name     WatchItemMutationName    `json:"name"`
-	Version  WatchItemMutationVersion `json:"version"`
-
-	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
-	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
-}
-
-// WatchItemMutationName defines model for WatchItemMutation.Name.
-type WatchItemMutationName string
-
-// WatchItemMutationVersion defines model for WatchItemMutation.Version.
-type WatchItemMutationVersion int
-
-// WebAuthnChallenge defines model for WebAuthnChallenge.
-type WebAuthnChallenge struct {
-	// ChallengeId Valid for 5 minutes and one use.
-	ChallengeId openapi_types.UUID `json:"challenge_id"`
-
-	// Options WebAuthn Level 3 PublicKeyCredentialRequestOptionsJSON (sign-in) or PublicKeyCredentialCreationOptionsJSON (registration).
-	Options map[string]any `json:"options"`
-}
 
 // WebhookSecret defines model for WebhookSecret.
 type WebhookSecret struct {
@@ -13077,69 +5895,6 @@ type WebhookSecret struct {
 	// Secret whsec_ followed by 32 random bytes in standard base64. Shown once.
 	Secret string `json:"secret"`
 }
-
-// WorkspaceConfig The workspace configuration the caller may see. See specs/config.md.
-type WorkspaceConfig struct {
-	// Apps Installed apps, ordered by manifest id
-	Apps []struct {
-		// CustomFields As App.custom_fields
-		CustomFields  []map[string]any   `json:"custom_fields"`
-		GrantedScopes []OAuthScope       `json:"granted_scopes"`
-		Id            openapi_types.UUID `json:"id"`
-		ManifestId    string             `json:"manifest_id"`
-		Name          string             `json:"name"`
-		Version       string             `json:"version"`
-	} `json:"apps"`
-
-	// Automations Workspace-wide automations, then those of the projects in projects, each ordered by id (creation order); disabled ones included
-	Automations []Automation `json:"automations"`
-
-	// ConfigVersion How many configuration changes the workspace has had. Goes up by one with every applied mutation whose x-meadowboard-mutation.config is not null and that changed something. See specs/config.md, Version.
-	ConfigVersion int64 `json:"config_version"`
-
-	// Fields Workspace-wide fields, then the fields of the projects in projects, each ordered by position and id; archived ones included
-	Fields []Field `json:"fields"`
-
-	// Projects Every project the caller can see, archived ones included, ordered by key
-	Projects []struct {
-		Cycles []Cycle `json:"cycles"`
-		Labels []Label `json:"labels"`
-
-		// MemberActorIds Explicit project members, sorted by id; see specs/permissions.md
-		MemberActorIds []openapi_types.UUID `json:"member_actor_ids"`
-		Project        Project              `json:"project"`
-		Releases       []Release            `json:"releases"`
-
-		// Statuses Ordered by position
-		Statuses []Status `json:"statuses"`
-	} `json:"projects"`
-
-	// Settings Workspace-wide settings. See specs/config.md, Settings.
-	Settings WorkspaceSettings `json:"settings"`
-
-	// Teams Ordered by key
-	Teams []Team `json:"teams"`
-
-	// Views Shared views the caller can see, oldest first. Personal views are left out.
-	Views []View `json:"views"`
-}
-
-// WorkspaceSettings Workspace-wide settings. See specs/config.md, Settings.
-type WorkspaceSettings struct {
-	// DefaultLocale BCP 47 language tag the workspace uses where no person's language applies, for example names a setup playbook creates. Default en.
-	DefaultLocale string `json:"default_locale"`
-
-	// Timezone IANA time zone the workspace plans in, for example Europe/Prague. Default UTC.
-	Timezone  string    `json:"timezone"`
-	UpdatedAt time.Time `json:"updated_at"`
-	Version   int64     `json:"version"`
-
-	// WeekStartsOn Default monday.
-	WeekStartsOn WorkspaceSettingsWeekStartsOn `json:"week_starts_on"`
-}
-
-// WorkspaceSettingsWeekStartsOn Default monday.
-type WorkspaceSettingsWeekStartsOn string
 
 // AppId defines model for appId.
 type AppId = openapi_types.UUID
@@ -13155,18 +5910,6 @@ type Limit = int
 
 // ProjectId defines model for projectId.
 type ProjectId = openapi_types.UUID
-
-// RequestId defines model for requestId.
-type RequestId = openapi_types.UUID
-
-// TeamId defines model for teamId.
-type TeamId = openapi_types.UUID
-
-// ChangeSetList defines model for ChangeSetList.
-type ChangeSetList struct {
-	ChangeSets []ChangeSet               `json:"change_sets"`
-	NextCursor nullable.Nullable[string] `json:"next_cursor"`
-}
 
 // CommentList defines model for CommentList.
 type CommentList struct {
@@ -13189,9 +5932,6 @@ type ItemDetail struct {
 
 	// Links Links from and to the item that the caller may see
 	Links []ItemLink `json:"links"`
-
-	// Watching Whether the caller watches the item (specs/notifications.md). Present for humans only.
-	Watching *bool `json:"watching,omitempty"`
 }
 
 // ItemList defines model for ItemList.
@@ -13206,19 +5946,11 @@ type ItemSearchResults struct {
 	NextCursor nullable.Nullable[string] `json:"next_cursor"`
 }
 
-// OAuthRedirect defines model for OAuthRedirect.
-type OAuthRedirect struct {
-	RedirectTo string `json:"redirect_to"`
-}
-
 // ProjectDetail defines model for ProjectDetail.
 type ProjectDetail struct {
 	Cycles  []Cycle `json:"cycles"`
 	Labels  []Label `json:"labels"`
 	Project Project `json:"project"`
-
-	// Releases Unreleased first, by target day, then released ones, newest first
-	Releases []Release `json:"releases"`
 
 	// Statuses Ordered by position
 	Statuses []Status `json:"statuses"`
@@ -13236,41 +5968,11 @@ type ProposalList struct {
 	Proposals  []Proposal                `json:"proposals"`
 }
 
-// SignedIn defines model for SignedIn.
-type SignedIn = Me
-
 // Timeline defines model for Timeline.
 type Timeline struct {
 	Events     []Event                   `json:"events"`
 	NextCursor nullable.Nullable[string] `json:"next_cursor"`
 }
-
-// ListActorsParams defines parameters for ListActors.
-type ListActorsParams struct {
-	Kind *ListActorsParamsKind `form:"kind,omitempty" json:"kind,omitempty"`
-
-	// Q Matches the start of any word of the display name, ignoring case and accents
-	Q *string `form:"q,omitempty" json:"q,omitempty"`
-
-	// Project Only members of this project (the caller must see the project)
-	Project *openapi_types.UUID `form:"project,omitempty" json:"project,omitempty"`
-
-	// Item Only actors given explicit access to this item with grantItemAccess. Needs the confidential:read scope, and the caller must see the item.
-	Item *openapi_types.UUID `form:"item,omitempty" json:"item,omitempty"`
-
-	// IncludeDisabled Also list disabled actors
-	IncludeDisabled *bool `form:"include_disabled,omitempty" json:"include_disabled,omitempty"`
-
-	// Id Only these actors, disabled ones included. Ids the caller may not see, or that do not exist, are left out without an error.
-	Id *[]openapi_types.UUID `form:"id,omitempty" json:"id,omitempty"`
-
-	// Cursor Opaque cursor from a previous next_cursor
-	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
-	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
-}
-
-// ListActorsParamsKind defines parameters for ListActors.
-type ListActorsParamsKind string
 
 // ListAgentsParams defines parameters for ListAgents.
 type ListAgentsParams struct {
@@ -13305,112 +6007,10 @@ type InstallAppJSONBody struct {
 	ManifestUrl   string       `json:"manifest_url"`
 }
 
-// PreviewAppManifestJSONBody defines body for PreviewAppManifest for application/json ContentType.
-type PreviewAppManifestJSONBody struct {
-	ManifestUrl string `json:"manifest_url"`
-}
-
-// UpdateAppJSONBody defines body for UpdateApp for application/json ContentType.
-type UpdateAppJSONBody struct {
-	GrantedScopes *[]OAuthScope `json:"granted_scopes,omitempty"`
-}
-
 // RotateWebhookSecretJSONBody defines body for RotateWebhookSecret for application/json ContentType.
 type RotateWebhookSecretJSONBody struct {
 	// PreviousSecretTtlSeconds How long the previous secret stays valid. 0 revokes it at once.
 	PreviousSecretTtlSeconds *int `json:"previous_secret_ttl_seconds,omitempty"`
-}
-
-// RequestEmailCodeJSONBody defines body for RequestEmailCode for application/json ContentType.
-type RequestEmailCodeJSONBody struct {
-	Email openapi_types.Email `json:"email"`
-}
-
-// VerifyEmailCodeJSONBody defines body for VerifyEmailCode for application/json ContentType.
-type VerifyEmailCodeJSONBody struct {
-	Code  string              `json:"code"`
-	Email openapi_types.Email `json:"email"`
-}
-
-// FinishOidcSignInParams defines parameters for FinishOidcSignIn.
-type FinishOidcSignInParams struct {
-	Code  *string `form:"code,omitempty" json:"code,omitempty"`
-	State string  `form:"state" json:"state"`
-	Error *string `form:"error,omitempty" json:"error,omitempty"`
-}
-
-// StartOidcSignInParams defines parameters for StartOidcSignIn.
-type StartOidcSignInParams struct {
-	// ReturnTo A path on this host to return to. Anything else is replaced with /.
-	ReturnTo *string `form:"return_to,omitempty" json:"return_to,omitempty"`
-
-	// Link Add the provider to the signed-in account instead of signing in. Needs a session.
-	Link *bool `form:"link,omitempty" json:"link,omitempty"`
-}
-
-// VerifyPasskeySignInJSONBody defines body for VerifyPasskeySignIn for application/json ContentType.
-type VerifyPasskeySignInJSONBody struct {
-	ChallengeId openapi_types.UUID `json:"challenge_id"`
-
-	// Credential WebAuthn Level 3 AuthenticationResponseJSON
-	Credential map[string]any `json:"credential"`
-}
-
-// ListChangeSetsParams defines parameters for ListChangeSets.
-type ListChangeSetsParams struct {
-	Status *ListChangeSetsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
-
-	// Cursor Opaque cursor from a previous next_cursor
-	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
-	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
-}
-
-// ListChangeSetsParamsStatus defines parameters for ListChangeSets.
-type ListChangeSetsParamsStatus string
-
-// CreateExportJSONBody defines body for CreateExport for application/json ContentType.
-type CreateExportJSONBody struct {
-	IncludeEvents *bool `json:"include_events,omitempty"`
-
-	// Projects Omit to export every project the caller can see
-	Projects *[]openapi_types.UUID `json:"projects,omitempty"`
-}
-
-// DownloadExportParams defines parameters for DownloadExport.
-type DownloadExportParams struct {
-	Token string `form:"token" json:"token"`
-}
-
-// CreateImportMultipartBody defines body for CreateImport for multipart/form-data ContentType.
-type CreateImportMultipartBody struct {
-	// ActorMap Source actor id to workspace actor id
-	ActorMap *map[string]openapi_types.UUID `json:"actor_map,omitempty"`
-
-	// Document The export document as JSON
-	Document openapi_types.File `json:"document"`
-}
-
-// CreateImportParams defines parameters for CreateImport.
-type CreateImportParams struct {
-	DryRun     *bool                         `form:"dry_run,omitempty" json:"dry_run,omitempty"`
-	IdConflict *CreateImportParamsIdConflict `form:"id_conflict,omitempty" json:"id_conflict,omitempty"`
-}
-
-// CreateImportParamsIdConflict defines parameters for CreateImport.
-type CreateImportParamsIdConflict string
-
-// ListInvitationsParams defines parameters for ListInvitations.
-type ListInvitationsParams struct {
-	// Cursor Opaque cursor from a previous next_cursor
-	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
-	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
-}
-
-// QueryItemsParams defines parameters for QueryItems.
-type QueryItemsParams struct {
-	// Cursor Opaque cursor from a previous next_cursor
-	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
-	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
 // ListCommentsParams defines parameters for ListComments.
@@ -13427,66 +6027,10 @@ type GetItemTimelineParams struct {
 	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// AddPasskeyJSONBody defines body for AddPasskey for application/json ContentType.
-type AddPasskeyJSONBody struct {
-	ChallengeId openapi_types.UUID `json:"challenge_id"`
-
-	// Credential WebAuthn Level 3 RegistrationResponseJSON
-	Credential map[string]any `json:"credential"`
-	Name       string         `json:"name"`
-}
-
-// ListMembersParams defines parameters for ListMembers.
-type ListMembersParams struct {
-	Role *ListMembersParamsRole `form:"role,omitempty" json:"role,omitempty"`
-
-	// Cursor Opaque cursor from a previous next_cursor
-	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
-	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
-}
-
-// ListMembersParamsRole defines parameters for ListMembers.
-type ListMembersParamsRole string
-
-// ListNotificationsParams defines parameters for ListNotifications.
-type ListNotificationsParams struct {
-	// Unread Only unread notifications
-	Unread *bool `form:"unread,omitempty" json:"unread,omitempty"`
-
-	// Cursor Opaque cursor from a previous next_cursor
-	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
-	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
-}
-
-// ApproveOAuthRequestJSONBody defines body for ApproveOAuthRequest for application/json ContentType.
-type ApproveOAuthRequestJSONBody struct {
-	// AgentId One of your agents to act as.
-	AgentId *openapi_types.UUID `json:"agent_id,omitempty"`
-
-	// NewAgent Create an agent owned by you, with autonomy_level propose and the approved scopes, and act as it.
-	NewAgent *struct {
-		// AgentId Client-generated UUIDv7.
-		AgentId     *openapi_types.UUID `json:"agent_id,omitempty"`
-		DisplayName string              `json:"display_name"`
-	} `json:"new_agent,omitempty"`
-
-	// Scopes At most the requested scopes. The token gets the ones the agent or app is also granted.
-	Scopes []OAuthScope `json:"scopes"`
-}
-
-// RenderPlaybookJSONBody defines body for RenderPlaybook for application/json ContentType.
-type RenderPlaybookJSONBody struct {
-	// Answers Answers by question id. Questions left out take their default.
-	Answers map[string]any `json:"answers"`
-}
-
 // ListProjectsParams defines parameters for ListProjects.
 type ListProjectsParams struct {
 	// Archived Include archived projects
 	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-
-	// Team Only projects of this team
-	Team *openapi_types.UUID `form:"team,omitempty" json:"team,omitempty"`
 
 	// Cursor Opaque cursor from a previous next_cursor
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -13505,9 +6049,6 @@ type ListItemsParams struct {
 
 	// Cycle Cycle id
 	Cycle *openapi_types.UUID `form:"cycle,omitempty" json:"cycle,omitempty"`
-
-	// Release Release id
-	Release *openapi_types.UUID `form:"release,omitempty" json:"release,omitempty"`
 
 	// Cursor Opaque cursor from a previous next_cursor
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -13534,28 +6075,6 @@ type ListProposalsParams struct {
 
 // ListProposalsParamsStatus defines parameters for ListProposals.
 type ListProposalsParamsStatus string
-
-// CreatePushSubscriptionJSONBody defines body for CreatePushSubscription for application/json ContentType.
-type CreatePushSubscriptionJSONBody struct {
-	// Channel apns and fcm are added later
-	Channel CreatePushSubscriptionJSONBodyChannel `json:"channel"`
-
-	// DeviceLabel Shown in the person's device list, e.g. a browser and OS name
-	DeviceLabel *string `json:"device_label,omitempty"`
-
-	// WebPush The browser's PushSubscription.toJSON()
-	WebPush struct {
-		Endpoint       string                     `json:"endpoint"`
-		ExpirationTime nullable.Nullable[float32] `json:"expirationTime,omitempty"`
-		Keys           struct {
-			Auth   string `json:"auth"`
-			P256dh string `json:"p256dh"`
-		} `json:"keys"`
-	} `json:"web_push"`
-}
-
-// CreatePushSubscriptionJSONBodyChannel defines model for CreatePushSubscriptionJSONBody.Channel.
-type CreatePushSubscriptionJSONBodyChannel string
 
 // SearchItemsParams defines parameters for SearchItems.
 type SearchItemsParams struct {
@@ -13594,9 +6113,6 @@ type FindSimilarItemsJSONBody struct {
 type SyncEventsParams struct {
 	After int64 `form:"after" json:"after"`
 	Limit *int  `form:"limit,omitempty" json:"limit,omitempty"`
-
-	// Scope Project ids; only events that matter for these projects, as on the sync stream (specs/sync/stream.md). Omit for every event the caller may see.
-	Scope *[]openapi_types.UUID `form:"scope,omitempty" json:"scope,omitempty"`
 }
 
 // SyncSnapshotParams defines parameters for SyncSnapshot.
@@ -13609,28 +6125,6 @@ type SyncStreamParams struct {
 	After int64                `form:"after" json:"after"`
 	Scope []openapi_types.UUID `form:"scope" json:"scope"`
 }
-
-// ListTeamsParams defines parameters for ListTeams.
-type ListTeamsParams struct {
-	// Cursor Opaque cursor from a previous next_cursor
-	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
-	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
-}
-
-// ListViewsParams defines parameters for ListViews.
-type ListViewsParams struct {
-	ScopeKind *ListViewsParamsScopeKind `form:"scope_kind,omitempty" json:"scope_kind,omitempty"`
-
-	// ScopeId The team or project, with scope_kind team or project
-	ScopeId *openapi_types.UUID `form:"scope_id,omitempty" json:"scope_id,omitempty"`
-
-	// Cursor Opaque cursor from a previous next_cursor
-	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
-	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
-}
-
-// ListViewsParamsScopeKind defines parameters for ListViews.
-type ListViewsParamsScopeKind string
 
 // ReceiveEventParams defines parameters for ReceiveEvent.
 type ReceiveEventParams struct {
@@ -13654,502 +6148,17 @@ type CreateAgentClientSecretJSONRequestBody CreateAgentClientSecretJSONBody
 // InstallAppJSONRequestBody defines body for InstallApp for application/json ContentType.
 type InstallAppJSONRequestBody InstallAppJSONBody
 
-// PreviewAppManifestJSONRequestBody defines body for PreviewAppManifest for application/json ContentType.
-type PreviewAppManifestJSONRequestBody PreviewAppManifestJSONBody
-
-// UpdateAppJSONRequestBody defines body for UpdateApp for application/json ContentType.
-type UpdateAppJSONRequestBody UpdateAppJSONBody
-
 // RotateWebhookSecretJSONRequestBody defines body for RotateWebhookSecret for application/json ContentType.
 type RotateWebhookSecretJSONRequestBody RotateWebhookSecretJSONBody
 
-// AssistSetupJSONRequestBody defines body for AssistSetup for application/json ContentType.
-type AssistSetupJSONRequestBody = AssistantSetupRequest
-
-// RequestEmailCodeJSONRequestBody defines body for RequestEmailCode for application/json ContentType.
-type RequestEmailCodeJSONRequestBody RequestEmailCodeJSONBody
-
-// VerifyEmailCodeJSONRequestBody defines body for VerifyEmailCode for application/json ContentType.
-type VerifyEmailCodeJSONRequestBody VerifyEmailCodeJSONBody
-
-// VerifyPasskeySignInJSONRequestBody defines body for VerifyPasskeySignIn for application/json ContentType.
-type VerifyPasskeySignInJSONRequestBody VerifyPasskeySignInJSONBody
-
-// CreateExportJSONRequestBody defines body for CreateExport for application/json ContentType.
-type CreateExportJSONRequestBody CreateExportJSONBody
-
-// CreateImportJSONRequestBody defines body for CreateImport for application/json ContentType.
-type CreateImportJSONRequestBody = ExportDocument
-
-// CreateImportMultipartRequestBody defines body for CreateImport for multipart/form-data ContentType.
-type CreateImportMultipartRequestBody CreateImportMultipartBody
-
-// GetInsightSeriesJSONRequestBody defines body for GetInsightSeries for application/json ContentType.
-type GetInsightSeriesJSONRequestBody = InsightQuery
-
-// QueryItemsJSONRequestBody defines body for QueryItems for application/json ContentType.
-type QueryItemsJSONRequestBody = ItemQuery
-
-// AddPasskeyJSONRequestBody defines body for AddPasskey for application/json ContentType.
-type AddPasskeyJSONRequestBody AddPasskeyJSONBody
-
-// SetModelProviderJSONRequestBody defines body for SetModelProvider for application/json ContentType.
-type SetModelProviderJSONRequestBody = ModelProviderInput
-
 // SubmitMutationJSONRequestBody defines body for SubmitMutation for application/json ContentType.
 type SubmitMutationJSONRequestBody = Mutation
-
-// ApproveOAuthRequestJSONRequestBody defines body for ApproveOAuthRequest for application/json ContentType.
-type ApproveOAuthRequestJSONRequestBody ApproveOAuthRequestJSONBody
-
-// CreateOidcProviderJSONRequestBody defines body for CreateOidcProvider for application/json ContentType.
-type CreateOidcProviderJSONRequestBody = OidcProviderInput
-
-// UpdateOidcProviderJSONRequestBody defines body for UpdateOidcProvider for application/json ContentType.
-type UpdateOidcProviderJSONRequestBody = OidcProviderInput
-
-// RenderPlaybookJSONRequestBody defines body for RenderPlaybook for application/json ContentType.
-type RenderPlaybookJSONRequestBody RenderPlaybookJSONBody
-
-// CreatePushSubscriptionJSONRequestBody defines body for CreatePushSubscription for application/json ContentType.
-type CreatePushSubscriptionJSONRequestBody CreatePushSubscriptionJSONBody
 
 // FindSimilarItemsJSONRequestBody defines body for FindSimilarItems for application/json ContentType.
 type FindSimilarItemsJSONRequestBody FindSimilarItemsJSONBody
 
 // ReceiveEventJSONRequestBody defines body for ReceiveEvent for application/json ContentType.
 type ReceiveEventJSONRequestBody = Event
-
-// Getter for additional properties for AppBridgeParams. Returns the specified
-// element and whether it was found
-func (a AppBridgeParams) Get(fieldName string) (value any, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for AppBridgeParams
-func (a *AppBridgeParams) Set(fieldName string, value any) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]any)
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for AppBridgeParams to handle AdditionalProperties
-func (a *AppBridgeParams) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := runtime.JSONUnmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["cursor"]; found {
-		err = runtime.JSONUnmarshal(raw, &a.Cursor)
-		if err != nil {
-			return fmt.Errorf("error reading 'cursor': %w", err)
-		}
-		delete(object, "cursor")
-	}
-
-	if raw, found := object["height"]; found {
-		err = runtime.JSONUnmarshal(raw, &a.Height)
-		if err != nil {
-			return fmt.Errorf("error reading 'height': %w", err)
-		}
-		delete(object, "height")
-	}
-
-	if raw, found := object["item_id"]; found {
-		err = runtime.JSONUnmarshal(raw, &a.ItemId)
-		if err != nil {
-			return fmt.Errorf("error reading 'item_id': %w", err)
-		}
-		delete(object, "item_id")
-	}
-
-	if raw, found := object["limit"]; found {
-		err = runtime.JSONUnmarshal(raw, &a.Limit)
-		if err != nil {
-			return fmt.Errorf("error reading 'limit': %w", err)
-		}
-		delete(object, "limit")
-	}
-
-	if raw, found := object["message"]; found {
-		err = runtime.JSONUnmarshal(raw, &a.Message)
-		if err != nil {
-			return fmt.Errorf("error reading 'message': %w", err)
-		}
-		delete(object, "message")
-	}
-
-	if raw, found := object["mutation"]; found {
-		err = runtime.JSONUnmarshal(raw, &a.Mutation)
-		if err != nil {
-			return fmt.Errorf("error reading 'mutation': %w", err)
-		}
-		delete(object, "mutation")
-	}
-
-	if raw, found := object["project_id"]; found {
-		err = runtime.JSONUnmarshal(raw, &a.ProjectId)
-		if err != nil {
-			return fmt.Errorf("error reading 'project_id': %w", err)
-		}
-		delete(object, "project_id")
-	}
-
-	if raw, found := object["result"]; found {
-		err = runtime.JSONUnmarshal(raw, &a.Result)
-		if err != nil {
-			return fmt.Errorf("error reading 'result': %w", err)
-		}
-		delete(object, "result")
-	}
-
-	if raw, found := object["tone"]; found {
-		err = runtime.JSONUnmarshal(raw, &a.Tone)
-		if err != nil {
-			return fmt.Errorf("error reading 'tone': %w", err)
-		}
-		delete(object, "tone")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]any)
-		for fieldName, fieldBuf := range object {
-			var fieldVal any
-			err := runtime.JSONUnmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for AppBridgeParams to handle AdditionalProperties
-func (a AppBridgeParams) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	if a.Cursor != nil {
-		object["cursor"], err = runtime.JSONMarshal(a.Cursor)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'cursor': %w", err)
-		}
-	}
-
-	if a.Height != nil {
-		object["height"], err = runtime.JSONMarshal(a.Height)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'height': %w", err)
-		}
-	}
-
-	if a.ItemId != nil {
-		object["item_id"], err = runtime.JSONMarshal(a.ItemId)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'item_id': %w", err)
-		}
-	}
-
-	if a.Limit != nil {
-		object["limit"], err = runtime.JSONMarshal(a.Limit)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'limit': %w", err)
-		}
-	}
-
-	if a.Message != nil {
-		object["message"], err = runtime.JSONMarshal(a.Message)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'message': %w", err)
-		}
-	}
-
-	if a.Mutation != nil {
-		object["mutation"], err = runtime.JSONMarshal(a.Mutation)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'mutation': %w", err)
-		}
-	}
-
-	if a.ProjectId != nil {
-		object["project_id"], err = runtime.JSONMarshal(a.ProjectId)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'project_id': %w", err)
-		}
-	}
-
-	object["result"], err = runtime.JSONMarshal(a.Result)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'result': %w", err)
-	}
-
-	if a.Tone != nil {
-		object["tone"], err = runtime.JSONMarshal(a.Tone)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'tone': %w", err)
-		}
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = runtime.JSONMarshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return runtime.JSONMarshal(object)
-}
-
-// AsAppBridgeHello returns the union data inside the AppBridgeMessage as a AppBridgeHello
-func (t AppBridgeMessage) AsAppBridgeHello() (AppBridgeHello, error) {
-	var body AppBridgeHello
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAppBridgeHello overwrites any union data inside the AppBridgeMessage as the provided AppBridgeHello
-func (t *AppBridgeMessage) FromAppBridgeHello(v AppBridgeHello) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"hello"}`))
-	t.union = b
-	return err
-}
-
-// MergeAppBridgeHello performs a merge with any union data inside the AppBridgeMessage, using the provided AppBridgeHello
-func (t *AppBridgeMessage) MergeAppBridgeHello(v AppBridgeHello) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"hello"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsAppBridgeConnect returns the union data inside the AppBridgeMessage as a AppBridgeConnect
-func (t AppBridgeMessage) AsAppBridgeConnect() (AppBridgeConnect, error) {
-	var body AppBridgeConnect
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAppBridgeConnect overwrites any union data inside the AppBridgeMessage as the provided AppBridgeConnect
-func (t *AppBridgeMessage) FromAppBridgeConnect(v AppBridgeConnect) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"connect"}`))
-	t.union = b
-	return err
-}
-
-// MergeAppBridgeConnect performs a merge with any union data inside the AppBridgeMessage, using the provided AppBridgeConnect
-func (t *AppBridgeMessage) MergeAppBridgeConnect(v AppBridgeConnect) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"connect"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsAppBridgeReady returns the union data inside the AppBridgeMessage as a AppBridgeReady
-func (t AppBridgeMessage) AsAppBridgeReady() (AppBridgeReady, error) {
-	var body AppBridgeReady
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAppBridgeReady overwrites any union data inside the AppBridgeMessage as the provided AppBridgeReady
-func (t *AppBridgeMessage) FromAppBridgeReady(v AppBridgeReady) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"ready"}`))
-	t.union = b
-	return err
-}
-
-// MergeAppBridgeReady performs a merge with any union data inside the AppBridgeMessage, using the provided AppBridgeReady
-func (t *AppBridgeMessage) MergeAppBridgeReady(v AppBridgeReady) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"ready"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsAppBridgeRequest returns the union data inside the AppBridgeMessage as a AppBridgeRequest
-func (t AppBridgeMessage) AsAppBridgeRequest() (AppBridgeRequest, error) {
-	var body AppBridgeRequest
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAppBridgeRequest overwrites any union data inside the AppBridgeMessage as the provided AppBridgeRequest
-func (t *AppBridgeMessage) FromAppBridgeRequest(v AppBridgeRequest) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"request"}`))
-	t.union = b
-	return err
-}
-
-// MergeAppBridgeRequest performs a merge with any union data inside the AppBridgeMessage, using the provided AppBridgeRequest
-func (t *AppBridgeMessage) MergeAppBridgeRequest(v AppBridgeRequest) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"request"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsAppBridgeResponse returns the union data inside the AppBridgeMessage as a AppBridgeResponse
-func (t AppBridgeMessage) AsAppBridgeResponse() (AppBridgeResponse, error) {
-	var body AppBridgeResponse
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAppBridgeResponse overwrites any union data inside the AppBridgeMessage as the provided AppBridgeResponse
-func (t *AppBridgeMessage) FromAppBridgeResponse(v AppBridgeResponse) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"response"}`))
-	t.union = b
-	return err
-}
-
-// MergeAppBridgeResponse performs a merge with any union data inside the AppBridgeMessage, using the provided AppBridgeResponse
-func (t *AppBridgeMessage) MergeAppBridgeResponse(v AppBridgeResponse) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"response"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsAppBridgeEvent returns the union data inside the AppBridgeMessage as a AppBridgeEvent
-func (t AppBridgeMessage) AsAppBridgeEvent() (AppBridgeEvent, error) {
-	var body AppBridgeEvent
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAppBridgeEvent overwrites any union data inside the AppBridgeMessage as the provided AppBridgeEvent
-func (t *AppBridgeMessage) FromAppBridgeEvent(v AppBridgeEvent) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"event"}`))
-	t.union = b
-	return err
-}
-
-// MergeAppBridgeEvent performs a merge with any union data inside the AppBridgeMessage, using the provided AppBridgeEvent
-func (t *AppBridgeMessage) MergeAppBridgeEvent(v AppBridgeEvent) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"event"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t AppBridgeMessage) Discriminator() (string, error) {
-	var discriminator struct {
-		Discriminator string `json:"type"`
-	}
-	err := runtime.JSONUnmarshal(t.union, &discriminator)
-	return discriminator.Discriminator, err
-}
-
-func (t AppBridgeMessage) ValueByDiscriminator() (any, error) {
-	discriminator, err := t.Discriminator()
-	if err != nil {
-		return nil, err
-	}
-	switch discriminator {
-	case "connect":
-		return t.AsAppBridgeConnect()
-	case "event":
-		return t.AsAppBridgeEvent()
-	case "hello":
-		return t.AsAppBridgeHello()
-	case "ready":
-		return t.AsAppBridgeReady()
-	case "request":
-		return t.AsAppBridgeRequest()
-	case "response":
-		return t.AsAppBridgeResponse()
-	default:
-		return nil, errors.New("unknown discriminator value: " + discriminator)
-	}
-}
-
-func (t AppBridgeMessage) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *AppBridgeMessage) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
 
 // adoptUnion reconciles AppManifest_Ui_ItemActions_Item's own fields with the union data b that From*
 // or Merge* just put in place of previous.
@@ -14566,199 +6575,6 @@ func (t *AppUiSlot) UnmarshalJSON(b []byte) error {
 		}
 	}
 
-	return err
-}
-
-// AsItemFilter0 returns the union data inside the ItemFilter as a ItemFilter0
-func (t ItemFilter) AsItemFilter0() (ItemFilter0, error) {
-	var body ItemFilter0
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromItemFilter0 overwrites any union data inside the ItemFilter as the provided ItemFilter0
-func (t *ItemFilter) FromItemFilter0(v ItemFilter0) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeItemFilter0 performs a merge with any union data inside the ItemFilter, using the provided ItemFilter0
-func (t *ItemFilter) MergeItemFilter0(v ItemFilter0) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsItemFilter1 returns the union data inside the ItemFilter as a ItemFilter1
-func (t ItemFilter) AsItemFilter1() (ItemFilter1, error) {
-	var body ItemFilter1
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromItemFilter1 overwrites any union data inside the ItemFilter as the provided ItemFilter1
-func (t *ItemFilter) FromItemFilter1(v ItemFilter1) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeItemFilter1 performs a merge with any union data inside the ItemFilter, using the provided ItemFilter1
-func (t *ItemFilter) MergeItemFilter1(v ItemFilter1) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsItemFilter2 returns the union data inside the ItemFilter as a ItemFilter2
-func (t ItemFilter) AsItemFilter2() (ItemFilter2, error) {
-	var body ItemFilter2
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromItemFilter2 overwrites any union data inside the ItemFilter as the provided ItemFilter2
-func (t *ItemFilter) FromItemFilter2(v ItemFilter2) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeItemFilter2 performs a merge with any union data inside the ItemFilter, using the provided ItemFilter2
-func (t *ItemFilter) MergeItemFilter2(v ItemFilter2) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsItemFilterCondition returns the union data inside the ItemFilter as a ItemFilterCondition
-func (t ItemFilter) AsItemFilterCondition() (ItemFilterCondition, error) {
-	var body ItemFilterCondition
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromItemFilterCondition overwrites any union data inside the ItemFilter as the provided ItemFilterCondition
-func (t *ItemFilter) FromItemFilterCondition(v ItemFilterCondition) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeItemFilterCondition performs a merge with any union data inside the ItemFilter, using the provided ItemFilterCondition
-func (t *ItemFilter) MergeItemFilterCondition(v ItemFilterCondition) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ItemFilter) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ItemFilter) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsItemFilterConditionField0 returns the union data inside the ItemFilterCondition_Field as a ItemFilterConditionField0
-func (t ItemFilterCondition_Field) AsItemFilterConditionField0() (ItemFilterConditionField0, error) {
-	var body ItemFilterConditionField0
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromItemFilterConditionField0 overwrites any union data inside the ItemFilterCondition_Field as the provided ItemFilterConditionField0
-func (t *ItemFilterCondition_Field) FromItemFilterConditionField0(v ItemFilterConditionField0) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeItemFilterConditionField0 performs a merge with any union data inside the ItemFilterCondition_Field, using the provided ItemFilterConditionField0
-func (t *ItemFilterCondition_Field) MergeItemFilterConditionField0(v ItemFilterConditionField0) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsItemFilterConditionField1 returns the union data inside the ItemFilterCondition_Field as a ItemFilterConditionField1
-func (t ItemFilterCondition_Field) AsItemFilterConditionField1() (ItemFilterConditionField1, error) {
-	var body ItemFilterConditionField1
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromItemFilterConditionField1 overwrites any union data inside the ItemFilterCondition_Field as the provided ItemFilterConditionField1
-func (t *ItemFilterCondition_Field) FromItemFilterConditionField1(v ItemFilterConditionField1) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeItemFilterConditionField1 performs a merge with any union data inside the ItemFilterCondition_Field, using the provided ItemFilterConditionField1
-func (t *ItemFilterCondition_Field) MergeItemFilterConditionField1(v ItemFilterConditionField1) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// UnmarshalText sets the union from the text of a path, query, header or cookie
-// parameter, which carries no JSON type.
-// The text is taken as a string.
-func (t *ItemFilterCondition_Field) UnmarshalText(text []byte) error {
-	b, err := runtime.JSONMarshal(string(text))
-	if err != nil {
-		return err
-	}
-	t.union = b
-	return nil
-}
-
-// Bind implements runtime.Binder, which binds exploded query parameters; see UnmarshalText.
-func (t *ItemFilterCondition_Field) Bind(src string) error {
-	return t.UnmarshalText([]byte(src))
-}
-
-func (t ItemFilterCondition_Field) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ItemFilterCondition_Field) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
@@ -15918,448 +7734,6 @@ func (t *Mutation) MergeDeleteCycleMutation(v DeleteCycleMutation) error {
 	return err
 }
 
-// AsCreateTeamMutation returns the union data inside the Mutation as a CreateTeamMutation
-func (t Mutation) AsCreateTeamMutation() (CreateTeamMutation, error) {
-	var body CreateTeamMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateTeamMutation overwrites any union data inside the Mutation as the provided CreateTeamMutation
-func (t *Mutation) FromCreateTeamMutation(v CreateTeamMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"createTeam"}`))
-	t.union = b
-	return err
-}
-
-// MergeCreateTeamMutation performs a merge with any union data inside the Mutation, using the provided CreateTeamMutation
-func (t *Mutation) MergeCreateTeamMutation(v CreateTeamMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"createTeam"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUpdateTeamMutation returns the union data inside the Mutation as a UpdateTeamMutation
-func (t Mutation) AsUpdateTeamMutation() (UpdateTeamMutation, error) {
-	var body UpdateTeamMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUpdateTeamMutation overwrites any union data inside the Mutation as the provided UpdateTeamMutation
-func (t *Mutation) FromUpdateTeamMutation(v UpdateTeamMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateTeam"}`))
-	t.union = b
-	return err
-}
-
-// MergeUpdateTeamMutation performs a merge with any union data inside the Mutation, using the provided UpdateTeamMutation
-func (t *Mutation) MergeUpdateTeamMutation(v UpdateTeamMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateTeam"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsDeleteTeamMutation returns the union data inside the Mutation as a DeleteTeamMutation
-func (t Mutation) AsDeleteTeamMutation() (DeleteTeamMutation, error) {
-	var body DeleteTeamMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromDeleteTeamMutation overwrites any union data inside the Mutation as the provided DeleteTeamMutation
-func (t *Mutation) FromDeleteTeamMutation(v DeleteTeamMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteTeam"}`))
-	t.union = b
-	return err
-}
-
-// MergeDeleteTeamMutation performs a merge with any union data inside the Mutation, using the provided DeleteTeamMutation
-func (t *Mutation) MergeDeleteTeamMutation(v DeleteTeamMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteTeam"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsAddTeamMemberMutation returns the union data inside the Mutation as a AddTeamMemberMutation
-func (t Mutation) AsAddTeamMemberMutation() (AddTeamMemberMutation, error) {
-	var body AddTeamMemberMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAddTeamMemberMutation overwrites any union data inside the Mutation as the provided AddTeamMemberMutation
-func (t *Mutation) FromAddTeamMemberMutation(v AddTeamMemberMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"addTeamMember"}`))
-	t.union = b
-	return err
-}
-
-// MergeAddTeamMemberMutation performs a merge with any union data inside the Mutation, using the provided AddTeamMemberMutation
-func (t *Mutation) MergeAddTeamMemberMutation(v AddTeamMemberMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"addTeamMember"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRemoveTeamMemberMutation returns the union data inside the Mutation as a RemoveTeamMemberMutation
-func (t Mutation) AsRemoveTeamMemberMutation() (RemoveTeamMemberMutation, error) {
-	var body RemoveTeamMemberMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRemoveTeamMemberMutation overwrites any union data inside the Mutation as the provided RemoveTeamMemberMutation
-func (t *Mutation) FromRemoveTeamMemberMutation(v RemoveTeamMemberMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeTeamMember"}`))
-	t.union = b
-	return err
-}
-
-// MergeRemoveTeamMemberMutation performs a merge with any union data inside the Mutation, using the provided RemoveTeamMemberMutation
-func (t *Mutation) MergeRemoveTeamMemberMutation(v RemoveTeamMemberMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeTeamMember"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateViewMutation returns the union data inside the Mutation as a CreateViewMutation
-func (t Mutation) AsCreateViewMutation() (CreateViewMutation, error) {
-	var body CreateViewMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateViewMutation overwrites any union data inside the Mutation as the provided CreateViewMutation
-func (t *Mutation) FromCreateViewMutation(v CreateViewMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"createView"}`))
-	t.union = b
-	return err
-}
-
-// MergeCreateViewMutation performs a merge with any union data inside the Mutation, using the provided CreateViewMutation
-func (t *Mutation) MergeCreateViewMutation(v CreateViewMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"createView"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUpdateViewMutation returns the union data inside the Mutation as a UpdateViewMutation
-func (t Mutation) AsUpdateViewMutation() (UpdateViewMutation, error) {
-	var body UpdateViewMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUpdateViewMutation overwrites any union data inside the Mutation as the provided UpdateViewMutation
-func (t *Mutation) FromUpdateViewMutation(v UpdateViewMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateView"}`))
-	t.union = b
-	return err
-}
-
-// MergeUpdateViewMutation performs a merge with any union data inside the Mutation, using the provided UpdateViewMutation
-func (t *Mutation) MergeUpdateViewMutation(v UpdateViewMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateView"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsDeleteViewMutation returns the union data inside the Mutation as a DeleteViewMutation
-func (t Mutation) AsDeleteViewMutation() (DeleteViewMutation, error) {
-	var body DeleteViewMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromDeleteViewMutation overwrites any union data inside the Mutation as the provided DeleteViewMutation
-func (t *Mutation) FromDeleteViewMutation(v DeleteViewMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteView"}`))
-	t.union = b
-	return err
-}
-
-// MergeDeleteViewMutation performs a merge with any union data inside the Mutation, using the provided DeleteViewMutation
-func (t *Mutation) MergeDeleteViewMutation(v DeleteViewMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteView"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateReleaseMutation returns the union data inside the Mutation as a CreateReleaseMutation
-func (t Mutation) AsCreateReleaseMutation() (CreateReleaseMutation, error) {
-	var body CreateReleaseMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateReleaseMutation overwrites any union data inside the Mutation as the provided CreateReleaseMutation
-func (t *Mutation) FromCreateReleaseMutation(v CreateReleaseMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"createRelease"}`))
-	t.union = b
-	return err
-}
-
-// MergeCreateReleaseMutation performs a merge with any union data inside the Mutation, using the provided CreateReleaseMutation
-func (t *Mutation) MergeCreateReleaseMutation(v CreateReleaseMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"createRelease"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUpdateReleaseMutation returns the union data inside the Mutation as a UpdateReleaseMutation
-func (t Mutation) AsUpdateReleaseMutation() (UpdateReleaseMutation, error) {
-	var body UpdateReleaseMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUpdateReleaseMutation overwrites any union data inside the Mutation as the provided UpdateReleaseMutation
-func (t *Mutation) FromUpdateReleaseMutation(v UpdateReleaseMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateRelease"}`))
-	t.union = b
-	return err
-}
-
-// MergeUpdateReleaseMutation performs a merge with any union data inside the Mutation, using the provided UpdateReleaseMutation
-func (t *Mutation) MergeUpdateReleaseMutation(v UpdateReleaseMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateRelease"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsShipReleaseMutation returns the union data inside the Mutation as a ShipReleaseMutation
-func (t Mutation) AsShipReleaseMutation() (ShipReleaseMutation, error) {
-	var body ShipReleaseMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromShipReleaseMutation overwrites any union data inside the Mutation as the provided ShipReleaseMutation
-func (t *Mutation) FromShipReleaseMutation(v ShipReleaseMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"shipRelease"}`))
-	t.union = b
-	return err
-}
-
-// MergeShipReleaseMutation performs a merge with any union data inside the Mutation, using the provided ShipReleaseMutation
-func (t *Mutation) MergeShipReleaseMutation(v ShipReleaseMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"shipRelease"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsReopenReleaseMutation returns the union data inside the Mutation as a ReopenReleaseMutation
-func (t Mutation) AsReopenReleaseMutation() (ReopenReleaseMutation, error) {
-	var body ReopenReleaseMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromReopenReleaseMutation overwrites any union data inside the Mutation as the provided ReopenReleaseMutation
-func (t *Mutation) FromReopenReleaseMutation(v ReopenReleaseMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"reopenRelease"}`))
-	t.union = b
-	return err
-}
-
-// MergeReopenReleaseMutation performs a merge with any union data inside the Mutation, using the provided ReopenReleaseMutation
-func (t *Mutation) MergeReopenReleaseMutation(v ReopenReleaseMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"reopenRelease"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsDeleteReleaseMutation returns the union data inside the Mutation as a DeleteReleaseMutation
-func (t Mutation) AsDeleteReleaseMutation() (DeleteReleaseMutation, error) {
-	var body DeleteReleaseMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromDeleteReleaseMutation overwrites any union data inside the Mutation as the provided DeleteReleaseMutation
-func (t *Mutation) FromDeleteReleaseMutation(v DeleteReleaseMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteRelease"}`))
-	t.union = b
-	return err
-}
-
-// MergeDeleteReleaseMutation performs a merge with any union data inside the Mutation, using the provided DeleteReleaseMutation
-func (t *Mutation) MergeDeleteReleaseMutation(v DeleteReleaseMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteRelease"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsCreateProposalMutation returns the union data inside the Mutation as a CreateProposalMutation
 func (t Mutation) AsCreateProposalMutation() (CreateProposalMutation, error) {
 	var body CreateProposalMutation
@@ -16453,448 +7827,6 @@ func (t *Mutation) MergeRejectProposalMutation(v RejectProposalMutation) error {
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"name":"rejectProposal"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateChangeSetMutation returns the union data inside the Mutation as a CreateChangeSetMutation
-func (t Mutation) AsCreateChangeSetMutation() (CreateChangeSetMutation, error) {
-	var body CreateChangeSetMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateChangeSetMutation overwrites any union data inside the Mutation as the provided CreateChangeSetMutation
-func (t *Mutation) FromCreateChangeSetMutation(v CreateChangeSetMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"createChangeSet"}`))
-	t.union = b
-	return err
-}
-
-// MergeCreateChangeSetMutation performs a merge with any union data inside the Mutation, using the provided CreateChangeSetMutation
-func (t *Mutation) MergeCreateChangeSetMutation(v CreateChangeSetMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"createChangeSet"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUpdateWorkspaceSettingsMutation returns the union data inside the Mutation as a UpdateWorkspaceSettingsMutation
-func (t Mutation) AsUpdateWorkspaceSettingsMutation() (UpdateWorkspaceSettingsMutation, error) {
-	var body UpdateWorkspaceSettingsMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUpdateWorkspaceSettingsMutation overwrites any union data inside the Mutation as the provided UpdateWorkspaceSettingsMutation
-func (t *Mutation) FromUpdateWorkspaceSettingsMutation(v UpdateWorkspaceSettingsMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateWorkspaceSettings"}`))
-	t.union = b
-	return err
-}
-
-// MergeUpdateWorkspaceSettingsMutation performs a merge with any union data inside the Mutation, using the provided UpdateWorkspaceSettingsMutation
-func (t *Mutation) MergeUpdateWorkspaceSettingsMutation(v UpdateWorkspaceSettingsMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateWorkspaceSettings"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateFieldMutation returns the union data inside the Mutation as a CreateFieldMutation
-func (t Mutation) AsCreateFieldMutation() (CreateFieldMutation, error) {
-	var body CreateFieldMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateFieldMutation overwrites any union data inside the Mutation as the provided CreateFieldMutation
-func (t *Mutation) FromCreateFieldMutation(v CreateFieldMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"createField"}`))
-	t.union = b
-	return err
-}
-
-// MergeCreateFieldMutation performs a merge with any union data inside the Mutation, using the provided CreateFieldMutation
-func (t *Mutation) MergeCreateFieldMutation(v CreateFieldMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"createField"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUpdateFieldMutation returns the union data inside the Mutation as a UpdateFieldMutation
-func (t Mutation) AsUpdateFieldMutation() (UpdateFieldMutation, error) {
-	var body UpdateFieldMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUpdateFieldMutation overwrites any union data inside the Mutation as the provided UpdateFieldMutation
-func (t *Mutation) FromUpdateFieldMutation(v UpdateFieldMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateField"}`))
-	t.union = b
-	return err
-}
-
-// MergeUpdateFieldMutation performs a merge with any union data inside the Mutation, using the provided UpdateFieldMutation
-func (t *Mutation) MergeUpdateFieldMutation(v UpdateFieldMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateField"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsArchiveFieldMutation returns the union data inside the Mutation as a ArchiveFieldMutation
-func (t Mutation) AsArchiveFieldMutation() (ArchiveFieldMutation, error) {
-	var body ArchiveFieldMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromArchiveFieldMutation overwrites any union data inside the Mutation as the provided ArchiveFieldMutation
-func (t *Mutation) FromArchiveFieldMutation(v ArchiveFieldMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"archiveField"}`))
-	t.union = b
-	return err
-}
-
-// MergeArchiveFieldMutation performs a merge with any union data inside the Mutation, using the provided ArchiveFieldMutation
-func (t *Mutation) MergeArchiveFieldMutation(v ArchiveFieldMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"archiveField"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUnarchiveFieldMutation returns the union data inside the Mutation as a UnarchiveFieldMutation
-func (t Mutation) AsUnarchiveFieldMutation() (UnarchiveFieldMutation, error) {
-	var body UnarchiveFieldMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUnarchiveFieldMutation overwrites any union data inside the Mutation as the provided UnarchiveFieldMutation
-func (t *Mutation) FromUnarchiveFieldMutation(v UnarchiveFieldMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"unarchiveField"}`))
-	t.union = b
-	return err
-}
-
-// MergeUnarchiveFieldMutation performs a merge with any union data inside the Mutation, using the provided UnarchiveFieldMutation
-func (t *Mutation) MergeUnarchiveFieldMutation(v UnarchiveFieldMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"unarchiveField"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateAutomationMutation returns the union data inside the Mutation as a CreateAutomationMutation
-func (t Mutation) AsCreateAutomationMutation() (CreateAutomationMutation, error) {
-	var body CreateAutomationMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateAutomationMutation overwrites any union data inside the Mutation as the provided CreateAutomationMutation
-func (t *Mutation) FromCreateAutomationMutation(v CreateAutomationMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"createAutomation"}`))
-	t.union = b
-	return err
-}
-
-// MergeCreateAutomationMutation performs a merge with any union data inside the Mutation, using the provided CreateAutomationMutation
-func (t *Mutation) MergeCreateAutomationMutation(v CreateAutomationMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"createAutomation"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUpdateAutomationMutation returns the union data inside the Mutation as a UpdateAutomationMutation
-func (t Mutation) AsUpdateAutomationMutation() (UpdateAutomationMutation, error) {
-	var body UpdateAutomationMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUpdateAutomationMutation overwrites any union data inside the Mutation as the provided UpdateAutomationMutation
-func (t *Mutation) FromUpdateAutomationMutation(v UpdateAutomationMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateAutomation"}`))
-	t.union = b
-	return err
-}
-
-// MergeUpdateAutomationMutation performs a merge with any union data inside the Mutation, using the provided UpdateAutomationMutation
-func (t *Mutation) MergeUpdateAutomationMutation(v UpdateAutomationMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateAutomation"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsDeleteAutomationMutation returns the union data inside the Mutation as a DeleteAutomationMutation
-func (t Mutation) AsDeleteAutomationMutation() (DeleteAutomationMutation, error) {
-	var body DeleteAutomationMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromDeleteAutomationMutation overwrites any union data inside the Mutation as the provided DeleteAutomationMutation
-func (t *Mutation) FromDeleteAutomationMutation(v DeleteAutomationMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteAutomation"}`))
-	t.union = b
-	return err
-}
-
-// MergeDeleteAutomationMutation performs a merge with any union data inside the Mutation, using the provided DeleteAutomationMutation
-func (t *Mutation) MergeDeleteAutomationMutation(v DeleteAutomationMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteAutomation"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUpdateChangeSetMutation returns the union data inside the Mutation as a UpdateChangeSetMutation
-func (t Mutation) AsUpdateChangeSetMutation() (UpdateChangeSetMutation, error) {
-	var body UpdateChangeSetMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUpdateChangeSetMutation overwrites any union data inside the Mutation as the provided UpdateChangeSetMutation
-func (t *Mutation) FromUpdateChangeSetMutation(v UpdateChangeSetMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateChangeSet"}`))
-	t.union = b
-	return err
-}
-
-// MergeUpdateChangeSetMutation performs a merge with any union data inside the Mutation, using the provided UpdateChangeSetMutation
-func (t *Mutation) MergeUpdateChangeSetMutation(v UpdateChangeSetMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateChangeSet"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsDiscardChangeSetMutation returns the union data inside the Mutation as a DiscardChangeSetMutation
-func (t Mutation) AsDiscardChangeSetMutation() (DiscardChangeSetMutation, error) {
-	var body DiscardChangeSetMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromDiscardChangeSetMutation overwrites any union data inside the Mutation as the provided DiscardChangeSetMutation
-func (t *Mutation) FromDiscardChangeSetMutation(v DiscardChangeSetMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"discardChangeSet"}`))
-	t.union = b
-	return err
-}
-
-// MergeDiscardChangeSetMutation performs a merge with any union data inside the Mutation, using the provided DiscardChangeSetMutation
-func (t *Mutation) MergeDiscardChangeSetMutation(v DiscardChangeSetMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"discardChangeSet"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsApplyChangeSetMutation returns the union data inside the Mutation as a ApplyChangeSetMutation
-func (t Mutation) AsApplyChangeSetMutation() (ApplyChangeSetMutation, error) {
-	var body ApplyChangeSetMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromApplyChangeSetMutation overwrites any union data inside the Mutation as the provided ApplyChangeSetMutation
-func (t *Mutation) FromApplyChangeSetMutation(v ApplyChangeSetMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"applyChangeSet"}`))
-	t.union = b
-	return err
-}
-
-// MergeApplyChangeSetMutation performs a merge with any union data inside the Mutation, using the provided ApplyChangeSetMutation
-func (t *Mutation) MergeApplyChangeSetMutation(v ApplyChangeSetMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"applyChangeSet"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRevertChangeSetMutation returns the union data inside the Mutation as a RevertChangeSetMutation
-func (t Mutation) AsRevertChangeSetMutation() (RevertChangeSetMutation, error) {
-	var body RevertChangeSetMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRevertChangeSetMutation overwrites any union data inside the Mutation as the provided RevertChangeSetMutation
-func (t *Mutation) FromRevertChangeSetMutation(v RevertChangeSetMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"revertChangeSet"}`))
-	t.union = b
-	return err
-}
-
-// MergeRevertChangeSetMutation performs a merge with any union data inside the Mutation, using the provided RevertChangeSetMutation
-func (t *Mutation) MergeRevertChangeSetMutation(v RevertChangeSetMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"revertChangeSet"}`))
 	if err != nil {
 		return err
 	}
@@ -17040,346 +7972,6 @@ func (t *Mutation) MergeEnableAgentMutation(v EnableAgentMutation) error {
 	return err
 }
 
-// AsInviteMemberMutation returns the union data inside the Mutation as a InviteMemberMutation
-func (t Mutation) AsInviteMemberMutation() (InviteMemberMutation, error) {
-	var body InviteMemberMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromInviteMemberMutation overwrites any union data inside the Mutation as the provided InviteMemberMutation
-func (t *Mutation) FromInviteMemberMutation(v InviteMemberMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"inviteMember"}`))
-	t.union = b
-	return err
-}
-
-// MergeInviteMemberMutation performs a merge with any union data inside the Mutation, using the provided InviteMemberMutation
-func (t *Mutation) MergeInviteMemberMutation(v InviteMemberMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"inviteMember"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRevokeInvitationMutation returns the union data inside the Mutation as a RevokeInvitationMutation
-func (t Mutation) AsRevokeInvitationMutation() (RevokeInvitationMutation, error) {
-	var body RevokeInvitationMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRevokeInvitationMutation overwrites any union data inside the Mutation as the provided RevokeInvitationMutation
-func (t *Mutation) FromRevokeInvitationMutation(v RevokeInvitationMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"revokeInvitation"}`))
-	t.union = b
-	return err
-}
-
-// MergeRevokeInvitationMutation performs a merge with any union data inside the Mutation, using the provided RevokeInvitationMutation
-func (t *Mutation) MergeRevokeInvitationMutation(v RevokeInvitationMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"revokeInvitation"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsChangeMemberRoleMutation returns the union data inside the Mutation as a ChangeMemberRoleMutation
-func (t Mutation) AsChangeMemberRoleMutation() (ChangeMemberRoleMutation, error) {
-	var body ChangeMemberRoleMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromChangeMemberRoleMutation overwrites any union data inside the Mutation as the provided ChangeMemberRoleMutation
-func (t *Mutation) FromChangeMemberRoleMutation(v ChangeMemberRoleMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"changeMemberRole"}`))
-	t.union = b
-	return err
-}
-
-// MergeChangeMemberRoleMutation performs a merge with any union data inside the Mutation, using the provided ChangeMemberRoleMutation
-func (t *Mutation) MergeChangeMemberRoleMutation(v ChangeMemberRoleMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"changeMemberRole"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRemoveMemberMutation returns the union data inside the Mutation as a RemoveMemberMutation
-func (t Mutation) AsRemoveMemberMutation() (RemoveMemberMutation, error) {
-	var body RemoveMemberMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRemoveMemberMutation overwrites any union data inside the Mutation as the provided RemoveMemberMutation
-func (t *Mutation) FromRemoveMemberMutation(v RemoveMemberMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeMember"}`))
-	t.union = b
-	return err
-}
-
-// MergeRemoveMemberMutation performs a merge with any union data inside the Mutation, using the provided RemoveMemberMutation
-func (t *Mutation) MergeRemoveMemberMutation(v RemoveMemberMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeMember"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsWatchItemMutation returns the union data inside the Mutation as a WatchItemMutation
-func (t Mutation) AsWatchItemMutation() (WatchItemMutation, error) {
-	var body WatchItemMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromWatchItemMutation overwrites any union data inside the Mutation as the provided WatchItemMutation
-func (t *Mutation) FromWatchItemMutation(v WatchItemMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"watchItem"}`))
-	t.union = b
-	return err
-}
-
-// MergeWatchItemMutation performs a merge with any union data inside the Mutation, using the provided WatchItemMutation
-func (t *Mutation) MergeWatchItemMutation(v WatchItemMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"watchItem"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUnwatchItemMutation returns the union data inside the Mutation as a UnwatchItemMutation
-func (t Mutation) AsUnwatchItemMutation() (UnwatchItemMutation, error) {
-	var body UnwatchItemMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUnwatchItemMutation overwrites any union data inside the Mutation as the provided UnwatchItemMutation
-func (t *Mutation) FromUnwatchItemMutation(v UnwatchItemMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"unwatchItem"}`))
-	t.union = b
-	return err
-}
-
-// MergeUnwatchItemMutation performs a merge with any union data inside the Mutation, using the provided UnwatchItemMutation
-func (t *Mutation) MergeUnwatchItemMutation(v UnwatchItemMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"unwatchItem"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMarkNotificationsReadMutation returns the union data inside the Mutation as a MarkNotificationsReadMutation
-func (t Mutation) AsMarkNotificationsReadMutation() (MarkNotificationsReadMutation, error) {
-	var body MarkNotificationsReadMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMarkNotificationsReadMutation overwrites any union data inside the Mutation as the provided MarkNotificationsReadMutation
-func (t *Mutation) FromMarkNotificationsReadMutation(v MarkNotificationsReadMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"markNotificationsRead"}`))
-	t.union = b
-	return err
-}
-
-// MergeMarkNotificationsReadMutation performs a merge with any union data inside the Mutation, using the provided MarkNotificationsReadMutation
-func (t *Mutation) MergeMarkNotificationsReadMutation(v MarkNotificationsReadMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"markNotificationsRead"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsSetNotificationPreferencesMutation returns the union data inside the Mutation as a SetNotificationPreferencesMutation
-func (t Mutation) AsSetNotificationPreferencesMutation() (SetNotificationPreferencesMutation, error) {
-	var body SetNotificationPreferencesMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromSetNotificationPreferencesMutation overwrites any union data inside the Mutation as the provided SetNotificationPreferencesMutation
-func (t *Mutation) FromSetNotificationPreferencesMutation(v SetNotificationPreferencesMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"setNotificationPreferences"}`))
-	t.union = b
-	return err
-}
-
-// MergeSetNotificationPreferencesMutation performs a merge with any union data inside the Mutation, using the provided SetNotificationPreferencesMutation
-func (t *Mutation) MergeSetNotificationPreferencesMutation(v SetNotificationPreferencesMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"setNotificationPreferences"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsSetFavoritesMutation returns the union data inside the Mutation as a SetFavoritesMutation
-func (t Mutation) AsSetFavoritesMutation() (SetFavoritesMutation, error) {
-	var body SetFavoritesMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromSetFavoritesMutation overwrites any union data inside the Mutation as the provided SetFavoritesMutation
-func (t *Mutation) FromSetFavoritesMutation(v SetFavoritesMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"setFavorites"}`))
-	t.union = b
-	return err
-}
-
-// MergeSetFavoritesMutation performs a merge with any union data inside the Mutation, using the provided SetFavoritesMutation
-func (t *Mutation) MergeSetFavoritesMutation(v SetFavoritesMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"setFavorites"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsSetPreferencesMutation returns the union data inside the Mutation as a SetPreferencesMutation
-func (t Mutation) AsSetPreferencesMutation() (SetPreferencesMutation, error) {
-	var body SetPreferencesMutation
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromSetPreferencesMutation overwrites any union data inside the Mutation as the provided SetPreferencesMutation
-func (t *Mutation) FromSetPreferencesMutation(v SetPreferencesMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"setPreferences"}`))
-	t.union = b
-	return err
-}
-
-// MergeSetPreferencesMutation performs a merge with any union data inside the Mutation, using the provided SetPreferencesMutation
-func (t *Mutation) MergeSetPreferencesMutation(v SetPreferencesMutation) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"name":"setPreferences"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 func (t Mutation) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"name"`
@@ -17402,30 +7994,16 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsAddLabelMutation()
 	case "addProjectMember":
 		return t.AsAddProjectMemberMutation()
-	case "addTeamMember":
-		return t.AsAddTeamMemberMutation()
-	case "applyChangeSet":
-		return t.AsApplyChangeSetMutation()
 	case "approveProposal":
 		return t.AsApproveProposalMutation()
-	case "archiveField":
-		return t.AsArchiveFieldMutation()
 	case "archiveProject":
 		return t.AsArchiveProjectMutation()
 	case "assign":
 		return t.AsAssignMutation()
-	case "changeMemberRole":
-		return t.AsChangeMemberRoleMutation()
 	case "createAgent":
 		return t.AsCreateAgentMutation()
-	case "createAutomation":
-		return t.AsCreateAutomationMutation()
-	case "createChangeSet":
-		return t.AsCreateChangeSetMutation()
 	case "createCycle":
 		return t.AsCreateCycleMutation()
-	case "createField":
-		return t.AsCreateFieldMutation()
 	case "createItem":
 		return t.AsCreateItemMutation()
 	case "createLabel":
@@ -17434,16 +8012,8 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsCreateProjectMutation()
 	case "createProposal":
 		return t.AsCreateProposalMutation()
-	case "createRelease":
-		return t.AsCreateReleaseMutation()
 	case "createStatus":
 		return t.AsCreateStatusMutation()
-	case "createTeam":
-		return t.AsCreateTeamMutation()
-	case "createView":
-		return t.AsCreateViewMutation()
-	case "deleteAutomation":
-		return t.AsDeleteAutomationMutation()
 	case "deleteComment":
 		return t.AsDeleteCommentMutation()
 	case "deleteCycle":
@@ -17452,30 +8022,18 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsDeleteItemMutation()
 	case "deleteLabel":
 		return t.AsDeleteLabelMutation()
-	case "deleteRelease":
-		return t.AsDeleteReleaseMutation()
 	case "deleteStatus":
 		return t.AsDeleteStatusMutation()
-	case "deleteTeam":
-		return t.AsDeleteTeamMutation()
-	case "deleteView":
-		return t.AsDeleteViewMutation()
 	case "disableAgent":
 		return t.AsDisableAgentMutation()
-	case "discardChangeSet":
-		return t.AsDiscardChangeSetMutation()
 	case "editComment":
 		return t.AsEditCommentMutation()
 	case "enableAgent":
 		return t.AsEnableAgentMutation()
 	case "grantItemAccess":
 		return t.AsGrantItemAccessMutation()
-	case "inviteMember":
-		return t.AsInviteMemberMutation()
 	case "linkItems":
 		return t.AsLinkItemsMutation()
-	case "markNotificationsRead":
-		return t.AsMarkNotificationsReadMutation()
 	case "moveItem":
 		return t.AsMoveItemMutation()
 	case "rejectProposal":
@@ -17484,70 +8042,32 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsRemoveAttachmentMutation()
 	case "removeLabel":
 		return t.AsRemoveLabelMutation()
-	case "removeMember":
-		return t.AsRemoveMemberMutation()
 	case "removeProjectMember":
 		return t.AsRemoveProjectMemberMutation()
-	case "removeTeamMember":
-		return t.AsRemoveTeamMemberMutation()
-	case "reopenRelease":
-		return t.AsReopenReleaseMutation()
-	case "revertChangeSet":
-		return t.AsRevertChangeSetMutation()
-	case "revokeInvitation":
-		return t.AsRevokeInvitationMutation()
 	case "revokeItemAccess":
 		return t.AsRevokeItemAccessMutation()
 	case "setConfidential":
 		return t.AsSetConfidentialMutation()
 	case "setCustomFieldValue":
 		return t.AsSetCustomFieldValueMutation()
-	case "setFavorites":
-		return t.AsSetFavoritesMutation()
-	case "setNotificationPreferences":
-		return t.AsSetNotificationPreferencesMutation()
-	case "setPreferences":
-		return t.AsSetPreferencesMutation()
 	case "setStatus":
 		return t.AsSetStatusMutation()
-	case "shipRelease":
-		return t.AsShipReleaseMutation()
-	case "unarchiveField":
-		return t.AsUnarchiveFieldMutation()
 	case "unarchiveProject":
 		return t.AsUnarchiveProjectMutation()
 	case "unlinkItems":
 		return t.AsUnlinkItemsMutation()
-	case "unwatchItem":
-		return t.AsUnwatchItemMutation()
 	case "updateAgent":
 		return t.AsUpdateAgentMutation()
-	case "updateAutomation":
-		return t.AsUpdateAutomationMutation()
-	case "updateChangeSet":
-		return t.AsUpdateChangeSetMutation()
 	case "updateCycle":
 		return t.AsUpdateCycleMutation()
-	case "updateField":
-		return t.AsUpdateFieldMutation()
 	case "updateItemFields":
 		return t.AsUpdateItemFieldsMutation()
 	case "updateLabel":
 		return t.AsUpdateLabelMutation()
 	case "updateProject":
 		return t.AsUpdateProjectMutation()
-	case "updateRelease":
-		return t.AsUpdateReleaseMutation()
 	case "updateStatus":
 		return t.AsUpdateStatusMutation()
-	case "updateTeam":
-		return t.AsUpdateTeamMutation()
-	case "updateView":
-		return t.AsUpdateViewMutation()
-	case "updateWorkspaceSettings":
-		return t.AsUpdateWorkspaceSettingsMutation()
-	case "watchItem":
-		return t.AsWatchItemMutation()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
@@ -17807,196 +8327,12 @@ func (t *SyncServerMessage) MergeSyncServerMessage5(v SyncServerMessage5) error 
 	return err
 }
 
-// AsSyncServerMessage6 returns the union data inside the SyncServerMessage as a SyncServerMessage6
-func (t SyncServerMessage) AsSyncServerMessage6() (SyncServerMessage6, error) {
-	var body SyncServerMessage6
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromSyncServerMessage6 overwrites any union data inside the SyncServerMessage as the provided SyncServerMessage6
-func (t *SyncServerMessage) FromSyncServerMessage6(v SyncServerMessage6) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeSyncServerMessage6 performs a merge with any union data inside the SyncServerMessage, using the provided SyncServerMessage6
-func (t *SyncServerMessage) MergeSyncServerMessage6(v SyncServerMessage6) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 func (t SyncServerMessage) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
 func (t *SyncServerMessage) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsViewGroupField0 returns the union data inside the ViewGroupField as a ViewGroupField0
-func (t ViewGroupField) AsViewGroupField0() (ViewGroupField0, error) {
-	var body ViewGroupField0
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromViewGroupField0 overwrites any union data inside the ViewGroupField as the provided ViewGroupField0
-func (t *ViewGroupField) FromViewGroupField0(v ViewGroupField0) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeViewGroupField0 performs a merge with any union data inside the ViewGroupField, using the provided ViewGroupField0
-func (t *ViewGroupField) MergeViewGroupField0(v ViewGroupField0) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsViewGroupField1 returns the union data inside the ViewGroupField as a ViewGroupField1
-func (t ViewGroupField) AsViewGroupField1() (ViewGroupField1, error) {
-	var body ViewGroupField1
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromViewGroupField1 overwrites any union data inside the ViewGroupField as the provided ViewGroupField1
-func (t *ViewGroupField) FromViewGroupField1(v ViewGroupField1) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeViewGroupField1 performs a merge with any union data inside the ViewGroupField, using the provided ViewGroupField1
-func (t *ViewGroupField) MergeViewGroupField1(v ViewGroupField1) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// UnmarshalText sets the union from the text of a path, query, header or cookie
-// parameter, which carries no JSON type.
-// The text is taken as a string.
-func (t *ViewGroupField) UnmarshalText(text []byte) error {
-	b, err := runtime.JSONMarshal(string(text))
-	if err != nil {
-		return err
-	}
-	t.union = b
-	return nil
-}
-
-// Bind implements runtime.Binder, which binds exploded query parameters; see UnmarshalText.
-func (t *ViewGroupField) Bind(src string) error {
-	return t.UnmarshalText([]byte(src))
-}
-
-func (t ViewGroupField) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ViewGroupField) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsViewProperty0 returns the union data inside the ViewProperty as a ViewProperty0
-func (t ViewProperty) AsViewProperty0() (ViewProperty0, error) {
-	var body ViewProperty0
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromViewProperty0 overwrites any union data inside the ViewProperty as the provided ViewProperty0
-func (t *ViewProperty) FromViewProperty0(v ViewProperty0) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeViewProperty0 performs a merge with any union data inside the ViewProperty, using the provided ViewProperty0
-func (t *ViewProperty) MergeViewProperty0(v ViewProperty0) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsViewProperty1 returns the union data inside the ViewProperty as a ViewProperty1
-func (t ViewProperty) AsViewProperty1() (ViewProperty1, error) {
-	var body ViewProperty1
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromViewProperty1 overwrites any union data inside the ViewProperty as the provided ViewProperty1
-func (t *ViewProperty) FromViewProperty1(v ViewProperty1) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeViewProperty1 performs a merge with any union data inside the ViewProperty, using the provided ViewProperty1
-func (t *ViewProperty) MergeViewProperty1(v ViewProperty1) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// UnmarshalText sets the union from the text of a path, query, header or cookie
-// parameter, which carries no JSON type.
-// The text is taken as a string.
-func (t *ViewProperty) UnmarshalText(text []byte) error {
-	b, err := runtime.JSONMarshal(string(text))
-	if err != nil {
-		return err
-	}
-	t.union = b
-	return nil
-}
-
-// Bind implements runtime.Binder, which binds exploded query parameters; see UnmarshalText.
-func (t *ViewProperty) Bind(src string) error {
-	return t.UnmarshalText([]byte(src))
-}
-
-func (t ViewProperty) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ViewProperty) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -18075,19 +8411,6 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
-	// ListActors List the people, agents and apps the caller can see
-	//
-	// Active actors ordered by display name, then id. Use it to find an
-	// assignee or a member to add. Which actors a caller sees is defined in
-	// specs/permissions.md (Actors). Needs the members:read scope, or
-	// items:read when the request gives `id`, so that a sync client can
-	// resolve the actors its items, comments and events refer to. With
-	// `item` it lists who was given access to a confidential or embargoed
-	// item, so that access can be reviewed and revoked.
-	//
-	// Corresponds with GET /actors (the `ListActors` operationId).
-	ListActors(ctx context.Context, params *ListActorsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ListAgents List the workspace's agents
 	//
 	// Ordered by when the agent was created, oldest first, then by id.
@@ -18107,7 +8430,6 @@ type ClientInterface interface {
 	// valid until they expire unless revoke_tokens is true. Allowed for the
 	// agent's owner and admins, with a session. The credentials are used at
 	// the token endpoint (specs/auth.md). Emits agent.client_secret_created.
-	// A built-in agent never gets credentials: agent.builtin (403).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -18121,7 +8443,6 @@ type ClientInterface interface {
 	// valid until they expire unless revoke_tokens is true. Allowed for the
 	// agent's owner and admins, with a session. The credentials are used at
 	// the token endpoint (specs/auth.md). Emits agent.client_secret_created.
-	// A built-in agent never gets credentials: agent.builtin (403).
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -18141,14 +8462,12 @@ type ClientInterface interface {
 
 	// ListApps List installed apps
 	//
-	// Open to every member. Not paged: returns every installed app, since a workspace has few. See specs/apps.md.
+	// Not paged: returns every installed app, since a workspace has few.
 	//
 	// Corresponds with GET /apps (the `ListApps` operationId).
 	ListApps(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// InstallAppWithBody Install an app
-	//
-	// Owners and admins, with a session. See specs/apps.md for fetching, validation and reason keys.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -18157,72 +8476,15 @@ type ClientInterface interface {
 
 	// InstallApp Install an app
 	//
-	// Owners and admins, with a session. See specs/apps.md for fetching, validation and reason keys.
-	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /apps (the `InstallApp` operationId).
 	InstallApp(ctx context.Context, body InstallAppJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PreviewAppManifestWithBody Fetch and validate an app's manifest without installing it
-	//
-	// Owners and admins, with a session. Fetches and validates the manifest
-	// exactly as installApp does, and returns it, so an admin can see what the
-	// app asks for before choosing the scopes to grant. Nothing is stored.
-	// See specs/apps.md.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /apps/manifest-preview (the `PreviewAppManifest` operationId).
-	PreviewAppManifestWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PreviewAppManifest Fetch and validate an app's manifest without installing it
-	//
-	// Owners and admins, with a session. Fetches and validates the manifest
-	// exactly as installApp does, and returns it, so an admin can see what the
-	// app asks for before choosing the scopes to grant. Nothing is stored.
-	// See specs/apps.md.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /apps/manifest-preview (the `PreviewAppManifest` operationId).
-	PreviewAppManifest(ctx context.Context, body PreviewAppManifestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// UninstallApp Uninstall an app
-	//
-	// Owners and admins, with a session. See specs/apps.md.
 	//
 	// Corresponds with DELETE /apps/{appId} (the `UninstallApp` operationId).
 	UninstallApp(ctx context.Context, appId AppId, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetApp Get an installed app
-	//
-	// Corresponds with GET /apps/{appId} (the `GetApp` operationId).
-	GetApp(ctx context.Context, appId AppId, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateAppWithBody Fetch the app's manifest again, apply a pending update, or change its scopes
-	//
-	// Owners and admins, with a session. Without granted_scopes, applies a new
-	// manifest version that needs no new scopes. With granted_scopes, sets the
-	// app's scopes (within the newest manifest's scopes) and applies a pending
-	// update that needed them. See specs/apps.md.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /apps/{appId}/update (the `UpdateApp` operationId).
-	UpdateAppWithBody(ctx context.Context, appId AppId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateApp Fetch the app's manifest again, apply a pending update, or change its scopes
-	//
-	// Owners and admins, with a session. Without granted_scopes, applies a new
-	// manifest version that needs no new scopes. With granted_scopes, sets the
-	// app's scopes (within the newest manifest's scopes) and applies a pending
-	// update that needed them. See specs/apps.md.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /apps/{appId}/update (the `UpdateApp` operationId).
-	UpdateApp(ctx context.Context, appId AppId, body UpdateAppJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EnableWebhook Re-enable a disabled webhook subscription
 	//
@@ -18231,7 +8493,7 @@ type ClientInterface interface {
 	// Corresponds with POST /apps/{appId}/webhook/enable (the `EnableWebhook` operationId).
 	EnableWebhook(ctx context.Context, appId AppId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// RotateWebhookSecretWithBody Rotate the app's signing secret
+	// RotateWebhookSecretWithBody Rotate the app's webhook signing secret
 	//
 	// Creates a new signing secret and returns it once. The previous secret
 	// stays valid for the grace period, during which deliveries carry both
@@ -18243,7 +8505,7 @@ type ClientInterface interface {
 	// Corresponds with POST /apps/{appId}/webhook/secret (the `RotateWebhookSecret` operationId).
 	RotateWebhookSecretWithBody(ctx context.Context, appId AppId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// RotateWebhookSecret Rotate the app's signing secret
+	// RotateWebhookSecret Rotate the app's webhook signing secret
 	//
 	// Creates a new signing secret and returns it once. The previous secret
 	// stays valid for the grace period, during which deliveries carry both
@@ -18255,279 +8517,12 @@ type ClientInterface interface {
 	// Corresponds with POST /apps/{appId}/webhook/secret (the `RotateWebhookSecret` operationId).
 	RotateWebhookSecret(ctx context.Context, appId AppId, body RotateWebhookSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AssistSetupWithBody Talk to the built-in setup assistant
-	//
-	// One turn of a conversation with the setup assistant, which drafts a
-	// configuration change set from what the person says. Owners and
-	// admins only, with a session. Stateless: the client sends the whole
-	// conversation each turn and gets the assistant's next message. The
-	// assistant never applies anything. See specs/assistant.md.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /assistant/setup (the `AssistSetup` operationId).
-	AssistSetupWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// AssistSetup Talk to the built-in setup assistant
-	//
-	// One turn of a conversation with the setup assistant, which drafts a
-	// configuration change set from what the person says. Owners and
-	// admins only, with a session. Stateless: the client sends the whole
-	// conversation each turn and gets the assistant's next message. The
-	// assistant never applies anything. See specs/assistant.md.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /assistant/setup (the `AssistSetup` operationId).
-	AssistSetup(ctx context.Context, body AssistSetupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RequestEmailCodeWithBody Email a sign-in code
-	//
-	// Always answers 202, whether or not the address belongs to anyone. See specs/auth.md.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /auth/email-code (the `RequestEmailCode` operationId).
-	RequestEmailCodeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RequestEmailCode Email a sign-in code
-	//
-	// Always answers 202, whether or not the address belongs to anyone. See specs/auth.md.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /auth/email-code (the `RequestEmailCode` operationId).
-	RequestEmailCode(ctx context.Context, body RequestEmailCodeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// VerifyEmailCodeWithBody Sign in with an emailed code
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /auth/email-code/verify (the `VerifyEmailCode` operationId).
-	VerifyEmailCodeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// VerifyEmailCode Sign in with an emailed code
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /auth/email-code/verify (the `VerifyEmailCode` operationId).
-	VerifyEmailCode(ctx context.Context, body VerifyEmailCodeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// FinishOidcSignIn Finish an OIDC sign-in
-	//
-	// Redirects to return_to with the session cookie set, or to /sign-in?error=<reason_key>.
-	//
-	// Corresponds with GET /auth/oidc/callback (the `FinishOidcSignIn` operationId).
-	FinishOidcSignIn(ctx context.Context, params *FinishOidcSignInParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListOidcProviders List the OIDC providers that can sign in to this workspace
-	//
-	// Corresponds with GET /auth/oidc/providers (the `ListOidcProviders` operationId).
-	ListOidcProviders(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// StartOidcSignIn Redirect to an OIDC provider
-	//
-	// Corresponds with GET /auth/oidc/{providerId}/start (the `StartOidcSignIn` operationId).
-	StartOidcSignIn(ctx context.Context, providerId openapi_types.UUID, params *StartOidcSignInParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetPasskeySignInOptions Start a passkey sign-in
-	//
-	// Corresponds with POST /auth/passkey/options (the `GetPasskeySignInOptions` operationId).
-	GetPasskeySignInOptions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// VerifyPasskeySignInWithBody Sign in with a passkey
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /auth/passkey/verify (the `VerifyPasskeySignIn` operationId).
-	VerifyPasskeySignInWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// VerifyPasskeySignIn Sign in with a passkey
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /auth/passkey/verify (the `VerifyPasskeySignIn` operationId).
-	VerifyPasskeySignIn(ctx context.Context, body VerifyPasskeySignInJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// SignOut End the current session
-	//
-	// Corresponds with POST /auth/sign-out (the `SignOut` operationId).
-	SignOut(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListChangeSets List configuration change sets, newest first
-	//
-	// Owners and admins see every change set; others see the ones they wrote, through any agent acting for them. Ordered by created_at, newest first, then by id, descending. See specs/change-sets.md.
-	//
-	// Corresponds with GET /change-sets (the `ListChangeSets` operationId).
-	ListChangeSets(ctx context.Context, params *ListChangeSetsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetChangeSet Get a configuration change set with its steps
-	//
-	// Visible to owners, admins and its author; any other caller gets change_set.not_found. See specs/change-sets.md.
-	//
-	// Corresponds with GET /change-sets/{changeSetId} (the `GetChangeSet` operationId).
-	GetChangeSet(ctx context.Context, changeSetId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PreviewChangeSet Preview what applying a change set would do now
-	//
-	// Runs every step exactly as applying would, as the author with the caller's role, in a transaction that is rolled back, so nothing changes. A rejected step is skipped and the preview goes on. Only open change sets the caller can see; others are change_set.not_found or change_set.not_open. See specs/change-sets.md, Preview.
-	//
-	// Corresponds with POST /change-sets/{changeSetId}/preview (the `PreviewChangeSet` operationId).
-	PreviewChangeSet(ctx context.Context, changeSetId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetConfig Read the workspace configuration
-	//
-	// Everything that shapes how the workspace works, in one document, as
-	// far as the caller may see it: projects with their workflow and
-	// members, teams, shared views and installed apps. Not paged. See
-	// specs/config.md.
-	//
-	// Corresponds with GET /config (the `GetConfig` operationId).
-	GetConfig(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetConfigSchema Describe how the workspace can be configured
-	//
-	// Every kind of configured entity, its schema, and the mutations that
-	// create, change and remove it with their self-contained args
-	// schemas. The same for every workspace on a server version. See
-	// specs/config.md.
-	//
-	// Corresponds with GET /config/schema (the `GetConfigSchema` operationId).
-	GetConfigSchema(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateExportWithBody Start an export of what the caller can see
-	//
-	// See specs/export.md.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /exports (the `CreateExport` operationId).
-	CreateExportWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateExport Start an export of what the caller can see
-	//
-	// See specs/export.md.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /exports (the `CreateExport` operationId).
-	CreateExport(ctx context.Context, body CreateExportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetExport Get an export job and, when ready, its download URL
-	//
-	// Corresponds with GET /exports/{exportId} (the `GetExport` operationId).
-	GetExport(ctx context.Context, exportId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DownloadExport Download a ready export
-	//
-	// The download_url of a ready ExportJob. The signed token is the only
-	// credential, so the URL works in a browser; it is valid for 24 hours,
-	// and never after the export's file is deleted. The document is sent
-	// gzip-compressed when the client accepts it. An unknown, expired or
-	// wrongly signed URL answers 404 export.not_found. See specs/export.md.
-	//
-	// Corresponds with GET /exports/{exportId}/download (the `DownloadExport` operationId).
-	DownloadExport(ctx context.Context, exportId openapi_types.UUID, params *DownloadExportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListFavorites List the caller's favourites
-	//
-	// Humans only, in the order the caller chose. Favourites whose target no longer exists, or that the caller can no longer see, are left out. Changed with setFavorites. See specs/favorites.md.
-	//
-	// Corresponds with GET /favorites (the `ListFavorites` operationId).
-	ListFavorites(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateImportWithBody Import an export document into this workspace
-	//
-	// Owners and admins only, with a session. See specs/export.md.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /imports (the `CreateImport` operationId).
-	CreateImportWithBody(ctx context.Context, params *CreateImportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateImport Import an export document into this workspace
-	//
-	// Owners and admins only, with a session. See specs/export.md.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /imports (the `CreateImport` operationId).
-	CreateImport(ctx context.Context, params *CreateImportParams, body CreateImportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetImport Get an import job
-	//
-	// Corresponds with GET /imports/{importId} (the `GetImport` operationId).
-	GetImport(ctx context.Context, importId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetInsightSeriesWithBody Chart how the items that match a filter moved over time
-	//
-	// Computes a burn-up, cumulative flow or cycle time series from the
-	// audit log for the items that match a filter (specs/insights.md), so
-	// agents and clients can tell whether a cycle or release is on track
-	// and where work piles up. Only items the caller may see are charted.
-	// More than 10,000 matching items are rejected with
-	// insight.too_many_items.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /insights/series (the `GetInsightSeries` operationId).
-	GetInsightSeriesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetInsightSeries Chart how the items that match a filter moved over time
-	//
-	// Computes a burn-up, cumulative flow or cycle time series from the
-	// audit log for the items that match a filter (specs/insights.md), so
-	// agents and clients can tell whether a cycle or release is on track
-	// and where work piles up. Only items the caller may see are charted.
-	// More than 10,000 matching items are rejected with
-	// insight.too_many_items.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /insights/series (the `GetInsightSeries` operationId).
-	GetInsightSeries(ctx context.Context, body GetInsightSeriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListInvitations List pending invitations
-	//
-	// Owners and admins only. Create and revoke invitations with the inviteMember and revokeInvitation mutations.
-	//
-	// Corresponds with GET /invitations (the `ListInvitations` operationId).
-	ListInvitations(ctx context.Context, params *ListInvitationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// GetItemByRef Get an item by its reference, such as `MDW-12`, with its links and attachments
 	//
 	// Resolves the item that holds the reference now: the project with this key, case-insensitively, and the item with this number in it. A reference that is malformed, names no item, or names an item the caller cannot see is `item.not_found`. See specs/data-model.md.
 	//
 	// Corresponds with GET /item-refs/{ref} (the `GetItemByRef` operationId).
 	GetItemByRef(ctx context.Context, ref string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// QueryItemsWithBody List the items that match a filter, across the projects the caller can see
-	//
-	// Evaluates an item filter (specs/filters.md), the same language saved
-	// views use, so agents and apps can ask precise questions such as
-	// "unassigned urgent items in the Web team due this week". Ordered as
-	// order_by says, then by item id. An invalid filter is rejected with
-	// filter.invalid and the JSON pointer of the node at fault as detail.
-	// A cursor works only with the body it was issued for.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /items/query (the `QueryItems` operationId).
-	QueryItemsWithBody(ctx context.Context, params *QueryItemsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// QueryItems List the items that match a filter, across the projects the caller can see
-	//
-	// Evaluates an item filter (specs/filters.md), the same language saved
-	// views use, so agents and apps can ask precise questions such as
-	// "unassigned urgent items in the Web team due this week". Ordered as
-	// order_by says, then by item id. An invalid filter is rejected with
-	// filter.invalid and the JSON pointer of the node at fault as detail.
-	// A cursor works only with the body it was issued for.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /items/query (the `QueryItems` operationId).
-	QueryItems(ctx context.Context, params *QueryItemsParams, body QueryItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetItem Get an item with its links and attachments
 	//
@@ -18543,117 +8538,16 @@ type ClientInterface interface {
 
 	// GetItemTimeline Get the audit timeline of an item
 	//
-	// The events about the item, its comments, attachments, proposals and links, newest first, followed by the history an import brought for it (marked imported; specs/export.md). Each event is included only if the caller may receive it in the pull feed (specs/permissions.md and specs/events.md): comment events need comments:read, item.access_* events need explicit access, and link events need the other item to be visible. 404 when the caller cannot see the item, and for every caller once the item is deleted (specs/events.md, Retention).
-	//
 	// Corresponds with GET /items/{itemId}/events (the `GetItemTimeline` operationId).
 	GetItemTimeline(ctx context.Context, itemId ItemId, params *GetItemTimelineParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMe Get the current actor
 	//
 	// The actor the request's credentials belong to, the actor it acts on
-	// behalf of (omitted when it acts for itself), the scopes it may use, its
-	// workspace role and, for an agent, its autonomy level. Needs no scope,
-	// so a client or the MCP server can decide what to offer from it.
+	// behalf of (omitted when it acts for itself) and the scopes it was granted.
 	//
 	// Corresponds with GET /me (the `GetMe` operationId).
 	GetMe(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListConnections List the clients you allowed to act for you
-	//
-	// Corresponds with GET /me/connections (the `ListConnections` operationId).
-	ListConnections(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RevokeConnection Revoke a client's access and all its tokens
-	//
-	// Corresponds with DELETE /me/connections/{grantId} (the `RevokeConnection` operationId).
-	RevokeConnection(ctx context.Context, grantId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListPasskeys List your passkeys
-	//
-	// Corresponds with GET /me/passkeys (the `ListPasskeys` operationId).
-	ListPasskeys(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// AddPasskeyWithBody Register a passkey
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /me/passkeys (the `AddPasskey` operationId).
-	AddPasskeyWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// AddPasskey Register a passkey
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /me/passkeys (the `AddPasskey` operationId).
-	AddPasskey(ctx context.Context, body AddPasskeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetPasskeyRegistrationOptions Start registering a passkey
-	//
-	// Corresponds with POST /me/passkeys/options (the `GetPasskeyRegistrationOptions` operationId).
-	GetPasskeyRegistrationOptions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RemovePasskey Remove a passkey
-	//
-	// Corresponds with DELETE /me/passkeys/{passkeyId} (the `RemovePasskey` operationId).
-	RemovePasskey(ctx context.Context, passkeyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EndAllSessions Sign out everywhere on this workspace
-	//
-	// Ends every one of your sessions on this workspace, including this one, and revokes every connection you approved (see listConnections) with its tokens. The cookie is cleared. See specs/auth.md.
-	//
-	// Corresponds with DELETE /me/sessions (the `EndAllSessions` operationId).
-	EndAllSessions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListSessions List your sessions on this workspace
-	//
-	// Corresponds with GET /me/sessions (the `ListSessions` operationId).
-	ListSessions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EndSession End one of your sessions
-	//
-	// Corresponds with DELETE /me/sessions/{sessionId} (the `EndSession` operationId).
-	EndSession(ctx context.Context, sessionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListMembers List the workspace's human members
-	//
-	// Needs members:read. Not available to guests. email is present only for owners and admins. See specs/members.md.
-	//
-	// Corresponds with GET /members (the `ListMembers` operationId).
-	ListMembers(ctx context.Context, params *ListMembersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListModelProviders List the workspace's model provider slots
-	//
-	// Owners and admins only, with a session. See specs/model-providers.md.
-	//
-	// Corresponds with GET /model-providers (the `ListModelProviders` operationId).
-	ListModelProviders(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RemoveModelProvider Clear a model provider slot
-	//
-	// Owners and admins only, with a session. Emits model_provider.removed.
-	//
-	// Corresponds with DELETE /model-providers/{role} (the `RemoveModelProvider` operationId).
-	RemoveModelProvider(ctx context.Context, role string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// SetModelProviderWithBody Configure or replace a model provider slot
-	//
-	// Owners and admins only, with a session. The server tests the provider
-	// before saving. Emits model_provider.updated. See specs/model-providers.md.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PUT /model-providers/{role} (the `SetModelProvider` operationId).
-	SetModelProviderWithBody(ctx context.Context, role string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// SetModelProvider Configure or replace a model provider slot
-	//
-	// Owners and admins only, with a session. The server tests the provider
-	// before saving. Emits model_provider.updated. See specs/model-providers.md.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PUT /model-providers/{role} (the `SetModelProvider` operationId).
-	SetModelProvider(ctx context.Context, role string, body SetModelProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SubmitMutationWithBody Submit one named mutation (all writes go through here)
 	//
@@ -18703,149 +8597,6 @@ type ClientInterface interface {
 	// Corresponds with POST /mutations (the `SubmitMutation` operationId).
 	SubmitMutation(ctx context.Context, body SubmitMutationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListNotifications List the caller's notifications, newest first
-	//
-	// Humans only. See specs/notifications.md.
-	//
-	// Corresponds with GET /notifications (the `ListNotifications` operationId).
-	ListNotifications(ctx context.Context, params *ListNotificationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetNotificationPreferences Get the caller's notification preferences
-	//
-	// Humans only. Every reason is listed, with its default when the caller never chose. Changed with setNotificationPreferences. See specs/notifications.md.
-	//
-	// Corresponds with GET /notifications/preferences (the `GetNotificationPreferences` operationId).
-	GetNotificationPreferences(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetUnreadNotificationCount Count the caller's unread notifications
-	//
-	// Corresponds with GET /notifications/unread-count (the `GetUnreadNotificationCount` operationId).
-	GetUnreadNotificationCount(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetOAuthRequest Read a pending authorization request for the consent screen
-	//
-	// Session only. See specs/auth.md (Authorization code with PKCE).
-	//
-	// Corresponds with GET /oauth/requests/{requestId} (the `GetOAuthRequest` operationId).
-	GetOAuthRequest(ctx context.Context, requestId RequestId, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ApproveOAuthRequestWithBody Approve an authorization request
-	//
-	// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required; for an installed app, neither is allowed, because the app itself acts. Returns where to send the browser.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /oauth/requests/{requestId}/approve (the `ApproveOAuthRequest` operationId).
-	ApproveOAuthRequestWithBody(ctx context.Context, requestId RequestId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ApproveOAuthRequest Approve an authorization request
-	//
-	// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required; for an installed app, neither is allowed, because the app itself acts. Returns where to send the browser.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /oauth/requests/{requestId}/approve (the `ApproveOAuthRequest` operationId).
-	ApproveOAuthRequest(ctx context.Context, requestId RequestId, body ApproveOAuthRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DenyOAuthRequest Deny an authorization request
-	//
-	// Corresponds with POST /oauth/requests/{requestId}/deny (the `DenyOAuthRequest` operationId).
-	DenyOAuthRequest(ctx context.Context, requestId RequestId, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListWorkspaceOidcProviders List the OIDC providers people can sign in with on this workspace
-	//
-	// Owners and admins only, with a session. Includes deployment-wide providers, which can't be changed here. See specs/auth.md, Workspace providers.
-	//
-	// Corresponds with GET /oidc-providers (the `ListWorkspaceOidcProviders` operationId).
-	ListWorkspaceOidcProviders(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateOidcProviderWithBody Add an OIDC provider of the workspace's own
-	//
-	// Owners and admins only, with a session. The server reads the issuer's discovery document before saving. See specs/auth.md, Workspace providers.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /oidc-providers (the `CreateOidcProvider` operationId).
-	CreateOidcProviderWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateOidcProvider Add an OIDC provider of the workspace's own
-	//
-	// Owners and admins only, with a session. The server reads the issuer's discovery document before saving. See specs/auth.md, Workspace providers.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /oidc-providers (the `CreateOidcProvider` operationId).
-	CreateOidcProvider(ctx context.Context, body CreateOidcProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RemoveOidcProvider Remove one of the workspace's own OIDC providers
-	//
-	// Owners and admins only, with a session. Accounts' links to the provider are removed too.
-	//
-	// Corresponds with DELETE /oidc-providers/{providerId} (the `RemoveOidcProvider` operationId).
-	RemoveOidcProvider(ctx context.Context, providerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateOidcProviderWithBody Change one of the workspace's own OIDC providers
-	//
-	// Owners and admins only, with a session. A client_secret left out is kept only while the issuer stays the same. See specs/auth.md, Workspace providers.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PUT /oidc-providers/{providerId} (the `UpdateOidcProvider` operationId).
-	UpdateOidcProviderWithBody(ctx context.Context, providerId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateOidcProvider Change one of the workspace's own OIDC providers
-	//
-	// Owners and admins only, with a session. A client_secret left out is kept only while the issuer stays the same. See specs/auth.md, Workspace providers.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PUT /oidc-providers/{providerId} (the `UpdateOidcProvider` operationId).
-	UpdateOidcProvider(ctx context.Context, providerId openapi_types.UUID, body UpdateOidcProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListPlaybooks List the setup playbooks
-	//
-	// The playbooks the server offers for setting up a workspace, with
-	// their questions, in the caller's language (Accept-Language). Not
-	// paged. See specs/playbooks.md.
-	//
-	// Corresponds with GET /playbooks (the `ListPlaybooks` operationId).
-	ListPlaybooks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RenderPlaybookWithBody Turn a playbook and answers into change set steps
-	//
-	// Returns the configuration steps the playbook makes for the answers,
-	// ready for createChangeSet. Writes nothing. Names the playbook
-	// creates are in the workspace's default language. Unknown playbooks
-	// are playbook.not_found; answers that don't fit their questions are
-	// playbook.answers_invalid with the answer's JSON pointer in detail.
-	// See specs/playbooks.md.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /playbooks/{playbookId}/render (the `RenderPlaybook` operationId).
-	RenderPlaybookWithBody(ctx context.Context, playbookId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RenderPlaybook Turn a playbook and answers into change set steps
-	//
-	// Returns the configuration steps the playbook makes for the answers,
-	// ready for createChangeSet. Writes nothing. Names the playbook
-	// creates are in the workspace's default language. Unknown playbooks
-	// are playbook.not_found; answers that don't fit their questions are
-	// playbook.answers_invalid with the answer's JSON pointer in detail.
-	// See specs/playbooks.md.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /playbooks/{playbookId}/render (the `RenderPlaybook` operationId).
-	RenderPlaybook(ctx context.Context, playbookId string, body RenderPlaybookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetPreferences Get the caller's preferences
-	//
-	// Humans only. Every key, with system for those never set. Changed with setPreferences. See specs/preferences.md.
-	//
-	// Corresponds with GET /preferences (the `GetPreferences` operationId).
-	GetPreferences(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ListProjects List the projects the caller can see
 	//
 	// Ordered by key, which is unique in the workspace.
@@ -18878,39 +8629,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /proposals/{proposalId} (the `GetProposal` operationId).
 	GetProposal(ctx context.Context, proposalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListPushSubscriptions List the caller's registered devices
-	//
-	// Corresponds with GET /push-subscriptions (the `ListPushSubscriptions` operationId).
-	ListPushSubscriptions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreatePushSubscriptionWithBody Register a device for push notifications
-	//
-	// Humans with a session only. See specs/notifications.md.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /push-subscriptions (the `CreatePushSubscription` operationId).
-	CreatePushSubscriptionWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreatePushSubscription Register a device for push notifications
-	//
-	// Humans with a session only. See specs/notifications.md.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /push-subscriptions (the `CreatePushSubscription` operationId).
-	CreatePushSubscription(ctx context.Context, body CreatePushSubscriptionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeletePushSubscription Remove a registered device
-	//
-	// Corresponds with DELETE /push-subscriptions/{subscriptionId} (the `DeletePushSubscription` operationId).
-	DeletePushSubscription(ctx context.Context, subscriptionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetVapidPublicKey Get the deployment's VAPID public key for Web Push
-	//
-	// Corresponds with GET /push/vapid-public-key (the `GetVapidPublicKey` operationId).
-	GetVapidPublicKey(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SearchItems Search or filter items across the projects the caller can see
 	//
@@ -18971,8 +8689,6 @@ type ClientInterface interface {
 
 	// SyncSnapshot Get a sync snapshot for the given scopes
 	//
-	// Project ids that do not exist or that the caller may not see are left out without an error, as on the sync stream. Items need items:read and comments comments:read; without them those lists are empty.
-	//
 	// Corresponds with GET /sync/snapshot (the `SyncSnapshot` operationId).
 	SyncSnapshot(ctx context.Context, params *SyncSnapshotParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -18984,55 +8700,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /sync/stream (the `SyncStream` operationId).
 	SyncStream(ctx context.Context, params *SyncStreamParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListTeams List the teams the caller can see
-	//
-	// Ordered by key. Guests see only the teams they are in.
-	//
-	// Corresponds with GET /teams (the `ListTeams` operationId).
-	ListTeams(ctx context.Context, params *ListTeamsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetTeam Get a team
-	//
-	// Corresponds with GET /teams/{teamId} (the `GetTeam` operationId).
-	GetTeam(ctx context.Context, teamId TeamId, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListViews List the saved views the caller can see
-	//
-	// Shared views whose scope the caller can see, and the caller's own personal views, oldest first. scope_kind and scope_id narrow the list to one scope.
-	//
-	// Corresponds with GET /views (the `ListViews` operationId).
-	ListViews(ctx context.Context, params *ListViewsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetView Get a saved view
-	//
-	// To list its items, pass its filter, combined with its scope, to queryItems (specs/views.md).
-	//
-	// Corresponds with GET /views/{viewId} (the `GetView` operationId).
-	GetView(ctx context.Context, viewId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-}
-
-// ListActors List the people, agents and apps the caller can see
-//
-// Active actors ordered by display name, then id. Use it to find an
-// assignee or a member to add. Which actors a caller sees is defined in
-// specs/permissions.md (Actors). Needs the members:read scope, or
-// items:read when the request gives `id`, so that a sync client can
-// resolve the actors its items, comments and events refer to. With
-// `item` it lists who was given access to a confidential or embargoed
-// item, so that access can be reviewed and revoked.
-//
-// Corresponds with GET /actors (the `ListActors` operationId).
-func (c *Client) ListActors(ctx context.Context, params *ListActorsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListActorsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
 }
 
 // ListAgents List the workspace's agents
@@ -19074,7 +8741,6 @@ func (c *Client) GetAgent(ctx context.Context, agentId openapi_types.UUID, reqEd
 // valid until they expire unless revoke_tokens is true. Allowed for the
 // agent's owner and admins, with a session. The credentials are used at
 // the token endpoint (specs/auth.md). Emits agent.client_secret_created.
-// A built-in agent never gets credentials: agent.builtin (403).
 //
 // Takes any type of body and a specified content type.
 //
@@ -19098,7 +8764,6 @@ func (c *Client) CreateAgentClientSecretWithBody(ctx context.Context, agentId op
 // valid until they expire unless revoke_tokens is true. Allowed for the
 // agent's owner and admins, with a session. The credentials are used at
 // the token endpoint (specs/auth.md). Emits agent.client_secret_created.
-// A built-in agent never gets credentials: agent.builtin (403).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -19138,7 +8803,7 @@ func (c *Client) GetAgentStats(ctx context.Context, agentId openapi_types.UUID, 
 
 // ListApps List installed apps
 //
-// Open to every member. Not paged: returns every installed app, since a workspace has few. See specs/apps.md.
+// Not paged: returns every installed app, since a workspace has few.
 //
 // Corresponds with GET /apps (the `ListApps` operationId).
 func (c *Client) ListApps(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -19154,8 +8819,6 @@ func (c *Client) ListApps(ctx context.Context, reqEditors ...RequestEditorFn) (*
 }
 
 // InstallAppWithBody Install an app
-//
-// Owners and admins, with a session. See specs/apps.md for fetching, validation and reason keys.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19174,8 +8837,6 @@ func (c *Client) InstallAppWithBody(ctx context.Context, contentType string, bod
 
 // InstallApp Install an app
 //
-// Owners and admins, with a session. See specs/apps.md for fetching, validation and reason keys.
-//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /apps (the `InstallApp` operationId).
@@ -19191,116 +8852,11 @@ func (c *Client) InstallApp(ctx context.Context, body InstallAppJSONRequestBody,
 	return c.Client.Do(req)
 }
 
-// PreviewAppManifestWithBody Fetch and validate an app's manifest without installing it
-//
-// Owners and admins, with a session. Fetches and validates the manifest
-// exactly as installApp does, and returns it, so an admin can see what the
-// app asks for before choosing the scopes to grant. Nothing is stored.
-// See specs/apps.md.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /apps/manifest-preview (the `PreviewAppManifest` operationId).
-func (c *Client) PreviewAppManifestWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPreviewAppManifestRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PreviewAppManifest Fetch and validate an app's manifest without installing it
-//
-// Owners and admins, with a session. Fetches and validates the manifest
-// exactly as installApp does, and returns it, so an admin can see what the
-// app asks for before choosing the scopes to grant. Nothing is stored.
-// See specs/apps.md.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /apps/manifest-preview (the `PreviewAppManifest` operationId).
-func (c *Client) PreviewAppManifest(ctx context.Context, body PreviewAppManifestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPreviewAppManifestRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // UninstallApp Uninstall an app
-//
-// Owners and admins, with a session. See specs/apps.md.
 //
 // Corresponds with DELETE /apps/{appId} (the `UninstallApp` operationId).
 func (c *Client) UninstallApp(ctx context.Context, appId AppId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUninstallAppRequest(c.Server, appId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetApp Get an installed app
-//
-// Corresponds with GET /apps/{appId} (the `GetApp` operationId).
-func (c *Client) GetApp(ctx context.Context, appId AppId, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAppRequest(c.Server, appId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateAppWithBody Fetch the app's manifest again, apply a pending update, or change its scopes
-//
-// Owners and admins, with a session. Without granted_scopes, applies a new
-// manifest version that needs no new scopes. With granted_scopes, sets the
-// app's scopes (within the newest manifest's scopes) and applies a pending
-// update that needed them. See specs/apps.md.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /apps/{appId}/update (the `UpdateApp` operationId).
-func (c *Client) UpdateAppWithBody(ctx context.Context, appId AppId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAppRequestWithBody(c.Server, appId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateApp Fetch the app's manifest again, apply a pending update, or change its scopes
-//
-// Owners and admins, with a session. Without granted_scopes, applies a new
-// manifest version that needs no new scopes. With granted_scopes, sets the
-// app's scopes (within the newest manifest's scopes) and applies a pending
-// update that needed them. See specs/apps.md.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /apps/{appId}/update (the `UpdateApp` operationId).
-func (c *Client) UpdateApp(ctx context.Context, appId AppId, body UpdateAppJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAppRequest(c.Server, appId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -19328,7 +8884,7 @@ func (c *Client) EnableWebhook(ctx context.Context, appId AppId, reqEditors ...R
 	return c.Client.Do(req)
 }
 
-// RotateWebhookSecretWithBody Rotate the app's signing secret
+// RotateWebhookSecretWithBody Rotate the app's webhook signing secret
 //
 // Creates a new signing secret and returns it once. The previous secret
 // stays valid for the grace period, during which deliveries carry both
@@ -19350,7 +8906,7 @@ func (c *Client) RotateWebhookSecretWithBody(ctx context.Context, appId AppId, c
 	return c.Client.Do(req)
 }
 
-// RotateWebhookSecret Rotate the app's signing secret
+// RotateWebhookSecret Rotate the app's webhook signing secret
 //
 // Creates a new signing secret and returns it once. The previous secret
 // stays valid for the grace period, during which deliveries carry both
@@ -19372,535 +8928,6 @@ func (c *Client) RotateWebhookSecret(ctx context.Context, appId AppId, body Rota
 	return c.Client.Do(req)
 }
 
-// AssistSetupWithBody Talk to the built-in setup assistant
-//
-// One turn of a conversation with the setup assistant, which drafts a
-// configuration change set from what the person says. Owners and
-// admins only, with a session. Stateless: the client sends the whole
-// conversation each turn and gets the assistant's next message. The
-// assistant never applies anything. See specs/assistant.md.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /assistant/setup (the `AssistSetup` operationId).
-func (c *Client) AssistSetupWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAssistSetupRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AssistSetup Talk to the built-in setup assistant
-//
-// One turn of a conversation with the setup assistant, which drafts a
-// configuration change set from what the person says. Owners and
-// admins only, with a session. Stateless: the client sends the whole
-// conversation each turn and gets the assistant's next message. The
-// assistant never applies anything. See specs/assistant.md.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /assistant/setup (the `AssistSetup` operationId).
-func (c *Client) AssistSetup(ctx context.Context, body AssistSetupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAssistSetupRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RequestEmailCodeWithBody Email a sign-in code
-//
-// Always answers 202, whether or not the address belongs to anyone. See specs/auth.md.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /auth/email-code (the `RequestEmailCode` operationId).
-func (c *Client) RequestEmailCodeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRequestEmailCodeRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RequestEmailCode Email a sign-in code
-//
-// Always answers 202, whether or not the address belongs to anyone. See specs/auth.md.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /auth/email-code (the `RequestEmailCode` operationId).
-func (c *Client) RequestEmailCode(ctx context.Context, body RequestEmailCodeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRequestEmailCodeRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// VerifyEmailCodeWithBody Sign in with an emailed code
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /auth/email-code/verify (the `VerifyEmailCode` operationId).
-func (c *Client) VerifyEmailCodeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewVerifyEmailCodeRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// VerifyEmailCode Sign in with an emailed code
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /auth/email-code/verify (the `VerifyEmailCode` operationId).
-func (c *Client) VerifyEmailCode(ctx context.Context, body VerifyEmailCodeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewVerifyEmailCodeRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// FinishOidcSignIn Finish an OIDC sign-in
-//
-// Redirects to return_to with the session cookie set, or to /sign-in?error=<reason_key>.
-//
-// Corresponds with GET /auth/oidc/callback (the `FinishOidcSignIn` operationId).
-func (c *Client) FinishOidcSignIn(ctx context.Context, params *FinishOidcSignInParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewFinishOidcSignInRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListOidcProviders List the OIDC providers that can sign in to this workspace
-//
-// Corresponds with GET /auth/oidc/providers (the `ListOidcProviders` operationId).
-func (c *Client) ListOidcProviders(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListOidcProvidersRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// StartOidcSignIn Redirect to an OIDC provider
-//
-// Corresponds with GET /auth/oidc/{providerId}/start (the `StartOidcSignIn` operationId).
-func (c *Client) StartOidcSignIn(ctx context.Context, providerId openapi_types.UUID, params *StartOidcSignInParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewStartOidcSignInRequest(c.Server, providerId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetPasskeySignInOptions Start a passkey sign-in
-//
-// Corresponds with POST /auth/passkey/options (the `GetPasskeySignInOptions` operationId).
-func (c *Client) GetPasskeySignInOptions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetPasskeySignInOptionsRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// VerifyPasskeySignInWithBody Sign in with a passkey
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /auth/passkey/verify (the `VerifyPasskeySignIn` operationId).
-func (c *Client) VerifyPasskeySignInWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewVerifyPasskeySignInRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// VerifyPasskeySignIn Sign in with a passkey
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /auth/passkey/verify (the `VerifyPasskeySignIn` operationId).
-func (c *Client) VerifyPasskeySignIn(ctx context.Context, body VerifyPasskeySignInJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewVerifyPasskeySignInRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SignOut End the current session
-//
-// Corresponds with POST /auth/sign-out (the `SignOut` operationId).
-func (c *Client) SignOut(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSignOutRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListChangeSets List configuration change sets, newest first
-//
-// Owners and admins see every change set; others see the ones they wrote, through any agent acting for them. Ordered by created_at, newest first, then by id, descending. See specs/change-sets.md.
-//
-// Corresponds with GET /change-sets (the `ListChangeSets` operationId).
-func (c *Client) ListChangeSets(ctx context.Context, params *ListChangeSetsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListChangeSetsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetChangeSet Get a configuration change set with its steps
-//
-// Visible to owners, admins and its author; any other caller gets change_set.not_found. See specs/change-sets.md.
-//
-// Corresponds with GET /change-sets/{changeSetId} (the `GetChangeSet` operationId).
-func (c *Client) GetChangeSet(ctx context.Context, changeSetId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetChangeSetRequest(c.Server, changeSetId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PreviewChangeSet Preview what applying a change set would do now
-//
-// Runs every step exactly as applying would, as the author with the caller's role, in a transaction that is rolled back, so nothing changes. A rejected step is skipped and the preview goes on. Only open change sets the caller can see; others are change_set.not_found or change_set.not_open. See specs/change-sets.md, Preview.
-//
-// Corresponds with POST /change-sets/{changeSetId}/preview (the `PreviewChangeSet` operationId).
-func (c *Client) PreviewChangeSet(ctx context.Context, changeSetId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPreviewChangeSetRequest(c.Server, changeSetId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetConfig Read the workspace configuration
-//
-// Everything that shapes how the workspace works, in one document, as
-// far as the caller may see it: projects with their workflow and
-// members, teams, shared views and installed apps. Not paged. See
-// specs/config.md.
-//
-// Corresponds with GET /config (the `GetConfig` operationId).
-func (c *Client) GetConfig(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetConfigRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetConfigSchema Describe how the workspace can be configured
-//
-// Every kind of configured entity, its schema, and the mutations that
-// create, change and remove it with their self-contained args
-// schemas. The same for every workspace on a server version. See
-// specs/config.md.
-//
-// Corresponds with GET /config/schema (the `GetConfigSchema` operationId).
-func (c *Client) GetConfigSchema(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetConfigSchemaRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateExportWithBody Start an export of what the caller can see
-//
-// See specs/export.md.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /exports (the `CreateExport` operationId).
-func (c *Client) CreateExportWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateExportRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateExport Start an export of what the caller can see
-//
-// See specs/export.md.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /exports (the `CreateExport` operationId).
-func (c *Client) CreateExport(ctx context.Context, body CreateExportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateExportRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetExport Get an export job and, when ready, its download URL
-//
-// Corresponds with GET /exports/{exportId} (the `GetExport` operationId).
-func (c *Client) GetExport(ctx context.Context, exportId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetExportRequest(c.Server, exportId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DownloadExport Download a ready export
-//
-// The download_url of a ready ExportJob. The signed token is the only
-// credential, so the URL works in a browser; it is valid for 24 hours,
-// and never after the export's file is deleted. The document is sent
-// gzip-compressed when the client accepts it. An unknown, expired or
-// wrongly signed URL answers 404 export.not_found. See specs/export.md.
-//
-// Corresponds with GET /exports/{exportId}/download (the `DownloadExport` operationId).
-func (c *Client) DownloadExport(ctx context.Context, exportId openapi_types.UUID, params *DownloadExportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDownloadExportRequest(c.Server, exportId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListFavorites List the caller's favourites
-//
-// Humans only, in the order the caller chose. Favourites whose target no longer exists, or that the caller can no longer see, are left out. Changed with setFavorites. See specs/favorites.md.
-//
-// Corresponds with GET /favorites (the `ListFavorites` operationId).
-func (c *Client) ListFavorites(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListFavoritesRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateImportWithBody Import an export document into this workspace
-//
-// Owners and admins only, with a session. See specs/export.md.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /imports (the `CreateImport` operationId).
-func (c *Client) CreateImportWithBody(ctx context.Context, params *CreateImportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateImportRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateImport Import an export document into this workspace
-//
-// Owners and admins only, with a session. See specs/export.md.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /imports (the `CreateImport` operationId).
-func (c *Client) CreateImport(ctx context.Context, params *CreateImportParams, body CreateImportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateImportRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetImport Get an import job
-//
-// Corresponds with GET /imports/{importId} (the `GetImport` operationId).
-func (c *Client) GetImport(ctx context.Context, importId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetImportRequest(c.Server, importId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetInsightSeriesWithBody Chart how the items that match a filter moved over time
-//
-// Computes a burn-up, cumulative flow or cycle time series from the
-// audit log for the items that match a filter (specs/insights.md), so
-// agents and clients can tell whether a cycle or release is on track
-// and where work piles up. Only items the caller may see are charted.
-// More than 10,000 matching items are rejected with
-// insight.too_many_items.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /insights/series (the `GetInsightSeries` operationId).
-func (c *Client) GetInsightSeriesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetInsightSeriesRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetInsightSeries Chart how the items that match a filter moved over time
-//
-// Computes a burn-up, cumulative flow or cycle time series from the
-// audit log for the items that match a filter (specs/insights.md), so
-// agents and clients can tell whether a cycle or release is on track
-// and where work piles up. Only items the caller may see are charted.
-// More than 10,000 matching items are rejected with
-// insight.too_many_items.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /insights/series (the `GetInsightSeries` operationId).
-func (c *Client) GetInsightSeries(ctx context.Context, body GetInsightSeriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetInsightSeriesRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListInvitations List pending invitations
-//
-// Owners and admins only. Create and revoke invitations with the inviteMember and revokeInvitation mutations.
-//
-// Corresponds with GET /invitations (the `ListInvitations` operationId).
-func (c *Client) ListInvitations(ctx context.Context, params *ListInvitationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListInvitationsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // GetItemByRef Get an item by its reference, such as `MDW-12`, with its links and attachments
 //
 // Resolves the item that holds the reference now: the project with this key, case-insensitively, and the item with this number in it. A reference that is malformed, names no item, or names an item the caller cannot see is `item.not_found`. See specs/data-model.md.
@@ -19908,54 +8935,6 @@ func (c *Client) ListInvitations(ctx context.Context, params *ListInvitationsPar
 // Corresponds with GET /item-refs/{ref} (the `GetItemByRef` operationId).
 func (c *Client) GetItemByRef(ctx context.Context, ref string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetItemByRefRequest(c.Server, ref)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// QueryItemsWithBody List the items that match a filter, across the projects the caller can see
-//
-// Evaluates an item filter (specs/filters.md), the same language saved
-// views use, so agents and apps can ask precise questions such as
-// "unassigned urgent items in the Web team due this week". Ordered as
-// order_by says, then by item id. An invalid filter is rejected with
-// filter.invalid and the JSON pointer of the node at fault as detail.
-// A cursor works only with the body it was issued for.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /items/query (the `QueryItems` operationId).
-func (c *Client) QueryItemsWithBody(ctx context.Context, params *QueryItemsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewQueryItemsRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// QueryItems List the items that match a filter, across the projects the caller can see
-//
-// Evaluates an item filter (specs/filters.md), the same language saved
-// views use, so agents and apps can ask precise questions such as
-// "unassigned urgent items in the Web team due this week". Ordered as
-// order_by says, then by item id. An invalid filter is rejected with
-// filter.invalid and the JSON pointer of the node at fault as detail.
-// A cursor works only with the body it was issued for.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /items/query (the `QueryItems` operationId).
-func (c *Client) QueryItems(ctx context.Context, params *QueryItemsParams, body QueryItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewQueryItemsRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -20000,8 +8979,6 @@ func (c *Client) ListComments(ctx context.Context, itemId ItemId, params *ListCo
 
 // GetItemTimeline Get the audit timeline of an item
 //
-// The events about the item, its comments, attachments, proposals and links, newest first, followed by the history an import brought for it (marked imported; specs/export.md). Each event is included only if the caller may receive it in the pull feed (specs/permissions.md and specs/events.md): comment events need comments:read, item.access_* events need explicit access, and link events need the other item to be visible. 404 when the caller cannot see the item, and for every caller once the item is deleted (specs/events.md, Retention).
-//
 // Corresponds with GET /items/{itemId}/events (the `GetItemTimeline` operationId).
 func (c *Client) GetItemTimeline(ctx context.Context, itemId ItemId, params *GetItemTimelineParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetItemTimelineRequest(c.Server, itemId, params)
@@ -20018,260 +8995,11 @@ func (c *Client) GetItemTimeline(ctx context.Context, itemId ItemId, params *Get
 // GetMe Get the current actor
 //
 // The actor the request's credentials belong to, the actor it acts on
-// behalf of (omitted when it acts for itself), the scopes it may use, its
-// workspace role and, for an agent, its autonomy level. Needs no scope,
-// so a client or the MCP server can decide what to offer from it.
+// behalf of (omitted when it acts for itself) and the scopes it was granted.
 //
 // Corresponds with GET /me (the `GetMe` operationId).
 func (c *Client) GetMe(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMeRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListConnections List the clients you allowed to act for you
-//
-// Corresponds with GET /me/connections (the `ListConnections` operationId).
-func (c *Client) ListConnections(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListConnectionsRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RevokeConnection Revoke a client's access and all its tokens
-//
-// Corresponds with DELETE /me/connections/{grantId} (the `RevokeConnection` operationId).
-func (c *Client) RevokeConnection(ctx context.Context, grantId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRevokeConnectionRequest(c.Server, grantId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListPasskeys List your passkeys
-//
-// Corresponds with GET /me/passkeys (the `ListPasskeys` operationId).
-func (c *Client) ListPasskeys(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListPasskeysRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AddPasskeyWithBody Register a passkey
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /me/passkeys (the `AddPasskey` operationId).
-func (c *Client) AddPasskeyWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAddPasskeyRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AddPasskey Register a passkey
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /me/passkeys (the `AddPasskey` operationId).
-func (c *Client) AddPasskey(ctx context.Context, body AddPasskeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAddPasskeyRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetPasskeyRegistrationOptions Start registering a passkey
-//
-// Corresponds with POST /me/passkeys/options (the `GetPasskeyRegistrationOptions` operationId).
-func (c *Client) GetPasskeyRegistrationOptions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetPasskeyRegistrationOptionsRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RemovePasskey Remove a passkey
-//
-// Corresponds with DELETE /me/passkeys/{passkeyId} (the `RemovePasskey` operationId).
-func (c *Client) RemovePasskey(ctx context.Context, passkeyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRemovePasskeyRequest(c.Server, passkeyId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EndAllSessions Sign out everywhere on this workspace
-//
-// Ends every one of your sessions on this workspace, including this one, and revokes every connection you approved (see listConnections) with its tokens. The cookie is cleared. See specs/auth.md.
-//
-// Corresponds with DELETE /me/sessions (the `EndAllSessions` operationId).
-func (c *Client) EndAllSessions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEndAllSessionsRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListSessions List your sessions on this workspace
-//
-// Corresponds with GET /me/sessions (the `ListSessions` operationId).
-func (c *Client) ListSessions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListSessionsRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EndSession End one of your sessions
-//
-// Corresponds with DELETE /me/sessions/{sessionId} (the `EndSession` operationId).
-func (c *Client) EndSession(ctx context.Context, sessionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEndSessionRequest(c.Server, sessionId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListMembers List the workspace's human members
-//
-// Needs members:read. Not available to guests. email is present only for owners and admins. See specs/members.md.
-//
-// Corresponds with GET /members (the `ListMembers` operationId).
-func (c *Client) ListMembers(ctx context.Context, params *ListMembersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListMembersRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListModelProviders List the workspace's model provider slots
-//
-// Owners and admins only, with a session. See specs/model-providers.md.
-//
-// Corresponds with GET /model-providers (the `ListModelProviders` operationId).
-func (c *Client) ListModelProviders(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListModelProvidersRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RemoveModelProvider Clear a model provider slot
-//
-// Owners and admins only, with a session. Emits model_provider.removed.
-//
-// Corresponds with DELETE /model-providers/{role} (the `RemoveModelProvider` operationId).
-func (c *Client) RemoveModelProvider(ctx context.Context, role string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRemoveModelProviderRequest(c.Server, role)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SetModelProviderWithBody Configure or replace a model provider slot
-//
-// Owners and admins only, with a session. The server tests the provider
-// before saving. Emits model_provider.updated. See specs/model-providers.md.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /model-providers/{role} (the `SetModelProvider` operationId).
-func (c *Client) SetModelProviderWithBody(ctx context.Context, role string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetModelProviderRequestWithBody(c.Server, role, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SetModelProvider Configure or replace a model provider slot
-//
-// Owners and admins only, with a session. The server tests the provider
-// before saving. Emits model_provider.updated. See specs/model-providers.md.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /model-providers/{role} (the `SetModelProvider` operationId).
-func (c *Client) SetModelProvider(ctx context.Context, role string, body SetModelProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetModelProviderRequest(c.Server, role, body)
 	if err != nil {
 		return nil, err
 	}
@@ -20340,319 +9068,6 @@ func (c *Client) SubmitMutationWithBody(ctx context.Context, contentType string,
 // Corresponds with POST /mutations (the `SubmitMutation` operationId).
 func (c *Client) SubmitMutation(ctx context.Context, body SubmitMutationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSubmitMutationRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListNotifications List the caller's notifications, newest first
-//
-// Humans only. See specs/notifications.md.
-//
-// Corresponds with GET /notifications (the `ListNotifications` operationId).
-func (c *Client) ListNotifications(ctx context.Context, params *ListNotificationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListNotificationsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetNotificationPreferences Get the caller's notification preferences
-//
-// Humans only. Every reason is listed, with its default when the caller never chose. Changed with setNotificationPreferences. See specs/notifications.md.
-//
-// Corresponds with GET /notifications/preferences (the `GetNotificationPreferences` operationId).
-func (c *Client) GetNotificationPreferences(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetNotificationPreferencesRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetUnreadNotificationCount Count the caller's unread notifications
-//
-// Corresponds with GET /notifications/unread-count (the `GetUnreadNotificationCount` operationId).
-func (c *Client) GetUnreadNotificationCount(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetUnreadNotificationCountRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetOAuthRequest Read a pending authorization request for the consent screen
-//
-// Session only. See specs/auth.md (Authorization code with PKCE).
-//
-// Corresponds with GET /oauth/requests/{requestId} (the `GetOAuthRequest` operationId).
-func (c *Client) GetOAuthRequest(ctx context.Context, requestId RequestId, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetOAuthRequestRequest(c.Server, requestId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApproveOAuthRequestWithBody Approve an authorization request
-//
-// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required; for an installed app, neither is allowed, because the app itself acts. Returns where to send the browser.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /oauth/requests/{requestId}/approve (the `ApproveOAuthRequest` operationId).
-func (c *Client) ApproveOAuthRequestWithBody(ctx context.Context, requestId RequestId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApproveOAuthRequestRequestWithBody(c.Server, requestId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApproveOAuthRequest Approve an authorization request
-//
-// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required; for an installed app, neither is allowed, because the app itself acts. Returns where to send the browser.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /oauth/requests/{requestId}/approve (the `ApproveOAuthRequest` operationId).
-func (c *Client) ApproveOAuthRequest(ctx context.Context, requestId RequestId, body ApproveOAuthRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApproveOAuthRequestRequest(c.Server, requestId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DenyOAuthRequest Deny an authorization request
-//
-// Corresponds with POST /oauth/requests/{requestId}/deny (the `DenyOAuthRequest` operationId).
-func (c *Client) DenyOAuthRequest(ctx context.Context, requestId RequestId, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDenyOAuthRequestRequest(c.Server, requestId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListWorkspaceOidcProviders List the OIDC providers people can sign in with on this workspace
-//
-// Owners and admins only, with a session. Includes deployment-wide providers, which can't be changed here. See specs/auth.md, Workspace providers.
-//
-// Corresponds with GET /oidc-providers (the `ListWorkspaceOidcProviders` operationId).
-func (c *Client) ListWorkspaceOidcProviders(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListWorkspaceOidcProvidersRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateOidcProviderWithBody Add an OIDC provider of the workspace's own
-//
-// Owners and admins only, with a session. The server reads the issuer's discovery document before saving. See specs/auth.md, Workspace providers.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /oidc-providers (the `CreateOidcProvider` operationId).
-func (c *Client) CreateOidcProviderWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOidcProviderRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateOidcProvider Add an OIDC provider of the workspace's own
-//
-// Owners and admins only, with a session. The server reads the issuer's discovery document before saving. See specs/auth.md, Workspace providers.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /oidc-providers (the `CreateOidcProvider` operationId).
-func (c *Client) CreateOidcProvider(ctx context.Context, body CreateOidcProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOidcProviderRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RemoveOidcProvider Remove one of the workspace's own OIDC providers
-//
-// Owners and admins only, with a session. Accounts' links to the provider are removed too.
-//
-// Corresponds with DELETE /oidc-providers/{providerId} (the `RemoveOidcProvider` operationId).
-func (c *Client) RemoveOidcProvider(ctx context.Context, providerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRemoveOidcProviderRequest(c.Server, providerId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateOidcProviderWithBody Change one of the workspace's own OIDC providers
-//
-// Owners and admins only, with a session. A client_secret left out is kept only while the issuer stays the same. See specs/auth.md, Workspace providers.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /oidc-providers/{providerId} (the `UpdateOidcProvider` operationId).
-func (c *Client) UpdateOidcProviderWithBody(ctx context.Context, providerId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateOidcProviderRequestWithBody(c.Server, providerId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateOidcProvider Change one of the workspace's own OIDC providers
-//
-// Owners and admins only, with a session. A client_secret left out is kept only while the issuer stays the same. See specs/auth.md, Workspace providers.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /oidc-providers/{providerId} (the `UpdateOidcProvider` operationId).
-func (c *Client) UpdateOidcProvider(ctx context.Context, providerId openapi_types.UUID, body UpdateOidcProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateOidcProviderRequest(c.Server, providerId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListPlaybooks List the setup playbooks
-//
-// The playbooks the server offers for setting up a workspace, with
-// their questions, in the caller's language (Accept-Language). Not
-// paged. See specs/playbooks.md.
-//
-// Corresponds with GET /playbooks (the `ListPlaybooks` operationId).
-func (c *Client) ListPlaybooks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListPlaybooksRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RenderPlaybookWithBody Turn a playbook and answers into change set steps
-//
-// Returns the configuration steps the playbook makes for the answers,
-// ready for createChangeSet. Writes nothing. Names the playbook
-// creates are in the workspace's default language. Unknown playbooks
-// are playbook.not_found; answers that don't fit their questions are
-// playbook.answers_invalid with the answer's JSON pointer in detail.
-// See specs/playbooks.md.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /playbooks/{playbookId}/render (the `RenderPlaybook` operationId).
-func (c *Client) RenderPlaybookWithBody(ctx context.Context, playbookId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRenderPlaybookRequestWithBody(c.Server, playbookId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RenderPlaybook Turn a playbook and answers into change set steps
-//
-// Returns the configuration steps the playbook makes for the answers,
-// ready for createChangeSet. Writes nothing. Names the playbook
-// creates are in the workspace's default language. Unknown playbooks
-// are playbook.not_found; answers that don't fit their questions are
-// playbook.answers_invalid with the answer's JSON pointer in detail.
-// See specs/playbooks.md.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /playbooks/{playbookId}/render (the `RenderPlaybook` operationId).
-func (c *Client) RenderPlaybook(ctx context.Context, playbookId string, body RenderPlaybookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRenderPlaybookRequest(c.Server, playbookId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetPreferences Get the caller's preferences
-//
-// Humans only. Every key, with system for those never set. Changed with setPreferences. See specs/preferences.md.
-//
-// Corresponds with GET /preferences (the `GetPreferences` operationId).
-func (c *Client) GetPreferences(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetPreferencesRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -20736,89 +9151,6 @@ func (c *Client) ListProposals(ctx context.Context, params *ListProposalsParams,
 // Corresponds with GET /proposals/{proposalId} (the `GetProposal` operationId).
 func (c *Client) GetProposal(ctx context.Context, proposalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetProposalRequest(c.Server, proposalId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListPushSubscriptions List the caller's registered devices
-//
-// Corresponds with GET /push-subscriptions (the `ListPushSubscriptions` operationId).
-func (c *Client) ListPushSubscriptions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListPushSubscriptionsRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreatePushSubscriptionWithBody Register a device for push notifications
-//
-// Humans with a session only. See specs/notifications.md.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /push-subscriptions (the `CreatePushSubscription` operationId).
-func (c *Client) CreatePushSubscriptionWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreatePushSubscriptionRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreatePushSubscription Register a device for push notifications
-//
-// Humans with a session only. See specs/notifications.md.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /push-subscriptions (the `CreatePushSubscription` operationId).
-func (c *Client) CreatePushSubscription(ctx context.Context, body CreatePushSubscriptionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreatePushSubscriptionRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeletePushSubscription Remove a registered device
-//
-// Corresponds with DELETE /push-subscriptions/{subscriptionId} (the `DeletePushSubscription` operationId).
-func (c *Client) DeletePushSubscription(ctx context.Context, subscriptionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeletePushSubscriptionRequest(c.Server, subscriptionId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetVapidPublicKey Get the deployment's VAPID public key for Web Push
-//
-// Corresponds with GET /push/vapid-public-key (the `GetVapidPublicKey` operationId).
-func (c *Client) GetVapidPublicKey(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetVapidPublicKeyRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -20928,8 +9260,6 @@ func (c *Client) SyncEvents(ctx context.Context, params *SyncEventsParams, reqEd
 
 // SyncSnapshot Get a sync snapshot for the given scopes
 //
-// Project ids that do not exist or that the caller may not see are left out without an error, as on the sync stream. Items need items:read and comments comments:read; without them those lists are empty.
-//
 // Corresponds with GET /sync/snapshot (the `SyncSnapshot` operationId).
 func (c *Client) SyncSnapshot(ctx context.Context, params *SyncSnapshotParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSyncSnapshotRequest(c.Server, params)
@@ -20960,210 +9290,6 @@ func (c *Client) SyncStream(ctx context.Context, params *SyncStreamParams, reqEd
 		return nil, err
 	}
 	return c.Client.Do(req)
-}
-
-// ListTeams List the teams the caller can see
-//
-// Ordered by key. Guests see only the teams they are in.
-//
-// Corresponds with GET /teams (the `ListTeams` operationId).
-func (c *Client) ListTeams(ctx context.Context, params *ListTeamsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListTeamsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetTeam Get a team
-//
-// Corresponds with GET /teams/{teamId} (the `GetTeam` operationId).
-func (c *Client) GetTeam(ctx context.Context, teamId TeamId, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetTeamRequest(c.Server, teamId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListViews List the saved views the caller can see
-//
-// Shared views whose scope the caller can see, and the caller's own personal views, oldest first. scope_kind and scope_id narrow the list to one scope.
-//
-// Corresponds with GET /views (the `ListViews` operationId).
-func (c *Client) ListViews(ctx context.Context, params *ListViewsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListViewsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetView Get a saved view
-//
-// To list its items, pass its filter, combined with its scope, to queryItems (specs/views.md).
-//
-// Corresponds with GET /views/{viewId} (the `GetView` operationId).
-func (c *Client) GetView(ctx context.Context, viewId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetViewRequest(c.Server, viewId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// NewListActorsRequest constructs an http.Request for the ListActors method
-func NewListActorsRequest(server string, params *ListActorsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/actors"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Kind != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "kind", *params.Kind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Q != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", *params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Project != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project", *params.Project, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Item != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "item", *params.Item, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.IncludeDisabled != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_disabled", *params.IncludeDisabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Id != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "id", *params.Id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Cursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
 }
 
 // NewListAgentsRequest constructs an http.Request for the ListAgents method
@@ -21465,46 +9591,6 @@ func NewInstallAppRequestWithBody(server string, contentType string, body io.Rea
 	return req, nil
 }
 
-// NewPreviewAppManifestRequest calls the generic PreviewAppManifest builder with application/json body
-func NewPreviewAppManifestRequest(server string, body PreviewAppManifestJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPreviewAppManifestRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewPreviewAppManifestRequestWithBody constructs an http.Request for the PreviewAppManifest method, with any body, and a specified content type
-func NewPreviewAppManifestRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/apps/manifest-preview"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
 // NewUninstallAppRequest constructs an http.Request for the UninstallApp method
 func NewUninstallAppRequest(server string, appId AppId) (*http.Request, error) {
 	var err error
@@ -21535,87 +9621,6 @@ func NewUninstallAppRequest(server string, appId AppId) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
-
-	return req, nil
-}
-
-// NewGetAppRequest constructs an http.Request for the GetApp method
-func NewGetAppRequest(server string, appId AppId) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "appId", appId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/apps/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewUpdateAppRequest calls the generic UpdateApp builder with application/json body
-func NewUpdateAppRequest(server string, appId AppId, body UpdateAppJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateAppRequestWithBody(server, appId, "application/json", bodyReader)
-}
-
-// NewUpdateAppRequestWithBody constructs an http.Request for the UpdateApp method, with any body, and a specified content type
-func NewUpdateAppRequestWithBody(server string, appId AppId, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "appId", appId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/apps/" + pathParam0 + "/update"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -21701,971 +9706,6 @@ func NewRotateWebhookSecretRequestWithBody(server string, appId AppId, contentTy
 	return req, nil
 }
 
-// NewAssistSetupRequest calls the generic AssistSetup builder with application/json body
-func NewAssistSetupRequest(server string, body AssistSetupJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewAssistSetupRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewAssistSetupRequestWithBody constructs an http.Request for the AssistSetup method, with any body, and a specified content type
-func NewAssistSetupRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/assistant/setup"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewRequestEmailCodeRequest calls the generic RequestEmailCode builder with application/json body
-func NewRequestEmailCodeRequest(server string, body RequestEmailCodeJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewRequestEmailCodeRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewRequestEmailCodeRequestWithBody constructs an http.Request for the RequestEmailCode method, with any body, and a specified content type
-func NewRequestEmailCodeRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/auth/email-code"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewVerifyEmailCodeRequest calls the generic VerifyEmailCode builder with application/json body
-func NewVerifyEmailCodeRequest(server string, body VerifyEmailCodeJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewVerifyEmailCodeRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewVerifyEmailCodeRequestWithBody constructs an http.Request for the VerifyEmailCode method, with any body, and a specified content type
-func NewVerifyEmailCodeRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/auth/email-code/verify"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewFinishOidcSignInRequest constructs an http.Request for the FinishOidcSignIn method
-func NewFinishOidcSignInRequest(server string, params *FinishOidcSignInParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/auth/oidc/callback"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Code != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "code", *params.Code, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if params.Error != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "error", *params.Error, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListOidcProvidersRequest constructs an http.Request for the ListOidcProviders method
-func NewListOidcProvidersRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/auth/oidc/providers"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewStartOidcSignInRequest constructs an http.Request for the StartOidcSignIn method
-func NewStartOidcSignInRequest(server string, providerId openapi_types.UUID, params *StartOidcSignInParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "providerId", providerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/auth/oidc/" + pathParam0 + "/start"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.ReturnTo != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "return_to", *params.ReturnTo, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Link != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "link", *params.Link, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetPasskeySignInOptionsRequest constructs an http.Request for the GetPasskeySignInOptions method
-func NewGetPasskeySignInOptionsRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/auth/passkey/options"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewVerifyPasskeySignInRequest calls the generic VerifyPasskeySignIn builder with application/json body
-func NewVerifyPasskeySignInRequest(server string, body VerifyPasskeySignInJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewVerifyPasskeySignInRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewVerifyPasskeySignInRequestWithBody constructs an http.Request for the VerifyPasskeySignIn method, with any body, and a specified content type
-func NewVerifyPasskeySignInRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/auth/passkey/verify"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewSignOutRequest constructs an http.Request for the SignOut method
-func NewSignOutRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/auth/sign-out"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListChangeSetsRequest constructs an http.Request for the ListChangeSets method
-func NewListChangeSetsRequest(server string, params *ListChangeSetsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/change-sets"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Status != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Cursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetChangeSetRequest constructs an http.Request for the GetChangeSet method
-func NewGetChangeSetRequest(server string, changeSetId openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "changeSetId", changeSetId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/change-sets/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewPreviewChangeSetRequest constructs an http.Request for the PreviewChangeSet method
-func NewPreviewChangeSetRequest(server string, changeSetId openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "changeSetId", changeSetId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/change-sets/" + pathParam0 + "/preview"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetConfigRequest constructs an http.Request for the GetConfig method
-func NewGetConfigRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/config"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetConfigSchemaRequest constructs an http.Request for the GetConfigSchema method
-func NewGetConfigSchemaRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/config/schema"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateExportRequest calls the generic CreateExport builder with application/json body
-func NewCreateExportRequest(server string, body CreateExportJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateExportRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewCreateExportRequestWithBody constructs an http.Request for the CreateExport method, with any body, and a specified content type
-func NewCreateExportRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/exports"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetExportRequest constructs an http.Request for the GetExport method
-func NewGetExportRequest(server string, exportId openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "exportId", exportId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/exports/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewDownloadExportRequest constructs an http.Request for the DownloadExport method
-func NewDownloadExportRequest(server string, exportId openapi_types.UUID, params *DownloadExportParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "exportId", exportId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/exports/" + pathParam0 + "/download"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "token", params.Token, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListFavoritesRequest constructs an http.Request for the ListFavorites method
-func NewListFavoritesRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/favorites"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateImportRequest calls the generic CreateImport builder with application/json body
-func NewCreateImportRequest(server string, params *CreateImportParams, body CreateImportJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateImportRequestWithBody(server, params, "application/json", bodyReader)
-}
-
-// NewCreateImportRequestWithBody constructs an http.Request for the CreateImport method, with any body, and a specified content type
-func NewCreateImportRequestWithBody(server string, params *CreateImportParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/imports"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.DryRun != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dry_run", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.IdConflict != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "id_conflict", *params.IdConflict, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetImportRequest constructs an http.Request for the GetImport method
-func NewGetImportRequest(server string, importId openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "importId", importId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/imports/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetInsightSeriesRequest calls the generic GetInsightSeries builder with application/json body
-func NewGetInsightSeriesRequest(server string, body GetInsightSeriesJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewGetInsightSeriesRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewGetInsightSeriesRequestWithBody constructs an http.Request for the GetInsightSeries method, with any body, and a specified content type
-func NewGetInsightSeriesRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/insights/series"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListInvitationsRequest constructs an http.Request for the ListInvitations method
-func NewListInvitationsRequest(server string, params *ListInvitationsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/invitations"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Cursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewGetItemByRefRequest constructs an http.Request for the GetItemByRef method
 func NewGetItemByRefRequest(server string, ref string) (*http.Request, error) {
 	var err error
@@ -22696,85 +9736,6 @@ func NewGetItemByRefRequest(server string, ref string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
-
-	return req, nil
-}
-
-// NewQueryItemsRequest calls the generic QueryItems builder with application/json body
-func NewQueryItemsRequest(server string, params *QueryItemsParams, body QueryItemsJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewQueryItemsRequestWithBody(server, params, "application/json", bodyReader)
-}
-
-// NewQueryItemsRequestWithBody constructs an http.Request for the QueryItems method, with any body, and a specified content type
-func NewQueryItemsRequestWithBody(server string, params *QueryItemsParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/items/query"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Cursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -22986,469 +9947,6 @@ func NewGetMeRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
-// NewListConnectionsRequest constructs an http.Request for the ListConnections method
-func NewListConnectionsRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/me/connections"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewRevokeConnectionRequest constructs an http.Request for the RevokeConnection method
-func NewRevokeConnectionRequest(server string, grantId openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "grantId", grantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/me/connections/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListPasskeysRequest constructs an http.Request for the ListPasskeys method
-func NewListPasskeysRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/me/passkeys"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewAddPasskeyRequest calls the generic AddPasskey builder with application/json body
-func NewAddPasskeyRequest(server string, body AddPasskeyJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewAddPasskeyRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewAddPasskeyRequestWithBody constructs an http.Request for the AddPasskey method, with any body, and a specified content type
-func NewAddPasskeyRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/me/passkeys"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetPasskeyRegistrationOptionsRequest constructs an http.Request for the GetPasskeyRegistrationOptions method
-func NewGetPasskeyRegistrationOptionsRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/me/passkeys/options"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewRemovePasskeyRequest constructs an http.Request for the RemovePasskey method
-func NewRemovePasskeyRequest(server string, passkeyId openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "passkeyId", passkeyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/me/passkeys/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewEndAllSessionsRequest constructs an http.Request for the EndAllSessions method
-func NewEndAllSessionsRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/me/sessions"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListSessionsRequest constructs an http.Request for the ListSessions method
-func NewListSessionsRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/me/sessions"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewEndSessionRequest constructs an http.Request for the EndSession method
-func NewEndSessionRequest(server string, sessionId openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "sessionId", sessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/me/sessions/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListMembersRequest constructs an http.Request for the ListMembers method
-func NewListMembersRequest(server string, params *ListMembersParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/members"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Role != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Cursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListModelProvidersRequest constructs an http.Request for the ListModelProviders method
-func NewListModelProvidersRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/model-providers"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewRemoveModelProviderRequest constructs an http.Request for the RemoveModelProvider method
-func NewRemoveModelProviderRequest(server string, role string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "role", role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/model-providers/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewSetModelProviderRequest calls the generic SetModelProvider builder with application/json body
-func NewSetModelProviderRequest(server string, role string, body SetModelProviderJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewSetModelProviderRequestWithBody(server, role, "application/json", bodyReader)
-}
-
-// NewSetModelProviderRequestWithBody constructs an http.Request for the SetModelProvider method, with any body, and a specified content type
-func NewSetModelProviderRequestWithBody(server string, role string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "role", role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/model-providers/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
 // NewSubmitMutationRequest calls the generic SubmitMutation builder with application/json body
 func NewSubmitMutationRequest(server string, body SubmitMutationJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -23489,502 +9987,6 @@ func NewSubmitMutationRequestWithBody(server string, contentType string, body io
 	return req, nil
 }
 
-// NewListNotificationsRequest constructs an http.Request for the ListNotifications method
-func NewListNotificationsRequest(server string, params *ListNotificationsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/notifications"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Unread != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "unread", *params.Unread, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Cursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetNotificationPreferencesRequest constructs an http.Request for the GetNotificationPreferences method
-func NewGetNotificationPreferencesRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/notifications/preferences"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetUnreadNotificationCountRequest constructs an http.Request for the GetUnreadNotificationCount method
-func NewGetUnreadNotificationCountRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/notifications/unread-count"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetOAuthRequestRequest constructs an http.Request for the GetOAuthRequest method
-func NewGetOAuthRequestRequest(server string, requestId RequestId) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "requestId", requestId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/oauth/requests/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewApproveOAuthRequestRequest calls the generic ApproveOAuthRequest builder with application/json body
-func NewApproveOAuthRequestRequest(server string, requestId RequestId, body ApproveOAuthRequestJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewApproveOAuthRequestRequestWithBody(server, requestId, "application/json", bodyReader)
-}
-
-// NewApproveOAuthRequestRequestWithBody constructs an http.Request for the ApproveOAuthRequest method, with any body, and a specified content type
-func NewApproveOAuthRequestRequestWithBody(server string, requestId RequestId, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "requestId", requestId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/oauth/requests/" + pathParam0 + "/approve"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDenyOAuthRequestRequest constructs an http.Request for the DenyOAuthRequest method
-func NewDenyOAuthRequestRequest(server string, requestId RequestId) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "requestId", requestId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/oauth/requests/" + pathParam0 + "/deny"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListWorkspaceOidcProvidersRequest constructs an http.Request for the ListWorkspaceOidcProviders method
-func NewListWorkspaceOidcProvidersRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/oidc-providers"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateOidcProviderRequest calls the generic CreateOidcProvider builder with application/json body
-func NewCreateOidcProviderRequest(server string, body CreateOidcProviderJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateOidcProviderRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewCreateOidcProviderRequestWithBody constructs an http.Request for the CreateOidcProvider method, with any body, and a specified content type
-func NewCreateOidcProviderRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/oidc-providers"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewRemoveOidcProviderRequest constructs an http.Request for the RemoveOidcProvider method
-func NewRemoveOidcProviderRequest(server string, providerId openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "providerId", providerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/oidc-providers/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewUpdateOidcProviderRequest calls the generic UpdateOidcProvider builder with application/json body
-func NewUpdateOidcProviderRequest(server string, providerId openapi_types.UUID, body UpdateOidcProviderJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateOidcProviderRequestWithBody(server, providerId, "application/json", bodyReader)
-}
-
-// NewUpdateOidcProviderRequestWithBody constructs an http.Request for the UpdateOidcProvider method, with any body, and a specified content type
-func NewUpdateOidcProviderRequestWithBody(server string, providerId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "providerId", providerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/oidc-providers/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListPlaybooksRequest constructs an http.Request for the ListPlaybooks method
-func NewListPlaybooksRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/playbooks"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewRenderPlaybookRequest calls the generic RenderPlaybook builder with application/json body
-func NewRenderPlaybookRequest(server string, playbookId string, body RenderPlaybookJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewRenderPlaybookRequestWithBody(server, playbookId, "application/json", bodyReader)
-}
-
-// NewRenderPlaybookRequestWithBody constructs an http.Request for the RenderPlaybook method, with any body, and a specified content type
-func NewRenderPlaybookRequestWithBody(server string, playbookId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "playbookId", playbookId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/playbooks/" + pathParam0 + "/render"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetPreferencesRequest constructs an http.Request for the GetPreferences method
-func NewGetPreferencesRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/preferences"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewListProjectsRequest constructs an http.Request for the ListProjects method
 func NewListProjectsRequest(server string, params *ListProjectsParams) (*http.Request, error) {
 	var err error
@@ -24016,18 +10018,6 @@ func NewListProjectsRequest(server string, params *ListProjectsParams) (*http.Re
 		if params.Archived != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "archived", *params.Archived, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Team != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "team", *params.Team, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -24204,18 +10194,6 @@ func NewListItemsRequest(server string, projectId ProjectId, params *ListItemsPa
 
 		}
 
-		if params.Release != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "release", *params.Release, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
 		if params.Cursor != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -24373,134 +10351,6 @@ func NewGetProposalRequest(server string, proposalId openapi_types.UUID) (*http.
 	}
 
 	operationPath := "/proposals/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListPushSubscriptionsRequest constructs an http.Request for the ListPushSubscriptions method
-func NewListPushSubscriptionsRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/push-subscriptions"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreatePushSubscriptionRequest calls the generic CreatePushSubscription builder with application/json body
-func NewCreatePushSubscriptionRequest(server string, body CreatePushSubscriptionJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreatePushSubscriptionRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewCreatePushSubscriptionRequestWithBody constructs an http.Request for the CreatePushSubscription method, with any body, and a specified content type
-func NewCreatePushSubscriptionRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/push-subscriptions"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeletePushSubscriptionRequest constructs an http.Request for the DeletePushSubscription method
-func NewDeletePushSubscriptionRequest(server string, subscriptionId openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "subscriptionId", subscriptionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/push-subscriptions/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetVapidPublicKeyRequest constructs an http.Request for the GetVapidPublicKey method
-func NewGetVapidPublicKeyRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/push/vapid-public-key"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -24720,18 +10570,6 @@ func NewSyncEventsRequest(server string, params *SyncEventsParams) (*http.Reques
 
 		}
 
-		if params.Scope != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "scope", *params.Scope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -24862,230 +10700,6 @@ func NewSyncStreamRequest(server string, params *SyncStreamParams) (*http.Reques
 	return req, nil
 }
 
-// NewListTeamsRequest constructs an http.Request for the ListTeams method
-func NewListTeamsRequest(server string, params *ListTeamsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/teams"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Cursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetTeamRequest constructs an http.Request for the GetTeam method
-func NewGetTeamRequest(server string, teamId TeamId) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "teamId", teamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/teams/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListViewsRequest constructs an http.Request for the ListViews method
-func NewListViewsRequest(server string, params *ListViewsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/views"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.ScopeKind != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope_kind", *params.ScopeKind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ScopeId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope_id", *params.ScopeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Cursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetViewRequest constructs an http.Request for the GetView method
-func NewGetViewRequest(server string, viewId openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "viewId", viewId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/views/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 func (c *Client) applyEditors(ctx context.Context, req *http.Request, additionalEditors []RequestEditorFn) error {
 	for _, r := range c.RequestEditors {
 		if err := r(ctx, req); err != nil {
@@ -25130,21 +10744,6 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
-	// ListActorsWithResponse List the people, agents and apps the caller can see
-	//
-	// Active actors ordered by display name, then id. Use it to find an
-	// assignee or a member to add. Which actors a caller sees is defined in
-	// specs/permissions.md (Actors). Needs the members:read scope, or
-	// items:read when the request gives `id`, so that a sync client can
-	// resolve the actors its items, comments and events refer to. With
-	// `item` it lists who was given access to a confidential or embargoed
-	// item, so that access can be reviewed and revoked.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /actors (the `ListActors` operationId).
-	ListActorsWithResponse(ctx context.Context, params *ListActorsParams, reqEditors ...RequestEditorFn) (*ListActorsResponse, error)
-
 	// ListAgentsWithResponse List the workspace's agents
 	//
 	// Ordered by when the agent was created, oldest first, then by id.
@@ -25168,7 +10767,6 @@ type ClientWithResponsesInterface interface {
 	// valid until they expire unless revoke_tokens is true. Allowed for the
 	// agent's owner and admins, with a session. The credentials are used at
 	// the token endpoint (specs/auth.md). Emits agent.client_secret_created.
-	// A built-in agent never gets credentials: agent.builtin (403).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25182,7 +10780,6 @@ type ClientWithResponsesInterface interface {
 	// valid until they expire unless revoke_tokens is true. Allowed for the
 	// agent's owner and admins, with a session. The credentials are used at
 	// the token endpoint (specs/auth.md). Emits agent.client_secret_created.
-	// A built-in agent never gets credentials: agent.builtin (403).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -25204,7 +10801,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListAppsWithResponse List installed apps
 	//
-	// Open to every member. Not paged: returns every installed app, since a workspace has few. See specs/apps.md.
+	// Not paged: returns every installed app, since a workspace has few.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -25213,8 +10810,6 @@ type ClientWithResponsesInterface interface {
 
 	// InstallAppWithBodyWithResponse Install an app
 	//
-	// Owners and admins, with a session. See specs/apps.md for fetching, validation and reason keys.
-	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /apps (the `InstallApp` operationId).
@@ -25222,76 +10817,17 @@ type ClientWithResponsesInterface interface {
 
 	// InstallAppWithResponse Install an app
 	//
-	// Owners and admins, with a session. See specs/apps.md for fetching, validation and reason keys.
-	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /apps (the `InstallApp` operationId).
 	InstallAppWithResponse(ctx context.Context, body InstallAppJSONRequestBody, reqEditors ...RequestEditorFn) (*InstallAppResponse, error)
 
-	// PreviewAppManifestWithBodyWithResponse Fetch and validate an app's manifest without installing it
-	//
-	// Owners and admins, with a session. Fetches and validates the manifest
-	// exactly as installApp does, and returns it, so an admin can see what the
-	// app asks for before choosing the scopes to grant. Nothing is stored.
-	// See specs/apps.md.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /apps/manifest-preview (the `PreviewAppManifest` operationId).
-	PreviewAppManifestWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewAppManifestResponse, error)
-
-	// PreviewAppManifestWithResponse Fetch and validate an app's manifest without installing it
-	//
-	// Owners and admins, with a session. Fetches and validates the manifest
-	// exactly as installApp does, and returns it, so an admin can see what the
-	// app asks for before choosing the scopes to grant. Nothing is stored.
-	// See specs/apps.md.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /apps/manifest-preview (the `PreviewAppManifest` operationId).
-	PreviewAppManifestWithResponse(ctx context.Context, body PreviewAppManifestJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewAppManifestResponse, error)
-
 	// UninstallAppWithResponse Uninstall an app
-	//
-	// Owners and admins, with a session. See specs/apps.md.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /apps/{appId} (the `UninstallApp` operationId).
 	UninstallAppWithResponse(ctx context.Context, appId AppId, reqEditors ...RequestEditorFn) (*UninstallAppResponse, error)
-
-	// GetAppWithResponse Get an installed app
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /apps/{appId} (the `GetApp` operationId).
-	GetAppWithResponse(ctx context.Context, appId AppId, reqEditors ...RequestEditorFn) (*GetAppResponse, error)
-
-	// UpdateAppWithBodyWithResponse Fetch the app's manifest again, apply a pending update, or change its scopes
-	//
-	// Owners and admins, with a session. Without granted_scopes, applies a new
-	// manifest version that needs no new scopes. With granted_scopes, sets the
-	// app's scopes (within the newest manifest's scopes) and applies a pending
-	// update that needed them. See specs/apps.md.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /apps/{appId}/update (the `UpdateApp` operationId).
-	UpdateAppWithBodyWithResponse(ctx context.Context, appId AppId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAppResponse, error)
-
-	// UpdateAppWithResponse Fetch the app's manifest again, apply a pending update, or change its scopes
-	//
-	// Owners and admins, with a session. Without granted_scopes, applies a new
-	// manifest version that needs no new scopes. With granted_scopes, sets the
-	// app's scopes (within the newest manifest's scopes) and applies a pending
-	// update that needed them. See specs/apps.md.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /apps/{appId}/update (the `UpdateApp` operationId).
-	UpdateAppWithResponse(ctx context.Context, appId AppId, body UpdateAppJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAppResponse, error)
 
 	// EnableWebhookWithResponse Re-enable a disabled webhook subscription
 	//
@@ -25302,7 +10838,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /apps/{appId}/webhook/enable (the `EnableWebhook` operationId).
 	EnableWebhookWithResponse(ctx context.Context, appId AppId, reqEditors ...RequestEditorFn) (*EnableWebhookResponse, error)
 
-	// RotateWebhookSecretWithBodyWithResponse Rotate the app's signing secret
+	// RotateWebhookSecretWithBodyWithResponse Rotate the app's webhook signing secret
 	//
 	// Creates a new signing secret and returns it once. The previous secret
 	// stays valid for the grace period, during which deliveries carry both
@@ -25314,7 +10850,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /apps/{appId}/webhook/secret (the `RotateWebhookSecret` operationId).
 	RotateWebhookSecretWithBodyWithResponse(ctx context.Context, appId AppId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RotateWebhookSecretResponse, error)
 
-	// RotateWebhookSecretWithResponse Rotate the app's signing secret
+	// RotateWebhookSecretWithResponse Rotate the app's webhook signing secret
 	//
 	// Creates a new signing secret and returns it once. The previous secret
 	// stays valid for the grace period, during which deliveries carry both
@@ -25326,275 +10862,6 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /apps/{appId}/webhook/secret (the `RotateWebhookSecret` operationId).
 	RotateWebhookSecretWithResponse(ctx context.Context, appId AppId, body RotateWebhookSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*RotateWebhookSecretResponse, error)
 
-	// AssistSetupWithBodyWithResponse Talk to the built-in setup assistant
-	//
-	// One turn of a conversation with the setup assistant, which drafts a
-	// configuration change set from what the person says. Owners and
-	// admins only, with a session. Stateless: the client sends the whole
-	// conversation each turn and gets the assistant's next message. The
-	// assistant never applies anything. See specs/assistant.md.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /assistant/setup (the `AssistSetup` operationId).
-	AssistSetupWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssistSetupResponse, error)
-
-	// AssistSetupWithResponse Talk to the built-in setup assistant
-	//
-	// One turn of a conversation with the setup assistant, which drafts a
-	// configuration change set from what the person says. Owners and
-	// admins only, with a session. Stateless: the client sends the whole
-	// conversation each turn and gets the assistant's next message. The
-	// assistant never applies anything. See specs/assistant.md.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /assistant/setup (the `AssistSetup` operationId).
-	AssistSetupWithResponse(ctx context.Context, body AssistSetupJSONRequestBody, reqEditors ...RequestEditorFn) (*AssistSetupResponse, error)
-
-	// RequestEmailCodeWithBodyWithResponse Email a sign-in code
-	//
-	// Always answers 202, whether or not the address belongs to anyone. See specs/auth.md.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /auth/email-code (the `RequestEmailCode` operationId).
-	RequestEmailCodeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RequestEmailCodeResponse, error)
-
-	// RequestEmailCodeWithResponse Email a sign-in code
-	//
-	// Always answers 202, whether or not the address belongs to anyone. See specs/auth.md.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /auth/email-code (the `RequestEmailCode` operationId).
-	RequestEmailCodeWithResponse(ctx context.Context, body RequestEmailCodeJSONRequestBody, reqEditors ...RequestEditorFn) (*RequestEmailCodeResponse, error)
-
-	// VerifyEmailCodeWithBodyWithResponse Sign in with an emailed code
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /auth/email-code/verify (the `VerifyEmailCode` operationId).
-	VerifyEmailCodeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*VerifyEmailCodeResponse, error)
-
-	// VerifyEmailCodeWithResponse Sign in with an emailed code
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /auth/email-code/verify (the `VerifyEmailCode` operationId).
-	VerifyEmailCodeWithResponse(ctx context.Context, body VerifyEmailCodeJSONRequestBody, reqEditors ...RequestEditorFn) (*VerifyEmailCodeResponse, error)
-
-	// FinishOidcSignInWithResponse Finish an OIDC sign-in
-	//
-	// Redirects to return_to with the session cookie set, or to /sign-in?error=<reason_key>.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /auth/oidc/callback (the `FinishOidcSignIn` operationId).
-	FinishOidcSignInWithResponse(ctx context.Context, params *FinishOidcSignInParams, reqEditors ...RequestEditorFn) (*FinishOidcSignInResponse, error)
-
-	// ListOidcProvidersWithResponse List the OIDC providers that can sign in to this workspace
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /auth/oidc/providers (the `ListOidcProviders` operationId).
-	ListOidcProvidersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListOidcProvidersResponse, error)
-
-	// StartOidcSignInWithResponse Redirect to an OIDC provider
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /auth/oidc/{providerId}/start (the `StartOidcSignIn` operationId).
-	StartOidcSignInWithResponse(ctx context.Context, providerId openapi_types.UUID, params *StartOidcSignInParams, reqEditors ...RequestEditorFn) (*StartOidcSignInResponse, error)
-
-	// GetPasskeySignInOptionsWithResponse Start a passkey sign-in
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /auth/passkey/options (the `GetPasskeySignInOptions` operationId).
-	GetPasskeySignInOptionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPasskeySignInOptionsResponse, error)
-
-	// VerifyPasskeySignInWithBodyWithResponse Sign in with a passkey
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /auth/passkey/verify (the `VerifyPasskeySignIn` operationId).
-	VerifyPasskeySignInWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*VerifyPasskeySignInResponse, error)
-
-	// VerifyPasskeySignInWithResponse Sign in with a passkey
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /auth/passkey/verify (the `VerifyPasskeySignIn` operationId).
-	VerifyPasskeySignInWithResponse(ctx context.Context, body VerifyPasskeySignInJSONRequestBody, reqEditors ...RequestEditorFn) (*VerifyPasskeySignInResponse, error)
-
-	// SignOutWithResponse End the current session
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /auth/sign-out (the `SignOut` operationId).
-	SignOutWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SignOutResponse, error)
-
-	// ListChangeSetsWithResponse List configuration change sets, newest first
-	//
-	// Owners and admins see every change set; others see the ones they wrote, through any agent acting for them. Ordered by created_at, newest first, then by id, descending. See specs/change-sets.md.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /change-sets (the `ListChangeSets` operationId).
-	ListChangeSetsWithResponse(ctx context.Context, params *ListChangeSetsParams, reqEditors ...RequestEditorFn) (*ListChangeSetsResponse, error)
-
-	// GetChangeSetWithResponse Get a configuration change set with its steps
-	//
-	// Visible to owners, admins and its author; any other caller gets change_set.not_found. See specs/change-sets.md.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /change-sets/{changeSetId} (the `GetChangeSet` operationId).
-	GetChangeSetWithResponse(ctx context.Context, changeSetId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetChangeSetResponse, error)
-
-	// PreviewChangeSetWithResponse Preview what applying a change set would do now
-	//
-	// Runs every step exactly as applying would, as the author with the caller's role, in a transaction that is rolled back, so nothing changes. A rejected step is skipped and the preview goes on. Only open change sets the caller can see; others are change_set.not_found or change_set.not_open. See specs/change-sets.md, Preview.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /change-sets/{changeSetId}/preview (the `PreviewChangeSet` operationId).
-	PreviewChangeSetWithResponse(ctx context.Context, changeSetId openapi_types.UUID, reqEditors ...RequestEditorFn) (*PreviewChangeSetResponse, error)
-
-	// GetConfigWithResponse Read the workspace configuration
-	//
-	// Everything that shapes how the workspace works, in one document, as
-	// far as the caller may see it: projects with their workflow and
-	// members, teams, shared views and installed apps. Not paged. See
-	// specs/config.md.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /config (the `GetConfig` operationId).
-	GetConfigWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetConfigResponse, error)
-
-	// GetConfigSchemaWithResponse Describe how the workspace can be configured
-	//
-	// Every kind of configured entity, its schema, and the mutations that
-	// create, change and remove it with their self-contained args
-	// schemas. The same for every workspace on a server version. See
-	// specs/config.md.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /config/schema (the `GetConfigSchema` operationId).
-	GetConfigSchemaWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetConfigSchemaResponse, error)
-
-	// CreateExportWithBodyWithResponse Start an export of what the caller can see
-	//
-	// See specs/export.md.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /exports (the `CreateExport` operationId).
-	CreateExportWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateExportResponse, error)
-
-	// CreateExportWithResponse Start an export of what the caller can see
-	//
-	// See specs/export.md.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /exports (the `CreateExport` operationId).
-	CreateExportWithResponse(ctx context.Context, body CreateExportJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateExportResponse, error)
-
-	// GetExportWithResponse Get an export job and, when ready, its download URL
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /exports/{exportId} (the `GetExport` operationId).
-	GetExportWithResponse(ctx context.Context, exportId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetExportResponse, error)
-
-	// DownloadExportWithResponse Download a ready export
-	//
-	// The download_url of a ready ExportJob. The signed token is the only
-	// credential, so the URL works in a browser; it is valid for 24 hours,
-	// and never after the export's file is deleted. The document is sent
-	// gzip-compressed when the client accepts it. An unknown, expired or
-	// wrongly signed URL answers 404 export.not_found. See specs/export.md.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /exports/{exportId}/download (the `DownloadExport` operationId).
-	DownloadExportWithResponse(ctx context.Context, exportId openapi_types.UUID, params *DownloadExportParams, reqEditors ...RequestEditorFn) (*DownloadExportResponse, error)
-
-	// ListFavoritesWithResponse List the caller's favourites
-	//
-	// Humans only, in the order the caller chose. Favourites whose target no longer exists, or that the caller can no longer see, are left out. Changed with setFavorites. See specs/favorites.md.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /favorites (the `ListFavorites` operationId).
-	ListFavoritesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListFavoritesResponse, error)
-
-	// CreateImportWithBodyWithResponse Import an export document into this workspace
-	//
-	// Owners and admins only, with a session. See specs/export.md.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /imports (the `CreateImport` operationId).
-	CreateImportWithBodyWithResponse(ctx context.Context, params *CreateImportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateImportResponse, error)
-
-	// CreateImportWithResponse Import an export document into this workspace
-	//
-	// Owners and admins only, with a session. See specs/export.md.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /imports (the `CreateImport` operationId).
-	CreateImportWithResponse(ctx context.Context, params *CreateImportParams, body CreateImportJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateImportResponse, error)
-
-	// GetImportWithResponse Get an import job
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /imports/{importId} (the `GetImport` operationId).
-	GetImportWithResponse(ctx context.Context, importId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetImportResponse, error)
-
-	// GetInsightSeriesWithBodyWithResponse Chart how the items that match a filter moved over time
-	//
-	// Computes a burn-up, cumulative flow or cycle time series from the
-	// audit log for the items that match a filter (specs/insights.md), so
-	// agents and clients can tell whether a cycle or release is on track
-	// and where work piles up. Only items the caller may see are charted.
-	// More than 10,000 matching items are rejected with
-	// insight.too_many_items.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /insights/series (the `GetInsightSeries` operationId).
-	GetInsightSeriesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetInsightSeriesResponse, error)
-
-	// GetInsightSeriesWithResponse Chart how the items that match a filter moved over time
-	//
-	// Computes a burn-up, cumulative flow or cycle time series from the
-	// audit log for the items that match a filter (specs/insights.md), so
-	// agents and clients can tell whether a cycle or release is on track
-	// and where work piles up. Only items the caller may see are charted.
-	// More than 10,000 matching items are rejected with
-	// insight.too_many_items.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /insights/series (the `GetInsightSeries` operationId).
-	GetInsightSeriesWithResponse(ctx context.Context, body GetInsightSeriesJSONRequestBody, reqEditors ...RequestEditorFn) (*GetInsightSeriesResponse, error)
-
-	// ListInvitationsWithResponse List pending invitations
-	//
-	// Owners and admins only. Create and revoke invitations with the inviteMember and revokeInvitation mutations.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /invitations (the `ListInvitations` operationId).
-	ListInvitationsWithResponse(ctx context.Context, params *ListInvitationsParams, reqEditors ...RequestEditorFn) (*ListInvitationsResponse, error)
-
 	// GetItemByRefWithResponse Get an item by its reference, such as `MDW-12`, with its links and attachments
 	//
 	// Resolves the item that holds the reference now: the project with this key, case-insensitively, and the item with this number in it. A reference that is malformed, names no item, or names an item the caller cannot see is `item.not_found`. See specs/data-model.md.
@@ -25603,34 +10870,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /item-refs/{ref} (the `GetItemByRef` operationId).
 	GetItemByRefWithResponse(ctx context.Context, ref string, reqEditors ...RequestEditorFn) (*GetItemByRefResponse, error)
-
-	// QueryItemsWithBodyWithResponse List the items that match a filter, across the projects the caller can see
-	//
-	// Evaluates an item filter (specs/filters.md), the same language saved
-	// views use, so agents and apps can ask precise questions such as
-	// "unassigned urgent items in the Web team due this week". Ordered as
-	// order_by says, then by item id. An invalid filter is rejected with
-	// filter.invalid and the JSON pointer of the node at fault as detail.
-	// A cursor works only with the body it was issued for.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /items/query (the `QueryItems` operationId).
-	QueryItemsWithBodyWithResponse(ctx context.Context, params *QueryItemsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*QueryItemsResponse, error)
-
-	// QueryItemsWithResponse List the items that match a filter, across the projects the caller can see
-	//
-	// Evaluates an item filter (specs/filters.md), the same language saved
-	// views use, so agents and apps can ask precise questions such as
-	// "unassigned urgent items in the Web team due this week". Ordered as
-	// order_by says, then by item id. An invalid filter is rejected with
-	// filter.invalid and the JSON pointer of the node at fault as detail.
-	// A cursor works only with the body it was issued for.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /items/query (the `QueryItems` operationId).
-	QueryItemsWithResponse(ctx context.Context, params *QueryItemsParams, body QueryItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*QueryItemsResponse, error)
 
 	// GetItemWithResponse Get an item with its links and attachments
 	//
@@ -25650,8 +10889,6 @@ type ClientWithResponsesInterface interface {
 
 	// GetItemTimelineWithResponse Get the audit timeline of an item
 	//
-	// The events about the item, its comments, attachments, proposals and links, newest first, followed by the history an import brought for it (marked imported; specs/export.md). Each event is included only if the caller may receive it in the pull feed (specs/permissions.md and specs/events.md): comment events need comments:read, item.access_* events need explicit access, and link events need the other item to be visible. 404 when the caller cannot see the item, and for every caller once the item is deleted (specs/events.md, Retention).
-	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /items/{itemId}/events (the `GetItemTimeline` operationId).
@@ -25660,133 +10897,12 @@ type ClientWithResponsesInterface interface {
 	// GetMeWithResponse Get the current actor
 	//
 	// The actor the request's credentials belong to, the actor it acts on
-	// behalf of (omitted when it acts for itself), the scopes it may use, its
-	// workspace role and, for an agent, its autonomy level. Needs no scope,
-	// so a client or the MCP server can decide what to offer from it.
+	// behalf of (omitted when it acts for itself) and the scopes it was granted.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /me (the `GetMe` operationId).
 	GetMeWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetMeResponse, error)
-
-	// ListConnectionsWithResponse List the clients you allowed to act for you
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /me/connections (the `ListConnections` operationId).
-	ListConnectionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListConnectionsResponse, error)
-
-	// RevokeConnectionWithResponse Revoke a client's access and all its tokens
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /me/connections/{grantId} (the `RevokeConnection` operationId).
-	RevokeConnectionWithResponse(ctx context.Context, grantId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokeConnectionResponse, error)
-
-	// ListPasskeysWithResponse List your passkeys
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /me/passkeys (the `ListPasskeys` operationId).
-	ListPasskeysWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPasskeysResponse, error)
-
-	// AddPasskeyWithBodyWithResponse Register a passkey
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /me/passkeys (the `AddPasskey` operationId).
-	AddPasskeyWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddPasskeyResponse, error)
-
-	// AddPasskeyWithResponse Register a passkey
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /me/passkeys (the `AddPasskey` operationId).
-	AddPasskeyWithResponse(ctx context.Context, body AddPasskeyJSONRequestBody, reqEditors ...RequestEditorFn) (*AddPasskeyResponse, error)
-
-	// GetPasskeyRegistrationOptionsWithResponse Start registering a passkey
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /me/passkeys/options (the `GetPasskeyRegistrationOptions` operationId).
-	GetPasskeyRegistrationOptionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPasskeyRegistrationOptionsResponse, error)
-
-	// RemovePasskeyWithResponse Remove a passkey
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /me/passkeys/{passkeyId} (the `RemovePasskey` operationId).
-	RemovePasskeyWithResponse(ctx context.Context, passkeyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RemovePasskeyResponse, error)
-
-	// EndAllSessionsWithResponse Sign out everywhere on this workspace
-	//
-	// Ends every one of your sessions on this workspace, including this one, and revokes every connection you approved (see listConnections) with its tokens. The cookie is cleared. See specs/auth.md.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /me/sessions (the `EndAllSessions` operationId).
-	EndAllSessionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*EndAllSessionsResponse, error)
-
-	// ListSessionsWithResponse List your sessions on this workspace
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /me/sessions (the `ListSessions` operationId).
-	ListSessionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListSessionsResponse, error)
-
-	// EndSessionWithResponse End one of your sessions
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /me/sessions/{sessionId} (the `EndSession` operationId).
-	EndSessionWithResponse(ctx context.Context, sessionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*EndSessionResponse, error)
-
-	// ListMembersWithResponse List the workspace's human members
-	//
-	// Needs members:read. Not available to guests. email is present only for owners and admins. See specs/members.md.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /members (the `ListMembers` operationId).
-	ListMembersWithResponse(ctx context.Context, params *ListMembersParams, reqEditors ...RequestEditorFn) (*ListMembersResponse, error)
-
-	// ListModelProvidersWithResponse List the workspace's model provider slots
-	//
-	// Owners and admins only, with a session. See specs/model-providers.md.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /model-providers (the `ListModelProviders` operationId).
-	ListModelProvidersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListModelProvidersResponse, error)
-
-	// RemoveModelProviderWithResponse Clear a model provider slot
-	//
-	// Owners and admins only, with a session. Emits model_provider.removed.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /model-providers/{role} (the `RemoveModelProvider` operationId).
-	RemoveModelProviderWithResponse(ctx context.Context, role string, reqEditors ...RequestEditorFn) (*RemoveModelProviderResponse, error)
-
-	// SetModelProviderWithBodyWithResponse Configure or replace a model provider slot
-	//
-	// Owners and admins only, with a session. The server tests the provider
-	// before saving. Emits model_provider.updated. See specs/model-providers.md.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /model-providers/{role} (the `SetModelProvider` operationId).
-	SetModelProviderWithBodyWithResponse(ctx context.Context, role string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetModelProviderResponse, error)
-
-	// SetModelProviderWithResponse Configure or replace a model provider slot
-	//
-	// Owners and admins only, with a session. The server tests the provider
-	// before saving. Emits model_provider.updated. See specs/model-providers.md.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /model-providers/{role} (the `SetModelProvider` operationId).
-	SetModelProviderWithResponse(ctx context.Context, role string, body SetModelProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*SetModelProviderResponse, error)
 
 	// SubmitMutationWithBodyWithResponse Submit one named mutation (all writes go through here)
 	//
@@ -25836,167 +10952,6 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /mutations (the `SubmitMutation` operationId).
 	SubmitMutationWithResponse(ctx context.Context, body SubmitMutationJSONRequestBody, reqEditors ...RequestEditorFn) (*SubmitMutationResponse, error)
 
-	// ListNotificationsWithResponse List the caller's notifications, newest first
-	//
-	// Humans only. See specs/notifications.md.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /notifications (the `ListNotifications` operationId).
-	ListNotificationsWithResponse(ctx context.Context, params *ListNotificationsParams, reqEditors ...RequestEditorFn) (*ListNotificationsResponse, error)
-
-	// GetNotificationPreferencesWithResponse Get the caller's notification preferences
-	//
-	// Humans only. Every reason is listed, with its default when the caller never chose. Changed with setNotificationPreferences. See specs/notifications.md.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /notifications/preferences (the `GetNotificationPreferences` operationId).
-	GetNotificationPreferencesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetNotificationPreferencesResponse, error)
-
-	// GetUnreadNotificationCountWithResponse Count the caller's unread notifications
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /notifications/unread-count (the `GetUnreadNotificationCount` operationId).
-	GetUnreadNotificationCountWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetUnreadNotificationCountResponse, error)
-
-	// GetOAuthRequestWithResponse Read a pending authorization request for the consent screen
-	//
-	// Session only. See specs/auth.md (Authorization code with PKCE).
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /oauth/requests/{requestId} (the `GetOAuthRequest` operationId).
-	GetOAuthRequestWithResponse(ctx context.Context, requestId RequestId, reqEditors ...RequestEditorFn) (*GetOAuthRequestResponse, error)
-
-	// ApproveOAuthRequestWithBodyWithResponse Approve an authorization request
-	//
-	// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required; for an installed app, neither is allowed, because the app itself acts. Returns where to send the browser.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /oauth/requests/{requestId}/approve (the `ApproveOAuthRequest` operationId).
-	ApproveOAuthRequestWithBodyWithResponse(ctx context.Context, requestId RequestId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApproveOAuthRequestResponse, error)
-
-	// ApproveOAuthRequestWithResponse Approve an authorization request
-	//
-	// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required; for an installed app, neither is allowed, because the app itself acts. Returns where to send the browser.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /oauth/requests/{requestId}/approve (the `ApproveOAuthRequest` operationId).
-	ApproveOAuthRequestWithResponse(ctx context.Context, requestId RequestId, body ApproveOAuthRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveOAuthRequestResponse, error)
-
-	// DenyOAuthRequestWithResponse Deny an authorization request
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /oauth/requests/{requestId}/deny (the `DenyOAuthRequest` operationId).
-	DenyOAuthRequestWithResponse(ctx context.Context, requestId RequestId, reqEditors ...RequestEditorFn) (*DenyOAuthRequestResponse, error)
-
-	// ListWorkspaceOidcProvidersWithResponse List the OIDC providers people can sign in with on this workspace
-	//
-	// Owners and admins only, with a session. Includes deployment-wide providers, which can't be changed here. See specs/auth.md, Workspace providers.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /oidc-providers (the `ListWorkspaceOidcProviders` operationId).
-	ListWorkspaceOidcProvidersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListWorkspaceOidcProvidersResponse, error)
-
-	// CreateOidcProviderWithBodyWithResponse Add an OIDC provider of the workspace's own
-	//
-	// Owners and admins only, with a session. The server reads the issuer's discovery document before saving. See specs/auth.md, Workspace providers.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /oidc-providers (the `CreateOidcProvider` operationId).
-	CreateOidcProviderWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOidcProviderResponse, error)
-
-	// CreateOidcProviderWithResponse Add an OIDC provider of the workspace's own
-	//
-	// Owners and admins only, with a session. The server reads the issuer's discovery document before saving. See specs/auth.md, Workspace providers.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /oidc-providers (the `CreateOidcProvider` operationId).
-	CreateOidcProviderWithResponse(ctx context.Context, body CreateOidcProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOidcProviderResponse, error)
-
-	// RemoveOidcProviderWithResponse Remove one of the workspace's own OIDC providers
-	//
-	// Owners and admins only, with a session. Accounts' links to the provider are removed too.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /oidc-providers/{providerId} (the `RemoveOidcProvider` operationId).
-	RemoveOidcProviderWithResponse(ctx context.Context, providerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RemoveOidcProviderResponse, error)
-
-	// UpdateOidcProviderWithBodyWithResponse Change one of the workspace's own OIDC providers
-	//
-	// Owners and admins only, with a session. A client_secret left out is kept only while the issuer stays the same. See specs/auth.md, Workspace providers.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /oidc-providers/{providerId} (the `UpdateOidcProvider` operationId).
-	UpdateOidcProviderWithBodyWithResponse(ctx context.Context, providerId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateOidcProviderResponse, error)
-
-	// UpdateOidcProviderWithResponse Change one of the workspace's own OIDC providers
-	//
-	// Owners and admins only, with a session. A client_secret left out is kept only while the issuer stays the same. See specs/auth.md, Workspace providers.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /oidc-providers/{providerId} (the `UpdateOidcProvider` operationId).
-	UpdateOidcProviderWithResponse(ctx context.Context, providerId openapi_types.UUID, body UpdateOidcProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateOidcProviderResponse, error)
-
-	// ListPlaybooksWithResponse List the setup playbooks
-	//
-	// The playbooks the server offers for setting up a workspace, with
-	// their questions, in the caller's language (Accept-Language). Not
-	// paged. See specs/playbooks.md.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /playbooks (the `ListPlaybooks` operationId).
-	ListPlaybooksWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPlaybooksResponse, error)
-
-	// RenderPlaybookWithBodyWithResponse Turn a playbook and answers into change set steps
-	//
-	// Returns the configuration steps the playbook makes for the answers,
-	// ready for createChangeSet. Writes nothing. Names the playbook
-	// creates are in the workspace's default language. Unknown playbooks
-	// are playbook.not_found; answers that don't fit their questions are
-	// playbook.answers_invalid with the answer's JSON pointer in detail.
-	// See specs/playbooks.md.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /playbooks/{playbookId}/render (the `RenderPlaybook` operationId).
-	RenderPlaybookWithBodyWithResponse(ctx context.Context, playbookId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RenderPlaybookResponse, error)
-
-	// RenderPlaybookWithResponse Turn a playbook and answers into change set steps
-	//
-	// Returns the configuration steps the playbook makes for the answers,
-	// ready for createChangeSet. Writes nothing. Names the playbook
-	// creates are in the workspace's default language. Unknown playbooks
-	// are playbook.not_found; answers that don't fit their questions are
-	// playbook.answers_invalid with the answer's JSON pointer in detail.
-	// See specs/playbooks.md.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /playbooks/{playbookId}/render (the `RenderPlaybook` operationId).
-	RenderPlaybookWithResponse(ctx context.Context, playbookId string, body RenderPlaybookJSONRequestBody, reqEditors ...RequestEditorFn) (*RenderPlaybookResponse, error)
-
-	// GetPreferencesWithResponse Get the caller's preferences
-	//
-	// Humans only. Every key, with system for those never set. Changed with setPreferences. See specs/preferences.md.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /preferences (the `GetPreferences` operationId).
-	GetPreferencesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPreferencesResponse, error)
-
 	// ListProjectsWithResponse List the projects the caller can see
 	//
 	// Ordered by key, which is unique in the workspace.
@@ -26039,45 +10994,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /proposals/{proposalId} (the `GetProposal` operationId).
 	GetProposalWithResponse(ctx context.Context, proposalId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetProposalResponse, error)
-
-	// ListPushSubscriptionsWithResponse List the caller's registered devices
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /push-subscriptions (the `ListPushSubscriptions` operationId).
-	ListPushSubscriptionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPushSubscriptionsResponse, error)
-
-	// CreatePushSubscriptionWithBodyWithResponse Register a device for push notifications
-	//
-	// Humans with a session only. See specs/notifications.md.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /push-subscriptions (the `CreatePushSubscription` operationId).
-	CreatePushSubscriptionWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePushSubscriptionResponse, error)
-
-	// CreatePushSubscriptionWithResponse Register a device for push notifications
-	//
-	// Humans with a session only. See specs/notifications.md.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /push-subscriptions (the `CreatePushSubscription` operationId).
-	CreatePushSubscriptionWithResponse(ctx context.Context, body CreatePushSubscriptionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePushSubscriptionResponse, error)
-
-	// DeletePushSubscriptionWithResponse Remove a registered device
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /push-subscriptions/{subscriptionId} (the `DeletePushSubscription` operationId).
-	DeletePushSubscriptionWithResponse(ctx context.Context, subscriptionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeletePushSubscriptionResponse, error)
-
-	// GetVapidPublicKeyWithResponse Get the deployment's VAPID public key for Web Push
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /push/vapid-public-key (the `GetVapidPublicKey` operationId).
-	GetVapidPublicKeyWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetVapidPublicKeyResponse, error)
 
 	// SearchItemsWithResponse Search or filter items across the projects the caller can see
 	//
@@ -26142,8 +11058,6 @@ type ClientWithResponsesInterface interface {
 
 	// SyncSnapshotWithResponse Get a sync snapshot for the given scopes
 	//
-	// Project ids that do not exist or that the caller may not see are left out without an error, as on the sync stream. Items need items:read and comments comments:read; without them those lists are empty.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /sync/snapshot (the `SyncSnapshot` operationId).
@@ -26159,101 +11073,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /sync/stream (the `SyncStream` operationId).
 	SyncStreamWithResponse(ctx context.Context, params *SyncStreamParams, reqEditors ...RequestEditorFn) (*SyncStreamResponse, error)
-
-	// ListTeamsWithResponse List the teams the caller can see
-	//
-	// Ordered by key. Guests see only the teams they are in.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /teams (the `ListTeams` operationId).
-	ListTeamsWithResponse(ctx context.Context, params *ListTeamsParams, reqEditors ...RequestEditorFn) (*ListTeamsResponse, error)
-
-	// GetTeamWithResponse Get a team
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /teams/{teamId} (the `GetTeam` operationId).
-	GetTeamWithResponse(ctx context.Context, teamId TeamId, reqEditors ...RequestEditorFn) (*GetTeamResponse, error)
-
-	// ListViewsWithResponse List the saved views the caller can see
-	//
-	// Shared views whose scope the caller can see, and the caller's own personal views, oldest first. scope_kind and scope_id narrow the list to one scope.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /views (the `ListViews` operationId).
-	ListViewsWithResponse(ctx context.Context, params *ListViewsParams, reqEditors ...RequestEditorFn) (*ListViewsResponse, error)
-
-	// GetViewWithResponse Get a saved view
-	//
-	// To list its items, pass its filter, combined with its scope, to queryItems (specs/views.md).
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /views/{viewId} (the `GetView` operationId).
-	GetViewWithResponse(ctx context.Context, viewId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetViewResponse, error)
-}
-
-type ListActorsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Actors     []ActorListEntry          `json:"actors"`
-		NextCursor nullable.Nullable[string] `json:"next_cursor"`
-	}
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListActorsResponse) GetJSON200() *struct {
-	Actors     []ActorListEntry          `json:"actors"`
-	NextCursor nullable.Nullable[string] `json:"next_cursor"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListActorsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r ListActorsResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r ListActorsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListActorsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListActorsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListActorsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
 }
 
 type ListAgentsResponse struct {
@@ -26266,8 +11085,6 @@ type ListAgentsResponse struct {
 	}
 	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
 	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -26281,11 +11098,6 @@ func (r ListAgentsResponse) GetJSON200() *struct {
 // GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
 func (r ListAgentsResponse) GetApplicationproblemJSON400() *Problem {
 	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListAgentsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -26322,8 +11134,6 @@ type GetAgentResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *Agent
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
 }
@@ -26331,11 +11141,6 @@ type GetAgentResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetAgentResponse) GetJSON200() *Agent {
 	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetAgentResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
 }
 
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
@@ -26434,8 +11239,6 @@ type GetAgentStatsResponse struct {
 	JSON200 *AgentStats
 	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
 	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
 }
@@ -26448,11 +11251,6 @@ func (r GetAgentStatsResponse) GetJSON200() *AgentStats {
 // GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
 func (r GetAgentStatsResponse) GetApplicationproblemJSON400() *Problem {
 	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetAgentStatsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
 }
 
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
@@ -26539,32 +11337,11 @@ type InstallAppResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *AppInstallation
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
-	ApplicationproblemJSON409 *Problem
-	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationproblemJSON422 *Problem
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
 func (r InstallAppResponse) GetJSON201() *AppInstallation {
 	return r.JSON201
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r InstallAppResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
-func (r InstallAppResponse) GetApplicationproblemJSON409() *Problem {
-	return r.ApplicationproblemJSON409
-}
-
-// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
-func (r InstallAppResponse) GetApplicationproblemJSON422() *Problem {
-	return r.ApplicationproblemJSON422
 }
 
 // GetBody returns the raw response body bytes
@@ -26596,85 +11373,9 @@ func (r InstallAppResponse) ContentType() string {
 	return ""
 }
 
-type PreviewAppManifestResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *AppManifestPreview
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationproblemJSON422 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r PreviewAppManifestResponse) GetJSON200() *AppManifestPreview {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r PreviewAppManifestResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r PreviewAppManifestResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
-func (r PreviewAppManifestResponse) GetApplicationproblemJSON422() *Problem {
-	return r.ApplicationproblemJSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r PreviewAppManifestResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r PreviewAppManifestResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PreviewAppManifestResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PreviewAppManifestResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type UninstallAppResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r UninstallAppResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r UninstallAppResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
 }
 
 // GetBody returns the raw response body bytes
@@ -26700,116 +11401,6 @@ func (r UninstallAppResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UninstallAppResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetAppResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *App
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetAppResponse) GetJSON200() *App {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r GetAppResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r GetAppResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetAppResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetAppResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetAppResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateAppResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *App
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationproblemJSON422 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateAppResponse) GetJSON200() *App {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r UpdateAppResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r UpdateAppResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
-func (r UpdateAppResponse) GetApplicationproblemJSON422() *Problem {
-	return r.ApplicationproblemJSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateAppResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateAppResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateAppResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateAppResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -26919,1208 +11510,11 @@ func (r RotateWebhookSecretResponse) ContentType() string {
 	return ""
 }
 
-type AssistSetupResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *AssistantSetupResponse
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
-	ApplicationproblemJSON409 *Problem
-	// ApplicationproblemJSON413 the response for an HTTP 413 `application/problem+json` response
-	ApplicationproblemJSON413 *Problem
-	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationproblemJSON429 *Problem
-	// ApplicationproblemJSON502 the response for an HTTP 502 `application/problem+json` response
-	ApplicationproblemJSON502 *Problem
-	// ApplicationproblemJSON504 the response for an HTTP 504 `application/problem+json` response
-	ApplicationproblemJSON504 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r AssistSetupResponse) GetJSON200() *AssistantSetupResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r AssistSetupResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r AssistSetupResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
-func (r AssistSetupResponse) GetApplicationproblemJSON409() *Problem {
-	return r.ApplicationproblemJSON409
-}
-
-// GetApplicationproblemJSON413 returns the response for an HTTP 413 `application/problem+json` response
-func (r AssistSetupResponse) GetApplicationproblemJSON413() *Problem {
-	return r.ApplicationproblemJSON413
-}
-
-// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
-func (r AssistSetupResponse) GetApplicationproblemJSON429() *Problem {
-	return r.ApplicationproblemJSON429
-}
-
-// GetApplicationproblemJSON502 returns the response for an HTTP 502 `application/problem+json` response
-func (r AssistSetupResponse) GetApplicationproblemJSON502() *Problem {
-	return r.ApplicationproblemJSON502
-}
-
-// GetApplicationproblemJSON504 returns the response for an HTTP 504 `application/problem+json` response
-func (r AssistSetupResponse) GetApplicationproblemJSON504() *Problem {
-	return r.ApplicationproblemJSON504
-}
-
-// GetBody returns the raw response body bytes
-func (r AssistSetupResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r AssistSetupResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r AssistSetupResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r AssistSetupResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RequestEmailCodeResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationproblemJSON429 *Problem
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r RequestEmailCodeResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
-func (r RequestEmailCodeResponse) GetApplicationproblemJSON429() *Problem {
-	return r.ApplicationproblemJSON429
-}
-
-// GetBody returns the raw response body bytes
-func (r RequestEmailCodeResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RequestEmailCodeResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RequestEmailCodeResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RequestEmailCodeResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// VerifyEmailCodeResponse200Headers the declared response headers of an HTTP 200 response for VerifyEmailCode
-type VerifyEmailCodeResponse200Headers struct {
-	SetCookie *string
-}
-
-type VerifyEmailCodeResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *SignedIn
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationproblemJSON429 *Problem
-	// Headers200 the parsed response headers for an HTTP 200 response
-	Headers200 *VerifyEmailCodeResponse200Headers
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r VerifyEmailCodeResponse) GetJSON200() *SignedIn {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r VerifyEmailCodeResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
-func (r VerifyEmailCodeResponse) GetApplicationproblemJSON429() *Problem {
-	return r.ApplicationproblemJSON429
-}
-
-// GetBody returns the raw response body bytes
-func (r VerifyEmailCodeResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r VerifyEmailCodeResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r VerifyEmailCodeResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r VerifyEmailCodeResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type FinishOidcSignInResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r FinishOidcSignInResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r FinishOidcSignInResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r FinishOidcSignInResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r FinishOidcSignInResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListOidcProvidersResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Providers []OidcProviderSummary `json:"providers"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListOidcProvidersResponse) GetJSON200() *struct {
-	Providers []OidcProviderSummary `json:"providers"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r ListOidcProvidersResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListOidcProvidersResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListOidcProvidersResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListOidcProvidersResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type StartOidcSignInResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r StartOidcSignInResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r StartOidcSignInResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r StartOidcSignInResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r StartOidcSignInResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r StartOidcSignInResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r StartOidcSignInResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetPasskeySignInOptionsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *WebAuthnChallenge
-	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationproblemJSON429 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetPasskeySignInOptionsResponse) GetJSON200() *WebAuthnChallenge {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
-func (r GetPasskeySignInOptionsResponse) GetApplicationproblemJSON429() *Problem {
-	return r.ApplicationproblemJSON429
-}
-
-// GetBody returns the raw response body bytes
-func (r GetPasskeySignInOptionsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetPasskeySignInOptionsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetPasskeySignInOptionsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetPasskeySignInOptionsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// VerifyPasskeySignInResponse200Headers the declared response headers of an HTTP 200 response for VerifyPasskeySignIn
-type VerifyPasskeySignInResponse200Headers struct {
-	SetCookie *string
-}
-
-type VerifyPasskeySignInResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *SignedIn
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationproblemJSON429 *Problem
-	// Headers200 the parsed response headers for an HTTP 200 response
-	Headers200 *VerifyPasskeySignInResponse200Headers
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r VerifyPasskeySignInResponse) GetJSON200() *SignedIn {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r VerifyPasskeySignInResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
-func (r VerifyPasskeySignInResponse) GetApplicationproblemJSON429() *Problem {
-	return r.ApplicationproblemJSON429
-}
-
-// GetBody returns the raw response body bytes
-func (r VerifyPasskeySignInResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r VerifyPasskeySignInResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r VerifyPasskeySignInResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r VerifyPasskeySignInResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type SignOutResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r SignOutResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetBody returns the raw response body bytes
-func (r SignOutResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r SignOutResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r SignOutResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r SignOutResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListChangeSetsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ChangeSetList
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListChangeSetsResponse) GetJSON200() *ChangeSetList {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r ListChangeSetsResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListChangeSetsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r ListChangeSetsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListChangeSetsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListChangeSetsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListChangeSetsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetChangeSetResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		// ChangeSet Configuration changes drafted together and applied together. See specs/change-sets.md.
-		ChangeSet ChangeSet `json:"change_set"`
-	}
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetChangeSetResponse) GetJSON200() *struct {
-	// ChangeSet Configuration changes drafted together and applied together. See specs/change-sets.md.
-	ChangeSet ChangeSet `json:"change_set"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetChangeSetResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r GetChangeSetResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r GetChangeSetResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetChangeSetResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetChangeSetResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetChangeSetResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type PreviewChangeSetResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ChangeSetPreview
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationproblemJSON422 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r PreviewChangeSetResponse) GetJSON200() *ChangeSetPreview {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r PreviewChangeSetResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r PreviewChangeSetResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
-func (r PreviewChangeSetResponse) GetApplicationproblemJSON422() *Problem {
-	return r.ApplicationproblemJSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r PreviewChangeSetResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r PreviewChangeSetResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PreviewChangeSetResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PreviewChangeSetResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetConfigResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *WorkspaceConfig
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetConfigResponse) GetJSON200() *WorkspaceConfig {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r GetConfigResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetConfigResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r GetConfigResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetConfigResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetConfigResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetConfigResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetConfigSchemaResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ConfigSchema
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetConfigSchemaResponse) GetJSON200() *ConfigSchema {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r GetConfigSchemaResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetConfigSchemaResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r GetConfigSchemaResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetConfigSchemaResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetConfigSchemaResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetConfigSchemaResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateExportResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON202 the response for an HTTP 202 `application/json` response
-	JSON202 *ExportJob
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetJSON202 returns the response for an HTTP 202 `application/json` response
-func (r CreateExportResponse) GetJSON202() *ExportJob {
-	return r.JSON202
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r CreateExportResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r CreateExportResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateExportResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateExportResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateExportResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateExportResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetExportResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ExportJob
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetExportResponse) GetJSON200() *ExportJob {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r GetExportResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r GetExportResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetExportResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetExportResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetExportResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DownloadExportResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ExportDocument
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r DownloadExportResponse) GetJSON200() *ExportDocument {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r DownloadExportResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r DownloadExportResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DownloadExportResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DownloadExportResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DownloadExportResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListFavoritesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Favorites []Favorite `json:"favorites"`
-	}
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListFavoritesResponse) GetJSON200() *struct {
-	Favorites []Favorite `json:"favorites"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListFavoritesResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r ListFavoritesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListFavoritesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListFavoritesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListFavoritesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateImportResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON202 the response for an HTTP 202 `application/json` response
-	JSON202 *ImportJob
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON413 the response for an HTTP 413 `application/problem+json` response
-	ApplicationproblemJSON413 *Problem
-}
-
-// GetJSON202 returns the response for an HTTP 202 `application/json` response
-func (r CreateImportResponse) GetJSON202() *ImportJob {
-	return r.JSON202
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r CreateImportResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON413 returns the response for an HTTP 413 `application/problem+json` response
-func (r CreateImportResponse) GetApplicationproblemJSON413() *Problem {
-	return r.ApplicationproblemJSON413
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateImportResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateImportResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateImportResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateImportResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetImportResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ImportJob
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetImportResponse) GetJSON200() *ImportJob {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r GetImportResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r GetImportResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetImportResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetImportResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetImportResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetInsightSeriesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *InsightSeries
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON415 the response for an HTTP 415 `application/problem+json` response
-	ApplicationproblemJSON415 *Problem
-	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationproblemJSON422 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetInsightSeriesResponse) GetJSON200() *InsightSeries {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r GetInsightSeriesResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetInsightSeriesResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON415 returns the response for an HTTP 415 `application/problem+json` response
-func (r GetInsightSeriesResponse) GetApplicationproblemJSON415() *Problem {
-	return r.ApplicationproblemJSON415
-}
-
-// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
-func (r GetInsightSeriesResponse) GetApplicationproblemJSON422() *Problem {
-	return r.ApplicationproblemJSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r GetInsightSeriesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetInsightSeriesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetInsightSeriesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetInsightSeriesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListInvitationsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Invitations []Invitation              `json:"invitations"`
-		NextCursor  nullable.Nullable[string] `json:"next_cursor"`
-	}
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListInvitationsResponse) GetJSON200() *struct {
-	Invitations []Invitation              `json:"invitations"`
-	NextCursor  nullable.Nullable[string] `json:"next_cursor"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListInvitationsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r ListInvitationsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListInvitationsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListInvitationsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListInvitationsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type GetItemByRefResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ItemDetail
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
 }
@@ -28128,11 +11522,6 @@ type GetItemByRefResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetItemByRefResponse) GetJSON200() *ItemDetail {
 	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetItemByRefResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
 }
 
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
@@ -28169,81 +11558,11 @@ func (r GetItemByRefResponse) ContentType() string {
 	return ""
 }
 
-type QueryItemsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Items      []Item                    `json:"items"`
-		NextCursor nullable.Nullable[string] `json:"next_cursor"`
-	}
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON415 the response for an HTTP 415 `application/problem+json` response
-	ApplicationproblemJSON415 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r QueryItemsResponse) GetJSON200() *struct {
-	Items      []Item                    `json:"items"`
-	NextCursor nullable.Nullable[string] `json:"next_cursor"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r QueryItemsResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r QueryItemsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON415 returns the response for an HTTP 415 `application/problem+json` response
-func (r QueryItemsResponse) GetApplicationproblemJSON415() *Problem {
-	return r.ApplicationproblemJSON415
-}
-
-// GetBody returns the raw response body bytes
-func (r QueryItemsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r QueryItemsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r QueryItemsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r QueryItemsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type GetItemResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ItemDetail
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
 }
@@ -28251,11 +11570,6 @@ type GetItemResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetItemResponse) GetJSON200() *ItemDetail {
 	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetItemResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
 }
 
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
@@ -28299,8 +11613,6 @@ type ListCommentsResponse struct {
 	JSON200 *CommentList
 	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
 	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
 }
@@ -28313,11 +11625,6 @@ func (r ListCommentsResponse) GetJSON200() *CommentList {
 // GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
 func (r ListCommentsResponse) GetApplicationproblemJSON400() *Problem {
 	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListCommentsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
 }
 
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
@@ -28361,8 +11668,6 @@ type GetItemTimelineResponse struct {
 	JSON200 *Timeline
 	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
 	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
 }
@@ -28375,11 +11680,6 @@ func (r GetItemTimelineResponse) GetJSON200() *Timeline {
 // GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
 func (r GetItemTimelineResponse) GetApplicationproblemJSON400() *Problem {
 	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetItemTimelineResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
 }
 
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
@@ -28458,696 +11758,6 @@ func (r GetMeResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetMeResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListConnectionsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Connections []OAuthGrant `json:"connections"`
-	}
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListConnectionsResponse) GetJSON200() *struct {
-	Connections []OAuthGrant `json:"connections"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r ListConnectionsResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetBody returns the raw response body bytes
-func (r ListConnectionsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListConnectionsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListConnectionsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListConnectionsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RevokeConnectionResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r RevokeConnectionResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r RevokeConnectionResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r RevokeConnectionResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RevokeConnectionResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RevokeConnectionResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RevokeConnectionResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListPasskeysResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Passkeys []Passkey `json:"passkeys"`
-	}
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListPasskeysResponse) GetJSON200() *struct {
-	Passkeys []Passkey `json:"passkeys"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r ListPasskeysResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetBody returns the raw response body bytes
-func (r ListPasskeysResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListPasskeysResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListPasskeysResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListPasskeysResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type AddPasskeyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *Passkey
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r AddPasskeyResponse) GetJSON201() *Passkey {
-	return r.JSON201
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r AddPasskeyResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r AddPasskeyResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r AddPasskeyResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r AddPasskeyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r AddPasskeyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r AddPasskeyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r AddPasskeyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetPasskeyRegistrationOptionsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *WebAuthnChallenge
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetPasskeyRegistrationOptionsResponse) GetJSON200() *WebAuthnChallenge {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r GetPasskeyRegistrationOptionsResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetPasskeyRegistrationOptionsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r GetPasskeyRegistrationOptionsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetPasskeyRegistrationOptionsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetPasskeyRegistrationOptionsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetPasskeyRegistrationOptionsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RemovePasskeyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationproblemJSON422 *Problem
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r RemovePasskeyResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r RemovePasskeyResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r RemovePasskeyResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
-func (r RemovePasskeyResponse) GetApplicationproblemJSON422() *Problem {
-	return r.ApplicationproblemJSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r RemovePasskeyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RemovePasskeyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RemovePasskeyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RemovePasskeyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type EndAllSessionsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r EndAllSessionsResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetBody returns the raw response body bytes
-func (r EndAllSessionsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r EndAllSessionsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EndAllSessionsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EndAllSessionsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListSessionsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Sessions []Session `json:"sessions"`
-	}
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListSessionsResponse) GetJSON200() *struct {
-	Sessions []Session `json:"sessions"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r ListSessionsResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetBody returns the raw response body bytes
-func (r ListSessionsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListSessionsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListSessionsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListSessionsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type EndSessionResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r EndSessionResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r EndSessionResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r EndSessionResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r EndSessionResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EndSessionResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EndSessionResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListMembersResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Members    []Member                  `json:"members"`
-		NextCursor nullable.Nullable[string] `json:"next_cursor"`
-	}
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListMembersResponse) GetJSON200() *struct {
-	Members    []Member                  `json:"members"`
-	NextCursor nullable.Nullable[string] `json:"next_cursor"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListMembersResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r ListMembersResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListMembersResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListMembersResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListMembersResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListModelProvidersResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Chat       nullable.Nullable[ModelProvider] `json:"chat"`
-		Embeddings nullable.Nullable[ModelProvider] `json:"embeddings"`
-	}
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListModelProvidersResponse) GetJSON200() *struct {
-	Chat       nullable.Nullable[ModelProvider] `json:"chat"`
-	Embeddings nullable.Nullable[ModelProvider] `json:"embeddings"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListModelProvidersResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r ListModelProvidersResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListModelProvidersResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListModelProvidersResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListModelProvidersResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RemoveModelProviderResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r RemoveModelProviderResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r RemoveModelProviderResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r RemoveModelProviderResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RemoveModelProviderResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RemoveModelProviderResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RemoveModelProviderResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type SetModelProviderResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ModelProvider
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationproblemJSON422 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r SetModelProviderResponse) GetJSON200() *ModelProvider {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r SetModelProviderResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r SetModelProviderResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
-func (r SetModelProviderResponse) GetApplicationproblemJSON422() *Problem {
-	return r.ApplicationproblemJSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r SetModelProviderResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r SetModelProviderResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r SetModelProviderResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r SetModelProviderResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -29258,773 +11868,6 @@ func (r SubmitMutationResponse) ContentType() string {
 	return ""
 }
 
-type ListNotificationsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		NextCursor    nullable.Nullable[string] `json:"next_cursor"`
-		Notifications []Notification            `json:"notifications"`
-	}
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListNotificationsResponse) GetJSON200() *struct {
-	NextCursor    nullable.Nullable[string] `json:"next_cursor"`
-	Notifications []Notification            `json:"notifications"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListNotificationsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r ListNotificationsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListNotificationsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListNotificationsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListNotificationsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetNotificationPreferencesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *NotificationPreferences
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetNotificationPreferencesResponse) GetJSON200() *NotificationPreferences {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetNotificationPreferencesResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r GetNotificationPreferencesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetNotificationPreferencesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetNotificationPreferencesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetNotificationPreferencesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetUnreadNotificationCountResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Unread int `json:"unread"`
-	}
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetUnreadNotificationCountResponse) GetJSON200() *struct {
-	Unread int `json:"unread"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetUnreadNotificationCountResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r GetUnreadNotificationCountResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetUnreadNotificationCountResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetUnreadNotificationCountResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetUnreadNotificationCountResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetOAuthRequestResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *OAuthRequest
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetOAuthRequestResponse) GetJSON200() *OAuthRequest {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r GetOAuthRequestResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r GetOAuthRequestResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r GetOAuthRequestResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetOAuthRequestResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetOAuthRequestResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetOAuthRequestResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ApproveOAuthRequestResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *OAuthRedirect
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationproblemJSON422 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ApproveOAuthRequestResponse) GetJSON200() *OAuthRedirect {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r ApproveOAuthRequestResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r ApproveOAuthRequestResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ApproveOAuthRequestResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r ApproveOAuthRequestResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
-func (r ApproveOAuthRequestResponse) GetApplicationproblemJSON422() *Problem {
-	return r.ApplicationproblemJSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r ApproveOAuthRequestResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ApproveOAuthRequestResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ApproveOAuthRequestResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ApproveOAuthRequestResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DenyOAuthRequestResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *OAuthRedirect
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r DenyOAuthRequestResponse) GetJSON200() *OAuthRedirect {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r DenyOAuthRequestResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r DenyOAuthRequestResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r DenyOAuthRequestResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DenyOAuthRequestResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DenyOAuthRequestResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DenyOAuthRequestResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListWorkspaceOidcProvidersResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Providers []OidcProvider `json:"providers"`
-
-		// RedirectUri The callback address to register at the provider
-		RedirectUri string `json:"redirect_uri"`
-	}
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListWorkspaceOidcProvidersResponse) GetJSON200() *struct {
-	Providers []OidcProvider `json:"providers"`
-
-	// RedirectUri The callback address to register at the provider
-	RedirectUri string `json:"redirect_uri"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListWorkspaceOidcProvidersResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r ListWorkspaceOidcProvidersResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListWorkspaceOidcProvidersResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListWorkspaceOidcProvidersResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListWorkspaceOidcProvidersResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateOidcProviderResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *OidcProvider
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
-	ApplicationproblemJSON409 *Problem
-	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationproblemJSON422 *Problem
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateOidcProviderResponse) GetJSON201() *OidcProvider {
-	return r.JSON201
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r CreateOidcProviderResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r CreateOidcProviderResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
-func (r CreateOidcProviderResponse) GetApplicationproblemJSON409() *Problem {
-	return r.ApplicationproblemJSON409
-}
-
-// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
-func (r CreateOidcProviderResponse) GetApplicationproblemJSON422() *Problem {
-	return r.ApplicationproblemJSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateOidcProviderResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateOidcProviderResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateOidcProviderResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateOidcProviderResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RemoveOidcProviderResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r RemoveOidcProviderResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r RemoveOidcProviderResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r RemoveOidcProviderResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RemoveOidcProviderResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RemoveOidcProviderResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RemoveOidcProviderResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateOidcProviderResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *OidcProvider
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
-	ApplicationproblemJSON409 *Problem
-	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationproblemJSON422 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateOidcProviderResponse) GetJSON200() *OidcProvider {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r UpdateOidcProviderResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r UpdateOidcProviderResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r UpdateOidcProviderResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
-func (r UpdateOidcProviderResponse) GetApplicationproblemJSON409() *Problem {
-	return r.ApplicationproblemJSON409
-}
-
-// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
-func (r UpdateOidcProviderResponse) GetApplicationproblemJSON422() *Problem {
-	return r.ApplicationproblemJSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateOidcProviderResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateOidcProviderResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateOidcProviderResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateOidcProviderResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListPlaybooksResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Playbooks []PlaybookSummary `json:"playbooks"`
-	}
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListPlaybooksResponse) GetJSON200() *struct {
-	Playbooks []PlaybookSummary `json:"playbooks"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r ListPlaybooksResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListPlaybooksResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r ListPlaybooksResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListPlaybooksResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListPlaybooksResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListPlaybooksResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RenderPlaybookResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *RenderedPlaybook
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationproblemJSON401 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r RenderPlaybookResponse) GetJSON200() *RenderedPlaybook {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r RenderPlaybookResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r RenderPlaybookResponse) GetApplicationproblemJSON401() *Problem {
-	return r.ApplicationproblemJSON401
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r RenderPlaybookResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r RenderPlaybookResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r RenderPlaybookResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RenderPlaybookResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RenderPlaybookResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RenderPlaybookResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetPreferencesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *Preferences
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetPreferencesResponse) GetJSON200() *Preferences {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetPreferencesResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r GetPreferencesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetPreferencesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetPreferencesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetPreferencesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type ListProjectsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -30032,8 +11875,6 @@ type ListProjectsResponse struct {
 	JSON200 *ProjectList
 	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
 	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -30044,11 +11885,6 @@ func (r ListProjectsResponse) GetJSON200() *ProjectList {
 // GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
 func (r ListProjectsResponse) GetApplicationproblemJSON400() *Problem {
 	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListProjectsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -30085,8 +11921,6 @@ type GetProjectResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ProjectDetail
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
 }
@@ -30094,11 +11928,6 @@ type GetProjectResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetProjectResponse) GetJSON200() *ProjectDetail {
 	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetProjectResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
 }
 
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
@@ -30142,8 +11971,6 @@ type ListItemsResponse struct {
 	JSON200 *ItemList
 	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
 	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
 }
@@ -30156,11 +11983,6 @@ func (r ListItemsResponse) GetJSON200() *ItemList {
 // GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
 func (r ListItemsResponse) GetApplicationproblemJSON400() *Problem {
 	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListItemsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
 }
 
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
@@ -30204,8 +12026,6 @@ type ListProposalsResponse struct {
 	JSON200 *ProposalList
 	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
 	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -30216,11 +12036,6 @@ func (r ListProposalsResponse) GetJSON200() *ProposalList {
 // GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
 func (r ListProposalsResponse) GetApplicationproblemJSON400() *Problem {
 	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListProposalsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -30259,8 +12074,6 @@ type GetProposalResponse struct {
 	JSON200 *struct {
 		Proposal Proposal `json:"proposal"`
 	}
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
 }
@@ -30270,11 +12083,6 @@ func (r GetProposalResponse) GetJSON200() *struct {
 	Proposal Proposal `json:"proposal"`
 } {
 	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetProposalResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
 }
 
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
@@ -30311,229 +12119,6 @@ func (r GetProposalResponse) ContentType() string {
 	return ""
 }
 
-type ListPushSubscriptionsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Subscriptions []PushSubscription `json:"subscriptions"`
-	}
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListPushSubscriptionsResponse) GetJSON200() *struct {
-	Subscriptions []PushSubscription `json:"subscriptions"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListPushSubscriptionsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r ListPushSubscriptionsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListPushSubscriptionsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListPushSubscriptionsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListPushSubscriptionsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreatePushSubscriptionResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *PushSubscription
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationproblemJSON422 *Problem
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreatePushSubscriptionResponse) GetJSON201() *PushSubscription {
-	return r.JSON201
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r CreatePushSubscriptionResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r CreatePushSubscriptionResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r CreatePushSubscriptionResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
-func (r CreatePushSubscriptionResponse) GetApplicationproblemJSON422() *Problem {
-	return r.ApplicationproblemJSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r CreatePushSubscriptionResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreatePushSubscriptionResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreatePushSubscriptionResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreatePushSubscriptionResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeletePushSubscriptionResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r DeletePushSubscriptionResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r DeletePushSubscriptionResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r DeletePushSubscriptionResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeletePushSubscriptionResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeletePushSubscriptionResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeletePushSubscriptionResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetVapidPublicKeyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		// Key Uncompressed P-256 public key, base64url without padding, as PushManager.subscribe expects for applicationServerKey
-		Key string `json:"key"`
-	}
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetVapidPublicKeyResponse) GetJSON200() *struct {
-	// Key Uncompressed P-256 public key, base64url without padding, as PushManager.subscribe expects for applicationServerKey
-	Key string `json:"key"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r GetVapidPublicKeyResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r GetVapidPublicKeyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetVapidPublicKeyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetVapidPublicKeyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetVapidPublicKeyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type SearchItemsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -30541,8 +12126,6 @@ type SearchItemsResponse struct {
 	JSON200 *ItemSearchResults
 	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
 	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
 }
@@ -30555,11 +12138,6 @@ func (r SearchItemsResponse) GetJSON200() *ItemSearchResults {
 // GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
 func (r SearchItemsResponse) GetApplicationproblemJSON400() *Problem {
 	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r SearchItemsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
 }
 
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
@@ -30607,8 +12185,6 @@ type FindSimilarItemsResponse struct {
 	}
 	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
 	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
 	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
@@ -30627,11 +12203,6 @@ func (r FindSimilarItemsResponse) GetJSON200() *struct {
 // GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
 func (r FindSimilarItemsResponse) GetApplicationproblemJSON400() *Problem {
 	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r FindSimilarItemsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
 }
 
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
@@ -30733,25 +12304,11 @@ type SyncSnapshotResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *Snapshot
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r SyncSnapshotResponse) GetJSON200() *Snapshot {
 	return r.JSON200
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r SyncSnapshotResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r SyncSnapshotResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
 }
 
 // GetBody returns the raw response body bytes
@@ -30831,259 +12388,6 @@ func (r SyncStreamResponse) ContentType() string {
 	return ""
 }
 
-type ListTeamsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		NextCursor nullable.Nullable[string] `json:"next_cursor"`
-		Teams      []Team                    `json:"teams"`
-	}
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListTeamsResponse) GetJSON200() *struct {
-	NextCursor nullable.Nullable[string] `json:"next_cursor"`
-	Teams      []Team                    `json:"teams"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r ListTeamsResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListTeamsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r ListTeamsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListTeamsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListTeamsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListTeamsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetTeamResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *Team
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetTeamResponse) GetJSON200() *Team {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetTeamResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r GetTeamResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r GetTeamResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetTeamResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetTeamResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetTeamResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListViewsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		NextCursor nullable.Nullable[string] `json:"next_cursor"`
-		Views      []View                    `json:"views"`
-	}
-	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationproblemJSON400 *Problem
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListViewsResponse) GetJSON200() *struct {
-	NextCursor nullable.Nullable[string] `json:"next_cursor"`
-	Views      []View                    `json:"views"`
-} {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
-func (r ListViewsResponse) GetApplicationproblemJSON400() *Problem {
-	return r.ApplicationproblemJSON400
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListViewsResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r ListViewsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListViewsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListViewsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListViewsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetViewResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *View
-	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationproblemJSON403 *Problem
-	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationproblemJSON404 *Problem
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetViewResponse) GetJSON200() *View {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r GetViewResponse) GetApplicationproblemJSON403() *Problem {
-	return r.ApplicationproblemJSON403
-}
-
-// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r GetViewResponse) GetApplicationproblemJSON404() *Problem {
-	return r.ApplicationproblemJSON404
-}
-
-// GetBody returns the raw response body bytes
-func (r GetViewResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetViewResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetViewResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetViewResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// ListActorsWithResponse List the people, agents and apps the caller can see
-//
-// Active actors ordered by display name, then id. Use it to find an
-// assignee or a member to add. Which actors a caller sees is defined in
-// specs/permissions.md (Actors). Needs the members:read scope, or
-// items:read when the request gives `id`, so that a sync client can
-// resolve the actors its items, comments and events refer to. With
-// `item` it lists who was given access to a confidential or embargoed
-// item, so that access can be reviewed and revoked.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /actors (the `ListActors` operationId).
-func (c *ClientWithResponses) ListActorsWithResponse(ctx context.Context, params *ListActorsParams, reqEditors ...RequestEditorFn) (*ListActorsResponse, error) {
-	rsp, err := c.ListActors(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListActorsResponse(rsp)
-}
-
 // ListAgentsWithResponse List the workspace's agents
 //
 // Ordered by when the agent was created, oldest first, then by id.
@@ -31119,7 +12423,6 @@ func (c *ClientWithResponses) GetAgentWithResponse(ctx context.Context, agentId 
 // valid until they expire unless revoke_tokens is true. Allowed for the
 // agent's owner and admins, with a session. The credentials are used at
 // the token endpoint (specs/auth.md). Emits agent.client_secret_created.
-// A built-in agent never gets credentials: agent.builtin (403).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31139,7 +12442,6 @@ func (c *ClientWithResponses) CreateAgentClientSecretWithBodyWithResponse(ctx co
 // valid until they expire unless revoke_tokens is true. Allowed for the
 // agent's owner and admins, with a session. The credentials are used at
 // the token endpoint (specs/auth.md). Emits agent.client_secret_created.
-// A built-in agent never gets credentials: agent.builtin (403).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31173,7 +12475,7 @@ func (c *ClientWithResponses) GetAgentStatsWithResponse(ctx context.Context, age
 
 // ListAppsWithResponse List installed apps
 //
-// Open to every member. Not paged: returns every installed app, since a workspace has few. See specs/apps.md.
+// Not paged: returns every installed app, since a workspace has few.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31188,8 +12490,6 @@ func (c *ClientWithResponses) ListAppsWithResponse(ctx context.Context, reqEdito
 
 // InstallAppWithBodyWithResponse Install an app
 //
-// Owners and admins, with a session. See specs/apps.md for fetching, validation and reason keys.
-//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /apps (the `InstallApp` operationId).
@@ -31203,8 +12503,6 @@ func (c *ClientWithResponses) InstallAppWithBodyWithResponse(ctx context.Context
 
 // InstallAppWithResponse Install an app
 //
-// Owners and admins, with a session. See specs/apps.md for fetching, validation and reason keys.
-//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /apps (the `InstallApp` operationId).
@@ -31216,45 +12514,7 @@ func (c *ClientWithResponses) InstallAppWithResponse(ctx context.Context, body I
 	return ParseInstallAppResponse(rsp)
 }
 
-// PreviewAppManifestWithBodyWithResponse Fetch and validate an app's manifest without installing it
-//
-// Owners and admins, with a session. Fetches and validates the manifest
-// exactly as installApp does, and returns it, so an admin can see what the
-// app asks for before choosing the scopes to grant. Nothing is stored.
-// See specs/apps.md.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /apps/manifest-preview (the `PreviewAppManifest` operationId).
-func (c *ClientWithResponses) PreviewAppManifestWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewAppManifestResponse, error) {
-	rsp, err := c.PreviewAppManifestWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePreviewAppManifestResponse(rsp)
-}
-
-// PreviewAppManifestWithResponse Fetch and validate an app's manifest without installing it
-//
-// Owners and admins, with a session. Fetches and validates the manifest
-// exactly as installApp does, and returns it, so an admin can see what the
-// app asks for before choosing the scopes to grant. Nothing is stored.
-// See specs/apps.md.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /apps/manifest-preview (the `PreviewAppManifest` operationId).
-func (c *ClientWithResponses) PreviewAppManifestWithResponse(ctx context.Context, body PreviewAppManifestJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewAppManifestResponse, error) {
-	rsp, err := c.PreviewAppManifest(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePreviewAppManifestResponse(rsp)
-}
-
 // UninstallAppWithResponse Uninstall an app
-//
-// Owners and admins, with a session. See specs/apps.md.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31265,55 +12525,6 @@ func (c *ClientWithResponses) UninstallAppWithResponse(ctx context.Context, appI
 		return nil, err
 	}
 	return ParseUninstallAppResponse(rsp)
-}
-
-// GetAppWithResponse Get an installed app
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /apps/{appId} (the `GetApp` operationId).
-func (c *ClientWithResponses) GetAppWithResponse(ctx context.Context, appId AppId, reqEditors ...RequestEditorFn) (*GetAppResponse, error) {
-	rsp, err := c.GetApp(ctx, appId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetAppResponse(rsp)
-}
-
-// UpdateAppWithBodyWithResponse Fetch the app's manifest again, apply a pending update, or change its scopes
-//
-// Owners and admins, with a session. Without granted_scopes, applies a new
-// manifest version that needs no new scopes. With granted_scopes, sets the
-// app's scopes (within the newest manifest's scopes) and applies a pending
-// update that needed them. See specs/apps.md.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /apps/{appId}/update (the `UpdateApp` operationId).
-func (c *ClientWithResponses) UpdateAppWithBodyWithResponse(ctx context.Context, appId AppId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAppResponse, error) {
-	rsp, err := c.UpdateAppWithBody(ctx, appId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateAppResponse(rsp)
-}
-
-// UpdateAppWithResponse Fetch the app's manifest again, apply a pending update, or change its scopes
-//
-// Owners and admins, with a session. Without granted_scopes, applies a new
-// manifest version that needs no new scopes. With granted_scopes, sets the
-// app's scopes (within the newest manifest's scopes) and applies a pending
-// update that needed them. See specs/apps.md.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /apps/{appId}/update (the `UpdateApp` operationId).
-func (c *ClientWithResponses) UpdateAppWithResponse(ctx context.Context, appId AppId, body UpdateAppJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAppResponse, error) {
-	rsp, err := c.UpdateApp(ctx, appId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateAppResponse(rsp)
 }
 
 // EnableWebhookWithResponse Re-enable a disabled webhook subscription
@@ -31331,7 +12542,7 @@ func (c *ClientWithResponses) EnableWebhookWithResponse(ctx context.Context, app
 	return ParseEnableWebhookResponse(rsp)
 }
 
-// RotateWebhookSecretWithBodyWithResponse Rotate the app's signing secret
+// RotateWebhookSecretWithBodyWithResponse Rotate the app's webhook signing secret
 //
 // Creates a new signing secret and returns it once. The previous secret
 // stays valid for the grace period, during which deliveries carry both
@@ -31349,7 +12560,7 @@ func (c *ClientWithResponses) RotateWebhookSecretWithBodyWithResponse(ctx contex
 	return ParseRotateWebhookSecretResponse(rsp)
 }
 
-// RotateWebhookSecretWithResponse Rotate the app's signing secret
+// RotateWebhookSecretWithResponse Rotate the app's webhook signing secret
 //
 // Creates a new signing secret and returns it once. The previous secret
 // stays valid for the grace period, during which deliveries carry both
@@ -31367,449 +12578,6 @@ func (c *ClientWithResponses) RotateWebhookSecretWithResponse(ctx context.Contex
 	return ParseRotateWebhookSecretResponse(rsp)
 }
 
-// AssistSetupWithBodyWithResponse Talk to the built-in setup assistant
-//
-// One turn of a conversation with the setup assistant, which drafts a
-// configuration change set from what the person says. Owners and
-// admins only, with a session. Stateless: the client sends the whole
-// conversation each turn and gets the assistant's next message. The
-// assistant never applies anything. See specs/assistant.md.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /assistant/setup (the `AssistSetup` operationId).
-func (c *ClientWithResponses) AssistSetupWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssistSetupResponse, error) {
-	rsp, err := c.AssistSetupWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAssistSetupResponse(rsp)
-}
-
-// AssistSetupWithResponse Talk to the built-in setup assistant
-//
-// One turn of a conversation with the setup assistant, which drafts a
-// configuration change set from what the person says. Owners and
-// admins only, with a session. Stateless: the client sends the whole
-// conversation each turn and gets the assistant's next message. The
-// assistant never applies anything. See specs/assistant.md.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /assistant/setup (the `AssistSetup` operationId).
-func (c *ClientWithResponses) AssistSetupWithResponse(ctx context.Context, body AssistSetupJSONRequestBody, reqEditors ...RequestEditorFn) (*AssistSetupResponse, error) {
-	rsp, err := c.AssistSetup(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAssistSetupResponse(rsp)
-}
-
-// RequestEmailCodeWithBodyWithResponse Email a sign-in code
-//
-// Always answers 202, whether or not the address belongs to anyone. See specs/auth.md.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /auth/email-code (the `RequestEmailCode` operationId).
-func (c *ClientWithResponses) RequestEmailCodeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RequestEmailCodeResponse, error) {
-	rsp, err := c.RequestEmailCodeWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRequestEmailCodeResponse(rsp)
-}
-
-// RequestEmailCodeWithResponse Email a sign-in code
-//
-// Always answers 202, whether or not the address belongs to anyone. See specs/auth.md.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /auth/email-code (the `RequestEmailCode` operationId).
-func (c *ClientWithResponses) RequestEmailCodeWithResponse(ctx context.Context, body RequestEmailCodeJSONRequestBody, reqEditors ...RequestEditorFn) (*RequestEmailCodeResponse, error) {
-	rsp, err := c.RequestEmailCode(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRequestEmailCodeResponse(rsp)
-}
-
-// VerifyEmailCodeWithBodyWithResponse Sign in with an emailed code
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /auth/email-code/verify (the `VerifyEmailCode` operationId).
-func (c *ClientWithResponses) VerifyEmailCodeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*VerifyEmailCodeResponse, error) {
-	rsp, err := c.VerifyEmailCodeWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseVerifyEmailCodeResponse(rsp)
-}
-
-// VerifyEmailCodeWithResponse Sign in with an emailed code
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /auth/email-code/verify (the `VerifyEmailCode` operationId).
-func (c *ClientWithResponses) VerifyEmailCodeWithResponse(ctx context.Context, body VerifyEmailCodeJSONRequestBody, reqEditors ...RequestEditorFn) (*VerifyEmailCodeResponse, error) {
-	rsp, err := c.VerifyEmailCode(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseVerifyEmailCodeResponse(rsp)
-}
-
-// FinishOidcSignInWithResponse Finish an OIDC sign-in
-//
-// Redirects to return_to with the session cookie set, or to /sign-in?error=<reason_key>.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /auth/oidc/callback (the `FinishOidcSignIn` operationId).
-func (c *ClientWithResponses) FinishOidcSignInWithResponse(ctx context.Context, params *FinishOidcSignInParams, reqEditors ...RequestEditorFn) (*FinishOidcSignInResponse, error) {
-	rsp, err := c.FinishOidcSignIn(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseFinishOidcSignInResponse(rsp)
-}
-
-// ListOidcProvidersWithResponse List the OIDC providers that can sign in to this workspace
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /auth/oidc/providers (the `ListOidcProviders` operationId).
-func (c *ClientWithResponses) ListOidcProvidersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListOidcProvidersResponse, error) {
-	rsp, err := c.ListOidcProviders(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListOidcProvidersResponse(rsp)
-}
-
-// StartOidcSignInWithResponse Redirect to an OIDC provider
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /auth/oidc/{providerId}/start (the `StartOidcSignIn` operationId).
-func (c *ClientWithResponses) StartOidcSignInWithResponse(ctx context.Context, providerId openapi_types.UUID, params *StartOidcSignInParams, reqEditors ...RequestEditorFn) (*StartOidcSignInResponse, error) {
-	rsp, err := c.StartOidcSignIn(ctx, providerId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseStartOidcSignInResponse(rsp)
-}
-
-// GetPasskeySignInOptionsWithResponse Start a passkey sign-in
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /auth/passkey/options (the `GetPasskeySignInOptions` operationId).
-func (c *ClientWithResponses) GetPasskeySignInOptionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPasskeySignInOptionsResponse, error) {
-	rsp, err := c.GetPasskeySignInOptions(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetPasskeySignInOptionsResponse(rsp)
-}
-
-// VerifyPasskeySignInWithBodyWithResponse Sign in with a passkey
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /auth/passkey/verify (the `VerifyPasskeySignIn` operationId).
-func (c *ClientWithResponses) VerifyPasskeySignInWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*VerifyPasskeySignInResponse, error) {
-	rsp, err := c.VerifyPasskeySignInWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseVerifyPasskeySignInResponse(rsp)
-}
-
-// VerifyPasskeySignInWithResponse Sign in with a passkey
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /auth/passkey/verify (the `VerifyPasskeySignIn` operationId).
-func (c *ClientWithResponses) VerifyPasskeySignInWithResponse(ctx context.Context, body VerifyPasskeySignInJSONRequestBody, reqEditors ...RequestEditorFn) (*VerifyPasskeySignInResponse, error) {
-	rsp, err := c.VerifyPasskeySignIn(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseVerifyPasskeySignInResponse(rsp)
-}
-
-// SignOutWithResponse End the current session
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /auth/sign-out (the `SignOut` operationId).
-func (c *ClientWithResponses) SignOutWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SignOutResponse, error) {
-	rsp, err := c.SignOut(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseSignOutResponse(rsp)
-}
-
-// ListChangeSetsWithResponse List configuration change sets, newest first
-//
-// Owners and admins see every change set; others see the ones they wrote, through any agent acting for them. Ordered by created_at, newest first, then by id, descending. See specs/change-sets.md.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /change-sets (the `ListChangeSets` operationId).
-func (c *ClientWithResponses) ListChangeSetsWithResponse(ctx context.Context, params *ListChangeSetsParams, reqEditors ...RequestEditorFn) (*ListChangeSetsResponse, error) {
-	rsp, err := c.ListChangeSets(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListChangeSetsResponse(rsp)
-}
-
-// GetChangeSetWithResponse Get a configuration change set with its steps
-//
-// Visible to owners, admins and its author; any other caller gets change_set.not_found. See specs/change-sets.md.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /change-sets/{changeSetId} (the `GetChangeSet` operationId).
-func (c *ClientWithResponses) GetChangeSetWithResponse(ctx context.Context, changeSetId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetChangeSetResponse, error) {
-	rsp, err := c.GetChangeSet(ctx, changeSetId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetChangeSetResponse(rsp)
-}
-
-// PreviewChangeSetWithResponse Preview what applying a change set would do now
-//
-// Runs every step exactly as applying would, as the author with the caller's role, in a transaction that is rolled back, so nothing changes. A rejected step is skipped and the preview goes on. Only open change sets the caller can see; others are change_set.not_found or change_set.not_open. See specs/change-sets.md, Preview.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /change-sets/{changeSetId}/preview (the `PreviewChangeSet` operationId).
-func (c *ClientWithResponses) PreviewChangeSetWithResponse(ctx context.Context, changeSetId openapi_types.UUID, reqEditors ...RequestEditorFn) (*PreviewChangeSetResponse, error) {
-	rsp, err := c.PreviewChangeSet(ctx, changeSetId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePreviewChangeSetResponse(rsp)
-}
-
-// GetConfigWithResponse Read the workspace configuration
-//
-// Everything that shapes how the workspace works, in one document, as
-// far as the caller may see it: projects with their workflow and
-// members, teams, shared views and installed apps. Not paged. See
-// specs/config.md.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /config (the `GetConfig` operationId).
-func (c *ClientWithResponses) GetConfigWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetConfigResponse, error) {
-	rsp, err := c.GetConfig(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetConfigResponse(rsp)
-}
-
-// GetConfigSchemaWithResponse Describe how the workspace can be configured
-//
-// Every kind of configured entity, its schema, and the mutations that
-// create, change and remove it with their self-contained args
-// schemas. The same for every workspace on a server version. See
-// specs/config.md.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /config/schema (the `GetConfigSchema` operationId).
-func (c *ClientWithResponses) GetConfigSchemaWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetConfigSchemaResponse, error) {
-	rsp, err := c.GetConfigSchema(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetConfigSchemaResponse(rsp)
-}
-
-// CreateExportWithBodyWithResponse Start an export of what the caller can see
-//
-// See specs/export.md.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /exports (the `CreateExport` operationId).
-func (c *ClientWithResponses) CreateExportWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateExportResponse, error) {
-	rsp, err := c.CreateExportWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateExportResponse(rsp)
-}
-
-// CreateExportWithResponse Start an export of what the caller can see
-//
-// See specs/export.md.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /exports (the `CreateExport` operationId).
-func (c *ClientWithResponses) CreateExportWithResponse(ctx context.Context, body CreateExportJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateExportResponse, error) {
-	rsp, err := c.CreateExport(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateExportResponse(rsp)
-}
-
-// GetExportWithResponse Get an export job and, when ready, its download URL
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /exports/{exportId} (the `GetExport` operationId).
-func (c *ClientWithResponses) GetExportWithResponse(ctx context.Context, exportId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetExportResponse, error) {
-	rsp, err := c.GetExport(ctx, exportId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetExportResponse(rsp)
-}
-
-// DownloadExportWithResponse Download a ready export
-//
-// The download_url of a ready ExportJob. The signed token is the only
-// credential, so the URL works in a browser; it is valid for 24 hours,
-// and never after the export's file is deleted. The document is sent
-// gzip-compressed when the client accepts it. An unknown, expired or
-// wrongly signed URL answers 404 export.not_found. See specs/export.md.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /exports/{exportId}/download (the `DownloadExport` operationId).
-func (c *ClientWithResponses) DownloadExportWithResponse(ctx context.Context, exportId openapi_types.UUID, params *DownloadExportParams, reqEditors ...RequestEditorFn) (*DownloadExportResponse, error) {
-	rsp, err := c.DownloadExport(ctx, exportId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDownloadExportResponse(rsp)
-}
-
-// ListFavoritesWithResponse List the caller's favourites
-//
-// Humans only, in the order the caller chose. Favourites whose target no longer exists, or that the caller can no longer see, are left out. Changed with setFavorites. See specs/favorites.md.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /favorites (the `ListFavorites` operationId).
-func (c *ClientWithResponses) ListFavoritesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListFavoritesResponse, error) {
-	rsp, err := c.ListFavorites(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListFavoritesResponse(rsp)
-}
-
-// CreateImportWithBodyWithResponse Import an export document into this workspace
-//
-// Owners and admins only, with a session. See specs/export.md.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /imports (the `CreateImport` operationId).
-func (c *ClientWithResponses) CreateImportWithBodyWithResponse(ctx context.Context, params *CreateImportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateImportResponse, error) {
-	rsp, err := c.CreateImportWithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateImportResponse(rsp)
-}
-
-// CreateImportWithResponse Import an export document into this workspace
-//
-// Owners and admins only, with a session. See specs/export.md.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /imports (the `CreateImport` operationId).
-func (c *ClientWithResponses) CreateImportWithResponse(ctx context.Context, params *CreateImportParams, body CreateImportJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateImportResponse, error) {
-	rsp, err := c.CreateImport(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateImportResponse(rsp)
-}
-
-// GetImportWithResponse Get an import job
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /imports/{importId} (the `GetImport` operationId).
-func (c *ClientWithResponses) GetImportWithResponse(ctx context.Context, importId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetImportResponse, error) {
-	rsp, err := c.GetImport(ctx, importId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetImportResponse(rsp)
-}
-
-// GetInsightSeriesWithBodyWithResponse Chart how the items that match a filter moved over time
-//
-// Computes a burn-up, cumulative flow or cycle time series from the
-// audit log for the items that match a filter (specs/insights.md), so
-// agents and clients can tell whether a cycle or release is on track
-// and where work piles up. Only items the caller may see are charted.
-// More than 10,000 matching items are rejected with
-// insight.too_many_items.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /insights/series (the `GetInsightSeries` operationId).
-func (c *ClientWithResponses) GetInsightSeriesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetInsightSeriesResponse, error) {
-	rsp, err := c.GetInsightSeriesWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetInsightSeriesResponse(rsp)
-}
-
-// GetInsightSeriesWithResponse Chart how the items that match a filter moved over time
-//
-// Computes a burn-up, cumulative flow or cycle time series from the
-// audit log for the items that match a filter (specs/insights.md), so
-// agents and clients can tell whether a cycle or release is on track
-// and where work piles up. Only items the caller may see are charted.
-// More than 10,000 matching items are rejected with
-// insight.too_many_items.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /insights/series (the `GetInsightSeries` operationId).
-func (c *ClientWithResponses) GetInsightSeriesWithResponse(ctx context.Context, body GetInsightSeriesJSONRequestBody, reqEditors ...RequestEditorFn) (*GetInsightSeriesResponse, error) {
-	rsp, err := c.GetInsightSeries(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetInsightSeriesResponse(rsp)
-}
-
-// ListInvitationsWithResponse List pending invitations
-//
-// Owners and admins only. Create and revoke invitations with the inviteMember and revokeInvitation mutations.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /invitations (the `ListInvitations` operationId).
-func (c *ClientWithResponses) ListInvitationsWithResponse(ctx context.Context, params *ListInvitationsParams, reqEditors ...RequestEditorFn) (*ListInvitationsResponse, error) {
-	rsp, err := c.ListInvitations(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListInvitationsResponse(rsp)
-}
-
 // GetItemByRefWithResponse Get an item by its reference, such as `MDW-12`, with its links and attachments
 //
 // Resolves the item that holds the reference now: the project with this key, case-insensitively, and the item with this number in it. A reference that is malformed, names no item, or names an item the caller cannot see is `item.not_found`. See specs/data-model.md.
@@ -31823,46 +12591,6 @@ func (c *ClientWithResponses) GetItemByRefWithResponse(ctx context.Context, ref 
 		return nil, err
 	}
 	return ParseGetItemByRefResponse(rsp)
-}
-
-// QueryItemsWithBodyWithResponse List the items that match a filter, across the projects the caller can see
-//
-// Evaluates an item filter (specs/filters.md), the same language saved
-// views use, so agents and apps can ask precise questions such as
-// "unassigned urgent items in the Web team due this week". Ordered as
-// order_by says, then by item id. An invalid filter is rejected with
-// filter.invalid and the JSON pointer of the node at fault as detail.
-// A cursor works only with the body it was issued for.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /items/query (the `QueryItems` operationId).
-func (c *ClientWithResponses) QueryItemsWithBodyWithResponse(ctx context.Context, params *QueryItemsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*QueryItemsResponse, error) {
-	rsp, err := c.QueryItemsWithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseQueryItemsResponse(rsp)
-}
-
-// QueryItemsWithResponse List the items that match a filter, across the projects the caller can see
-//
-// Evaluates an item filter (specs/filters.md), the same language saved
-// views use, so agents and apps can ask precise questions such as
-// "unassigned urgent items in the Web team due this week". Ordered as
-// order_by says, then by item id. An invalid filter is rejected with
-// filter.invalid and the JSON pointer of the node at fault as detail.
-// A cursor works only with the body it was issued for.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /items/query (the `QueryItems` operationId).
-func (c *ClientWithResponses) QueryItemsWithResponse(ctx context.Context, params *QueryItemsParams, body QueryItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*QueryItemsResponse, error) {
-	rsp, err := c.QueryItems(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseQueryItemsResponse(rsp)
 }
 
 // GetItemWithResponse Get an item with its links and attachments
@@ -31895,8 +12623,6 @@ func (c *ClientWithResponses) ListCommentsWithResponse(ctx context.Context, item
 
 // GetItemTimelineWithResponse Get the audit timeline of an item
 //
-// The events about the item, its comments, attachments, proposals and links, newest first, followed by the history an import brought for it (marked imported; specs/export.md). Each event is included only if the caller may receive it in the pull feed (specs/permissions.md and specs/events.md): comment events need comments:read, item.access_* events need explicit access, and link events need the other item to be visible. 404 when the caller cannot see the item, and for every caller once the item is deleted (specs/events.md, Retention).
-//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /items/{itemId}/events (the `GetItemTimeline` operationId).
@@ -31911,9 +12637,7 @@ func (c *ClientWithResponses) GetItemTimelineWithResponse(ctx context.Context, i
 // GetMeWithResponse Get the current actor
 //
 // The actor the request's credentials belong to, the actor it acts on
-// behalf of (omitted when it acts for itself), the scopes it may use, its
-// workspace role and, for an agent, its autonomy level. Needs no scope,
-// so a client or the MCP server can decide what to offer from it.
+// behalf of (omitted when it acts for itself) and the scopes it was granted.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -31924,215 +12648,6 @@ func (c *ClientWithResponses) GetMeWithResponse(ctx context.Context, reqEditors 
 		return nil, err
 	}
 	return ParseGetMeResponse(rsp)
-}
-
-// ListConnectionsWithResponse List the clients you allowed to act for you
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /me/connections (the `ListConnections` operationId).
-func (c *ClientWithResponses) ListConnectionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListConnectionsResponse, error) {
-	rsp, err := c.ListConnections(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListConnectionsResponse(rsp)
-}
-
-// RevokeConnectionWithResponse Revoke a client's access and all its tokens
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /me/connections/{grantId} (the `RevokeConnection` operationId).
-func (c *ClientWithResponses) RevokeConnectionWithResponse(ctx context.Context, grantId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokeConnectionResponse, error) {
-	rsp, err := c.RevokeConnection(ctx, grantId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRevokeConnectionResponse(rsp)
-}
-
-// ListPasskeysWithResponse List your passkeys
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /me/passkeys (the `ListPasskeys` operationId).
-func (c *ClientWithResponses) ListPasskeysWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPasskeysResponse, error) {
-	rsp, err := c.ListPasskeys(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListPasskeysResponse(rsp)
-}
-
-// AddPasskeyWithBodyWithResponse Register a passkey
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /me/passkeys (the `AddPasskey` operationId).
-func (c *ClientWithResponses) AddPasskeyWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddPasskeyResponse, error) {
-	rsp, err := c.AddPasskeyWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAddPasskeyResponse(rsp)
-}
-
-// AddPasskeyWithResponse Register a passkey
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /me/passkeys (the `AddPasskey` operationId).
-func (c *ClientWithResponses) AddPasskeyWithResponse(ctx context.Context, body AddPasskeyJSONRequestBody, reqEditors ...RequestEditorFn) (*AddPasskeyResponse, error) {
-	rsp, err := c.AddPasskey(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAddPasskeyResponse(rsp)
-}
-
-// GetPasskeyRegistrationOptionsWithResponse Start registering a passkey
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /me/passkeys/options (the `GetPasskeyRegistrationOptions` operationId).
-func (c *ClientWithResponses) GetPasskeyRegistrationOptionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPasskeyRegistrationOptionsResponse, error) {
-	rsp, err := c.GetPasskeyRegistrationOptions(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetPasskeyRegistrationOptionsResponse(rsp)
-}
-
-// RemovePasskeyWithResponse Remove a passkey
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /me/passkeys/{passkeyId} (the `RemovePasskey` operationId).
-func (c *ClientWithResponses) RemovePasskeyWithResponse(ctx context.Context, passkeyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RemovePasskeyResponse, error) {
-	rsp, err := c.RemovePasskey(ctx, passkeyId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRemovePasskeyResponse(rsp)
-}
-
-// EndAllSessionsWithResponse Sign out everywhere on this workspace
-//
-// Ends every one of your sessions on this workspace, including this one, and revokes every connection you approved (see listConnections) with its tokens. The cookie is cleared. See specs/auth.md.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /me/sessions (the `EndAllSessions` operationId).
-func (c *ClientWithResponses) EndAllSessionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*EndAllSessionsResponse, error) {
-	rsp, err := c.EndAllSessions(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEndAllSessionsResponse(rsp)
-}
-
-// ListSessionsWithResponse List your sessions on this workspace
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /me/sessions (the `ListSessions` operationId).
-func (c *ClientWithResponses) ListSessionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListSessionsResponse, error) {
-	rsp, err := c.ListSessions(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListSessionsResponse(rsp)
-}
-
-// EndSessionWithResponse End one of your sessions
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /me/sessions/{sessionId} (the `EndSession` operationId).
-func (c *ClientWithResponses) EndSessionWithResponse(ctx context.Context, sessionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*EndSessionResponse, error) {
-	rsp, err := c.EndSession(ctx, sessionId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEndSessionResponse(rsp)
-}
-
-// ListMembersWithResponse List the workspace's human members
-//
-// Needs members:read. Not available to guests. email is present only for owners and admins. See specs/members.md.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /members (the `ListMembers` operationId).
-func (c *ClientWithResponses) ListMembersWithResponse(ctx context.Context, params *ListMembersParams, reqEditors ...RequestEditorFn) (*ListMembersResponse, error) {
-	rsp, err := c.ListMembers(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListMembersResponse(rsp)
-}
-
-// ListModelProvidersWithResponse List the workspace's model provider slots
-//
-// Owners and admins only, with a session. See specs/model-providers.md.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /model-providers (the `ListModelProviders` operationId).
-func (c *ClientWithResponses) ListModelProvidersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListModelProvidersResponse, error) {
-	rsp, err := c.ListModelProviders(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListModelProvidersResponse(rsp)
-}
-
-// RemoveModelProviderWithResponse Clear a model provider slot
-//
-// Owners and admins only, with a session. Emits model_provider.removed.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /model-providers/{role} (the `RemoveModelProvider` operationId).
-func (c *ClientWithResponses) RemoveModelProviderWithResponse(ctx context.Context, role string, reqEditors ...RequestEditorFn) (*RemoveModelProviderResponse, error) {
-	rsp, err := c.RemoveModelProvider(ctx, role, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRemoveModelProviderResponse(rsp)
-}
-
-// SetModelProviderWithBodyWithResponse Configure or replace a model provider slot
-//
-// Owners and admins only, with a session. The server tests the provider
-// before saving. Emits model_provider.updated. See specs/model-providers.md.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /model-providers/{role} (the `SetModelProvider` operationId).
-func (c *ClientWithResponses) SetModelProviderWithBodyWithResponse(ctx context.Context, role string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetModelProviderResponse, error) {
-	rsp, err := c.SetModelProviderWithBody(ctx, role, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseSetModelProviderResponse(rsp)
-}
-
-// SetModelProviderWithResponse Configure or replace a model provider slot
-//
-// Owners and admins only, with a session. The server tests the provider
-// before saving. Emits model_provider.updated. See specs/model-providers.md.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /model-providers/{role} (the `SetModelProvider` operationId).
-func (c *ClientWithResponses) SetModelProviderWithResponse(ctx context.Context, role string, body SetModelProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*SetModelProviderResponse, error) {
-	rsp, err := c.SetModelProvider(ctx, role, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseSetModelProviderResponse(rsp)
 }
 
 // SubmitMutationWithBodyWithResponse Submit one named mutation (all writes go through here)
@@ -32193,269 +12708,6 @@ func (c *ClientWithResponses) SubmitMutationWithResponse(ctx context.Context, bo
 		return nil, err
 	}
 	return ParseSubmitMutationResponse(rsp)
-}
-
-// ListNotificationsWithResponse List the caller's notifications, newest first
-//
-// Humans only. See specs/notifications.md.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /notifications (the `ListNotifications` operationId).
-func (c *ClientWithResponses) ListNotificationsWithResponse(ctx context.Context, params *ListNotificationsParams, reqEditors ...RequestEditorFn) (*ListNotificationsResponse, error) {
-	rsp, err := c.ListNotifications(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListNotificationsResponse(rsp)
-}
-
-// GetNotificationPreferencesWithResponse Get the caller's notification preferences
-//
-// Humans only. Every reason is listed, with its default when the caller never chose. Changed with setNotificationPreferences. See specs/notifications.md.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /notifications/preferences (the `GetNotificationPreferences` operationId).
-func (c *ClientWithResponses) GetNotificationPreferencesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetNotificationPreferencesResponse, error) {
-	rsp, err := c.GetNotificationPreferences(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetNotificationPreferencesResponse(rsp)
-}
-
-// GetUnreadNotificationCountWithResponse Count the caller's unread notifications
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /notifications/unread-count (the `GetUnreadNotificationCount` operationId).
-func (c *ClientWithResponses) GetUnreadNotificationCountWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetUnreadNotificationCountResponse, error) {
-	rsp, err := c.GetUnreadNotificationCount(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetUnreadNotificationCountResponse(rsp)
-}
-
-// GetOAuthRequestWithResponse Read a pending authorization request for the consent screen
-//
-// Session only. See specs/auth.md (Authorization code with PKCE).
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /oauth/requests/{requestId} (the `GetOAuthRequest` operationId).
-func (c *ClientWithResponses) GetOAuthRequestWithResponse(ctx context.Context, requestId RequestId, reqEditors ...RequestEditorFn) (*GetOAuthRequestResponse, error) {
-	rsp, err := c.GetOAuthRequest(ctx, requestId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetOAuthRequestResponse(rsp)
-}
-
-// ApproveOAuthRequestWithBodyWithResponse Approve an authorization request
-//
-// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required; for an installed app, neither is allowed, because the app itself acts. Returns where to send the browser.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /oauth/requests/{requestId}/approve (the `ApproveOAuthRequest` operationId).
-func (c *ClientWithResponses) ApproveOAuthRequestWithBodyWithResponse(ctx context.Context, requestId RequestId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApproveOAuthRequestResponse, error) {
-	rsp, err := c.ApproveOAuthRequestWithBody(ctx, requestId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApproveOAuthRequestResponse(rsp)
-}
-
-// ApproveOAuthRequestWithResponse Approve an authorization request
-//
-// Session only. For a client that is not an app, exactly one of agent_id and new_agent is required; for an installed app, neither is allowed, because the app itself acts. Returns where to send the browser.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /oauth/requests/{requestId}/approve (the `ApproveOAuthRequest` operationId).
-func (c *ClientWithResponses) ApproveOAuthRequestWithResponse(ctx context.Context, requestId RequestId, body ApproveOAuthRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveOAuthRequestResponse, error) {
-	rsp, err := c.ApproveOAuthRequest(ctx, requestId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApproveOAuthRequestResponse(rsp)
-}
-
-// DenyOAuthRequestWithResponse Deny an authorization request
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /oauth/requests/{requestId}/deny (the `DenyOAuthRequest` operationId).
-func (c *ClientWithResponses) DenyOAuthRequestWithResponse(ctx context.Context, requestId RequestId, reqEditors ...RequestEditorFn) (*DenyOAuthRequestResponse, error) {
-	rsp, err := c.DenyOAuthRequest(ctx, requestId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDenyOAuthRequestResponse(rsp)
-}
-
-// ListWorkspaceOidcProvidersWithResponse List the OIDC providers people can sign in with on this workspace
-//
-// Owners and admins only, with a session. Includes deployment-wide providers, which can't be changed here. See specs/auth.md, Workspace providers.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /oidc-providers (the `ListWorkspaceOidcProviders` operationId).
-func (c *ClientWithResponses) ListWorkspaceOidcProvidersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListWorkspaceOidcProvidersResponse, error) {
-	rsp, err := c.ListWorkspaceOidcProviders(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListWorkspaceOidcProvidersResponse(rsp)
-}
-
-// CreateOidcProviderWithBodyWithResponse Add an OIDC provider of the workspace's own
-//
-// Owners and admins only, with a session. The server reads the issuer's discovery document before saving. See specs/auth.md, Workspace providers.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /oidc-providers (the `CreateOidcProvider` operationId).
-func (c *ClientWithResponses) CreateOidcProviderWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOidcProviderResponse, error) {
-	rsp, err := c.CreateOidcProviderWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateOidcProviderResponse(rsp)
-}
-
-// CreateOidcProviderWithResponse Add an OIDC provider of the workspace's own
-//
-// Owners and admins only, with a session. The server reads the issuer's discovery document before saving. See specs/auth.md, Workspace providers.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /oidc-providers (the `CreateOidcProvider` operationId).
-func (c *ClientWithResponses) CreateOidcProviderWithResponse(ctx context.Context, body CreateOidcProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOidcProviderResponse, error) {
-	rsp, err := c.CreateOidcProvider(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateOidcProviderResponse(rsp)
-}
-
-// RemoveOidcProviderWithResponse Remove one of the workspace's own OIDC providers
-//
-// Owners and admins only, with a session. Accounts' links to the provider are removed too.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /oidc-providers/{providerId} (the `RemoveOidcProvider` operationId).
-func (c *ClientWithResponses) RemoveOidcProviderWithResponse(ctx context.Context, providerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RemoveOidcProviderResponse, error) {
-	rsp, err := c.RemoveOidcProvider(ctx, providerId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRemoveOidcProviderResponse(rsp)
-}
-
-// UpdateOidcProviderWithBodyWithResponse Change one of the workspace's own OIDC providers
-//
-// Owners and admins only, with a session. A client_secret left out is kept only while the issuer stays the same. See specs/auth.md, Workspace providers.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /oidc-providers/{providerId} (the `UpdateOidcProvider` operationId).
-func (c *ClientWithResponses) UpdateOidcProviderWithBodyWithResponse(ctx context.Context, providerId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateOidcProviderResponse, error) {
-	rsp, err := c.UpdateOidcProviderWithBody(ctx, providerId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateOidcProviderResponse(rsp)
-}
-
-// UpdateOidcProviderWithResponse Change one of the workspace's own OIDC providers
-//
-// Owners and admins only, with a session. A client_secret left out is kept only while the issuer stays the same. See specs/auth.md, Workspace providers.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /oidc-providers/{providerId} (the `UpdateOidcProvider` operationId).
-func (c *ClientWithResponses) UpdateOidcProviderWithResponse(ctx context.Context, providerId openapi_types.UUID, body UpdateOidcProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateOidcProviderResponse, error) {
-	rsp, err := c.UpdateOidcProvider(ctx, providerId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateOidcProviderResponse(rsp)
-}
-
-// ListPlaybooksWithResponse List the setup playbooks
-//
-// The playbooks the server offers for setting up a workspace, with
-// their questions, in the caller's language (Accept-Language). Not
-// paged. See specs/playbooks.md.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /playbooks (the `ListPlaybooks` operationId).
-func (c *ClientWithResponses) ListPlaybooksWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPlaybooksResponse, error) {
-	rsp, err := c.ListPlaybooks(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListPlaybooksResponse(rsp)
-}
-
-// RenderPlaybookWithBodyWithResponse Turn a playbook and answers into change set steps
-//
-// Returns the configuration steps the playbook makes for the answers,
-// ready for createChangeSet. Writes nothing. Names the playbook
-// creates are in the workspace's default language. Unknown playbooks
-// are playbook.not_found; answers that don't fit their questions are
-// playbook.answers_invalid with the answer's JSON pointer in detail.
-// See specs/playbooks.md.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /playbooks/{playbookId}/render (the `RenderPlaybook` operationId).
-func (c *ClientWithResponses) RenderPlaybookWithBodyWithResponse(ctx context.Context, playbookId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RenderPlaybookResponse, error) {
-	rsp, err := c.RenderPlaybookWithBody(ctx, playbookId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRenderPlaybookResponse(rsp)
-}
-
-// RenderPlaybookWithResponse Turn a playbook and answers into change set steps
-//
-// Returns the configuration steps the playbook makes for the answers,
-// ready for createChangeSet. Writes nothing. Names the playbook
-// creates are in the workspace's default language. Unknown playbooks
-// are playbook.not_found; answers that don't fit their questions are
-// playbook.answers_invalid with the answer's JSON pointer in detail.
-// See specs/playbooks.md.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /playbooks/{playbookId}/render (the `RenderPlaybook` operationId).
-func (c *ClientWithResponses) RenderPlaybookWithResponse(ctx context.Context, playbookId string, body RenderPlaybookJSONRequestBody, reqEditors ...RequestEditorFn) (*RenderPlaybookResponse, error) {
-	rsp, err := c.RenderPlaybook(ctx, playbookId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRenderPlaybookResponse(rsp)
-}
-
-// GetPreferencesWithResponse Get the caller's preferences
-//
-// Humans only. Every key, with system for those never set. Changed with setPreferences. See specs/preferences.md.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /preferences (the `GetPreferences` operationId).
-func (c *ClientWithResponses) GetPreferencesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPreferencesResponse, error) {
-	rsp, err := c.GetPreferences(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetPreferencesResponse(rsp)
 }
 
 // ListProjectsWithResponse List the projects the caller can see
@@ -32529,75 +12781,6 @@ func (c *ClientWithResponses) GetProposalWithResponse(ctx context.Context, propo
 		return nil, err
 	}
 	return ParseGetProposalResponse(rsp)
-}
-
-// ListPushSubscriptionsWithResponse List the caller's registered devices
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /push-subscriptions (the `ListPushSubscriptions` operationId).
-func (c *ClientWithResponses) ListPushSubscriptionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPushSubscriptionsResponse, error) {
-	rsp, err := c.ListPushSubscriptions(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListPushSubscriptionsResponse(rsp)
-}
-
-// CreatePushSubscriptionWithBodyWithResponse Register a device for push notifications
-//
-// Humans with a session only. See specs/notifications.md.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /push-subscriptions (the `CreatePushSubscription` operationId).
-func (c *ClientWithResponses) CreatePushSubscriptionWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePushSubscriptionResponse, error) {
-	rsp, err := c.CreatePushSubscriptionWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreatePushSubscriptionResponse(rsp)
-}
-
-// CreatePushSubscriptionWithResponse Register a device for push notifications
-//
-// Humans with a session only. See specs/notifications.md.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /push-subscriptions (the `CreatePushSubscription` operationId).
-func (c *ClientWithResponses) CreatePushSubscriptionWithResponse(ctx context.Context, body CreatePushSubscriptionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePushSubscriptionResponse, error) {
-	rsp, err := c.CreatePushSubscription(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreatePushSubscriptionResponse(rsp)
-}
-
-// DeletePushSubscriptionWithResponse Remove a registered device
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /push-subscriptions/{subscriptionId} (the `DeletePushSubscription` operationId).
-func (c *ClientWithResponses) DeletePushSubscriptionWithResponse(ctx context.Context, subscriptionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeletePushSubscriptionResponse, error) {
-	rsp, err := c.DeletePushSubscription(ctx, subscriptionId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeletePushSubscriptionResponse(rsp)
-}
-
-// GetVapidPublicKeyWithResponse Get the deployment's VAPID public key for Web Push
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /push/vapid-public-key (the `GetVapidPublicKey` operationId).
-func (c *ClientWithResponses) GetVapidPublicKeyWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetVapidPublicKeyResponse, error) {
-	rsp, err := c.GetVapidPublicKey(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetVapidPublicKeyResponse(rsp)
 }
 
 // SearchItemsWithResponse Search or filter items across the projects the caller can see
@@ -32687,8 +12870,6 @@ func (c *ClientWithResponses) SyncEventsWithResponse(ctx context.Context, params
 
 // SyncSnapshotWithResponse Get a sync snapshot for the given scopes
 //
-// Project ids that do not exist or that the caller may not see are left out without an error, as on the sync stream. Items need items:read and comments comments:read; without them those lists are empty.
-//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /sync/snapshot (the `SyncSnapshot` operationId).
@@ -32715,107 +12896,6 @@ func (c *ClientWithResponses) SyncStreamWithResponse(ctx context.Context, params
 		return nil, err
 	}
 	return ParseSyncStreamResponse(rsp)
-}
-
-// ListTeamsWithResponse List the teams the caller can see
-//
-// Ordered by key. Guests see only the teams they are in.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /teams (the `ListTeams` operationId).
-func (c *ClientWithResponses) ListTeamsWithResponse(ctx context.Context, params *ListTeamsParams, reqEditors ...RequestEditorFn) (*ListTeamsResponse, error) {
-	rsp, err := c.ListTeams(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListTeamsResponse(rsp)
-}
-
-// GetTeamWithResponse Get a team
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /teams/{teamId} (the `GetTeam` operationId).
-func (c *ClientWithResponses) GetTeamWithResponse(ctx context.Context, teamId TeamId, reqEditors ...RequestEditorFn) (*GetTeamResponse, error) {
-	rsp, err := c.GetTeam(ctx, teamId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetTeamResponse(rsp)
-}
-
-// ListViewsWithResponse List the saved views the caller can see
-//
-// Shared views whose scope the caller can see, and the caller's own personal views, oldest first. scope_kind and scope_id narrow the list to one scope.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /views (the `ListViews` operationId).
-func (c *ClientWithResponses) ListViewsWithResponse(ctx context.Context, params *ListViewsParams, reqEditors ...RequestEditorFn) (*ListViewsResponse, error) {
-	rsp, err := c.ListViews(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListViewsResponse(rsp)
-}
-
-// GetViewWithResponse Get a saved view
-//
-// To list its items, pass its filter, combined with its scope, to queryItems (specs/views.md).
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /views/{viewId} (the `GetView` operationId).
-func (c *ClientWithResponses) GetViewWithResponse(ctx context.Context, viewId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetViewResponse, error) {
-	rsp, err := c.GetView(ctx, viewId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetViewResponse(rsp)
-}
-
-// ParseListActorsResponse parses an HTTP response from a ListActorsWithResponse call
-func ParseListActorsResponse(rsp *http.Response) (*ListActorsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListActorsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Actors     []ActorListEntry          `json:"actors"`
-			NextCursor nullable.Nullable[string] `json:"next_cursor"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
 }
 
 // ParseListAgentsResponse parses an HTTP response from a ListAgentsWithResponse call
@@ -32849,13 +12929,6 @@ func ParseListAgentsResponse(rsp *http.Response) (*ListAgentsResponse, error) {
 		}
 		response.ApplicationproblemJSON400 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
 	}
 
 	return response, nil
@@ -32881,13 +12954,6 @@ func ParseGetAgentResponse(rsp *http.Response) (*GetAgentResponse, error) {
 			return nil, err
 		}
 		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Problem
@@ -32969,13 +13035,6 @@ func ParseGetAgentStatsResponse(rsp *http.Response) (*GetAgentStatsResponse, err
 		}
 		response.ApplicationproblemJSON400 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -33037,74 +13096,6 @@ func ParseInstallAppResponse(rsp *http.Response) (*InstallAppResponse, error) {
 		}
 		response.JSON201 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON409 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePreviewAppManifestResponse parses an HTTP response from a PreviewAppManifestWithResponse call
-func ParsePreviewAppManifestResponse(rsp *http.Response) (*PreviewAppManifestResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PreviewAppManifestResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AppManifestPreview
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON422 = &dest
-
 	}
 
 	return response, nil
@@ -33121,106 +13112,6 @@ func ParseUninstallAppResponse(rsp *http.Response) (*UninstallAppResponse, error
 	response := &UninstallAppResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetAppResponse parses an HTTP response from a GetAppWithResponse call
-func ParseGetAppResponse(rsp *http.Response) (*GetAppResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetAppResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest App
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateAppResponse parses an HTTP response from a UpdateAppWithResponse call
-func ParseUpdateAppResponse(rsp *http.Response) (*UpdateAppResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateAppResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest App
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON422 = &dest
-
 	}
 
 	return response, nil
@@ -33302,879 +13193,6 @@ func ParseRotateWebhookSecretResponse(rsp *http.Response) (*RotateWebhookSecretR
 	return response, nil
 }
 
-// ParseAssistSetupResponse parses an HTTP response from a AssistSetupWithResponse call
-func ParseAssistSetupResponse(rsp *http.Response) (*AssistSetupResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &AssistSetupResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AssistantSetupResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON409 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON413 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON502 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 504:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON504 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseRequestEmailCodeResponse parses an HTTP response from a RequestEmailCodeWithResponse call
-func ParseRequestEmailCodeResponse(rsp *http.Response) (*RequestEmailCodeResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RequestEmailCodeResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 202:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON429 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseVerifyEmailCodeResponse parses an HTTP response from a VerifyEmailCodeWithResponse call
-func ParseVerifyEmailCodeResponse(rsp *http.Response) (*VerifyEmailCodeResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &VerifyEmailCodeResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest SignedIn
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON429 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		var headers VerifyEmailCodeResponse200Headers
-		if values := rsp.Header.Values("Set-Cookie"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Set-Cookie", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.SetCookie = &value
-		}
-		response.Headers200 = &headers
-	}
-
-	return response, nil
-}
-
-// ParseFinishOidcSignInResponse parses an HTTP response from a FinishOidcSignInWithResponse call
-func ParseFinishOidcSignInResponse(rsp *http.Response) (*FinishOidcSignInResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &FinishOidcSignInResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseListOidcProvidersResponse parses an HTTP response from a ListOidcProvidersWithResponse call
-func ParseListOidcProvidersResponse(rsp *http.Response) (*ListOidcProvidersResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListOidcProvidersResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Providers []OidcProviderSummary `json:"providers"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseStartOidcSignInResponse parses an HTTP response from a StartOidcSignInWithResponse call
-func ParseStartOidcSignInResponse(rsp *http.Response) (*StartOidcSignInResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &StartOidcSignInResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 302:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetPasskeySignInOptionsResponse parses an HTTP response from a GetPasskeySignInOptionsWithResponse call
-func ParseGetPasskeySignInOptionsResponse(rsp *http.Response) (*GetPasskeySignInOptionsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetPasskeySignInOptionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest WebAuthnChallenge
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON429 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseVerifyPasskeySignInResponse parses an HTTP response from a VerifyPasskeySignInWithResponse call
-func ParseVerifyPasskeySignInResponse(rsp *http.Response) (*VerifyPasskeySignInResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &VerifyPasskeySignInResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest SignedIn
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON429 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		var headers VerifyPasskeySignInResponse200Headers
-		if values := rsp.Header.Values("Set-Cookie"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Set-Cookie", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.SetCookie = &value
-		}
-		response.Headers200 = &headers
-	}
-
-	return response, nil
-}
-
-// ParseSignOutResponse parses an HTTP response from a SignOutWithResponse call
-func ParseSignOutResponse(rsp *http.Response) (*SignOutResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &SignOutResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListChangeSetsResponse parses an HTTP response from a ListChangeSetsWithResponse call
-func ParseListChangeSetsResponse(rsp *http.Response) (*ListChangeSetsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListChangeSetsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ChangeSetList
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetChangeSetResponse parses an HTTP response from a GetChangeSetWithResponse call
-func ParseGetChangeSetResponse(rsp *http.Response) (*GetChangeSetResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetChangeSetResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// ChangeSet Configuration changes drafted together and applied together. See specs/change-sets.md.
-			ChangeSet ChangeSet `json:"change_set"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePreviewChangeSetResponse parses an HTTP response from a PreviewChangeSetWithResponse call
-func ParsePreviewChangeSetResponse(rsp *http.Response) (*PreviewChangeSetResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PreviewChangeSetResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ChangeSetPreview
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetConfigResponse parses an HTTP response from a GetConfigWithResponse call
-func ParseGetConfigResponse(rsp *http.Response) (*GetConfigResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetConfigResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest WorkspaceConfig
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetConfigSchemaResponse parses an HTTP response from a GetConfigSchemaWithResponse call
-func ParseGetConfigSchemaResponse(rsp *http.Response) (*GetConfigSchemaResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetConfigSchemaResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ConfigSchema
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateExportResponse parses an HTTP response from a CreateExportWithResponse call
-func ParseCreateExportResponse(rsp *http.Response) (*CreateExportResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateExportResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
-		var dest ExportJob
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON202 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetExportResponse parses an HTTP response from a GetExportWithResponse call
-func ParseGetExportResponse(rsp *http.Response) (*GetExportResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetExportResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ExportJob
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDownloadExportResponse parses an HTTP response from a DownloadExportWithResponse call
-func ParseDownloadExportResponse(rsp *http.Response) (*DownloadExportResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DownloadExportResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ExportDocument
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListFavoritesResponse parses an HTTP response from a ListFavoritesWithResponse call
-func ParseListFavoritesResponse(rsp *http.Response) (*ListFavoritesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListFavoritesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Favorites []Favorite `json:"favorites"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateImportResponse parses an HTTP response from a CreateImportWithResponse call
-func ParseCreateImportResponse(rsp *http.Response) (*CreateImportResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateImportResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
-		var dest ImportJob
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON202 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON413 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetImportResponse parses an HTTP response from a GetImportWithResponse call
-func ParseGetImportResponse(rsp *http.Response) (*GetImportResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetImportResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ImportJob
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetInsightSeriesResponse parses an HTTP response from a GetInsightSeriesWithResponse call
-func ParseGetInsightSeriesResponse(rsp *http.Response) (*GetInsightSeriesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetInsightSeriesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest InsightSeries
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 415:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON415 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListInvitationsResponse parses an HTTP response from a ListInvitationsWithResponse call
-func ParseListInvitationsResponse(rsp *http.Response) (*ListInvitationsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListInvitationsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Invitations []Invitation              `json:"invitations"`
-			NextCursor  nullable.Nullable[string] `json:"next_cursor"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseGetItemByRefResponse parses an HTTP response from a GetItemByRefWithResponse call
 func ParseGetItemByRefResponse(rsp *http.Response) (*GetItemByRefResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -34196,69 +13214,12 @@ func ParseGetItemByRefResponse(rsp *http.Response) (*GetItemByRefResponse, error
 		}
 		response.JSON200 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseQueryItemsResponse parses an HTTP response from a QueryItemsWithResponse call
-func ParseQueryItemsResponse(rsp *http.Response) (*QueryItemsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &QueryItemsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Items      []Item                    `json:"items"`
-			NextCursor nullable.Nullable[string] `json:"next_cursor"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 415:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON415 = &dest
 
 	}
 
@@ -34285,13 +13246,6 @@ func ParseGetItemResponse(rsp *http.Response) (*GetItemResponse, error) {
 			return nil, err
 		}
 		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Problem
@@ -34333,13 +13287,6 @@ func ParseListCommentsResponse(rsp *http.Response) (*ListCommentsResponse, error
 		}
 		response.ApplicationproblemJSON400 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -34380,13 +13327,6 @@ func ParseGetItemTimelineResponse(rsp *http.Response) (*GetItemTimelineResponse,
 		}
 		response.ApplicationproblemJSON400 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -34426,504 +13366,6 @@ func ParseGetMeResponse(rsp *http.Response) (*GetMeResponse, error) {
 			return nil, err
 		}
 		response.ApplicationproblemJSON401 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListConnectionsResponse parses an HTTP response from a ListConnectionsWithResponse call
-func ParseListConnectionsResponse(rsp *http.Response) (*ListConnectionsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListConnectionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Connections []OAuthGrant `json:"connections"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseRevokeConnectionResponse parses an HTTP response from a RevokeConnectionWithResponse call
-func ParseRevokeConnectionResponse(rsp *http.Response) (*RevokeConnectionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RevokeConnectionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListPasskeysResponse parses an HTTP response from a ListPasskeysWithResponse call
-func ParseListPasskeysResponse(rsp *http.Response) (*ListPasskeysResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListPasskeysResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Passkeys []Passkey `json:"passkeys"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseAddPasskeyResponse parses an HTTP response from a AddPasskeyWithResponse call
-func ParseAddPasskeyResponse(rsp *http.Response) (*AddPasskeyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &AddPasskeyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest Passkey
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetPasskeyRegistrationOptionsResponse parses an HTTP response from a GetPasskeyRegistrationOptionsWithResponse call
-func ParseGetPasskeyRegistrationOptionsResponse(rsp *http.Response) (*GetPasskeyRegistrationOptionsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetPasskeyRegistrationOptionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest WebAuthnChallenge
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseRemovePasskeyResponse parses an HTTP response from a RemovePasskeyWithResponse call
-func ParseRemovePasskeyResponse(rsp *http.Response) (*RemovePasskeyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RemovePasskeyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseEndAllSessionsResponse parses an HTTP response from a EndAllSessionsWithResponse call
-func ParseEndAllSessionsResponse(rsp *http.Response) (*EndAllSessionsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EndAllSessionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListSessionsResponse parses an HTTP response from a ListSessionsWithResponse call
-func ParseListSessionsResponse(rsp *http.Response) (*ListSessionsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListSessionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Sessions []Session `json:"sessions"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseEndSessionResponse parses an HTTP response from a EndSessionWithResponse call
-func ParseEndSessionResponse(rsp *http.Response) (*EndSessionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EndSessionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListMembersResponse parses an HTTP response from a ListMembersWithResponse call
-func ParseListMembersResponse(rsp *http.Response) (*ListMembersResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListMembersResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Members    []Member                  `json:"members"`
-			NextCursor nullable.Nullable[string] `json:"next_cursor"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListModelProvidersResponse parses an HTTP response from a ListModelProvidersWithResponse call
-func ParseListModelProvidersResponse(rsp *http.Response) (*ListModelProvidersResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListModelProvidersResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Chat       nullable.Nullable[ModelProvider] `json:"chat"`
-			Embeddings nullable.Nullable[ModelProvider] `json:"embeddings"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseRemoveModelProviderResponse parses an HTTP response from a RemoveModelProviderWithResponse call
-func ParseRemoveModelProviderResponse(rsp *http.Response) (*RemoveModelProviderResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RemoveModelProviderResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseSetModelProviderResponse parses an HTTP response from a SetModelProviderWithResponse call
-func ParseSetModelProviderResponse(rsp *http.Response) (*SetModelProviderResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &SetModelProviderResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ModelProvider
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON422 = &dest
 
 	}
 
@@ -35019,569 +13461,6 @@ func ParseSubmitMutationResponse(rsp *http.Response) (*SubmitMutationResponse, e
 	return response, nil
 }
 
-// ParseListNotificationsResponse parses an HTTP response from a ListNotificationsWithResponse call
-func ParseListNotificationsResponse(rsp *http.Response) (*ListNotificationsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListNotificationsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			NextCursor    nullable.Nullable[string] `json:"next_cursor"`
-			Notifications []Notification            `json:"notifications"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetNotificationPreferencesResponse parses an HTTP response from a GetNotificationPreferencesWithResponse call
-func ParseGetNotificationPreferencesResponse(rsp *http.Response) (*GetNotificationPreferencesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetNotificationPreferencesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest NotificationPreferences
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetUnreadNotificationCountResponse parses an HTTP response from a GetUnreadNotificationCountWithResponse call
-func ParseGetUnreadNotificationCountResponse(rsp *http.Response) (*GetUnreadNotificationCountResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetUnreadNotificationCountResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Unread int `json:"unread"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetOAuthRequestResponse parses an HTTP response from a GetOAuthRequestWithResponse call
-func ParseGetOAuthRequestResponse(rsp *http.Response) (*GetOAuthRequestResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetOAuthRequestResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest OAuthRequest
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseApproveOAuthRequestResponse parses an HTTP response from a ApproveOAuthRequestWithResponse call
-func ParseApproveOAuthRequestResponse(rsp *http.Response) (*ApproveOAuthRequestResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ApproveOAuthRequestResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest OAuthRedirect
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDenyOAuthRequestResponse parses an HTTP response from a DenyOAuthRequestWithResponse call
-func ParseDenyOAuthRequestResponse(rsp *http.Response) (*DenyOAuthRequestResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DenyOAuthRequestResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest OAuthRedirect
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListWorkspaceOidcProvidersResponse parses an HTTP response from a ListWorkspaceOidcProvidersWithResponse call
-func ParseListWorkspaceOidcProvidersResponse(rsp *http.Response) (*ListWorkspaceOidcProvidersResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListWorkspaceOidcProvidersResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Providers []OidcProvider `json:"providers"`
-
-			// RedirectUri The callback address to register at the provider
-			RedirectUri string `json:"redirect_uri"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateOidcProviderResponse parses an HTTP response from a CreateOidcProviderWithResponse call
-func ParseCreateOidcProviderResponse(rsp *http.Response) (*CreateOidcProviderResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateOidcProviderResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest OidcProvider
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON409 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseRemoveOidcProviderResponse parses an HTTP response from a RemoveOidcProviderWithResponse call
-func ParseRemoveOidcProviderResponse(rsp *http.Response) (*RemoveOidcProviderResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RemoveOidcProviderResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateOidcProviderResponse parses an HTTP response from a UpdateOidcProviderWithResponse call
-func ParseUpdateOidcProviderResponse(rsp *http.Response) (*UpdateOidcProviderResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateOidcProviderResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest OidcProvider
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON409 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListPlaybooksResponse parses an HTTP response from a ListPlaybooksWithResponse call
-func ParseListPlaybooksResponse(rsp *http.Response) (*ListPlaybooksResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListPlaybooksResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Playbooks []PlaybookSummary `json:"playbooks"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseRenderPlaybookResponse parses an HTTP response from a RenderPlaybookWithResponse call
-func ParseRenderPlaybookResponse(rsp *http.Response) (*RenderPlaybookResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RenderPlaybookResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest RenderedPlaybook
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetPreferencesResponse parses an HTTP response from a GetPreferencesWithResponse call
-func ParseGetPreferencesResponse(rsp *http.Response) (*GetPreferencesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetPreferencesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Preferences
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseListProjectsResponse parses an HTTP response from a ListProjectsWithResponse call
 func ParseListProjectsResponse(rsp *http.Response) (*ListProjectsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -35610,13 +13489,6 @@ func ParseListProjectsResponse(rsp *http.Response) (*ListProjectsResponse, error
 		}
 		response.ApplicationproblemJSON400 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
 	}
 
 	return response, nil
@@ -35642,13 +13514,6 @@ func ParseGetProjectResponse(rsp *http.Response) (*GetProjectResponse, error) {
 			return nil, err
 		}
 		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Problem
@@ -35690,13 +13555,6 @@ func ParseListItemsResponse(rsp *http.Response) (*ListItemsResponse, error) {
 		}
 		response.ApplicationproblemJSON400 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -35737,13 +13595,6 @@ func ParseListProposalsResponse(rsp *http.Response) (*ListProposalsResponse, err
 		}
 		response.ApplicationproblemJSON400 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
 	}
 
 	return response, nil
@@ -35766,174 +13617,6 @@ func ParseGetProposalResponse(rsp *http.Response) (*GetProposalResponse, error) 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
 			Proposal Proposal `json:"proposal"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListPushSubscriptionsResponse parses an HTTP response from a ListPushSubscriptionsWithResponse call
-func ParseListPushSubscriptionsResponse(rsp *http.Response) (*ListPushSubscriptionsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListPushSubscriptionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Subscriptions []PushSubscription `json:"subscriptions"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreatePushSubscriptionResponse parses an HTTP response from a CreatePushSubscriptionWithResponse call
-func ParseCreatePushSubscriptionResponse(rsp *http.Response) (*CreatePushSubscriptionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreatePushSubscriptionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest PushSubscription
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeletePushSubscriptionResponse parses an HTTP response from a DeletePushSubscriptionWithResponse call
-func ParseDeletePushSubscriptionResponse(rsp *http.Response) (*DeletePushSubscriptionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeletePushSubscriptionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetVapidPublicKeyResponse parses an HTTP response from a GetVapidPublicKeyWithResponse call
-func ParseGetVapidPublicKeyResponse(rsp *http.Response) (*GetVapidPublicKeyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetVapidPublicKeyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Key Uncompressed P-256 public key, base64url without padding, as PushManager.subscribe expects for applicationServerKey
-			Key string `json:"key"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -35980,13 +13663,6 @@ func ParseSearchItemsResponse(rsp *http.Response) (*SearchItemsResponse, error) 
 		}
 		response.ApplicationproblemJSON400 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -36030,13 +13706,6 @@ func ParseFindSimilarItemsResponse(rsp *http.Response) (*FindSimilarItemsRespons
 			return nil, err
 		}
 		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Problem
@@ -36118,20 +13787,6 @@ func ParseSyncSnapshotResponse(rsp *http.Response) (*SyncSnapshotResponse, error
 		}
 		response.JSON200 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
 	}
 
 	return response, nil
@@ -36170,172 +13825,6 @@ func ParseSyncStreamResponse(rsp *http.Response) (*SyncStreamResponse, error) {
 
 	case rsp.StatusCode == 410:
 		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListTeamsResponse parses an HTTP response from a ListTeamsWithResponse call
-func ParseListTeamsResponse(rsp *http.Response) (*ListTeamsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListTeamsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			NextCursor nullable.Nullable[string] `json:"next_cursor"`
-			Teams      []Team                    `json:"teams"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetTeamResponse parses an HTTP response from a GetTeamWithResponse call
-func ParseGetTeamResponse(rsp *http.Response) (*GetTeamResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetTeamResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Team
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListViewsResponse parses an HTTP response from a ListViewsWithResponse call
-func ParseListViewsResponse(rsp *http.Response) (*ListViewsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListViewsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			NextCursor nullable.Nullable[string] `json:"next_cursor"`
-			Views      []View                    `json:"views"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetViewResponse parses an HTTP response from a GetViewWithResponse call
-func ParseGetViewResponse(rsp *http.Response) (*GetViewResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetViewResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest View
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSON404 = &dest
 
 	}
 
