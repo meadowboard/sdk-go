@@ -123,6 +123,23 @@ go s.Run(ctx) // follows the event feed and pushes Meadowboard's changes
 go s.IssueChanged(ctx, "acme/api#12")
 ```
 
+### Linking pull requests, branches and commits
+
+The `devlinks` package records which pull requests, branches and commits on a code forge name which items, such as `MDW-12` in a branch name, a commit message or a pull request title. It resolves each reference through the API, so it only links items the app may see. When a pull request that says it closes an item ("Fixes MDW-12", "closes", "resolves") is merged, it proposes moving the item to done, with the pull request as evidence.
+
+```go
+l := &devlinks.Linker{
+	Client:   c, // an app token with items:read, items:propose and projects:read
+	Store:    myStore,    // keeps the links, for example for a side panel on items
+	Messages: myMessages, // the localised rationale of the proposal
+}
+// From a verified forge webhook:
+err := l.PullRequest(ctx, devlinks.PullRequestEvent{
+	Repository: "acme/api", Number: 7, URL: prURL, Title: "Fix the checkout button",
+	Body: "Fixes MDW-12.", Branch: "mdw-12-checkout", State: "merged", UpdatedAt: time.Now(),
+})
+```
+
 ## How the client is generated
 
 The API contract lives in [`specs/`](https://github.com/meadowboard/server/tree/main/specs) in `meadowboard/server` and is released on `specs-vX.Y.Z` tags. `SPECS_VERSION` pins the specs release (or commit) this SDK is built from.
