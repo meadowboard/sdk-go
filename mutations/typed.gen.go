@@ -65,6 +65,7 @@ const (
 	NameUpdateWorkspaceSettings    = "updateWorkspaceSettings"
 	NameCreateField                = "createField"
 	NameUpdateField                = "updateField"
+	NameReorderFields              = "reorderFields"
 	NameArchiveField               = "archiveField"
 	NameUnarchiveField             = "unarchiveField"
 	NameCreateAutomation           = "createAutomation"
@@ -146,6 +147,7 @@ var Catalog = map[string]Info{
 	NameUpdateWorkspaceSettings:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"settings.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{}},
 	NameCreateField:                {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"field.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"field.key_taken": 422, "field.limit_reached": 422, "project.archived": 400, "project.not_found": 404}},
 	NameUpdateField:                {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"field.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"field.not_found": 404, "field.option_in_use": 422, "project.archived": 400}},
+	NameReorderFields:              {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"field.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"field.not_found": 404, "project.archived": 400, "project.not_found": 404}},
 	NameArchiveField:               {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"field.archived"}, Commutative: true, Risk: "high", Reasons: map[string]int{"field.not_found": 404, "project.archived": 400}},
 	NameUnarchiveField:             {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"field.unarchived"}, Commutative: true, Risk: "high", Reasons: map[string]int{"field.not_found": 404, "project.archived": 400}},
 	NameCreateAutomation:           {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"automation.created", "actor.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"automation.action_invalid": 422, "automation.limit_reached": 422, "filter.invalid": 400, "project.archived": 400, "project.not_found": 404}},
@@ -871,6 +873,19 @@ func UpdateField(ctx context.Context, c *meadowboard.Client, args gen.UpdateFiel
 // UpdateField submits updateField version 1. See the package-level UpdateField.
 func (s *Submitter) UpdateField(ctx context.Context, args gen.UpdateFieldArgs, opts ...Option) (*Result, error) {
 	return s.Submit(ctx, newRequest(NameUpdateField, 1, args, opts))
+}
+
+// ReorderFields submits reorderFields version 1.
+// Put the fields of one scope in a new order. See specs/mutations/reorderFields.md.
+//
+// Scopes: projects:write. Events: field.updated.
+func ReorderFields(ctx context.Context, c *meadowboard.Client, args gen.ReorderFieldsArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).ReorderFields(ctx, args, opts...)
+}
+
+// ReorderFields submits reorderFields version 1. See the package-level ReorderFields.
+func (s *Submitter) ReorderFields(ctx context.Context, args gen.ReorderFieldsArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameReorderFields, 1, args, opts))
 }
 
 // ArchiveField submits archiveField version 1.

@@ -485,22 +485,22 @@ func (e AppBridgeConnectV) Valid() bool {
 
 // Defines values for AppBridgeContextSlot.
 const (
-	AttachmentSource AppBridgeContextSlot = "attachment_source"
-	ItemAction       AppBridgeContextSlot = "item_action"
-	ItemSidePanel    AppBridgeContextSlot = "item_side_panel"
-	SettingsPage     AppBridgeContextSlot = "settings_page"
+	AppBridgeContextSlotAttachmentSource AppBridgeContextSlot = "attachment_source"
+	AppBridgeContextSlotItemAction       AppBridgeContextSlot = "item_action"
+	AppBridgeContextSlotItemSidePanel    AppBridgeContextSlot = "item_side_panel"
+	AppBridgeContextSlotSettingsPage     AppBridgeContextSlot = "settings_page"
 )
 
 // Valid indicates whether the value is a known member of the AppBridgeContextSlot enum.
 func (e AppBridgeContextSlot) Valid() bool {
 	switch e {
-	case AttachmentSource:
+	case AppBridgeContextSlotAttachmentSource:
 		return true
-	case ItemAction:
+	case AppBridgeContextSlotItemAction:
 		return true
-	case ItemSidePanel:
+	case AppBridgeContextSlotItemSidePanel:
 		return true
-	case SettingsPage:
+	case AppBridgeContextSlotSettingsPage:
 		return true
 	default:
 		return false
@@ -966,6 +966,63 @@ func (e AppManifestUiItemActionsSize) Valid() bool {
 	}
 }
 
+// Defines values for AppToolResultContentType.
+const (
+	AppToolResultContentTypeResourceLink AppToolResultContentType = "resource_link"
+	AppToolResultContentTypeText         AppToolResultContentType = "text"
+)
+
+// Valid indicates whether the value is a known member of the AppToolResultContentType enum.
+func (e AppToolResultContentType) Valid() bool {
+	switch e {
+	case AppToolResultContentTypeResourceLink:
+		return true
+	case AppToolResultContentTypeText:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppUiActionMode.
+const (
+	AppUiActionModeDeclarative AppUiActionMode = "declarative"
+	AppUiActionModeIframe      AppUiActionMode = "iframe"
+)
+
+// Valid indicates whether the value is a known member of the AppUiActionMode enum.
+func (e AppUiActionMode) Valid() bool {
+	switch e {
+	case AppUiActionModeDeclarative:
+		return true
+	case AppUiActionModeIframe:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppUiActionSize.
+const (
+	AppUiActionSizeLarge  AppUiActionSize = "large"
+	AppUiActionSizeMedium AppUiActionSize = "medium"
+	AppUiActionSizeSmall  AppUiActionSize = "small"
+)
+
+// Valid indicates whether the value is a known member of the AppUiActionSize enum.
+func (e AppUiActionSize) Valid() bool {
+	switch e {
+	case AppUiActionSizeLarge:
+		return true
+	case AppUiActionSizeMedium:
+		return true
+	case AppUiActionSizeSmall:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AppUiNodeTone.
 const (
 	AppUiNodeToneDanger  AppUiNodeTone = "danger"
@@ -1029,6 +1086,27 @@ func (e AppUiNodeType) Valid() bool {
 	}
 }
 
+// Defines values for AppUiRenderRequestSlot.
+const (
+	AppUiRenderRequestSlotItemAction    AppUiRenderRequestSlot = "item_action"
+	AppUiRenderRequestSlotItemSidePanel AppUiRenderRequestSlot = "item_side_panel"
+	AppUiRenderRequestSlotSettingsPage  AppUiRenderRequestSlot = "settings_page"
+)
+
+// Valid indicates whether the value is a known member of the AppUiRenderRequestSlot enum.
+func (e AppUiRenderRequestSlot) Valid() bool {
+	switch e {
+	case AppUiRenderRequestSlotItemAction:
+		return true
+	case AppUiRenderRequestSlotItemSidePanel:
+		return true
+	case AppUiRenderRequestSlotSettingsPage:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AppUiSlotMode.
 const (
 	AppUiSlotModeDeclarative AppUiSlotMode = "declarative"
@@ -1062,6 +1140,45 @@ func (e AppUiSlotSize) Valid() bool {
 	case AppUiSlotSizeMedium:
 		return true
 	case AppUiSlotSizeSmall:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppUiSurfaceMode.
+const (
+	AppUiSurfaceModeDeclarative AppUiSurfaceMode = "declarative"
+	AppUiSurfaceModeIframe      AppUiSurfaceMode = "iframe"
+)
+
+// Valid indicates whether the value is a known member of the AppUiSurfaceMode enum.
+func (e AppUiSurfaceMode) Valid() bool {
+	switch e {
+	case AppUiSurfaceModeDeclarative:
+		return true
+	case AppUiSurfaceModeIframe:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppUiSurfaceSize.
+const (
+	AppUiSurfaceSizeLarge  AppUiSurfaceSize = "large"
+	AppUiSurfaceSizeMedium AppUiSurfaceSize = "medium"
+	AppUiSurfaceSizeSmall  AppUiSurfaceSize = "small"
+)
+
+// Valid indicates whether the value is a known member of the AppUiSurfaceSize enum.
+func (e AppUiSurfaceSize) Valid() bool {
+	switch e {
+	case AppUiSurfaceSizeLarge:
+		return true
+	case AppUiSurfaceSizeMedium:
+		return true
+	case AppUiSurfaceSizeSmall:
 		return true
 	default:
 		return false
@@ -1445,16 +1562,16 @@ func (e ConfigSchemaKindsMutationsOp) Valid() bool {
 
 // Defines values for ConfigSchemaKindsMutationsRisk.
 const (
-	High ConfigSchemaKindsMutationsRisk = "high"
-	Low  ConfigSchemaKindsMutationsRisk = "low"
+	ConfigSchemaKindsMutationsRiskHigh ConfigSchemaKindsMutationsRisk = "high"
+	ConfigSchemaKindsMutationsRiskLow  ConfigSchemaKindsMutationsRisk = "low"
 )
 
 // Valid indicates whether the value is a known member of the ConfigSchemaKindsMutationsRisk enum.
 func (e ConfigSchemaKindsMutationsRisk) Valid() bool {
 	switch e {
-	case High:
+	case ConfigSchemaKindsMutationsRiskHigh:
 		return true
-	case Low:
+	case ConfigSchemaKindsMutationsRiskLow:
 		return true
 	default:
 		return false
@@ -3576,42 +3693,6 @@ func (e ItemOrderDirection) Valid() bool {
 	}
 }
 
-// Defines values for ItemOrderField.
-const (
-	ItemOrderFieldCreatedAt ItemOrderField = "created_at"
-	ItemOrderFieldDueOn     ItemOrderField = "due_on"
-	ItemOrderFieldEstimate  ItemOrderField = "estimate"
-	ItemOrderFieldNumber    ItemOrderField = "number"
-	ItemOrderFieldPriority  ItemOrderField = "priority"
-	ItemOrderFieldRank      ItemOrderField = "rank"
-	ItemOrderFieldStartOn   ItemOrderField = "start_on"
-	ItemOrderFieldUpdatedAt ItemOrderField = "updated_at"
-)
-
-// Valid indicates whether the value is a known member of the ItemOrderField enum.
-func (e ItemOrderField) Valid() bool {
-	switch e {
-	case ItemOrderFieldCreatedAt:
-		return true
-	case ItemOrderFieldDueOn:
-		return true
-	case ItemOrderFieldEstimate:
-		return true
-	case ItemOrderFieldNumber:
-		return true
-	case ItemOrderFieldPriority:
-		return true
-	case ItemOrderFieldRank:
-		return true
-	case ItemOrderFieldStartOn:
-		return true
-	case ItemOrderFieldUpdatedAt:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for LabelColor.
 const (
 	LabelColorBlue   LabelColor = "blue"
@@ -4140,6 +4221,7 @@ const (
 	MutationNameRemoveProjectMember        MutationName = "removeProjectMember"
 	MutationNameRemoveTeamMember           MutationName = "removeTeamMember"
 	MutationNameReopenRelease              MutationName = "reopenRelease"
+	MutationNameReorderFields              MutationName = "reorderFields"
 	MutationNameRevertChangeSet            MutationName = "revertChangeSet"
 	MutationNameRevokeInvitation           MutationName = "revokeInvitation"
 	MutationNameRevokeItemAccess           MutationName = "revokeItemAccess"
@@ -4271,6 +4353,8 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameReopenRelease:
 		return true
+	case MutationNameReorderFields:
+		return true
 	case MutationNameRevertChangeSet:
 		return true
 	case MutationNameRevokeInvitation:
@@ -4332,6 +4416,69 @@ func (e MutationName) Valid() bool {
 	}
 }
 
+// Defines values for MutationPolicyActors.
+const (
+	MutationPolicyActorsAgent MutationPolicyActors = "agent"
+	MutationPolicyActorsApp   MutationPolicyActors = "app"
+	MutationPolicyActorsHuman MutationPolicyActors = "human"
+)
+
+// Valid indicates whether the value is a known member of the MutationPolicyActors enum.
+func (e MutationPolicyActors) Valid() bool {
+	switch e {
+	case MutationPolicyActorsAgent:
+		return true
+	case MutationPolicyActorsApp:
+		return true
+	case MutationPolicyActorsHuman:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MutationPolicyConfigOp.
+const (
+	MutationPolicyConfigOpCreate MutationPolicyConfigOp = "create"
+	MutationPolicyConfigOpDelete MutationPolicyConfigOp = "delete"
+	MutationPolicyConfigOpMember MutationPolicyConfigOp = "member"
+	MutationPolicyConfigOpUpdate MutationPolicyConfigOp = "update"
+)
+
+// Valid indicates whether the value is a known member of the MutationPolicyConfigOp enum.
+func (e MutationPolicyConfigOp) Valid() bool {
+	switch e {
+	case MutationPolicyConfigOpCreate:
+		return true
+	case MutationPolicyConfigOpDelete:
+		return true
+	case MutationPolicyConfigOpMember:
+		return true
+	case MutationPolicyConfigOpUpdate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MutationPolicyRisk.
+const (
+	MutationPolicyRiskHigh MutationPolicyRisk = "high"
+	MutationPolicyRiskLow  MutationPolicyRisk = "low"
+)
+
+// Valid indicates whether the value is a known member of the MutationPolicyRisk enum.
+func (e MutationPolicyRisk) Valid() bool {
+	switch e {
+	case MutationPolicyRiskHigh:
+		return true
+	case MutationPolicyRiskLow:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for MutationResultStatus.
 const (
 	MutationResultStatusApplied  MutationResultStatus = "applied"
@@ -4358,18 +4505,24 @@ func (e MutationResultStatus) Valid() bool {
 
 // Defines values for NotificationReason.
 const (
-	Assigned        NotificationReason = "assigned"
-	Commented       NotificationReason = "commented"
-	Mentioned       NotificationReason = "mentioned"
-	ProposalDecided NotificationReason = "proposal_decided"
-	ReviewRequested NotificationReason = "review_requested"
-	StatusChanged   NotificationReason = "status_changed"
+	Assigned         NotificationReason = "assigned"
+	ChangeSetDecided NotificationReason = "change_set_decided"
+	ChangeSetWaiting NotificationReason = "change_set_waiting"
+	Commented        NotificationReason = "commented"
+	Mentioned        NotificationReason = "mentioned"
+	ProposalDecided  NotificationReason = "proposal_decided"
+	ReviewRequested  NotificationReason = "review_requested"
+	StatusChanged    NotificationReason = "status_changed"
 )
 
 // Valid indicates whether the value is a known member of the NotificationReason enum.
 func (e NotificationReason) Valid() bool {
 	switch e {
 	case Assigned:
+		return true
+	case ChangeSetDecided:
+		return true
+	case ChangeSetWaiting:
 		return true
 	case Commented:
 		return true
@@ -5049,6 +5202,36 @@ const (
 func (e ReopenReleaseMutationVersion) Valid() bool {
 	switch e {
 	case ReopenReleaseMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReorderFieldsMutationName.
+const (
+	ReorderFieldsMutationNameReorderFields ReorderFieldsMutationName = "reorderFields"
+)
+
+// Valid indicates whether the value is a known member of the ReorderFieldsMutationName enum.
+func (e ReorderFieldsMutationName) Valid() bool {
+	switch e {
+	case ReorderFieldsMutationNameReorderFields:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReorderFieldsMutationVersion.
+const (
+	ReorderFieldsMutationVersionN1 ReorderFieldsMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the ReorderFieldsMutationVersion enum.
+func (e ReorderFieldsMutationVersion) Valid() bool {
+	switch e {
+	case ReorderFieldsMutationVersionN1:
 		return true
 	default:
 		return false
@@ -7251,6 +7434,9 @@ type App struct {
 	Id          openapi_types.UUID `json:"id"`
 	InstalledAt time.Time          `json:"installed_at"`
 
+	// Locales The locales the app's manifest lists, always including en. Clients choose the iframe's mb_locale from them (specs/app-bridge.md).
+	Locales []string `json:"locales"`
+
 	// ManifestId Reverse-DNS id from the manifest
 	ManifestId string `json:"manifest_id"`
 
@@ -7259,7 +7445,10 @@ type App struct {
 	ManifestUrl     string                    `json:"manifest_url"`
 
 	// Name The manifest name_key resolved through the app's catalogues for the request's Accept-Language (specs/app-manifest.md, Localisation); the manifest id when no catalogue has it.
-	Name    string `json:"name"`
+	Name string `json:"name"`
+
+	// Ui The UI slots the installed manifest declares, as clients load them (specs/app-manifest.md). Labels are resolved like App.name.
+	Ui      AppUi  `json:"ui"`
 	Version string `json:"version"`
 	Webhook nullable.Nullable[struct {
 		Enabled bool   `json:"enabled"`
@@ -7684,6 +7873,80 @@ type AppScopesChangedPayload struct {
 	} `json:"changes"`
 }
 
+// AppTool defines model for AppTool.
+type AppTool struct {
+	AppId openapi_types.UUID `json:"app_id"`
+
+	// Description description_key resolved like App.name; the tool name when no catalogue has it
+	Description string `json:"description"`
+
+	// InputSchema The manifest's JSON Schema for the arguments
+	InputSchema map[string]any `json:"input_schema"`
+
+	// Name <mcp_tool_prefix>__<tool>, as the MCP server exposes it
+	Name string `json:"name"`
+
+	// Tool The tool name in the manifest
+	Tool string `json:"tool"`
+}
+
+// AppToolResult An MCP tool result from an app: text and resource_link content blocks as the app sent them (other block types are dropped), its structuredContent when it is an object, and isError.
+type AppToolResult struct {
+	Content           []AppToolResult_Content_Item `json:"content"`
+	IsError           bool                         `json:"isError"`
+	StructuredContent *map[string]any              `json:"structuredContent,omitempty"`
+}
+
+// AppToolResultContentType defines model for AppToolResult.Content.Type.
+type AppToolResultContentType string
+
+// AppToolResult_Content_Item defines model for AppToolResult.content.Item.
+type AppToolResult_Content_Item struct {
+	Type                 AppToolResultContentType `json:"type"`
+	AdditionalProperties map[string]any           `json:"-"`
+}
+
+// AppUi The UI slots the installed manifest declares, as clients load them (specs/app-manifest.md). Labels are resolved like App.name.
+type AppUi struct {
+	AttachmentSource nullable.Nullable[struct {
+		// Label label_key resolved like App.name; the app's name when no catalogue has it
+		Label    string `json:"label"`
+		LabelKey string `json:"label_key"`
+
+		// PickerUrl The manifest picker_url, resolved against base_url
+		PickerUrl string `json:"picker_url"`
+	}] `json:"attachment_source"`
+
+	// ItemActions In manifest order; empty when there are none.
+	ItemActions   []AppUiAction                   `json:"item_actions"`
+	ItemSidePanel nullable.Nullable[AppUiSurface] `json:"item_side_panel"`
+	SettingsPage  nullable.Nullable[AppUiSurface] `json:"settings_page"`
+}
+
+// AppUiAction An item action, with its label.
+type AppUiAction struct {
+	// AllowSameOrigin Whether the iframe sandbox adds allow-same-origin
+	AllowSameOrigin bool   `json:"allow_same_origin"`
+	Id              string `json:"id"`
+
+	// Label label_key resolved like App.name; the action id when no catalogue has it
+	Label    string          `json:"label"`
+	LabelKey string          `json:"label_key"`
+	Mode     AppUiActionMode `json:"mode"`
+
+	// Size The dialog size for item actions; medium when the manifest gives none
+	Size AppUiActionSize `json:"size"`
+
+	// Url Iframe slots only; null for declarative ones
+	Url nullable.Nullable[string] `json:"url"`
+}
+
+// AppUiActionMode defines model for AppUiAction.Mode.
+type AppUiActionMode string
+
+// AppUiActionSize The dialog size for item actions; medium when the manifest gives none
+type AppUiActionSize string
+
 // AppUiNode One node of a declarative UI tree. The host validates the tree, drops
 // unknown node types and properties, and renders it with its own
 // accessible components. Text comes pre-localised by the app for the
@@ -7721,6 +7984,31 @@ type AppUiNodeTone string
 // AppUiNodeType defines model for AppUiNode.Type.
 type AppUiNodeType string
 
+// AppUiRender defines model for AppUiRender.
+type AppUiRender struct {
+	// Tree One node of a declarative UI tree. The host validates the tree, drops
+	// unknown node types and properties, and renders it with its own
+	// accessible components. Text comes pre-localised by the app for the
+	// locale it was asked for. Trees are at most 8 levels deep and 200 nodes.
+	Tree AppUiNode `json:"tree"`
+}
+
+// AppUiRenderRequest Which declarative slot to render, and the button pressed, if any. item_id goes with the item slots and action_id with item_action only.
+type AppUiRenderRequest struct {
+	// Action The action of the button the person pressed; left out for the first render
+	Action *string `json:"action,omitempty"`
+
+	// ActionId The item action, for item_action
+	ActionId *string `json:"action_id,omitempty"`
+
+	// ItemId The item, for item_side_panel and item_action
+	ItemId *openapi_types.UUID    `json:"item_id,omitempty"`
+	Slot   AppUiRenderRequestSlot `json:"slot"`
+}
+
+// AppUiRenderRequestSlot defines model for AppUiRenderRequest.Slot.
+type AppUiRenderRequestSlot string
+
 // AppUiSlot A UI extension. declarative: the host calls endpoint and renders the
 // returned AppUiNode tree. iframe: the host loads url in a sandboxed
 // iframe that talks only through the app bridge.
@@ -7755,6 +8043,25 @@ type AppUiSlot0 struct {
 type AppUiSlot1 struct {
 	Mode any `json:"mode,omitempty"`
 }
+
+// AppUiSurface A UI slot as clients load it. An iframe slot has its url resolved against the manifest base_url. A declarative slot has no url: the server calls its endpoint, which clients never see.
+type AppUiSurface struct {
+	// AllowSameOrigin Whether the iframe sandbox adds allow-same-origin
+	AllowSameOrigin bool             `json:"allow_same_origin"`
+	Mode            AppUiSurfaceMode `json:"mode"`
+
+	// Size The dialog size for item actions; medium when the manifest gives none
+	Size AppUiSurfaceSize `json:"size"`
+
+	// Url Iframe slots only; null for declarative ones
+	Url nullable.Nullable[string] `json:"url"`
+}
+
+// AppUiSurfaceMode defines model for AppUiSurface.Mode.
+type AppUiSurfaceMode string
+
+// AppUiSurfaceSize The dialog size for item actions; medium when the manifest gives none
+type AppUiSurfaceSize string
 
 // AppUninstalledPayload Payload of `app.uninstalled`.
 type AppUninstalledPayload = map[string]any
@@ -8167,8 +8474,11 @@ type ChangeSet struct {
 
 	// AppliedConfigVersion The configuration version after it was applied.
 	AppliedConfigVersion nullable.Nullable[int] `json:"applied_config_version"`
-	AuthorActorId        openapi_types.UUID     `json:"author_actor_id"`
-	CreatedAt            time.Time              `json:"created_at"`
+
+	// AppliedSteps Once applied, what each step did, in step order, kept from the run that applied it. Null until applied, and for change sets applied before servers kept it.
+	AppliedSteps  nullable.Nullable[[]ChangeSetAppliedStep] `json:"applied_steps"`
+	AuthorActorId openapi_types.UUID                        `json:"author_actor_id"`
+	CreatedAt     time.Time                                 `json:"created_at"`
 
 	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
 	Evidence *Evidence          `json:"evidence,omitempty"`
@@ -8183,7 +8493,10 @@ type ChangeSet struct {
 
 	// RevertsChangeSetId The applied change set this one undoes, if it was made by revertChangeSet.
 	RevertsChangeSetId nullable.Nullable[openapi_types.UUID] `json:"reverts_change_set_id"`
-	Status             ChangeSetStatus                       `json:"status"`
+
+	// Source The playbook and answers the steps were rendered from, if the author recorded them.
+	Source nullable.Nullable[ChangeSetSource] `json:"source"`
+	Status ChangeSetStatus                    `json:"status"`
 
 	// Steps The steps in order, with every `{"$new": alias}` replaced by its id.
 	Steps     []ChangeSetStep `json:"steps"`
@@ -8201,6 +8514,23 @@ type ChangeSetAppliedPayload struct {
 
 	// ConfigVersion The configuration version after the change set.
 	ConfigVersion int `json:"config_version"`
+
+	// Title The change set's title when it was applied. Absent from events recorded before it was added.
+	Title *string `json:"title,omitempty"`
+}
+
+// ChangeSetAppliedStep What one step did when its change set was applied, as its preview reports it. See specs/change-sets.md, Apply.
+type ChangeSetAppliedStep struct {
+	// Effects The configuration events the step recorded, in order, with their payloads. Item events are counted in items_affected instead.
+	Effects []ChangeSetEffect `json:"effects"`
+	Index   int               `json:"index"`
+
+	// Irreversible The step's mutation is not reversible, so reverting the change set cannot undo everything it did.
+	Irreversible bool `json:"irreversible"`
+
+	// ItemsAffected How many items the step changed.
+	ItemsAffected int    `json:"items_affected"`
+	Name          string `json:"name"`
 }
 
 // ChangeSetCreatedPayload Payload of `change_set.created`. Visible to the author, owners and admins only.
@@ -8210,7 +8540,17 @@ type ChangeSetCreatedPayload struct {
 }
 
 // ChangeSetDiscardedPayload Payload of `change_set.discarded`. Visible to the author, owners and admins only.
-type ChangeSetDiscardedPayload = map[string]any
+type ChangeSetDiscardedPayload struct {
+	// Title The change set's title when it was discarded. Absent from events recorded before it was added.
+	Title *string `json:"title,omitempty"`
+}
+
+// ChangeSetEffect A configuration event a change set step records, with its payload.
+type ChangeSetEffect struct {
+	Payload map[string]any `json:"payload"`
+	Subject EventSubject   `json:"subject"`
+	Type    string         `json:"type"`
+}
 
 // ChangeSetPreview What applying a change set would do now. See specs/change-sets.md, Preview.
 type ChangeSetPreview struct {
@@ -8222,6 +8562,14 @@ type ChangeSetPreview struct {
 	// Ok Whether every step would succeed.
 	Ok    bool                   `json:"ok"`
 	Steps []ChangeSetStepPreview `json:"steps"`
+}
+
+// ChangeSetSource The playbook and answers a change set's steps were rendered from, as its author records them. Not checked against the playbook; the steps are what is reviewed. See specs/change-sets.md, Source.
+type ChangeSetSource struct {
+	// Answers Answers by question id, as given to renderPlaybook
+	Answers         map[string]any `json:"answers"`
+	PlaybookId      string         `json:"playbook_id"`
+	PlaybookVersion string         `json:"playbook_version"`
 }
 
 // ChangeSetStep One configuration mutation of a change set, applied in order. `name` must be a mutation whose `x-meadowboard-mutation.config` is not null, and `args` must match its args schema. Wherever an id is expected, `{"$new": "<alias>"}` stands for an id the server chooses when the step is stored; the same alias is the same id in every step. See specs/change-sets.md.
@@ -8237,12 +8585,8 @@ type ChangeSetStepPreview struct {
 	Detail nullable.Nullable[string] `json:"detail"`
 
 	// Effects The configuration events the step would record, in order, with the payloads they would carry. Item events are counted in items_affected instead.
-	Effects []struct {
-		Payload map[string]any `json:"payload"`
-		Subject EventSubject   `json:"subject"`
-		Type    string         `json:"type"`
-	} `json:"effects"`
-	Index int `json:"index"`
+	Effects []ChangeSetEffect `json:"effects"`
+	Index   int               `json:"index"`
 
 	// Irreversible The step's mutation is not reversible (`config.reversible` is false), so reverting the change set cannot undo everything it does.
 	Irreversible bool `json:"irreversible"`
@@ -8254,6 +8598,9 @@ type ChangeSetStepPreview struct {
 	// ReasonKey Why the step would be rejected; null when it would succeed.
 	ReasonKey nullable.Nullable[string]  `json:"reason_key"`
 	Status    ChangeSetStepPreviewStatus `json:"status"`
+
+	// Title The rejection in words, in the language Accept-Language asks for, as a problem's title is; null when the step would succeed.
+	Title nullable.Nullable[string] `json:"title"`
 }
 
 // ChangeSetStepPreviewStatus defines model for ChangeSetStepPreview.Status.
@@ -8442,8 +8789,11 @@ type CreateChangeSetArgs struct {
 	ChangeSetId openapi_types.UUID `json:"change_set_id"`
 
 	// RationaleMd Why the changes are proposed, for the reviewer.
-	RationaleMd *string         `json:"rationale_md,omitempty"`
-	Steps       []ChangeSetStep `json:"steps"`
+	RationaleMd *string `json:"rationale_md,omitempty"`
+
+	// Source The playbook and answers a change set's steps were rendered from, as its author records them. Not checked against the playbook; the steps are what is reviewed. See specs/change-sets.md, Source.
+	Source *ChangeSetSource `json:"source,omitempty"`
+	Steps  []ChangeSetStep  `json:"steps"`
 
 	// Title What the change set does, in a few words.
 	Title string `json:"title"`
@@ -10149,14 +10499,13 @@ type ItemLinkRemovedPayloadKind string
 // ItemOrder How items are ordered (specs/filters.md, Order). Ties are broken by item id. Default: rank, ascending.
 type ItemOrder struct {
 	Direction *ItemOrderDirection `json:"direction,omitempty"`
-	Field     ItemOrderField      `json:"field"`
+
+	// Field A built-in field (rank, priority, due_on, start_on, estimate, created_at, updated_at or number), or field:<key> for a custom field defined in the workspace (specs/filters.md, Ordering by a custom field).
+	Field string `json:"field"`
 }
 
 // ItemOrderDirection defines model for ItemOrder.Direction.
 type ItemOrderDirection string
-
-// ItemOrderField defines model for ItemOrder.Field.
-type ItemOrderField string
 
 // ItemQuery A query for POST /v1/items/query. See specs/filters.md.
 type ItemQuery struct {
@@ -10591,6 +10940,37 @@ type MutationEnvelope struct {
 // MutationName Every mutation the server accepts. See specs/mutations/<name>.md.
 type MutationName string
 
+// MutationPolicy A named mutation's x-meadowboard-mutation policy, as listMutations returns it.
+type MutationPolicy struct {
+	// Actors The actor kinds that may submit it
+	Actors []MutationPolicyActors `json:"actors"`
+
+	// Config Set for mutations that change workspace configuration; null otherwise.
+	Config nullable.Nullable[struct {
+		Kind       string                 `json:"kind"`
+		Op         MutationPolicyConfigOp `json:"op"`
+		Reversible bool                   `json:"reversible"`
+	}] `json:"config"`
+	Name string `json:"name"`
+
+	// Proposable Agents below the needed autonomy get a proposal instead of a rejection
+	Proposable bool               `json:"proposable"`
+	Risk       MutationPolicyRisk `json:"risk"`
+
+	// Scopes Every scope the caller needs
+	Scopes   []string `json:"scopes"`
+	Versions []int    `json:"versions"`
+}
+
+// MutationPolicyActors defines model for MutationPolicy.Actors.
+type MutationPolicyActors string
+
+// MutationPolicyConfigOp defines model for MutationPolicy.Config.Op.
+type MutationPolicyConfigOp string
+
+// MutationPolicyRisk defines model for MutationPolicy.Risk.
+type MutationPolicyRisk string
+
 // MutationResult defines model for MutationResult.
 type MutationResult struct {
 	// Current Current field values on conflict
@@ -10633,12 +11013,14 @@ type NotificationCreatedPayload struct {
 // NotificationPreferences Whether each kind of notification is also pushed to the person's devices. In-app notifications can't be turned off.
 type NotificationPreferences struct {
 	Push struct {
-		Assigned        bool `json:"assigned"`
-		Commented       bool `json:"commented"`
-		Mentioned       bool `json:"mentioned"`
-		ProposalDecided bool `json:"proposal_decided"`
-		ReviewRequested bool `json:"review_requested"`
-		StatusChanged   bool `json:"status_changed"`
+		Assigned         bool `json:"assigned"`
+		ChangeSetDecided bool `json:"change_set_decided"`
+		ChangeSetWaiting bool `json:"change_set_waiting"`
+		Commented        bool `json:"commented"`
+		Mentioned        bool `json:"mentioned"`
+		ProposalDecided  bool `json:"proposal_decided"`
+		ReviewRequested  bool `json:"review_requested"`
+		StatusChanged    bool `json:"status_changed"`
 	} `json:"push"`
 }
 
@@ -11385,6 +11767,44 @@ type ReopenReleaseMutationName string
 // ReopenReleaseMutationVersion defines model for ReopenReleaseMutation.Version.
 type ReopenReleaseMutationVersion int
 
+// ReorderFieldsArgs Put the fields of one scope in a new order. See specs/mutations/reorderFields.md.
+type ReorderFieldsArgs struct {
+	// FieldIds Fields of the scope, archived ones allowed, in their new order. They come first; the scope's other fields follow in their current order.
+	FieldIds []openapi_types.UUID `json:"field_ids"`
+
+	// ProjectId The project whose fields to reorder. Absent or null for the workspace-wide fields.
+	ProjectId nullable.Nullable[openapi_types.UUID] `json:"project_id,omitempty"`
+}
+
+// ReorderFieldsMutation defines model for ReorderFieldsMutation.
+type ReorderFieldsMutation struct {
+	// Args Put the fields of one scope in a new order. See specs/mutations/reorderFields.md.
+	Args ReorderFieldsArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                   `json:"issued_at,omitempty"`
+	Name     ReorderFieldsMutationName    `json:"name"`
+	Version  ReorderFieldsMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// ReorderFieldsMutationName defines model for ReorderFieldsMutation.Name.
+type ReorderFieldsMutationName string
+
+// ReorderFieldsMutationVersion defines model for ReorderFieldsMutation.Version.
+type ReorderFieldsMutationVersion int
+
 // RevertChangeSetArgs Draft a change set that undoes an applied one. See specs/mutations/revertChangeSet.md.
 type RevertChangeSetArgs struct {
 	// ChangeSetId The applied change set to undo.
@@ -11640,12 +12060,14 @@ type SetFavoritesMutationVersion int
 type SetNotificationPreferencesArgs struct {
 	// Push Per reason, whether to push. Reasons not given keep their current setting.
 	Push struct {
-		Assigned        *bool `json:"assigned,omitempty"`
-		Commented       *bool `json:"commented,omitempty"`
-		Mentioned       *bool `json:"mentioned,omitempty"`
-		ProposalDecided *bool `json:"proposal_decided,omitempty"`
-		ReviewRequested *bool `json:"review_requested,omitempty"`
-		StatusChanged   *bool `json:"status_changed,omitempty"`
+		Assigned         *bool `json:"assigned,omitempty"`
+		ChangeSetDecided *bool `json:"change_set_decided,omitempty"`
+		ChangeSetWaiting *bool `json:"change_set_waiting,omitempty"`
+		Commented        *bool `json:"commented,omitempty"`
+		Mentioned        *bool `json:"mentioned,omitempty"`
+		ProposalDecided  *bool `json:"proposal_decided,omitempty"`
+		ReviewRequested  *bool `json:"review_requested,omitempty"`
+		StatusChanged    *bool `json:"status_changed,omitempty"`
 	} `json:"push"`
 }
 
@@ -11764,10 +12186,10 @@ type SetStatusMutationVersion int
 
 // SettingsUpdatedPayload Payload of `settings.updated`. The subject is the workspace (kind `settings`, id the workspace id).
 type SettingsUpdatedPayload struct {
-	// Changes The changed settings, `{from, to}` each.
+	// Changes The changed settings, `{from, to}` each. Only name can be null.
 	Changes map[string]struct {
-		From string `json:"from"`
-		To   string `json:"to"`
+		From nullable.Nullable[string] `json:"from"`
+		To   nullable.Nullable[string] `json:"to"`
 	} `json:"changes"`
 
 	// Settings Workspace-wide settings. See specs/config.md, Settings.
@@ -12348,6 +12770,9 @@ type UpdateChangeSetArgs struct {
 	Fields      struct {
 		RationaleMd nullable.Nullable[string] `json:"rationale_md,omitempty"`
 
+		// Source Replaces the source; null clears it.
+		Source nullable.Nullable[ChangeSetSource] `json:"source,omitempty"`
+
 		// Steps Replaces every step. Aliases already in the change set keep their ids.
 		Steps *[]ChangeSetStep `json:"steps,omitempty"`
 		Title *string          `json:"title,omitempty"`
@@ -12856,6 +13281,9 @@ type UpdateWorkspaceSettingsArgs struct {
 		// DefaultLocale A BCP 47 language tag such as en, cs or pt-BR.
 		DefaultLocale *string `json:"default_locale,omitempty"`
 
+		// Name What people call the workspace, 1 to 100 characters on one line once trimmed; null clears it.
+		Name nullable.Nullable[string] `json:"name,omitempty"`
+
 		// Timezone An IANA time zone such as Europe/Prague.
 		Timezone     *string                                        `json:"timezone,omitempty"`
 		WeekStartsOn *UpdateWorkspaceSettingsArgsFieldsWeekStartsOn `json:"week_starts_on,omitempty"`
@@ -13129,6 +13557,9 @@ type WorkspaceSettings struct {
 	// DefaultLocale BCP 47 language tag the workspace uses where no person's language applies, for example names a setup playbook creates. Default en.
 	DefaultLocale string `json:"default_locale"`
 
+	// Name What people call the workspace; null until it is named. Clients show the host name meanwhile.
+	Name nullable.Nullable[string] `json:"name"`
+
 	// Timezone IANA time zone the workspace plans in, for example Europe/Prague. Default UTC.
 	Timezone  string    `json:"timezone"`
 	UpdatedAt time.Time `json:"updated_at"`
@@ -13297,6 +13728,11 @@ type GetAgentStatsParams struct {
 
 	// Until End of the window, exclusive. Default: now.
 	Until *time.Time `form:"until,omitempty" json:"until,omitempty"`
+}
+
+// CallAppToolJSONBody defines body for CallAppTool for application/json ContentType.
+type CallAppToolJSONBody struct {
+	Arguments map[string]any `json:"arguments"`
 }
 
 // InstallAppJSONBody defines body for InstallApp for application/json ContentType.
@@ -13651,11 +14087,17 @@ type ReceiveEventParams struct {
 // CreateAgentClientSecretJSONRequestBody defines body for CreateAgentClientSecret for application/json ContentType.
 type CreateAgentClientSecretJSONRequestBody CreateAgentClientSecretJSONBody
 
+// CallAppToolJSONRequestBody defines body for CallAppTool for application/json ContentType.
+type CallAppToolJSONRequestBody CallAppToolJSONBody
+
 // InstallAppJSONRequestBody defines body for InstallApp for application/json ContentType.
 type InstallAppJSONRequestBody InstallAppJSONBody
 
 // PreviewAppManifestJSONRequestBody defines body for PreviewAppManifest for application/json ContentType.
 type PreviewAppManifestJSONRequestBody PreviewAppManifestJSONBody
+
+// RenderAppUiJSONRequestBody defines body for RenderAppUi for application/json ContentType.
+type RenderAppUiJSONRequestBody = AppUiRenderRequest
 
 // UpdateAppJSONRequestBody defines body for UpdateApp for application/json ContentType.
 type UpdateAppJSONRequestBody UpdateAppJSONBody
@@ -13895,6 +14337,72 @@ func (a AppBridgeParams) MarshalJSON() ([]byte, error) {
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'tone': %w", err)
 		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = runtime.JSONMarshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return runtime.JSONMarshal(object)
+}
+
+// Getter for additional properties for AppToolResult_Content_Item. Returns the specified
+// element and whether it was found
+func (a AppToolResult_Content_Item) Get(fieldName string) (value any, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for AppToolResult_Content_Item
+func (a *AppToolResult_Content_Item) Set(fieldName string, value any) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]any)
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for AppToolResult_Content_Item to handle AdditionalProperties
+func (a *AppToolResult_Content_Item) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := runtime.JSONUnmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["type"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+		delete(object, "type")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]any)
+		for fieldName, fieldBuf := range object {
+			var fieldVal any
+			err := runtime.JSONUnmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for AppToolResult_Content_Item to handle AdditionalProperties
+func (a AppToolResult_Content_Item) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["type"], err = runtime.JSONMarshal(a.Type)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'type': %w", err)
 	}
 
 	for fieldName, field := range a.AdditionalProperties {
@@ -16598,6 +17106,40 @@ func (t *Mutation) MergeUpdateFieldMutation(v UpdateFieldMutation) error {
 	return err
 }
 
+// AsReorderFieldsMutation returns the union data inside the Mutation as a ReorderFieldsMutation
+func (t Mutation) AsReorderFieldsMutation() (ReorderFieldsMutation, error) {
+	var body ReorderFieldsMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromReorderFieldsMutation overwrites any union data inside the Mutation as the provided ReorderFieldsMutation
+func (t *Mutation) FromReorderFieldsMutation(v ReorderFieldsMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"reorderFields"}`))
+	t.union = b
+	return err
+}
+
+// MergeReorderFieldsMutation performs a merge with any union data inside the Mutation, using the provided ReorderFieldsMutation
+func (t *Mutation) MergeReorderFieldsMutation(v ReorderFieldsMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"reorderFields"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsArchiveFieldMutation returns the union data inside the Mutation as a ArchiveFieldMutation
 func (t Mutation) AsArchiveFieldMutation() (ArchiveFieldMutation, error) {
 	var body ArchiveFieldMutation
@@ -17492,6 +18034,8 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsRemoveTeamMemberMutation()
 	case "reopenRelease":
 		return t.AsReopenReleaseMutation()
+	case "reorderFields":
+		return t.AsReorderFieldsMutation()
 	case "revertChangeSet":
 		return t.AsRevertChangeSetMutation()
 	case "revokeInvitation":
@@ -18139,6 +18683,42 @@ type ClientInterface interface {
 	// Corresponds with GET /agents/{agentId}/stats (the `GetAgentStats` operationId).
 	GetAgentStats(ctx context.Context, agentId openapi_types.UUID, params *GetAgentStatsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListAppTools List the app tools the caller may call
+	//
+	// The MCP tools of installed apps (specs/app-manifest.md, MCP tool
+	// calls), named as the MCP server exposes them: the tools of apps whose
+	// granted scopes the caller all has (a session has every scope), so
+	// calling an app can't do more than the caller could do itself. Apps
+	// see none. Descriptions are resolved for Accept-Language like
+	// App.name.
+	//
+	// Corresponds with GET /app-tools (the `ListAppTools` operationId).
+	ListAppTools(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallAppToolWithBody Call an app tool
+	//
+	// Validates the arguments against the tool's input_schema, forwards
+	// the call to the app as a signed POST and returns the app's result,
+	// which is untrusted content. The call records no event. Who may call a
+	// tool is as for listAppTools. See specs/app-manifest.md (MCP tool calls).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /app-tools/{toolName} (the `CallAppTool` operationId).
+	CallAppToolWithBody(ctx context.Context, toolName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallAppTool Call an app tool
+	//
+	// Validates the arguments against the tool's input_schema, forwards
+	// the call to the app as a signed POST and returns the app's result,
+	// which is untrusted content. The call records no event. Who may call a
+	// tool is as for listAppTools. See specs/app-manifest.md (MCP tool calls).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /app-tools/{toolName} (the `CallAppTool` operationId).
+	CallAppTool(ctx context.Context, toolName string, body CallAppToolJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListApps List installed apps
 	//
 	// Open to every member. Not paged: returns every installed app, since a workspace has few. See specs/apps.md.
@@ -18199,6 +18779,32 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /apps/{appId} (the `GetApp` operationId).
 	GetApp(ctx context.Context, appId AppId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RenderAppUiWithBody Render an app's declarative UI slot
+	//
+	// Calls the slot's endpoint on the app for the signed-in person and
+	// returns the cleaned tree to render. Clients never call app endpoints
+	// themselves. A button posts its action here and gets the next tree.
+	// Only people signed in with a session may call it. Rendering changes
+	// nothing and records no event. See specs/app-manifest.md (Declarative UI).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /apps/{appId}/ui (the `RenderAppUi` operationId).
+	RenderAppUiWithBody(ctx context.Context, appId AppId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RenderAppUi Render an app's declarative UI slot
+	//
+	// Calls the slot's endpoint on the app for the signed-in person and
+	// returns the cleaned tree to render. Clients never call app endpoints
+	// themselves. A button posts its action here and gets the next tree.
+	// Only people signed in with a session may call it. Rendering changes
+	// nothing and records no event. See specs/app-manifest.md (Declarative UI).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /apps/{appId}/ui (the `RenderAppUi` operationId).
+	RenderAppUi(ctx context.Context, appId AppId, body RenderAppUiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateAppWithBody Fetch the app's manifest again, apply a pending update, or change its scopes
 	//
@@ -18654,6 +19260,18 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /model-providers/{role} (the `SetModelProvider` operationId).
 	SetModelProvider(ctx context.Context, role string, body SetModelProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListMutations List the mutations this server accepts, with their policy
+	//
+	// Every named mutation with the versions, scopes and actor kinds it
+	// accepts, its risk, and whether it changes configuration, as
+	// x-meadowboard-mutation declares them. The same for every workspace
+	// on a server version. Clients use it, for example, to ask the person
+	// before a high-risk change an app requests (specs/app-bridge.md).
+	// Any signed-in caller may read it. See specs/mutations/README.md.
+	//
+	// Corresponds with GET /mutations (the `ListMutations` operationId).
+	ListMutations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SubmitMutationWithBody Submit one named mutation (all writes go through here)
 	//
@@ -19136,6 +19754,72 @@ func (c *Client) GetAgentStats(ctx context.Context, agentId openapi_types.UUID, 
 	return c.Client.Do(req)
 }
 
+// ListAppTools List the app tools the caller may call
+//
+// The MCP tools of installed apps (specs/app-manifest.md, MCP tool
+// calls), named as the MCP server exposes them: the tools of apps whose
+// granted scopes the caller all has (a session has every scope), so
+// calling an app can't do more than the caller could do itself. Apps
+// see none. Descriptions are resolved for Accept-Language like
+// App.name.
+//
+// Corresponds with GET /app-tools (the `ListAppTools` operationId).
+func (c *Client) ListAppTools(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAppToolsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallAppToolWithBody Call an app tool
+//
+// Validates the arguments against the tool's input_schema, forwards
+// the call to the app as a signed POST and returns the app's result,
+// which is untrusted content. The call records no event. Who may call a
+// tool is as for listAppTools. See specs/app-manifest.md (MCP tool calls).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /app-tools/{toolName} (the `CallAppTool` operationId).
+func (c *Client) CallAppToolWithBody(ctx context.Context, toolName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallAppToolRequestWithBody(c.Server, toolName, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallAppTool Call an app tool
+//
+// Validates the arguments against the tool's input_schema, forwards
+// the call to the app as a signed POST and returns the app's result,
+// which is untrusted content. The call records no event. Who may call a
+// tool is as for listAppTools. See specs/app-manifest.md (MCP tool calls).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /app-tools/{toolName} (the `CallAppTool` operationId).
+func (c *Client) CallAppTool(ctx context.Context, toolName string, body CallAppToolJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallAppToolRequest(c.Server, toolName, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListApps List installed apps
 //
 // Open to every member. Not paged: returns every installed app, since a workspace has few. See specs/apps.md.
@@ -19257,6 +19941,52 @@ func (c *Client) UninstallApp(ctx context.Context, appId AppId, reqEditors ...Re
 // Corresponds with GET /apps/{appId} (the `GetApp` operationId).
 func (c *Client) GetApp(ctx context.Context, appId AppId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAppRequest(c.Server, appId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RenderAppUiWithBody Render an app's declarative UI slot
+//
+// Calls the slot's endpoint on the app for the signed-in person and
+// returns the cleaned tree to render. Clients never call app endpoints
+// themselves. A button posts its action here and gets the next tree.
+// Only people signed in with a session may call it. Rendering changes
+// nothing and records no event. See specs/app-manifest.md (Declarative UI).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /apps/{appId}/ui (the `RenderAppUi` operationId).
+func (c *Client) RenderAppUiWithBody(ctx context.Context, appId AppId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRenderAppUiRequestWithBody(c.Server, appId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RenderAppUi Render an app's declarative UI slot
+//
+// Calls the slot's endpoint on the app for the signed-in person and
+// returns the cleaned tree to render. Clients never call app endpoints
+// themselves. A button posts its action here and gets the next tree.
+// Only people signed in with a session may call it. Rendering changes
+// nothing and records no event. See specs/app-manifest.md (Declarative UI).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /apps/{appId}/ui (the `RenderAppUi` operationId).
+func (c *Client) RenderAppUi(ctx context.Context, appId AppId, body RenderAppUiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRenderAppUiRequest(c.Server, appId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -20272,6 +21002,28 @@ func (c *Client) SetModelProviderWithBody(ctx context.Context, role string, cont
 // Corresponds with PUT /model-providers/{role} (the `SetModelProvider` operationId).
 func (c *Client) SetModelProvider(ctx context.Context, role string, body SetModelProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetModelProviderRequest(c.Server, role, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListMutations List the mutations this server accepts, with their policy
+//
+// Every named mutation with the versions, scopes and actor kinds it
+// accepts, its risk, and whether it changes configuration, as
+// x-meadowboard-mutation declares them. The same for every workspace
+// on a server version. Clients use it, for example, to ask the person
+// before a high-risk change an app requests (specs/app-bridge.md).
+// Any signed-in caller may read it. See specs/mutations/README.md.
+//
+// Corresponds with GET /mutations (the `ListMutations` operationId).
+func (c *Client) ListMutations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListMutationsRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -21398,6 +22150,80 @@ func NewGetAgentStatsRequest(server string, agentId openapi_types.UUID, params *
 	return req, nil
 }
 
+// NewListAppToolsRequest constructs an http.Request for the ListAppTools method
+func NewListAppToolsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/app-tools"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCallAppToolRequest calls the generic CallAppTool builder with application/json body
+func NewCallAppToolRequest(server string, toolName string, body CallAppToolJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCallAppToolRequestWithBody(server, toolName, "application/json", bodyReader)
+}
+
+// NewCallAppToolRequestWithBody constructs an http.Request for the CallAppTool method, with any body, and a specified content type
+func NewCallAppToolRequestWithBody(server string, toolName string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "toolName", toolName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/app-tools/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListAppsRequest constructs an http.Request for the ListApps method
 func NewListAppsRequest(server string) (*http.Request, error) {
 	var err error
@@ -21569,6 +22395,53 @@ func NewGetAppRequest(server string, appId AppId) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewRenderAppUiRequest calls the generic RenderAppUi builder with application/json body
+func NewRenderAppUiRequest(server string, appId AppId, body RenderAppUiJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRenderAppUiRequestWithBody(server, appId, "application/json", bodyReader)
+}
+
+// NewRenderAppUiRequestWithBody constructs an http.Request for the RenderAppUi method, with any body, and a specified content type
+func NewRenderAppUiRequestWithBody(server string, appId AppId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "appId", appId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/apps/" + pathParam0 + "/ui"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -23449,6 +24322,33 @@ func NewSetModelProviderRequestWithBody(server string, role string, contentType 
 	return req, nil
 }
 
+// NewListMutationsRequest constructs an http.Request for the ListMutations method
+func NewListMutationsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/mutations"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewSubmitMutationRequest calls the generic SubmitMutation builder with application/json body
 func NewSubmitMutationRequest(server string, body SubmitMutationJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -25202,6 +26102,44 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /agents/{agentId}/stats (the `GetAgentStats` operationId).
 	GetAgentStatsWithResponse(ctx context.Context, agentId openapi_types.UUID, params *GetAgentStatsParams, reqEditors ...RequestEditorFn) (*GetAgentStatsResponse, error)
 
+	// ListAppToolsWithResponse List the app tools the caller may call
+	//
+	// The MCP tools of installed apps (specs/app-manifest.md, MCP tool
+	// calls), named as the MCP server exposes them: the tools of apps whose
+	// granted scopes the caller all has (a session has every scope), so
+	// calling an app can't do more than the caller could do itself. Apps
+	// see none. Descriptions are resolved for Accept-Language like
+	// App.name.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /app-tools (the `ListAppTools` operationId).
+	ListAppToolsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListAppToolsResponse, error)
+
+	// CallAppToolWithBodyWithResponse Call an app tool
+	//
+	// Validates the arguments against the tool's input_schema, forwards
+	// the call to the app as a signed POST and returns the app's result,
+	// which is untrusted content. The call records no event. Who may call a
+	// tool is as for listAppTools. See specs/app-manifest.md (MCP tool calls).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /app-tools/{toolName} (the `CallAppTool` operationId).
+	CallAppToolWithBodyWithResponse(ctx context.Context, toolName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallAppToolResponse, error)
+
+	// CallAppToolWithResponse Call an app tool
+	//
+	// Validates the arguments against the tool's input_schema, forwards
+	// the call to the app as a signed POST and returns the app's result,
+	// which is untrusted content. The call records no event. Who may call a
+	// tool is as for listAppTools. See specs/app-manifest.md (MCP tool calls).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /app-tools/{toolName} (the `CallAppTool` operationId).
+	CallAppToolWithResponse(ctx context.Context, toolName string, body CallAppToolJSONRequestBody, reqEditors ...RequestEditorFn) (*CallAppToolResponse, error)
+
 	// ListAppsWithResponse List installed apps
 	//
 	// Open to every member. Not paged: returns every installed app, since a workspace has few. See specs/apps.md.
@@ -25268,6 +26206,32 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /apps/{appId} (the `GetApp` operationId).
 	GetAppWithResponse(ctx context.Context, appId AppId, reqEditors ...RequestEditorFn) (*GetAppResponse, error)
+
+	// RenderAppUiWithBodyWithResponse Render an app's declarative UI slot
+	//
+	// Calls the slot's endpoint on the app for the signed-in person and
+	// returns the cleaned tree to render. Clients never call app endpoints
+	// themselves. A button posts its action here and gets the next tree.
+	// Only people signed in with a session may call it. Rendering changes
+	// nothing and records no event. See specs/app-manifest.md (Declarative UI).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /apps/{appId}/ui (the `RenderAppUi` operationId).
+	RenderAppUiWithBodyWithResponse(ctx context.Context, appId AppId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RenderAppUiResponse, error)
+
+	// RenderAppUiWithResponse Render an app's declarative UI slot
+	//
+	// Calls the slot's endpoint on the app for the signed-in person and
+	// returns the cleaned tree to render. Clients never call app endpoints
+	// themselves. A button posts its action here and gets the next tree.
+	// Only people signed in with a session may call it. Rendering changes
+	// nothing and records no event. See specs/app-manifest.md (Declarative UI).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /apps/{appId}/ui (the `RenderAppUi` operationId).
+	RenderAppUiWithResponse(ctx context.Context, appId AppId, body RenderAppUiJSONRequestBody, reqEditors ...RequestEditorFn) (*RenderAppUiResponse, error)
 
 	// UpdateAppWithBodyWithResponse Fetch the app's manifest again, apply a pending update, or change its scopes
 	//
@@ -25787,6 +26751,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /model-providers/{role} (the `SetModelProvider` operationId).
 	SetModelProviderWithResponse(ctx context.Context, role string, body SetModelProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*SetModelProviderResponse, error)
+
+	// ListMutationsWithResponse List the mutations this server accepts, with their policy
+	//
+	// Every named mutation with the versions, scopes and actor kinds it
+	// accepts, its risk, and whether it changes configuration, as
+	// x-meadowboard-mutation declares them. The same for every workspace
+	// on a server version. Clients use it, for example, to ask the person
+	// before a high-risk change an app requests (specs/app-bridge.md).
+	// Any signed-in caller may read it. See specs/mutations/README.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /mutations (the `ListMutations` operationId).
+	ListMutationsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMutationsResponse, error)
 
 	// SubmitMutationWithBodyWithResponse Submit one named mutation (all writes go through here)
 	//
@@ -26489,6 +27467,127 @@ func (r GetAgentStatsResponse) ContentType() string {
 	return ""
 }
 
+type ListAppToolsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Tools []AppTool `json:"tools"`
+	}
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAppToolsResponse) GetJSON200() *struct {
+	Tools []AppTool `json:"tools"`
+} {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListAppToolsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAppToolsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAppToolsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAppToolsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAppToolsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CallAppToolResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AppToolResult
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+	// ApplicationproblemJSON502 the response for an HTTP 502 `application/problem+json` response
+	ApplicationproblemJSON502 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CallAppToolResponse) GetJSON200() *AppToolResult {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CallAppToolResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CallAppToolResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r CallAppToolResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON502 returns the response for an HTTP 502 `application/problem+json` response
+func (r CallAppToolResponse) GetApplicationproblemJSON502() *Problem {
+	return r.ApplicationproblemJSON502
+}
+
+// GetBody returns the raw response body bytes
+func (r CallAppToolResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CallAppToolResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallAppToolResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CallAppToolResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListAppsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -26748,6 +27847,82 @@ func (r GetAppResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetAppResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RenderAppUiResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AppUiRender
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+	// ApplicationproblemJSON502 the response for an HTTP 502 `application/problem+json` response
+	ApplicationproblemJSON502 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RenderAppUiResponse) GetJSON200() *AppUiRender {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r RenderAppUiResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r RenderAppUiResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r RenderAppUiResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r RenderAppUiResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON502 returns the response for an HTTP 502 `application/problem+json` response
+func (r RenderAppUiResponse) GetApplicationproblemJSON502() *Problem {
+	return r.ApplicationproblemJSON502
+}
+
+// GetBody returns the raw response body bytes
+func (r RenderAppUiResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RenderAppUiResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RenderAppUiResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RenderAppUiResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -29154,6 +30329,58 @@ func (r SetModelProviderResponse) ContentType() string {
 	return ""
 }
 
+type ListMutationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Mutations []MutationPolicy `json:"mutations"`
+	}
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListMutationsResponse) GetJSON200() *struct {
+	Mutations []MutationPolicy `json:"mutations"`
+} {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListMutationsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetBody returns the raw response body bytes
+func (r ListMutationsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListMutationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListMutationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListMutationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type SubmitMutationResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -31171,6 +32398,62 @@ func (c *ClientWithResponses) GetAgentStatsWithResponse(ctx context.Context, age
 	return ParseGetAgentStatsResponse(rsp)
 }
 
+// ListAppToolsWithResponse List the app tools the caller may call
+//
+// The MCP tools of installed apps (specs/app-manifest.md, MCP tool
+// calls), named as the MCP server exposes them: the tools of apps whose
+// granted scopes the caller all has (a session has every scope), so
+// calling an app can't do more than the caller could do itself. Apps
+// see none. Descriptions are resolved for Accept-Language like
+// App.name.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /app-tools (the `ListAppTools` operationId).
+func (c *ClientWithResponses) ListAppToolsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListAppToolsResponse, error) {
+	rsp, err := c.ListAppTools(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAppToolsResponse(rsp)
+}
+
+// CallAppToolWithBodyWithResponse Call an app tool
+//
+// Validates the arguments against the tool's input_schema, forwards
+// the call to the app as a signed POST and returns the app's result,
+// which is untrusted content. The call records no event. Who may call a
+// tool is as for listAppTools. See specs/app-manifest.md (MCP tool calls).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /app-tools/{toolName} (the `CallAppTool` operationId).
+func (c *ClientWithResponses) CallAppToolWithBodyWithResponse(ctx context.Context, toolName string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallAppToolResponse, error) {
+	rsp, err := c.CallAppToolWithBody(ctx, toolName, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallAppToolResponse(rsp)
+}
+
+// CallAppToolWithResponse Call an app tool
+//
+// Validates the arguments against the tool's input_schema, forwards
+// the call to the app as a signed POST and returns the app's result,
+// which is untrusted content. The call records no event. Who may call a
+// tool is as for listAppTools. See specs/app-manifest.md (MCP tool calls).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /app-tools/{toolName} (the `CallAppTool` operationId).
+func (c *ClientWithResponses) CallAppToolWithResponse(ctx context.Context, toolName string, body CallAppToolJSONRequestBody, reqEditors ...RequestEditorFn) (*CallAppToolResponse, error) {
+	rsp, err := c.CallAppTool(ctx, toolName, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallAppToolResponse(rsp)
+}
+
 // ListAppsWithResponse List installed apps
 //
 // Open to every member. Not paged: returns every installed app, since a workspace has few. See specs/apps.md.
@@ -31278,6 +32561,44 @@ func (c *ClientWithResponses) GetAppWithResponse(ctx context.Context, appId AppI
 		return nil, err
 	}
 	return ParseGetAppResponse(rsp)
+}
+
+// RenderAppUiWithBodyWithResponse Render an app's declarative UI slot
+//
+// Calls the slot's endpoint on the app for the signed-in person and
+// returns the cleaned tree to render. Clients never call app endpoints
+// themselves. A button posts its action here and gets the next tree.
+// Only people signed in with a session may call it. Rendering changes
+// nothing and records no event. See specs/app-manifest.md (Declarative UI).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /apps/{appId}/ui (the `RenderAppUi` operationId).
+func (c *ClientWithResponses) RenderAppUiWithBodyWithResponse(ctx context.Context, appId AppId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RenderAppUiResponse, error) {
+	rsp, err := c.RenderAppUiWithBody(ctx, appId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRenderAppUiResponse(rsp)
+}
+
+// RenderAppUiWithResponse Render an app's declarative UI slot
+//
+// Calls the slot's endpoint on the app for the signed-in person and
+// returns the cleaned tree to render. Clients never call app endpoints
+// themselves. A button posts its action here and gets the next tree.
+// Only people signed in with a session may call it. Rendering changes
+// nothing and records no event. See specs/app-manifest.md (Declarative UI).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /apps/{appId}/ui (the `RenderAppUi` operationId).
+func (c *ClientWithResponses) RenderAppUiWithResponse(ctx context.Context, appId AppId, body RenderAppUiJSONRequestBody, reqEditors ...RequestEditorFn) (*RenderAppUiResponse, error) {
+	rsp, err := c.RenderAppUi(ctx, appId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRenderAppUiResponse(rsp)
 }
 
 // UpdateAppWithBodyWithResponse Fetch the app's manifest again, apply a pending update, or change its scopes
@@ -32135,6 +33456,26 @@ func (c *ClientWithResponses) SetModelProviderWithResponse(ctx context.Context, 
 	return ParseSetModelProviderResponse(rsp)
 }
 
+// ListMutationsWithResponse List the mutations this server accepts, with their policy
+//
+// Every named mutation with the versions, scopes and actor kinds it
+// accepts, its risk, and whether it changes configuration, as
+// x-meadowboard-mutation declares them. The same for every workspace
+// on a server version. Clients use it, for example, to ask the person
+// before a high-risk change an app requests (specs/app-bridge.md).
+// Any signed-in caller may read it. See specs/mutations/README.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /mutations (the `ListMutations` operationId).
+func (c *ClientWithResponses) ListMutationsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMutationsResponse, error) {
+	rsp, err := c.ListMutations(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListMutationsResponse(rsp)
+}
+
 // SubmitMutationWithBodyWithResponse Submit one named mutation (all writes go through here)
 //
 // Applied, proposed and conflicting mutations answer 200 with a
@@ -32988,6 +34329,95 @@ func ParseGetAgentStatsResponse(rsp *http.Response) (*GetAgentStatsResponse, err
 	return response, nil
 }
 
+// ParseListAppToolsResponse parses an HTTP response from a ListAppToolsWithResponse call
+func ParseListAppToolsResponse(rsp *http.Response) (*ListAppToolsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAppToolsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Tools []AppTool `json:"tools"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCallAppToolResponse parses an HTTP response from a CallAppToolWithResponse call
+func ParseCallAppToolResponse(rsp *http.Response) (*CallAppToolResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallAppToolResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AppToolResult
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON502 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListAppsResponse parses an HTTP response from a ListAppsWithResponse call
 func ParseListAppsResponse(rsp *http.Response) (*ListAppsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -33173,6 +34603,67 @@ func ParseGetAppResponse(rsp *http.Response) (*GetAppResponse, error) {
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRenderAppUiResponse parses an HTTP response from a RenderAppUiWithResponse call
+func ParseRenderAppUiResponse(rsp *http.Response) (*RenderAppUiResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RenderAppUiResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AppUiRender
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON502 = &dest
 
 	}
 
@@ -34924,6 +36415,41 @@ func ParseSetModelProviderResponse(rsp *http.Response) (*SetModelProviderRespons
 			return nil, err
 		}
 		response.ApplicationproblemJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListMutationsResponse parses an HTTP response from a ListMutationsWithResponse call
+func ParseListMutationsResponse(rsp *http.Response) (*ListMutationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListMutationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Mutations []MutationPolicy `json:"mutations"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
 
 	}
 
