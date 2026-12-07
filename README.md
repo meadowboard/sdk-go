@@ -105,6 +105,24 @@ http.HandleFunc("/meadowboard", func(w http.ResponseWriter, r *http.Request) {
 
 During a secret rotation, pass both secrets: `webhooks.NewVerifier(current, previous)`.
 
+### Syncing with another tracker
+
+The `extsync` package keeps items in sync with issues in an external tracker, such as GitHub issues, in both directions. An app implements `extsync.Tracker` for the tracker's API and `extsync.Store` for its own storage (`extsync.MemoryStore` works for trying things out), and a `Syncer` does the rest: it pushes Meadowboard's changes to linked issues, proposes the tracker's changes for review, copies comments without echoing them, and resolves edits made on both sides by keeping the newer one.
+
+```go
+s := &extsync.Syncer{
+	Client:   c, // an app token with items:read, items:write, comments:read, comments:write, projects:read and members:read
+	Tracker:  myTracker,
+	Store:    myStore,
+	Messages: myMessages,
+	Routes:   []extsync.Route{{ProjectID: projectID, Container: "acme/api", ImportIssues: true}},
+	App:      "com.example.tracker",
+}
+go s.Run(ctx) // follows the event feed and pushes Meadowboard's changes
+// From a verified tracker webhook:
+go s.IssueChanged(ctx, "acme/api#12")
+```
+
 ## How the client is generated
 
 The API contract lives in [`specs/`](https://github.com/meadowboard/server/tree/main/specs) in `meadowboard/server` and is released on `specs-vX.Y.Z` tags. `SPECS_VERSION` pins the specs release (or commit) this SDK is built from.

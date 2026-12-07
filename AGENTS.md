@@ -28,6 +28,7 @@ mutations/            Typed helpers for every named mutation, with idempotency k
 events/               Event-stream consumer and pull-feed client with resume by seq
 webhooks/             Webhook signature verification (HMAC-SHA256, timestamped)
 oauth/                OAuth 2.1 client for agents and apps
+extsync/              Two-way sync between items and issues in an external tracker
 examples/             Runnable examples, tested in CI
 SPECS_VERSION         The pinned specs-vX.Y.Z release
 ```
