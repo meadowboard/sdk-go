@@ -12,6 +12,10 @@ name: regenerate
 # with GITHUB_TOKEN don't trigger other workflows, which is why CI is called
 # from here. Requires "Allow GitHub Actions to create and approve pull
 # requests" in the repository's Actions settings.
+#
+# The commit is created through the GraphQL API (createCommitOnBranch) rather
+# than pushed with git, so GitHub signs it and it satisfies the signed-commit
+# rule on main. Its message carries a DCO sign-off for the bot that authors it.
 
 on:
   schedule:
@@ -19,7 +23,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "specs-vX.Y.Z tag (default: the latest stable release)"
+        description: "specs-vX.Y.Z tag or full meadowboard/server commit SHA (default: the latest stable release)"
         required: false
 
 permissions:
@@ -42,6 +46,8 @@ jobs:
       BRANCH: specs/update
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - name: Find the specs version
         id: version
         env:
@@ -56,12 +62,21 @@ jobs:
             echo "No specs release yet."
             exit 0
           fi
-          if [[ ! "$version" =~ ^specs-v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+          if [[ ! "$version" =~ ^(specs-v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?|[0-9a-f]{40})$ ]]; then
             echo "::error::invalid version: $version"
             exit 1
           fi
-          if [[ "$version" == "$(tr -d '[:space:]' < SPECS_VERSION)" ]]; then
+          pinned="$(tr -d '[:space:]' < SPECS_VERSION)"
+          if [[ "$version" == "$pinned" ]]; then
             echo "Already on $version."
+            exit 0
+          fi
+          # SPECS_VERSION may pin a tag or a commit of meadowboard/server. Only
+          # move forward: a release that the pinned specs already contain, or
+          # one on another line of history, is not an update.
+          status="$(gh api "repos/meadowboard/server/compare/$pinned...$version" --jq .status)"
+          if [[ "$status" != ahead ]]; then
+            echo "$version is not newer than $pinned ($status)."
             exit 0
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -82,18 +97,56 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           title="chore: regenerate from specs $VERSION"
-          git checkout -B "$BRANCH"
-          git commit -a -s -m "$title" -m "SPECS_VERSION is now $VERSION."
-          git push --force origin "$BRANCH"
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
-          body="Regenerated from [\`$VERSION\`](https://github.com/meadowboard/server/releases/tag/$VERSION). Review the generated diff for breaking changes before merging. CI runs in the \`regenerate\` workflow and reports as the \`regenerate / ci\` status."
+          base="$(git rev-parse HEAD)"
           number="$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=$GITHUB_REPOSITORY_OWNER:$BRANCH&state=open" --jq '.[0].number // empty')"
+
+          # Reset the branch to the commit the files were generated from.
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$BRANCH" >/dev/null 2>&1; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH" \
+              -f sha="$base" -F force=true >/dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f ref="refs/heads/$BRANCH" -f sha="$base" >/dev/null
+          fi
+
+          # Collect every changed file and create one commit through the API.
+          git add -A
+          git diff --cached --no-renames --name-only --diff-filter=d -z |
+            while IFS= read -r -d '' path; do
+              jq -n --arg path "$path" --rawfile contents <(base64 -w0 -- "$path") \
+                '{path: $path, contents: $contents}'
+            done | jq -s . > "$RUNNER_TEMP/additions.json"
+          git diff --cached --no-renames --name-only --diff-filter=D -z |
+            jq -R -s 'split("\u0000") | map(select(length > 0) | {path: .})' \
+            > "$RUNNER_TEMP/deletions.json"
+          jq -n \
+            --arg repo "$GITHUB_REPOSITORY" --arg branch "$BRANCH" --arg head "$base" \
+            --arg headline "$title" \
+            --arg body "$(printf 'SPECS_VERSION is now %s.\n\nSigned-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>' "$VERSION")" \
+            --slurpfile additions "$RUNNER_TEMP/additions.json" \
+            --slurpfile deletions "$RUNNER_TEMP/deletions.json" \
+            '{
+              query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
+              variables: {input: {
+                branch: {repositoryNameWithOwner: $repo, branchName: $branch},
+                expectedHeadOid: $head,
+                message: {headline: $headline, body: $body},
+                fileChanges: {additions: $additions[0], deletions: $deletions[0]}
+              }}
+            }' > "$RUNNER_TEMP/commit.json"
+          sha="$(gh api graphql --input "$RUNNER_TEMP/commit.json" --jq '.data.createCommitOnBranch.commit.oid')"
+          if [[ -z "$sha" ]]; then
+            echo "::error::creating the commit failed"
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+          body="Regenerated from the specs at [\`$VERSION\`](https://github.com/meadowboard/server/tree/$VERSION/specs). Review the generated diff for breaking changes before merging. CI runs in the \`regenerate\` workflow and reports as the \`regenerate / ci\` status."
           if [[ -n "$number" ]]; then
-            gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" -f title="$title" -f body="$body" >/dev/null
+            # Resetting the branch can close the pull request; reopen it.
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" -f state=open \
+              -f title="$title" -f body="$body" >/dev/null
           else
             gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="$title" -f body="$body" \
               -f head="$BRANCH" -f base=main >/dev/null
