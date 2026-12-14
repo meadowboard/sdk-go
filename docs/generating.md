@@ -1,0 +1,14 @@
+# How the client is generated
+
+The API contract lives in [`specs/`](https://github.com/meadowboard/server/tree/main/specs) in `meadowboard/server` and is released on `specs-vX.Y.Z` tags. `SPECS_VERSION` pins the specs release (or commit) this SDK is built from.
+
+`meadowboard/gen` is generated with [oapi-codegen](https://github.com/oapi-codegen/oapi-codegen), pinned in `tools/go.mod`. Never edit it by hand.
+
+```sh
+make generate          # fetch the pinned specs and regenerate meadowboard/gen
+make check-generated   # fail if meadowboard/gen is out of date (runs in CI)
+make test
+```
+
+An hourly `regenerate` workflow checks `meadowboard/server` for a newer `specs-v*` release. When it finds one, it opens a pull request from `specs/update` that bumps `SPECS_VERSION` and regenerates the client, and reports CI on it. It can also be run by hand from the Actions tab, optionally with a specific version. To do it locally, change `SPECS_VERSION`, run `make generate` and commit the result.
+
