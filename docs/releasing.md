@@ -5,7 +5,6 @@ Releases are cut from the tip of `main` with the manual `release` workflow (Acti
 ```sh
 gh workflow run release.yml -R meadowboard/sdk-go                     # the computed version
 gh workflow run release.yml -R meadowboard/sdk-go -f dry_run=true     # only show it
-gh workflow run release.yml -R meadowboard/sdk-go -f version=1.0.0    # choose it
 ```
 
 ## Version
@@ -17,8 +16,6 @@ The version follows from the [Conventional Commits](https://www.conventionalcomm
 | a breaking change (`feat!:`, `fix!:`, … or a `BREAKING CHANGE:` footer) | major, or minor before 1.0.0 |
 | at least one `feat:` | minor |
 | anything else (`fix:`, `docs:`, `chore:`, …) | patch |
-
-The `version` input overrides it, for 1.0.0 or a pre-release such as `0.4.0-rc.1`; it must be newer than the last release. A version with a pre-release suffix is published as a GitHub pre-release.
 
 ## What the workflow does
 
