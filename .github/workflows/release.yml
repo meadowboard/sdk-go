@@ -1,18 +1,22 @@
 name: release
 
-# Cuts a release of the Go SDK from main: runs the checks, then tags the commit and publishes a
-# GitHub release with generated notes. Go modules are released by their tag alone.
+# Cuts a release of the Go SDK from the tip of main. The version follows from
+# the Conventional Commits since the last release, the notes are the ones
+# GitHub generates (every pull request with its author, new contributors and
+# the full changelog link). Go modules are released by their tag alone; the
+# workflow then asks the module proxy to fetch the new version.
+# See docs/releasing.md.
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: Version to release, such as v0.1.0
+        description: Release this version instead of the computed one, such as 1.0.0 or 0.4.0-rc.1
         type: string
-        required: true
-      prerelease:
-        description: Mark it as a pre-release (true until v1)
+        required: false
+      dry_run:
+        description: Only work out the version and the notes
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: read
@@ -22,45 +26,44 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  check:
+  plan:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      previous: ${{ steps.plan.outputs.previous }}
+      prerelease: ${{ steps.plan.outputs.prerelease }}
     steps:
-      - name: Only from main, with a new semantic version
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Work out the version and the notes
+        id: plan
         env:
-          VERSION: ${{ inputs.version }}
-          REF: ${{ github.ref }}
           GH_TOKEN: ${{ github.token }}
-        run: |
-          [ "$REF" = refs/heads/main ] || { echo "::error::Run the release from main."; exit 1; }
-          echo "$VERSION" | grep -Eq '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$' \
-            || { echo "::error::$VERSION is not a version like v0.1.0."; exit 1; }
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$VERSION" >/dev/null 2>&1; then
-            echo "::error::$VERSION is already tagged."; exit 1
-          fi
-
-  ci:
-    needs: check
-    uses: ./.github/workflows/ci.yml
-    with:
-      ref: ${{ github.sha }}
+          VERSION: ${{ inputs.version }}
+        run: scripts/release/plan.sh --prefix v --version "$VERSION" >> "$GITHUB_OUTPUT"
 
   release:
-    needs: ci
+    needs: plan
+    if: ${{ !inputs.dry_run }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v5
       - name: Tag and publish the release
         env:
-          VERSION: ${{ inputs.version }}
-          PRERELEASE: ${{ inputs.prerelease }}
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          PREVIOUS: ${{ needs.plan.outputs.previous }}
+          PRERELEASE: ${{ needs.plan.outputs.prerelease }}
         run: |
+          scripts/release/release-notes.sh "$TAG" "$GITHUB_SHA" ${PREVIOUS:+"$PREVIOUS"} > "$RUNNER_TEMP/notes.md"
           flags=()
-          [ "$PRERELEASE" = true ] && flags+=(--prerelease)
-          gh release create "$VERSION" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "$VERSION" --generate-notes "${flags[@]}"
+          [[ "$PRERELEASE" == true ]] && flags+=(--prerelease)
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" \
+            --notes-file "$RUNNER_TEMP/notes.md" "${flags[@]}"
       - name: Ask the Go module proxy to fetch it
         env:
-          VERSION: ${{ inputs.version }}
-        run: curl -fsS "https://proxy.golang.org/github.com/meadowboard/sdk-go/@v/$VERSION.info"
+          TAG: ${{ needs.plan.outputs.tag }}
+        run: curl -fsS "https://proxy.golang.org/github.com/$GITHUB_REPOSITORY/@v/$TAG.info"
