@@ -66,9 +66,14 @@ const (
 	TypeMemberRoleChanged              = "member.role_changed"
 	TypeModelProviderRemoved           = "model_provider.removed"
 	TypeModelProviderUpdated           = "model_provider.updated"
+	TypeNotificationArchived           = "notification.archived"
 	TypeNotificationCreated            = "notification.created"
 	TypeNotificationPreferencesChanged = "notification.preferences_changed"
 	TypeNotificationRead               = "notification.read"
+	TypeNotificationSnoozed            = "notification.snoozed"
+	TypeNotificationUnarchived         = "notification.unarchived"
+	TypeNotificationUnread             = "notification.unread"
+	TypeNotificationUnsnoozed          = "notification.unsnoozed"
 	TypePreferencesChanged             = "preferences.changed"
 	TypeProjectArchived                = "project.archived"
 	TypeProjectCreated                 = "project.created"
@@ -162,9 +167,14 @@ func Types() []string {
 		TypeMemberRoleChanged,
 		TypeModelProviderRemoved,
 		TypeModelProviderUpdated,
+		TypeNotificationArchived,
 		TypeNotificationCreated,
 		TypeNotificationPreferencesChanged,
 		TypeNotificationRead,
+		TypeNotificationSnoozed,
+		TypeNotificationUnarchived,
+		TypeNotificationUnread,
+		TypeNotificationUnsnoozed,
 		TypePreferencesChanged,
 		TypeProjectArchived,
 		TypeProjectCreated,
@@ -319,12 +329,22 @@ func newPayload(eventType string) any {
 		return new(gen.ModelProviderRemovedPayload)
 	case TypeModelProviderUpdated:
 		return new(gen.ModelProviderUpdatedPayload)
+	case TypeNotificationArchived:
+		return new(gen.NotificationArchivedPayload)
 	case TypeNotificationCreated:
 		return new(gen.NotificationCreatedPayload)
 	case TypeNotificationPreferencesChanged:
 		return new(gen.NotificationPreferencesChangedPayload)
 	case TypeNotificationRead:
 		return new(gen.NotificationReadPayload)
+	case TypeNotificationSnoozed:
+		return new(gen.NotificationSnoozedPayload)
+	case TypeNotificationUnarchived:
+		return new(gen.NotificationUnarchivedPayload)
+	case TypeNotificationUnread:
+		return new(gen.NotificationUnreadPayload)
+	case TypeNotificationUnsnoozed:
+		return new(gen.NotificationUnsnoozedPayload)
 	case TypePreferencesChanged:
 		return new(gen.PreferencesChangedPayload)
 	case TypeProjectArchived:
