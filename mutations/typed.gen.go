@@ -22,6 +22,8 @@ const (
 	NameUnlinkItems                = "unlinkItems"
 	NameMoveItem                   = "moveItem"
 	NameDeleteItem                 = "deleteItem"
+	NameArchiveItem                = "archiveItem"
+	NameUnarchiveItem              = "unarchiveItem"
 	NameAddComment                 = "addComment"
 	NameEditComment                = "editComment"
 	NameDeleteComment              = "deleteComment"
@@ -86,6 +88,11 @@ const (
 	NameWatchItem                  = "watchItem"
 	NameUnwatchItem                = "unwatchItem"
 	NameMarkNotificationsRead      = "markNotificationsRead"
+	NameMarkNotificationsUnread    = "markNotificationsUnread"
+	NameArchiveNotifications       = "archiveNotifications"
+	NameUnarchiveNotifications     = "unarchiveNotifications"
+	NameSnoozeNotifications        = "snoozeNotifications"
+	NameUnsnoozeNotifications      = "unsnoozeNotifications"
 	NameSetNotificationPreferences = "setNotificationPreferences"
 	NameSetFavorites               = "setFavorites"
 	NameSetPreferences             = "setPreferences"
@@ -104,6 +111,8 @@ var Catalog = map[string]Info{
 	NameUnlinkItems:                {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.link_removed"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.not_found": 404}},
 	NameMoveItem:                   {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"item.anchor_not_found": 422, "item.not_found": 404, "mutation.args_invalid": 400, "project.archived": 400, "project.not_found": 404}},
 	NameDeleteItem:                 {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.deleted", "item.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"item.not_found": 404}},
+	NameArchiveItem:                {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: true, Risk: "high", Reasons: map[string]int{"item.not_found": 404}},
+	NameUnarchiveItem:              {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: true, Risk: "high", Reasons: map[string]int{"item.not_found": 404}},
 	NameAddComment:                 {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.created"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.not_found": 404}},
 	NameEditComment:                {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.edited"}, Commutative: false, Risk: "low", Reasons: map[string]int{"comment.not_author": 403, "comment.not_found": 404}},
 	NameDeleteComment:              {Version: 1, Scopes: []string{"comments:write"}, Events: []string{"comment.deleted"}, Commutative: true, Risk: "low", Reasons: map[string]int{"comment.not_allowed": 403, "comment.not_found": 404}},
@@ -141,7 +150,7 @@ var Catalog = map[string]Info{
 	NameReopenRelease:              {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"release.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"release.not_found": 404}},
 	NameDeleteRelease:              {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"release.deleted"}, Commutative: true, Risk: "high", Reasons: map[string]int{"release.not_found": 404}},
 	NameCreateProposal:             {Version: 1, Scopes: []string{"items:propose"}, Events: []string{"proposal.created", "proposal.superseded"}, Commutative: false, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "mutation.args_invalid": 400, "mutation.unknown": 400, "project.not_found": 404}},
-	NameApproveProposal:            {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.approved", "proposal.conflict"}, Commutative: false, Risk: "high", Reasons: map[string]int{"proposal.not_found": 404, "proposal.not_open": 422, "proposal.proposer_not_allowed": 403, "proposal.reviewer_not_human": 403, "proposal.self_review": 403}},
+	NameApproveProposal:            {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.approved", "proposal.conflict"}, Commutative: false, Risk: "high", Reasons: map[string]int{"proposal.edit_target_changed": 422, "proposal.not_found": 404, "proposal.not_open": 422, "proposal.proposer_not_allowed": 403, "proposal.reviewer_not_human": 403, "proposal.self_review": 403}},
 	NameRejectProposal:             {Version: 1, Scopes: []string{"items:write"}, Events: []string{"proposal.rejected"}, Commutative: false, Risk: "high", Reasons: map[string]int{"proposal.not_found": 404, "proposal.not_open": 422, "proposal.reviewer_not_human": 403}},
 	NameCreateChangeSet:            {Version: 1, Scopes: []string{"config:propose"}, Events: []string{"change_set.created"}, Commutative: false, Risk: "low", Reasons: map[string]int{"mutation.args_invalid": 400, "mutation.unknown": 400}},
 	NameUpdateWorkspaceSettings:    {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"settings.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{}},
@@ -168,6 +177,11 @@ var Catalog = map[string]Info{
 	NameWatchItem:                  {Version: 1, Scopes: []string{"items:read"}, Events: []string{"item.watch_changed"}, Commutative: true, Risk: "high", Reasons: map[string]int{"item.not_found": 404}},
 	NameUnwatchItem:                {Version: 1, Scopes: []string{"items:read"}, Events: []string{"item.watch_changed"}, Commutative: true, Risk: "high", Reasons: map[string]int{"item.not_found": 404}},
 	NameMarkNotificationsRead:      {Version: 1, Scopes: []string{}, Events: []string{"notification.read"}, Commutative: true, Risk: "high", Reasons: map[string]int{}},
+	NameMarkNotificationsUnread:    {Version: 1, Scopes: []string{}, Events: []string{"notification.unread"}, Commutative: true, Risk: "high", Reasons: map[string]int{}},
+	NameArchiveNotifications:       {Version: 1, Scopes: []string{}, Events: []string{"notification.archived"}, Commutative: true, Risk: "high", Reasons: map[string]int{}},
+	NameUnarchiveNotifications:     {Version: 1, Scopes: []string{}, Events: []string{"notification.unarchived"}, Commutative: true, Risk: "high", Reasons: map[string]int{}},
+	NameSnoozeNotifications:        {Version: 1, Scopes: []string{}, Events: []string{"notification.snoozed"}, Commutative: true, Risk: "high", Reasons: map[string]int{}},
+	NameUnsnoozeNotifications:      {Version: 1, Scopes: []string{}, Events: []string{"notification.unsnoozed"}, Commutative: true, Risk: "high", Reasons: map[string]int{}},
 	NameSetNotificationPreferences: {Version: 1, Scopes: []string{}, Events: []string{"notification.preferences_changed"}, Commutative: false, Risk: "high", Reasons: map[string]int{}},
 	NameSetFavorites:               {Version: 1, Scopes: []string{}, Events: []string{"favorites.changed"}, Commutative: false, Risk: "low", Reasons: map[string]int{"favorite.not_found": 422}},
 	NameSetPreferences:             {Version: 1, Scopes: []string{}, Events: []string{"preferences.changed"}, Commutative: true, Risk: "low", Reasons: map[string]int{}},
@@ -314,6 +328,32 @@ func DeleteItem(ctx context.Context, c *meadowboard.Client, args gen.DeleteItemA
 // DeleteItem submits deleteItem version 1. See the package-level DeleteItem.
 func (s *Submitter) DeleteItem(ctx context.Context, args gen.DeleteItemArgs, opts ...Option) (*Result, error) {
 	return s.Submit(ctx, newRequest(NameDeleteItem, 1, args, opts))
+}
+
+// ArchiveItem submits archiveItem version 1.
+// Archive an item. See specs/mutations/archiveItem.md.
+//
+// Scopes: items:write. Events: item.updated.
+func ArchiveItem(ctx context.Context, c *meadowboard.Client, args gen.ArchiveItemArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).ArchiveItem(ctx, args, opts...)
+}
+
+// ArchiveItem submits archiveItem version 1. See the package-level ArchiveItem.
+func (s *Submitter) ArchiveItem(ctx context.Context, args gen.ArchiveItemArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameArchiveItem, 1, args, opts))
+}
+
+// UnarchiveItem submits unarchiveItem version 1.
+// Restore an archived item. See specs/mutations/unarchiveItem.md.
+//
+// Scopes: items:write. Events: item.updated.
+func UnarchiveItem(ctx context.Context, c *meadowboard.Client, args gen.UnarchiveItemArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UnarchiveItem(ctx, args, opts...)
+}
+
+// UnarchiveItem submits unarchiveItem version 1. See the package-level UnarchiveItem.
+func (s *Submitter) UnarchiveItem(ctx context.Context, args gen.UnarchiveItemArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUnarchiveItem, 1, args, opts))
 }
 
 // AddComment submits addComment version 1.
@@ -1146,6 +1186,71 @@ func MarkNotificationsRead(ctx context.Context, c *meadowboard.Client, args gen.
 // MarkNotificationsRead submits markNotificationsRead version 1. See the package-level MarkNotificationsRead.
 func (s *Submitter) MarkNotificationsRead(ctx context.Context, args gen.MarkNotificationsReadArgs, opts ...Option) (*Result, error) {
 	return s.Submit(ctx, newRequest(NameMarkNotificationsRead, 1, args, opts))
+}
+
+// MarkNotificationsUnread submits markNotificationsUnread version 1.
+// Mark the caller's notifications as unread again. See specs/mutations/markNotificationsUnread.md.
+//
+// No token scope: only humans signed in with a session may submit it. Events: notification.unread.
+func MarkNotificationsUnread(ctx context.Context, c *meadowboard.Client, args gen.MarkNotificationsUnreadArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).MarkNotificationsUnread(ctx, args, opts...)
+}
+
+// MarkNotificationsUnread submits markNotificationsUnread version 1. See the package-level MarkNotificationsUnread.
+func (s *Submitter) MarkNotificationsUnread(ctx context.Context, args gen.MarkNotificationsUnreadArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameMarkNotificationsUnread, 1, args, opts))
+}
+
+// ArchiveNotifications submits archiveNotifications version 1.
+// Archive the caller's notifications. See specs/mutations/archiveNotifications.md.
+//
+// No token scope: only humans signed in with a session may submit it. Events: notification.archived.
+func ArchiveNotifications(ctx context.Context, c *meadowboard.Client, args gen.ArchiveNotificationsArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).ArchiveNotifications(ctx, args, opts...)
+}
+
+// ArchiveNotifications submits archiveNotifications version 1. See the package-level ArchiveNotifications.
+func (s *Submitter) ArchiveNotifications(ctx context.Context, args gen.ArchiveNotificationsArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameArchiveNotifications, 1, args, opts))
+}
+
+// UnarchiveNotifications submits unarchiveNotifications version 1.
+// Bring archived notifications of the caller back to the inbox. See specs/mutations/unarchiveNotifications.md.
+//
+// No token scope: only humans signed in with a session may submit it. Events: notification.unarchived.
+func UnarchiveNotifications(ctx context.Context, c *meadowboard.Client, args gen.UnarchiveNotificationsArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UnarchiveNotifications(ctx, args, opts...)
+}
+
+// UnarchiveNotifications submits unarchiveNotifications version 1. See the package-level UnarchiveNotifications.
+func (s *Submitter) UnarchiveNotifications(ctx context.Context, args gen.UnarchiveNotificationsArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUnarchiveNotifications, 1, args, opts))
+}
+
+// SnoozeNotifications submits snoozeNotifications version 1.
+// Hide the caller's notifications until a time, when they come back unread. See specs/mutations/snoozeNotifications.md.
+//
+// No token scope: only humans signed in with a session may submit it. Events: notification.snoozed.
+func SnoozeNotifications(ctx context.Context, c *meadowboard.Client, args gen.SnoozeNotificationsArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).SnoozeNotifications(ctx, args, opts...)
+}
+
+// SnoozeNotifications submits snoozeNotifications version 1. See the package-level SnoozeNotifications.
+func (s *Submitter) SnoozeNotifications(ctx context.Context, args gen.SnoozeNotificationsArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameSnoozeNotifications, 1, args, opts))
+}
+
+// UnsnoozeNotifications submits unsnoozeNotifications version 1.
+// Bring snoozed notifications of the caller back now. See specs/mutations/unsnoozeNotifications.md.
+//
+// No token scope: only humans signed in with a session may submit it. Events: notification.unsnoozed.
+func UnsnoozeNotifications(ctx context.Context, c *meadowboard.Client, args gen.UnsnoozeNotificationsArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UnsnoozeNotifications(ctx, args, opts...)
+}
+
+// UnsnoozeNotifications submits unsnoozeNotifications version 1. See the package-level UnsnoozeNotifications.
+func (s *Submitter) UnsnoozeNotifications(ctx context.Context, args gen.UnsnoozeNotificationsArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUnsnoozeNotifications, 1, args, opts))
 }
 
 // SetNotificationPreferences submits setNotificationPreferences version 1.
