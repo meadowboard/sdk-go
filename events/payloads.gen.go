@@ -67,9 +67,11 @@ const (
 	TypeItemConfidentialityChanged     = "item.confidentiality_changed"
 	TypeItemCreated                    = "item.created"
 	TypeItemDeleted                    = "item.deleted"
+	TypeItemDueSoon                    = "item.due_soon"
 	TypeItemEmbargoEnded               = "item.embargo_ended"
 	TypeItemLinkAdded                  = "item.link_added"
 	TypeItemLinkRemoved                = "item.link_removed"
+	TypeItemOverdue                    = "item.overdue"
 	TypeItemUpdated                    = "item.updated"
 	TypeItemWatchChanged               = "item.watch_changed"
 	TypeItemTemplateCreated            = "item_template.created"
@@ -193,9 +195,11 @@ func Types() []string {
 		TypeItemConfidentialityChanged,
 		TypeItemCreated,
 		TypeItemDeleted,
+		TypeItemDueSoon,
 		TypeItemEmbargoEnded,
 		TypeItemLinkAdded,
 		TypeItemLinkRemoved,
+		TypeItemOverdue,
 		TypeItemUpdated,
 		TypeItemWatchChanged,
 		TypeItemTemplateCreated,
@@ -381,12 +385,16 @@ func newPayload(eventType string) any {
 		return new(gen.ItemCreatedPayload)
 	case TypeItemDeleted:
 		return new(gen.ItemDeletedPayload)
+	case TypeItemDueSoon:
+		return new(gen.ItemDueSoonPayload)
 	case TypeItemEmbargoEnded:
 		return new(gen.ItemEmbargoEndedPayload)
 	case TypeItemLinkAdded:
 		return new(gen.ItemLinkAddedPayload)
 	case TypeItemLinkRemoved:
 		return new(gen.ItemLinkRemovedPayload)
+	case TypeItemOverdue:
+		return new(gen.ItemOverduePayload)
 	case TypeItemUpdated:
 		return new(gen.ItemUpdatedPayload)
 	case TypeItemWatchChanged:

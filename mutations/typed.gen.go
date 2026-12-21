@@ -112,7 +112,11 @@ const (
 	NameWatchItem                  = "watchItem"
 	NameUnwatchItem                = "unwatchItem"
 	NameClaimItem                  = "claimItem"
+	NameSetItemRecurrence          = "setItemRecurrence"
 	NameReleaseClaim               = "releaseClaim"
+	NameAddCriterion               = "addCriterion"
+	NameUpdateCriterion            = "updateCriterion"
+	NameRemoveCriterion            = "removeCriterion"
 	NameFollowProject              = "followProject"
 	NameUnfollowProject            = "unfollowProject"
 	NameMarkNotificationsRead      = "markNotificationsRead"
@@ -130,7 +134,7 @@ const (
 var Catalog = map[string]Info{
 	NameCreateItem:                 {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.created"}, Commutative: false, Risk: "low", Reasons: map[string]int{"assignee.cannot_see_item": 422, "assignee.not_member": 422, "cycle.not_in_project": 422, "item.confidential_not_allowed": 403, "item.due_before_start": 422, "item.estimate_not_in_scale": 422, "item.parent_not_found": 422, "label.group_conflict": 422, "label.is_group": 422, "label.not_in_project": 422, "project.archived": 400, "project.not_found": 404, "release.not_in_project": 422, "status.not_in_project": 422}},
 	NameUpdateItemFields:           {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"cycle.not_in_project": 422, "item.due_before_start": 422, "item.estimate_not_in_scale": 422, "item.not_found": 404, "item.parent_cycle": 422, "item.parent_not_found": 422, "release.not_in_project": 422}},
-	NameSetStatus:                  {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"item.not_found": 404, "status.not_in_project": 422}},
+	NameSetStatus:                  {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated", "item.created", "item.access_granted"}, Commutative: false, Risk: "high", Reasons: map[string]int{"item.not_found": 404, "status.not_in_project": 422}},
 	NameAssign:                     {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"assignee.cannot_see_item": 422, "assignee.not_member": 422, "item.not_found": 404}},
 	NameAddLabel:                   {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "label.is_group": 422, "label.not_found": 404, "label.not_in_project": 422}},
 	NameRemoveLabel:                {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "label.not_in_project": 422}},
@@ -229,7 +233,11 @@ var Catalog = map[string]Info{
 	NameWatchItem:                  {Version: 1, Scopes: []string{"items:read"}, Events: []string{"item.watch_changed"}, Commutative: true, Risk: "high", Reasons: map[string]int{"item.not_found": 404}},
 	NameUnwatchItem:                {Version: 1, Scopes: []string{"items:read"}, Events: []string{"item.watch_changed"}, Commutative: true, Risk: "high", Reasons: map[string]int{"item.not_found": 404}},
 	NameClaimItem:                  {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.archived": 400, "item.claimed": 422, "item.not_found": 404}},
+	NameSetItemRecurrence:          {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "low", Reasons: map[string]int{"item.archived": 400, "item.not_found": 404, "item.recurrence_needs_due_day": 422}},
 	NameReleaseClaim:               {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.claimed": 422, "item.not_found": 404}},
+	NameAddCriterion:               {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.criteria_limit": 422, "item.not_found": 404, "mutation.id_conflict": 400}},
+	NameUpdateCriterion:            {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: false, Risk: "low", Reasons: map[string]int{"criterion.not_found": 404, "item.not_found": 404}},
+	NameRemoveCriterion:            {Version: 1, Scopes: []string{"items:write"}, Events: []string{"item.updated"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.not_found": 404}},
 	NameFollowProject:              {Version: 1, Scopes: []string{"projects:read"}, Events: []string{"project.follow_changed"}, Commutative: true, Risk: "high", Reasons: map[string]int{"project.not_found": 404}},
 	NameUnfollowProject:            {Version: 1, Scopes: []string{"projects:read"}, Events: []string{"project.follow_changed"}, Commutative: true, Risk: "high", Reasons: map[string]int{"project.not_found": 404}},
 	NameMarkNotificationsRead:      {Version: 1, Scopes: []string{}, Events: []string{"notification.read"}, Commutative: true, Risk: "high", Reasons: map[string]int{}},
@@ -272,7 +280,7 @@ func (s *Submitter) UpdateItemFields(ctx context.Context, args gen.UpdateItemFie
 // SetStatus submits setStatus version 1.
 // Move an item to another status of its project. See specs/mutations/setStatus.md.
 //
-// Scopes: items:write. Events: item.updated.
+// Scopes: items:write. Events: item.updated, item.created, item.access_granted.
 func SetStatus(ctx context.Context, c *meadowboard.Client, args gen.SetStatusArgs, opts ...Option) (*Result, error) {
 	return (&Submitter{Client: c}).SetStatus(ctx, args, opts...)
 }
@@ -1556,6 +1564,19 @@ func (s *Submitter) ClaimItem(ctx context.Context, args gen.ClaimItemArgs, opts 
 	return s.Submit(ctx, newRequest(NameClaimItem, 1, args, opts))
 }
 
+// SetItemRecurrence submits setItemRecurrence version 1.
+// Make an item repeat, change how, or stop it. See specs/mutations/setItemRecurrence.md.
+//
+// Scopes: items:write. Events: item.updated.
+func SetItemRecurrence(ctx context.Context, c *meadowboard.Client, args gen.SetItemRecurrenceArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).SetItemRecurrence(ctx, args, opts...)
+}
+
+// SetItemRecurrence submits setItemRecurrence version 1. See the package-level SetItemRecurrence.
+func (s *Submitter) SetItemRecurrence(ctx context.Context, args gen.SetItemRecurrenceArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameSetItemRecurrence, 1, args, opts))
+}
+
 // ReleaseClaim submits releaseClaim version 1.
 // Release a claim on an item. See specs/mutations/releaseClaim.md.
 //
@@ -1567,6 +1588,45 @@ func ReleaseClaim(ctx context.Context, c *meadowboard.Client, args gen.ReleaseCl
 // ReleaseClaim submits releaseClaim version 1. See the package-level ReleaseClaim.
 func (s *Submitter) ReleaseClaim(ctx context.Context, args gen.ReleaseClaimArgs, opts ...Option) (*Result, error) {
 	return s.Submit(ctx, newRequest(NameReleaseClaim, 1, args, opts))
+}
+
+// AddCriterion submits addCriterion version 1.
+// Add an acceptance criterion to an item. See specs/mutations/addCriterion.md.
+//
+// Scopes: items:write. Events: item.updated.
+func AddCriterion(ctx context.Context, c *meadowboard.Client, args gen.AddCriterionArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).AddCriterion(ctx, args, opts...)
+}
+
+// AddCriterion submits addCriterion version 1. See the package-level AddCriterion.
+func (s *Submitter) AddCriterion(ctx context.Context, args gen.AddCriterionArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameAddCriterion, 1, args, opts))
+}
+
+// UpdateCriterion submits updateCriterion version 1.
+// Change an acceptance criterion's text, or mark it met or not met. See specs/mutations/updateCriterion.md.
+//
+// Scopes: items:write. Events: item.updated.
+func UpdateCriterion(ctx context.Context, c *meadowboard.Client, args gen.UpdateCriterionArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UpdateCriterion(ctx, args, opts...)
+}
+
+// UpdateCriterion submits updateCriterion version 1. See the package-level UpdateCriterion.
+func (s *Submitter) UpdateCriterion(ctx context.Context, args gen.UpdateCriterionArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUpdateCriterion, 1, args, opts))
+}
+
+// RemoveCriterion submits removeCriterion version 1.
+// Remove an acceptance criterion from an item. See specs/mutations/removeCriterion.md.
+//
+// Scopes: items:write. Events: item.updated.
+func RemoveCriterion(ctx context.Context, c *meadowboard.Client, args gen.RemoveCriterionArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).RemoveCriterion(ctx, args, opts...)
+}
+
+// RemoveCriterion submits removeCriterion version 1. See the package-level RemoveCriterion.
+func (s *Submitter) RemoveCriterion(ctx context.Context, args gen.RemoveCriterionArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameRemoveCriterion, 1, args, opts))
 }
 
 // FollowProject submits followProject version 1.
