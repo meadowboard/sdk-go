@@ -1734,7 +1734,7 @@ func (s *Submitter) UnsnoozeNotifications(ctx context.Context, args gen.Unsnooze
 }
 
 // SetNotificationPreferences submits setNotificationPreferences version 1.
-// Choose which notifications are also pushed to the caller's devices, and pause pushes for a while. See specs/mutations/setNotificationPreferences.md.
+// Choose which notifications are also pushed to the caller's devices or emailed to them, and pause pushes for a while. See specs/mutations/setNotificationPreferences.md.
 //
 // No token scope: only humans signed in with a session may submit it. Events: notification.preferences_changed.
 func SetNotificationPreferences(ctx context.Context, c *meadowboard.Client, args gen.SetNotificationPreferencesArgs, opts ...Option) (*Result, error) {
