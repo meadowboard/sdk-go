@@ -219,6 +219,36 @@ func (e AddCommentMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for AddInitiativeProjectMutationName.
+const (
+	AddInitiativeProjectMutationNameAddInitiativeProject AddInitiativeProjectMutationName = "addInitiativeProject"
+)
+
+// Valid indicates whether the value is a known member of the AddInitiativeProjectMutationName enum.
+func (e AddInitiativeProjectMutationName) Valid() bool {
+	switch e {
+	case AddInitiativeProjectMutationNameAddInitiativeProject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AddInitiativeProjectMutationVersion.
+const (
+	AddInitiativeProjectMutationVersionN1 AddInitiativeProjectMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the AddInitiativeProjectMutationVersion enum.
+func (e AddInitiativeProjectMutationVersion) Valid() bool {
+	switch e {
+	case AddInitiativeProjectMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AddLabelMutationName.
 const (
 	AddLabelMutationNameAddLabel AddLabelMutationName = "addLabel"
@@ -249,6 +279,36 @@ func (e AddLabelMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for AddProjectLinkMutationName.
+const (
+	AddProjectLinkMutationNameAddProjectLink AddProjectLinkMutationName = "addProjectLink"
+)
+
+// Valid indicates whether the value is a known member of the AddProjectLinkMutationName enum.
+func (e AddProjectLinkMutationName) Valid() bool {
+	switch e {
+	case AddProjectLinkMutationNameAddProjectLink:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AddProjectLinkMutationVersion.
+const (
+	AddProjectLinkMutationVersionN1 AddProjectLinkMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the AddProjectLinkMutationVersion enum.
+func (e AddProjectLinkMutationVersion) Valid() bool {
+	switch e {
+	case AddProjectLinkMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AddProjectMemberMutationName.
 const (
 	AddProjectMemberMutationNameAddProjectMember AddProjectMemberMutationName = "addProjectMember"
@@ -273,6 +333,36 @@ const (
 func (e AddProjectMemberMutationVersion) Valid() bool {
 	switch e {
 	case AddProjectMemberMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AddReactionMutationName.
+const (
+	AddReactionMutationNameAddReaction AddReactionMutationName = "addReaction"
+)
+
+// Valid indicates whether the value is a known member of the AddReactionMutationName enum.
+func (e AddReactionMutationName) Valid() bool {
+	switch e {
+	case AddReactionMutationNameAddReaction:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AddReactionMutationVersion.
+const (
+	AddReactionMutationVersionN1 AddReactionMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the AddReactionMutationVersion enum.
+func (e AddReactionMutationVersion) Valid() bool {
+	switch e {
+	case AddReactionMutationVersionN1:
 		return true
 	default:
 		return false
@@ -1596,6 +1686,36 @@ func (e ChangeSetStepPreviewStatus) Valid() bool {
 	}
 }
 
+// Defines values for ClaimItemMutationName.
+const (
+	ClaimItemMutationNameClaimItem ClaimItemMutationName = "claimItem"
+)
+
+// Valid indicates whether the value is a known member of the ClaimItemMutationName enum.
+func (e ClaimItemMutationName) Valid() bool {
+	switch e {
+	case ClaimItemMutationNameClaimItem:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClaimItemMutationVersion.
+const (
+	ClaimItemMutationVersionN1 ClaimItemMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the ClaimItemMutationVersion enum.
+func (e ClaimItemMutationVersion) Valid() bool {
+	switch e {
+	case ClaimItemMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ConfigSchemaKindsMutationsOp.
 const (
 	ConfigSchemaKindsMutationsOpCreate ConfigSchemaKindsMutationsOp = "create"
@@ -1779,6 +1899,36 @@ func (e CreateCycleMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for CreateDocumentMutationName.
+const (
+	CreateDocumentMutationNameCreateDocument CreateDocumentMutationName = "createDocument"
+)
+
+// Valid indicates whether the value is a known member of the CreateDocumentMutationName enum.
+func (e CreateDocumentMutationName) Valid() bool {
+	switch e {
+	case CreateDocumentMutationNameCreateDocument:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateDocumentMutationVersion.
+const (
+	CreateDocumentMutationVersionN1 CreateDocumentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the CreateDocumentMutationVersion enum.
+func (e CreateDocumentMutationVersion) Valid() bool {
+	switch e {
+	case CreateDocumentMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateFieldArgsOptionsColor.
 const (
 	CreateFieldArgsOptionsColorBlue   CreateFieldArgsOptionsColor = "blue"
@@ -1884,6 +2034,36 @@ func (e CreateFieldMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for CreateInitiativeMutationName.
+const (
+	CreateInitiativeMutationNameCreateInitiative CreateInitiativeMutationName = "createInitiative"
+)
+
+// Valid indicates whether the value is a known member of the CreateInitiativeMutationName enum.
+func (e CreateInitiativeMutationName) Valid() bool {
+	switch e {
+	case CreateInitiativeMutationNameCreateInitiative:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateInitiativeMutationVersion.
+const (
+	CreateInitiativeMutationVersionN1 CreateInitiativeMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the CreateInitiativeMutationVersion enum.
+func (e CreateInitiativeMutationVersion) Valid() bool {
+	switch e {
+	case CreateInitiativeMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateItemMutationName.
 const (
 	CreateItemMutationNameCreateItem CreateItemMutationName = "createItem"
@@ -1908,6 +2088,36 @@ const (
 func (e CreateItemMutationVersion) Valid() bool {
 	switch e {
 	case CreateItemMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateItemTemplateMutationName.
+const (
+	CreateItemTemplateMutationNameCreateItemTemplate CreateItemTemplateMutationName = "createItemTemplate"
+)
+
+// Valid indicates whether the value is a known member of the CreateItemTemplateMutationName enum.
+func (e CreateItemTemplateMutationName) Valid() bool {
+	switch e {
+	case CreateItemTemplateMutationNameCreateItemTemplate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateItemTemplateMutationVersion.
+const (
+	CreateItemTemplateMutationVersionN1 CreateItemTemplateMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the CreateItemTemplateMutationVersion enum.
+func (e CreateItemTemplateMutationVersion) Valid() bool {
+	switch e {
+	case CreateItemTemplateMutationVersionN1:
 		return true
 	default:
 		return false
@@ -2121,6 +2331,7 @@ const (
 	CreateStatusArgsCategoryCancelled  CreateStatusArgsCategory = "cancelled"
 	CreateStatusArgsCategoryDone       CreateStatusArgsCategory = "done"
 	CreateStatusArgsCategoryInProgress CreateStatusArgsCategory = "in_progress"
+	CreateStatusArgsCategoryReview     CreateStatusArgsCategory = "review"
 	CreateStatusArgsCategoryTodo       CreateStatusArgsCategory = "todo"
 )
 
@@ -2134,6 +2345,8 @@ func (e CreateStatusArgsCategory) Valid() bool {
 	case CreateStatusArgsCategoryDone:
 		return true
 	case CreateStatusArgsCategoryInProgress:
+		return true
+	case CreateStatusArgsCategoryReview:
 		return true
 	case CreateStatusArgsCategoryTodo:
 		return true
@@ -2361,6 +2574,66 @@ func (e DeleteCycleMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for DeleteDocumentMutationName.
+const (
+	DeleteDocumentMutationNameDeleteDocument DeleteDocumentMutationName = "deleteDocument"
+)
+
+// Valid indicates whether the value is a known member of the DeleteDocumentMutationName enum.
+func (e DeleteDocumentMutationName) Valid() bool {
+	switch e {
+	case DeleteDocumentMutationNameDeleteDocument:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteDocumentMutationVersion.
+const (
+	DeleteDocumentMutationVersionN1 DeleteDocumentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the DeleteDocumentMutationVersion enum.
+func (e DeleteDocumentMutationVersion) Valid() bool {
+	switch e {
+	case DeleteDocumentMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteInitiativeMutationName.
+const (
+	DeleteInitiativeMutationNameDeleteInitiative DeleteInitiativeMutationName = "deleteInitiative"
+)
+
+// Valid indicates whether the value is a known member of the DeleteInitiativeMutationName enum.
+func (e DeleteInitiativeMutationName) Valid() bool {
+	switch e {
+	case DeleteInitiativeMutationNameDeleteInitiative:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteInitiativeMutationVersion.
+const (
+	DeleteInitiativeMutationVersionN1 DeleteInitiativeMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the DeleteInitiativeMutationVersion enum.
+func (e DeleteInitiativeMutationVersion) Valid() bool {
+	switch e {
+	case DeleteInitiativeMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DeleteItemMutationName.
 const (
 	DeleteItemMutationNameDeleteItem DeleteItemMutationName = "deleteItem"
@@ -2391,6 +2664,36 @@ func (e DeleteItemMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for DeleteItemTemplateMutationName.
+const (
+	DeleteItemTemplateMutationNameDeleteItemTemplate DeleteItemTemplateMutationName = "deleteItemTemplate"
+)
+
+// Valid indicates whether the value is a known member of the DeleteItemTemplateMutationName enum.
+func (e DeleteItemTemplateMutationName) Valid() bool {
+	switch e {
+	case DeleteItemTemplateMutationNameDeleteItemTemplate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteItemTemplateMutationVersion.
+const (
+	DeleteItemTemplateMutationVersionN1 DeleteItemTemplateMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the DeleteItemTemplateMutationVersion enum.
+func (e DeleteItemTemplateMutationVersion) Valid() bool {
+	switch e {
+	case DeleteItemTemplateMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DeleteLabelMutationName.
 const (
 	DeleteLabelMutationNameDeleteLabel DeleteLabelMutationName = "deleteLabel"
@@ -2415,6 +2718,36 @@ const (
 func (e DeleteLabelMutationVersion) Valid() bool {
 	switch e {
 	case DeleteLabelMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteProjectUpdateMutationName.
+const (
+	DeleteProjectUpdateMutationNameDeleteProjectUpdate DeleteProjectUpdateMutationName = "deleteProjectUpdate"
+)
+
+// Valid indicates whether the value is a known member of the DeleteProjectUpdateMutationName enum.
+func (e DeleteProjectUpdateMutationName) Valid() bool {
+	switch e {
+	case DeleteProjectUpdateMutationNameDeleteProjectUpdate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteProjectUpdateMutationVersion.
+const (
+	DeleteProjectUpdateMutationVersionN1 DeleteProjectUpdateMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the DeleteProjectUpdateMutationVersion enum.
+func (e DeleteProjectUpdateMutationVersion) Valid() bool {
+	switch e {
+	case DeleteProjectUpdateMutationVersionN1:
 		return true
 	default:
 		return false
@@ -2541,6 +2874,36 @@ func (e DeleteViewMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for DeleteWorklogMutationName.
+const (
+	DeleteWorklogMutationNameDeleteWorklog DeleteWorklogMutationName = "deleteWorklog"
+)
+
+// Valid indicates whether the value is a known member of the DeleteWorklogMutationName enum.
+func (e DeleteWorklogMutationName) Valid() bool {
+	switch e {
+	case DeleteWorklogMutationNameDeleteWorklog:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteWorklogMutationVersion.
+const (
+	DeleteWorklogMutationVersionN1 DeleteWorklogMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the DeleteWorklogMutationVersion enum.
+func (e DeleteWorklogMutationVersion) Valid() bool {
+	switch e {
+	case DeleteWorklogMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DisableAgentMutationName.
 const (
 	DisableAgentMutationNameDisableAgent DisableAgentMutationName = "disableAgent"
@@ -2661,6 +3024,30 @@ func (e EnableAgentMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for EstimateScale.
+const (
+	Fibonacci EstimateScale = "fibonacci"
+	Hours     EstimateScale = "hours"
+	Points    EstimateScale = "points"
+	Tshirt    EstimateScale = "tshirt"
+)
+
+// Valid indicates whether the value is a known member of the EstimateScale enum.
+func (e EstimateScale) Valid() bool {
+	switch e {
+	case Fibonacci:
+		return true
+	case Hours:
+		return true
+	case Points:
+		return true
+	case Tshirt:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EventSubjectKind.
 const (
 	EventSubjectKindActor         EventSubjectKind = "actor"
@@ -2670,21 +3057,27 @@ const (
 	EventSubjectKindChangeSet     EventSubjectKind = "change_set"
 	EventSubjectKindComment       EventSubjectKind = "comment"
 	EventSubjectKindCycle         EventSubjectKind = "cycle"
+	EventSubjectKindDocument      EventSubjectKind = "document"
 	EventSubjectKindExport        EventSubjectKind = "export"
 	EventSubjectKindField         EventSubjectKind = "field"
 	EventSubjectKindImport        EventSubjectKind = "import"
+	EventSubjectKindInitiative    EventSubjectKind = "initiative"
 	EventSubjectKindInvitation    EventSubjectKind = "invitation"
 	EventSubjectKindItem          EventSubjectKind = "item"
+	EventSubjectKindItemTemplate  EventSubjectKind = "item_template"
 	EventSubjectKindLabel         EventSubjectKind = "label"
 	EventSubjectKindModelProvider EventSubjectKind = "model_provider"
 	EventSubjectKindNotification  EventSubjectKind = "notification"
 	EventSubjectKindProject       EventSubjectKind = "project"
+	EventSubjectKindProjectLink   EventSubjectKind = "project_link"
+	EventSubjectKindProjectUpdate EventSubjectKind = "project_update"
 	EventSubjectKindProposal      EventSubjectKind = "proposal"
 	EventSubjectKindRelease       EventSubjectKind = "release"
 	EventSubjectKindSettings      EventSubjectKind = "settings"
 	EventSubjectKindStatus        EventSubjectKind = "status"
 	EventSubjectKindTeam          EventSubjectKind = "team"
 	EventSubjectKindView          EventSubjectKind = "view"
+	EventSubjectKindWorklog       EventSubjectKind = "worklog"
 )
 
 // Valid indicates whether the value is a known member of the EventSubjectKind enum.
@@ -2704,15 +3097,21 @@ func (e EventSubjectKind) Valid() bool {
 		return true
 	case EventSubjectKindCycle:
 		return true
+	case EventSubjectKindDocument:
+		return true
 	case EventSubjectKindExport:
 		return true
 	case EventSubjectKindField:
 		return true
 	case EventSubjectKindImport:
 		return true
+	case EventSubjectKindInitiative:
+		return true
 	case EventSubjectKindInvitation:
 		return true
 	case EventSubjectKindItem:
+		return true
+	case EventSubjectKindItemTemplate:
 		return true
 	case EventSubjectKindLabel:
 		return true
@@ -2721,6 +3120,10 @@ func (e EventSubjectKind) Valid() bool {
 	case EventSubjectKindNotification:
 		return true
 	case EventSubjectKindProject:
+		return true
+	case EventSubjectKindProjectLink:
+		return true
+	case EventSubjectKindProjectUpdate:
 		return true
 	case EventSubjectKindProposal:
 		return true
@@ -2733,6 +3136,8 @@ func (e EventSubjectKind) Valid() bool {
 	case EventSubjectKindTeam:
 		return true
 	case EventSubjectKindView:
+		return true
+	case EventSubjectKindWorklog:
 		return true
 	default:
 		return false
@@ -2747,6 +3152,8 @@ const (
 	EventTypeActorDisabled                  EventType = "actor.disabled"
 	EventTypeActorEnabled                   EventType = "actor.enabled"
 	EventTypeAgentClientSecretCreated       EventType = "agent.client_secret_created"
+	EventTypeAgentPaused                    EventType = "agent.paused"
+	EventTypeAgentResumed                   EventType = "agent.resumed"
 	EventTypeAgentUpdated                   EventType = "agent.updated"
 	EventTypeAppInstalled                   EventType = "app.installed"
 	EventTypeAppScopesChanged               EventType = "app.scopes_changed"
@@ -2768,9 +3175,16 @@ const (
 	EventTypeCommentCreated                 EventType = "comment.created"
 	EventTypeCommentDeleted                 EventType = "comment.deleted"
 	EventTypeCommentEdited                  EventType = "comment.edited"
+	EventTypeCommentReactionAdded           EventType = "comment.reaction_added"
+	EventTypeCommentReactionRemoved         EventType = "comment.reaction_removed"
+	EventTypeCommentResolved                EventType = "comment.resolved"
+	EventTypeCommentUnresolved              EventType = "comment.unresolved"
 	EventTypeCycleCreated                   EventType = "cycle.created"
 	EventTypeCycleDeleted                   EventType = "cycle.deleted"
 	EventTypeCycleUpdated                   EventType = "cycle.updated"
+	EventTypeDocumentCreated                EventType = "document.created"
+	EventTypeDocumentDeleted                EventType = "document.deleted"
+	EventTypeDocumentUpdated                EventType = "document.updated"
 	EventTypeExportCreated                  EventType = "export.created"
 	EventTypeExportReady                    EventType = "export.ready"
 	EventTypeFavoritesChanged               EventType = "favorites.changed"
@@ -2779,6 +3193,11 @@ const (
 	EventTypeFieldUnarchived                EventType = "field.unarchived"
 	EventTypeFieldUpdated                   EventType = "field.updated"
 	EventTypeImportCompleted                EventType = "import.completed"
+	EventTypeInitiativeCreated              EventType = "initiative.created"
+	EventTypeInitiativeDeleted              EventType = "initiative.deleted"
+	EventTypeInitiativeProjectAdded         EventType = "initiative.project_added"
+	EventTypeInitiativeProjectRemoved       EventType = "initiative.project_removed"
+	EventTypeInitiativeUpdated              EventType = "initiative.updated"
 	EventTypeInvitationAccepted             EventType = "invitation.accepted"
 	EventTypeInvitationCreated              EventType = "invitation.created"
 	EventTypeInvitationRevoked              EventType = "invitation.revoked"
@@ -2790,6 +3209,9 @@ const (
 	EventTypeItemEmbargoEnded               EventType = "item.embargo_ended"
 	EventTypeItemLinkAdded                  EventType = "item.link_added"
 	EventTypeItemLinkRemoved                EventType = "item.link_removed"
+	EventTypeItemTemplateCreated            EventType = "item_template.created"
+	EventTypeItemTemplateDeleted            EventType = "item_template.deleted"
+	EventTypeItemTemplateUpdated            EventType = "item_template.updated"
 	EventTypeItemUpdated                    EventType = "item.updated"
 	EventTypeItemWatchChanged               EventType = "item.watch_changed"
 	EventTypeLabelCreated                   EventType = "label.created"
@@ -2811,14 +3233,20 @@ const (
 	EventTypePreferencesChanged             EventType = "preferences.changed"
 	EventTypeProjectArchived                EventType = "project.archived"
 	EventTypeProjectCreated                 EventType = "project.created"
+	EventTypeProjectFollowChanged           EventType = "project.follow_changed"
+	EventTypeProjectLinkAdded               EventType = "project_link.added"
+	EventTypeProjectLinkRemoved             EventType = "project_link.removed"
 	EventTypeProjectMemberAdded             EventType = "project.member_added"
 	EventTypeProjectMemberRemoved           EventType = "project.member_removed"
 	EventTypeProjectUnarchived              EventType = "project.unarchived"
+	EventTypeProjectUpdateDeleted           EventType = "project_update.deleted"
+	EventTypeProjectUpdatePosted            EventType = "project_update.posted"
 	EventTypeProjectUpdated                 EventType = "project.updated"
 	EventTypeProposalApproved               EventType = "proposal.approved"
 	EventTypeProposalConflict               EventType = "proposal.conflict"
 	EventTypeProposalCreated                EventType = "proposal.created"
 	EventTypeProposalRejected               EventType = "proposal.rejected"
+	EventTypeProposalReopened               EventType = "proposal.reopened"
 	EventTypeProposalSuperseded             EventType = "proposal.superseded"
 	EventTypeReleaseCreated                 EventType = "release.created"
 	EventTypeReleaseDeleted                 EventType = "release.deleted"
@@ -2837,6 +3265,8 @@ const (
 	EventTypeViewCreated                    EventType = "view.created"
 	EventTypeViewDeleted                    EventType = "view.deleted"
 	EventTypeViewUpdated                    EventType = "view.updated"
+	EventTypeWorklogDeleted                 EventType = "worklog.deleted"
+	EventTypeWorklogLogged                  EventType = "worklog.logged"
 )
 
 // Valid indicates whether the value is a known member of the EventType enum.
@@ -2853,6 +3283,10 @@ func (e EventType) Valid() bool {
 	case EventTypeActorEnabled:
 		return true
 	case EventTypeAgentClientSecretCreated:
+		return true
+	case EventTypeAgentPaused:
+		return true
+	case EventTypeAgentResumed:
 		return true
 	case EventTypeAgentUpdated:
 		return true
@@ -2896,11 +3330,25 @@ func (e EventType) Valid() bool {
 		return true
 	case EventTypeCommentEdited:
 		return true
+	case EventTypeCommentReactionAdded:
+		return true
+	case EventTypeCommentReactionRemoved:
+		return true
+	case EventTypeCommentResolved:
+		return true
+	case EventTypeCommentUnresolved:
+		return true
 	case EventTypeCycleCreated:
 		return true
 	case EventTypeCycleDeleted:
 		return true
 	case EventTypeCycleUpdated:
+		return true
+	case EventTypeDocumentCreated:
+		return true
+	case EventTypeDocumentDeleted:
+		return true
+	case EventTypeDocumentUpdated:
 		return true
 	case EventTypeExportCreated:
 		return true
@@ -2917,6 +3365,16 @@ func (e EventType) Valid() bool {
 	case EventTypeFieldUpdated:
 		return true
 	case EventTypeImportCompleted:
+		return true
+	case EventTypeInitiativeCreated:
+		return true
+	case EventTypeInitiativeDeleted:
+		return true
+	case EventTypeInitiativeProjectAdded:
+		return true
+	case EventTypeInitiativeProjectRemoved:
+		return true
+	case EventTypeInitiativeUpdated:
 		return true
 	case EventTypeInvitationAccepted:
 		return true
@@ -2939,6 +3397,12 @@ func (e EventType) Valid() bool {
 	case EventTypeItemLinkAdded:
 		return true
 	case EventTypeItemLinkRemoved:
+		return true
+	case EventTypeItemTemplateCreated:
+		return true
+	case EventTypeItemTemplateDeleted:
+		return true
+	case EventTypeItemTemplateUpdated:
 		return true
 	case EventTypeItemUpdated:
 		return true
@@ -2982,11 +3446,21 @@ func (e EventType) Valid() bool {
 		return true
 	case EventTypeProjectCreated:
 		return true
+	case EventTypeProjectFollowChanged:
+		return true
+	case EventTypeProjectLinkAdded:
+		return true
+	case EventTypeProjectLinkRemoved:
+		return true
 	case EventTypeProjectMemberAdded:
 		return true
 	case EventTypeProjectMemberRemoved:
 		return true
 	case EventTypeProjectUnarchived:
+		return true
+	case EventTypeProjectUpdateDeleted:
+		return true
+	case EventTypeProjectUpdatePosted:
 		return true
 	case EventTypeProjectUpdated:
 		return true
@@ -2997,6 +3471,8 @@ func (e EventType) Valid() bool {
 	case EventTypeProposalCreated:
 		return true
 	case EventTypeProposalRejected:
+		return true
+	case EventTypeProposalReopened:
 		return true
 	case EventTypeProposalSuperseded:
 		return true
@@ -3033,6 +3509,10 @@ func (e EventType) Valid() bool {
 	case EventTypeViewDeleted:
 		return true
 	case EventTypeViewUpdated:
+		return true
+	case EventTypeWorklogDeleted:
+		return true
+	case EventTypeWorklogLogged:
 		return true
 	default:
 		return false
@@ -3276,6 +3756,36 @@ func (e FieldType) Valid() bool {
 	}
 }
 
+// Defines values for FollowProjectMutationName.
+const (
+	FollowProjectMutationNameFollowProject FollowProjectMutationName = "followProject"
+)
+
+// Valid indicates whether the value is a known member of the FollowProjectMutationName enum.
+func (e FollowProjectMutationName) Valid() bool {
+	switch e {
+	case FollowProjectMutationNameFollowProject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FollowProjectMutationVersion.
+const (
+	FollowProjectMutationVersionN1 FollowProjectMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the FollowProjectMutationVersion enum.
+func (e FollowProjectMutationVersion) Valid() bool {
+	switch e {
+	case FollowProjectMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GrantItemAccessMutationName.
 const (
 	GrantItemAccessMutationNameGrantItemAccess GrantItemAccessMutationName = "grantItemAccess"
@@ -3342,6 +3852,27 @@ func (e ImportJobStatus) Valid() bool {
 	case ImportJobStatusFailed:
 		return true
 	case ImportJobStatusValidating:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InitiativeStatus.
+const (
+	InitiativeStatusActive    InitiativeStatus = "active"
+	InitiativeStatusCompleted InitiativeStatus = "completed"
+	InitiativeStatusPlanned   InitiativeStatus = "planned"
+)
+
+// Valid indicates whether the value is a known member of the InitiativeStatus enum.
+func (e InitiativeStatus) Valid() bool {
+	switch e {
+	case InitiativeStatusActive:
+		return true
+	case InitiativeStatusCompleted:
+		return true
+	case InitiativeStatusPlanned:
 		return true
 	default:
 		return false
@@ -3936,6 +4467,36 @@ func (e LinkItemsMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for LogWorkMutationName.
+const (
+	LogWorkMutationNameLogWork LogWorkMutationName = "logWork"
+)
+
+// Valid indicates whether the value is a known member of the LogWorkMutationName enum.
+func (e LogWorkMutationName) Valid() bool {
+	switch e {
+	case LogWorkMutationNameLogWork:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LogWorkMutationVersion.
+const (
+	LogWorkMutationVersionN1 LogWorkMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the LogWorkMutationVersion enum.
+func (e LogWorkMutationVersion) Valid() bool {
+	switch e {
+	case LogWorkMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for MarkNotificationsReadMutationName.
 const (
 	MarkNotificationsReadMutationNameMarkNotificationsRead MarkNotificationsReadMutationName = "markNotificationsRead"
@@ -4279,8 +4840,11 @@ func (e MoveItemMutationVersion) Valid() bool {
 const (
 	MutationNameAddAttachment              MutationName = "addAttachment"
 	MutationNameAddComment                 MutationName = "addComment"
+	MutationNameAddInitiativeProject       MutationName = "addInitiativeProject"
 	MutationNameAddLabel                   MutationName = "addLabel"
+	MutationNameAddProjectLink             MutationName = "addProjectLink"
 	MutationNameAddProjectMember           MutationName = "addProjectMember"
+	MutationNameAddReaction                MutationName = "addReaction"
 	MutationNameAddTeamMember              MutationName = "addTeamMember"
 	MutationNameApplyChangeSet             MutationName = "applyChangeSet"
 	MutationNameApproveProposal            MutationName = "approveProposal"
@@ -4290,12 +4854,16 @@ const (
 	MutationNameArchiveProject             MutationName = "archiveProject"
 	MutationNameAssign                     MutationName = "assign"
 	MutationNameChangeMemberRole           MutationName = "changeMemberRole"
+	MutationNameClaimItem                  MutationName = "claimItem"
 	MutationNameCreateAgent                MutationName = "createAgent"
 	MutationNameCreateAutomation           MutationName = "createAutomation"
 	MutationNameCreateChangeSet            MutationName = "createChangeSet"
 	MutationNameCreateCycle                MutationName = "createCycle"
+	MutationNameCreateDocument             MutationName = "createDocument"
 	MutationNameCreateField                MutationName = "createField"
+	MutationNameCreateInitiative           MutationName = "createInitiative"
 	MutationNameCreateItem                 MutationName = "createItem"
+	MutationNameCreateItemTemplate         MutationName = "createItemTemplate"
 	MutationNameCreateLabel                MutationName = "createLabel"
 	MutationNameCreateProject              MutationName = "createProject"
 	MutationNameCreateProposal             MutationName = "createProposal"
@@ -4306,30 +4874,46 @@ const (
 	MutationNameDeleteAutomation           MutationName = "deleteAutomation"
 	MutationNameDeleteComment              MutationName = "deleteComment"
 	MutationNameDeleteCycle                MutationName = "deleteCycle"
+	MutationNameDeleteDocument             MutationName = "deleteDocument"
+	MutationNameDeleteInitiative           MutationName = "deleteInitiative"
 	MutationNameDeleteItem                 MutationName = "deleteItem"
+	MutationNameDeleteItemTemplate         MutationName = "deleteItemTemplate"
 	MutationNameDeleteLabel                MutationName = "deleteLabel"
+	MutationNameDeleteProjectUpdate        MutationName = "deleteProjectUpdate"
 	MutationNameDeleteRelease              MutationName = "deleteRelease"
 	MutationNameDeleteStatus               MutationName = "deleteStatus"
 	MutationNameDeleteTeam                 MutationName = "deleteTeam"
 	MutationNameDeleteView                 MutationName = "deleteView"
+	MutationNameDeleteWorklog              MutationName = "deleteWorklog"
 	MutationNameDisableAgent               MutationName = "disableAgent"
 	MutationNameDiscardChangeSet           MutationName = "discardChangeSet"
 	MutationNameEditComment                MutationName = "editComment"
 	MutationNameEnableAgent                MutationName = "enableAgent"
+	MutationNameFollowProject              MutationName = "followProject"
 	MutationNameGrantItemAccess            MutationName = "grantItemAccess"
 	MutationNameInviteMember               MutationName = "inviteMember"
 	MutationNameLinkItems                  MutationName = "linkItems"
+	MutationNameLogWork                    MutationName = "logWork"
 	MutationNameMarkNotificationsRead      MutationName = "markNotificationsRead"
 	MutationNameMarkNotificationsUnread    MutationName = "markNotificationsUnread"
 	MutationNameMoveItem                   MutationName = "moveItem"
+	MutationNamePauseAgent                 MutationName = "pauseAgent"
+	MutationNamePostProjectUpdate          MutationName = "postProjectUpdate"
 	MutationNameRejectProposal             MutationName = "rejectProposal"
+	MutationNameReleaseClaim               MutationName = "releaseClaim"
 	MutationNameRemoveAttachment           MutationName = "removeAttachment"
+	MutationNameRemoveInitiativeProject    MutationName = "removeInitiativeProject"
 	MutationNameRemoveLabel                MutationName = "removeLabel"
 	MutationNameRemoveMember               MutationName = "removeMember"
+	MutationNameRemoveProjectLink          MutationName = "removeProjectLink"
 	MutationNameRemoveProjectMember        MutationName = "removeProjectMember"
+	MutationNameRemoveReaction             MutationName = "removeReaction"
 	MutationNameRemoveTeamMember           MutationName = "removeTeamMember"
+	MutationNameReopenProposal             MutationName = "reopenProposal"
 	MutationNameReopenRelease              MutationName = "reopenRelease"
 	MutationNameReorderFields              MutationName = "reorderFields"
+	MutationNameResolveComment             MutationName = "resolveComment"
+	MutationNameResumeAgent                MutationName = "resumeAgent"
 	MutationNameRevertChangeSet            MutationName = "revertChangeSet"
 	MutationNameRevokeInvitation           MutationName = "revokeInvitation"
 	MutationNameRevokeItemAccess           MutationName = "revokeItemAccess"
@@ -4345,15 +4929,20 @@ const (
 	MutationNameUnarchiveItem              MutationName = "unarchiveItem"
 	MutationNameUnarchiveNotifications     MutationName = "unarchiveNotifications"
 	MutationNameUnarchiveProject           MutationName = "unarchiveProject"
+	MutationNameUnfollowProject            MutationName = "unfollowProject"
 	MutationNameUnlinkItems                MutationName = "unlinkItems"
+	MutationNameUnresolveComment           MutationName = "unresolveComment"
 	MutationNameUnsnoozeNotifications      MutationName = "unsnoozeNotifications"
 	MutationNameUnwatchItem                MutationName = "unwatchItem"
 	MutationNameUpdateAgent                MutationName = "updateAgent"
 	MutationNameUpdateAutomation           MutationName = "updateAutomation"
 	MutationNameUpdateChangeSet            MutationName = "updateChangeSet"
 	MutationNameUpdateCycle                MutationName = "updateCycle"
+	MutationNameUpdateDocument             MutationName = "updateDocument"
 	MutationNameUpdateField                MutationName = "updateField"
+	MutationNameUpdateInitiative           MutationName = "updateInitiative"
 	MutationNameUpdateItemFields           MutationName = "updateItemFields"
+	MutationNameUpdateItemTemplate         MutationName = "updateItemTemplate"
 	MutationNameUpdateLabel                MutationName = "updateLabel"
 	MutationNameUpdateProject              MutationName = "updateProject"
 	MutationNameUpdateRelease              MutationName = "updateRelease"
@@ -4371,9 +4960,15 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameAddComment:
 		return true
+	case MutationNameAddInitiativeProject:
+		return true
 	case MutationNameAddLabel:
 		return true
+	case MutationNameAddProjectLink:
+		return true
 	case MutationNameAddProjectMember:
+		return true
+	case MutationNameAddReaction:
 		return true
 	case MutationNameAddTeamMember:
 		return true
@@ -4393,6 +4988,8 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameChangeMemberRole:
 		return true
+	case MutationNameClaimItem:
+		return true
 	case MutationNameCreateAgent:
 		return true
 	case MutationNameCreateAutomation:
@@ -4401,9 +4998,15 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameCreateCycle:
 		return true
+	case MutationNameCreateDocument:
+		return true
 	case MutationNameCreateField:
 		return true
+	case MutationNameCreateInitiative:
+		return true
 	case MutationNameCreateItem:
+		return true
+	case MutationNameCreateItemTemplate:
 		return true
 	case MutationNameCreateLabel:
 		return true
@@ -4425,9 +5028,17 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameDeleteCycle:
 		return true
+	case MutationNameDeleteDocument:
+		return true
+	case MutationNameDeleteInitiative:
+		return true
 	case MutationNameDeleteItem:
 		return true
+	case MutationNameDeleteItemTemplate:
+		return true
 	case MutationNameDeleteLabel:
+		return true
+	case MutationNameDeleteProjectUpdate:
 		return true
 	case MutationNameDeleteRelease:
 		return true
@@ -4437,6 +5048,8 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameDeleteView:
 		return true
+	case MutationNameDeleteWorklog:
+		return true
 	case MutationNameDisableAgent:
 		return true
 	case MutationNameDiscardChangeSet:
@@ -4445,11 +5058,15 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameEnableAgent:
 		return true
+	case MutationNameFollowProject:
+		return true
 	case MutationNameGrantItemAccess:
 		return true
 	case MutationNameInviteMember:
 		return true
 	case MutationNameLinkItems:
+		return true
+	case MutationNameLogWork:
 		return true
 	case MutationNameMarkNotificationsRead:
 		return true
@@ -4457,21 +5074,39 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameMoveItem:
 		return true
+	case MutationNamePauseAgent:
+		return true
+	case MutationNamePostProjectUpdate:
+		return true
 	case MutationNameRejectProposal:
 		return true
+	case MutationNameReleaseClaim:
+		return true
 	case MutationNameRemoveAttachment:
+		return true
+	case MutationNameRemoveInitiativeProject:
 		return true
 	case MutationNameRemoveLabel:
 		return true
 	case MutationNameRemoveMember:
 		return true
+	case MutationNameRemoveProjectLink:
+		return true
 	case MutationNameRemoveProjectMember:
 		return true
+	case MutationNameRemoveReaction:
+		return true
 	case MutationNameRemoveTeamMember:
+		return true
+	case MutationNameReopenProposal:
 		return true
 	case MutationNameReopenRelease:
 		return true
 	case MutationNameReorderFields:
+		return true
+	case MutationNameResolveComment:
+		return true
+	case MutationNameResumeAgent:
 		return true
 	case MutationNameRevertChangeSet:
 		return true
@@ -4503,7 +5138,11 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameUnarchiveProject:
 		return true
+	case MutationNameUnfollowProject:
+		return true
 	case MutationNameUnlinkItems:
+		return true
+	case MutationNameUnresolveComment:
 		return true
 	case MutationNameUnsnoozeNotifications:
 		return true
@@ -4517,9 +5156,15 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameUpdateCycle:
 		return true
+	case MutationNameUpdateDocument:
+		return true
 	case MutationNameUpdateField:
 		return true
+	case MutationNameUpdateInitiative:
+		return true
 	case MutationNameUpdateItemFields:
+		return true
+	case MutationNameUpdateItemTemplate:
 		return true
 	case MutationNameUpdateLabel:
 		return true
@@ -4629,36 +5274,63 @@ func (e MutationResultStatus) Valid() bool {
 	}
 }
 
+// Defines values for NextItemReason.
+const (
+	NextItemReasonEmpty       NextItemReason = "empty"
+	NextItemReasonLessThannil NextItemReason = "<nil>"
+	NextItemReasonReviewFull  NextItemReason = "review_full"
+)
+
+// Valid indicates whether the value is a known member of the NextItemReason enum.
+func (e NextItemReason) Valid() bool {
+	switch e {
+	case NextItemReasonEmpty:
+		return true
+	case NextItemReasonLessThannil:
+		return true
+	case NextItemReasonReviewFull:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for NotificationReason.
 const (
-	Assigned         NotificationReason = "assigned"
-	ChangeSetDecided NotificationReason = "change_set_decided"
-	ChangeSetWaiting NotificationReason = "change_set_waiting"
-	Commented        NotificationReason = "commented"
-	Mentioned        NotificationReason = "mentioned"
-	ProposalDecided  NotificationReason = "proposal_decided"
-	ReviewRequested  NotificationReason = "review_requested"
-	StatusChanged    NotificationReason = "status_changed"
+	NotificationReasonAssigned            NotificationReason = "assigned"
+	NotificationReasonChangeSetDecided    NotificationReason = "change_set_decided"
+	NotificationReasonChangeSetWaiting    NotificationReason = "change_set_waiting"
+	NotificationReasonCommented           NotificationReason = "commented"
+	NotificationReasonMentioned           NotificationReason = "mentioned"
+	NotificationReasonProjectUpdatePosted NotificationReason = "project_update_posted"
+	NotificationReasonProposalDecided     NotificationReason = "proposal_decided"
+	NotificationReasonReplied             NotificationReason = "replied"
+	NotificationReasonReviewRequested     NotificationReason = "review_requested"
+	NotificationReasonStatusChanged       NotificationReason = "status_changed"
 )
 
 // Valid indicates whether the value is a known member of the NotificationReason enum.
 func (e NotificationReason) Valid() bool {
 	switch e {
-	case Assigned:
+	case NotificationReasonAssigned:
 		return true
-	case ChangeSetDecided:
+	case NotificationReasonChangeSetDecided:
 		return true
-	case ChangeSetWaiting:
+	case NotificationReasonChangeSetWaiting:
 		return true
-	case Commented:
+	case NotificationReasonCommented:
 		return true
-	case Mentioned:
+	case NotificationReasonMentioned:
 		return true
-	case ProposalDecided:
+	case NotificationReasonProjectUpdatePosted:
 		return true
-	case ReviewRequested:
+	case NotificationReasonProposalDecided:
 		return true
-	case StatusChanged:
+	case NotificationReasonReplied:
+		return true
+	case NotificationReasonReviewRequested:
+		return true
+	case NotificationReasonStatusChanged:
 		return true
 	default:
 		return false
@@ -4749,6 +5421,36 @@ func (e OidcProviderSource) Valid() bool {
 	}
 }
 
+// Defines values for PauseAgentMutationName.
+const (
+	PauseAgentMutationNamePauseAgent PauseAgentMutationName = "pauseAgent"
+)
+
+// Valid indicates whether the value is a known member of the PauseAgentMutationName enum.
+func (e PauseAgentMutationName) Valid() bool {
+	switch e {
+	case PauseAgentMutationNamePauseAgent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PauseAgentMutationVersion.
+const (
+	PauseAgentMutationVersionN1 PauseAgentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the PauseAgentMutationVersion enum.
+func (e PauseAgentMutationVersion) Valid() bool {
+	switch e {
+	case PauseAgentMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PlaybookPlaybookVersion.
 const (
 	PlaybookPlaybookVersionN1 PlaybookPlaybookVersion = 1
@@ -4806,6 +5508,36 @@ func (e PlaybookSummaryQuestionsType) Valid() bool {
 	case PlaybookSummaryQuestionsTypeText:
 		return true
 	case PlaybookSummaryQuestionsTypeTextList:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PostProjectUpdateMutationName.
+const (
+	PostProjectUpdateMutationNamePostProjectUpdate PostProjectUpdateMutationName = "postProjectUpdate"
+)
+
+// Valid indicates whether the value is a known member of the PostProjectUpdateMutationName enum.
+func (e PostProjectUpdateMutationName) Valid() bool {
+	switch e {
+	case PostProjectUpdateMutationNamePostProjectUpdate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PostProjectUpdateMutationVersion.
+const (
+	PostProjectUpdateMutationVersionN1 PostProjectUpdateMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the PostProjectUpdateMutationVersion enum.
+func (e PostProjectUpdateMutationVersion) Valid() bool {
+	switch e {
+	case PostProjectUpdateMutationVersionN1:
 		return true
 	default:
 		return false
@@ -4914,6 +5646,51 @@ func (e PreferenceTheme) Valid() bool {
 	}
 }
 
+// Defines values for PreferenceTimeFormat.
+const (
+	PreferenceTimeFormatN12h   PreferenceTimeFormat = "12h"
+	PreferenceTimeFormatN24h   PreferenceTimeFormat = "24h"
+	PreferenceTimeFormatSystem PreferenceTimeFormat = "system"
+)
+
+// Valid indicates whether the value is a known member of the PreferenceTimeFormat enum.
+func (e PreferenceTimeFormat) Valid() bool {
+	switch e {
+	case PreferenceTimeFormatN12h:
+		return true
+	case PreferenceTimeFormatN24h:
+		return true
+	case PreferenceTimeFormatSystem:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PreferenceWeekStart.
+const (
+	PreferenceWeekStartMonday   PreferenceWeekStart = "monday"
+	PreferenceWeekStartSaturday PreferenceWeekStart = "saturday"
+	PreferenceWeekStartSunday   PreferenceWeekStart = "sunday"
+	PreferenceWeekStartSystem   PreferenceWeekStart = "system"
+)
+
+// Valid indicates whether the value is a known member of the PreferenceWeekStart enum.
+func (e PreferenceWeekStart) Valid() bool {
+	switch e {
+	case PreferenceWeekStartMonday:
+		return true
+	case PreferenceWeekStartSaturday:
+		return true
+	case PreferenceWeekStartSunday:
+		return true
+	case PreferenceWeekStartSystem:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PresenceState.
 const (
 	PresenceStateEditing PresenceState = "editing"
@@ -4971,6 +5748,75 @@ func (e ProjectVisibility) Valid() bool {
 	case ProjectVisibilityPublic:
 		return true
 	case ProjectVisibilityWorkspace:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProjectHealth.
+const (
+	AtRisk   ProjectHealth = "at_risk"
+	OffTrack ProjectHealth = "off_track"
+	OnTrack  ProjectHealth = "on_track"
+)
+
+// Valid indicates whether the value is a known member of the ProjectHealth enum.
+func (e ProjectHealth) Valid() bool {
+	switch e {
+	case AtRisk:
+		return true
+	case OffTrack:
+		return true
+	case OnTrack:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProjectMethod.
+const (
+	Kanban ProjectMethod = "kanban"
+	Relay  ProjectMethod = "relay"
+	Scrum  ProjectMethod = "scrum"
+)
+
+// Valid indicates whether the value is a known member of the ProjectMethod enum.
+func (e ProjectMethod) Valid() bool {
+	switch e {
+	case Kanban:
+		return true
+	case Relay:
+		return true
+	case Scrum:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProjectState.
+const (
+	ProjectStateActive    ProjectState = "active"
+	ProjectStateCancelled ProjectState = "cancelled"
+	ProjectStateCompleted ProjectState = "completed"
+	ProjectStatePaused    ProjectState = "paused"
+	ProjectStatePlanned   ProjectState = "planned"
+)
+
+// Valid indicates whether the value is a known member of the ProjectState enum.
+func (e ProjectState) Valid() bool {
+	switch e {
+	case ProjectStateActive:
+		return true
+	case ProjectStateCancelled:
+		return true
+	case ProjectStateCompleted:
+		return true
+	case ProjectStatePaused:
+		return true
+	case ProjectStatePlanned:
 		return true
 	default:
 		return false
@@ -5160,6 +6006,36 @@ func (e RejectProposalMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for ReleaseClaimMutationName.
+const (
+	ReleaseClaimMutationNameReleaseClaim ReleaseClaimMutationName = "releaseClaim"
+)
+
+// Valid indicates whether the value is a known member of the ReleaseClaimMutationName enum.
+func (e ReleaseClaimMutationName) Valid() bool {
+	switch e {
+	case ReleaseClaimMutationNameReleaseClaim:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReleaseClaimMutationVersion.
+const (
+	ReleaseClaimMutationVersionN1 ReleaseClaimMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the ReleaseClaimMutationVersion enum.
+func (e ReleaseClaimMutationVersion) Valid() bool {
+	switch e {
+	case ReleaseClaimMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RemoveAttachmentMutationName.
 const (
 	RemoveAttachmentMutationNameRemoveAttachment RemoveAttachmentMutationName = "removeAttachment"
@@ -5184,6 +6060,36 @@ const (
 func (e RemoveAttachmentMutationVersion) Valid() bool {
 	switch e {
 	case RemoveAttachmentMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RemoveInitiativeProjectMutationName.
+const (
+	RemoveInitiativeProjectMutationNameRemoveInitiativeProject RemoveInitiativeProjectMutationName = "removeInitiativeProject"
+)
+
+// Valid indicates whether the value is a known member of the RemoveInitiativeProjectMutationName enum.
+func (e RemoveInitiativeProjectMutationName) Valid() bool {
+	switch e {
+	case RemoveInitiativeProjectMutationNameRemoveInitiativeProject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RemoveInitiativeProjectMutationVersion.
+const (
+	RemoveInitiativeProjectMutationVersionN1 RemoveInitiativeProjectMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the RemoveInitiativeProjectMutationVersion enum.
+func (e RemoveInitiativeProjectMutationVersion) Valid() bool {
+	switch e {
+	case RemoveInitiativeProjectMutationVersionN1:
 		return true
 	default:
 		return false
@@ -5250,6 +6156,36 @@ func (e RemoveMemberMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for RemoveProjectLinkMutationName.
+const (
+	RemoveProjectLinkMutationNameRemoveProjectLink RemoveProjectLinkMutationName = "removeProjectLink"
+)
+
+// Valid indicates whether the value is a known member of the RemoveProjectLinkMutationName enum.
+func (e RemoveProjectLinkMutationName) Valid() bool {
+	switch e {
+	case RemoveProjectLinkMutationNameRemoveProjectLink:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RemoveProjectLinkMutationVersion.
+const (
+	RemoveProjectLinkMutationVersionN1 RemoveProjectLinkMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the RemoveProjectLinkMutationVersion enum.
+func (e RemoveProjectLinkMutationVersion) Valid() bool {
+	switch e {
+	case RemoveProjectLinkMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RemoveProjectMemberMutationName.
 const (
 	RemoveProjectMemberMutationNameRemoveProjectMember RemoveProjectMemberMutationName = "removeProjectMember"
@@ -5280,6 +6216,36 @@ func (e RemoveProjectMemberMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for RemoveReactionMutationName.
+const (
+	RemoveReactionMutationNameRemoveReaction RemoveReactionMutationName = "removeReaction"
+)
+
+// Valid indicates whether the value is a known member of the RemoveReactionMutationName enum.
+func (e RemoveReactionMutationName) Valid() bool {
+	switch e {
+	case RemoveReactionMutationNameRemoveReaction:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RemoveReactionMutationVersion.
+const (
+	RemoveReactionMutationVersionN1 RemoveReactionMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the RemoveReactionMutationVersion enum.
+func (e RemoveReactionMutationVersion) Valid() bool {
+	switch e {
+	case RemoveReactionMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RemoveTeamMemberMutationName.
 const (
 	RemoveTeamMemberMutationNameRemoveTeamMember RemoveTeamMemberMutationName = "removeTeamMember"
@@ -5304,6 +6270,36 @@ const (
 func (e RemoveTeamMemberMutationVersion) Valid() bool {
 	switch e {
 	case RemoveTeamMemberMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReopenProposalMutationName.
+const (
+	ReopenProposalMutationNameReopenProposal ReopenProposalMutationName = "reopenProposal"
+)
+
+// Valid indicates whether the value is a known member of the ReopenProposalMutationName enum.
+func (e ReopenProposalMutationName) Valid() bool {
+	switch e {
+	case ReopenProposalMutationNameReopenProposal:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReopenProposalMutationVersion.
+const (
+	ReopenProposalMutationVersionN1 ReopenProposalMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the ReopenProposalMutationVersion enum.
+func (e ReopenProposalMutationVersion) Valid() bool {
+	switch e {
+	case ReopenProposalMutationVersionN1:
 		return true
 	default:
 		return false
@@ -5364,6 +6360,66 @@ const (
 func (e ReorderFieldsMutationVersion) Valid() bool {
 	switch e {
 	case ReorderFieldsMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResolveCommentMutationName.
+const (
+	ResolveCommentMutationNameResolveComment ResolveCommentMutationName = "resolveComment"
+)
+
+// Valid indicates whether the value is a known member of the ResolveCommentMutationName enum.
+func (e ResolveCommentMutationName) Valid() bool {
+	switch e {
+	case ResolveCommentMutationNameResolveComment:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResolveCommentMutationVersion.
+const (
+	ResolveCommentMutationVersionN1 ResolveCommentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the ResolveCommentMutationVersion enum.
+func (e ResolveCommentMutationVersion) Valid() bool {
+	switch e {
+	case ResolveCommentMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResumeAgentMutationName.
+const (
+	ResumeAgentMutationNameResumeAgent ResumeAgentMutationName = "resumeAgent"
+)
+
+// Valid indicates whether the value is a known member of the ResumeAgentMutationName enum.
+func (e ResumeAgentMutationName) Valid() bool {
+	switch e {
+	case ResumeAgentMutationNameResumeAgent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResumeAgentMutationVersion.
+const (
+	ResumeAgentMutationVersionN1 ResumeAgentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the ResumeAgentMutationVersion enum.
+func (e ResumeAgentMutationVersion) Valid() bool {
+	switch e {
+	case ResumeAgentMutationVersionN1:
 		return true
 	default:
 		return false
@@ -5727,6 +6783,7 @@ const (
 	StatusCategoryCancelled  StatusCategory = "cancelled"
 	StatusCategoryDone       StatusCategory = "done"
 	StatusCategoryInProgress StatusCategory = "in_progress"
+	StatusCategoryReview     StatusCategory = "review"
 	StatusCategoryTodo       StatusCategory = "todo"
 )
 
@@ -5741,6 +6798,8 @@ func (e StatusCategory) Valid() bool {
 		return true
 	case StatusCategoryInProgress:
 		return true
+	case StatusCategoryReview:
+		return true
 	case StatusCategoryTodo:
 		return true
 	default:
@@ -5754,6 +6813,7 @@ const (
 	StatusUpdatedPayloadChangesCategoryFromCancelled  StatusUpdatedPayloadChangesCategoryFrom = "cancelled"
 	StatusUpdatedPayloadChangesCategoryFromDone       StatusUpdatedPayloadChangesCategoryFrom = "done"
 	StatusUpdatedPayloadChangesCategoryFromInProgress StatusUpdatedPayloadChangesCategoryFrom = "in_progress"
+	StatusUpdatedPayloadChangesCategoryFromReview     StatusUpdatedPayloadChangesCategoryFrom = "review"
 	StatusUpdatedPayloadChangesCategoryFromTodo       StatusUpdatedPayloadChangesCategoryFrom = "todo"
 )
 
@@ -5768,6 +6828,8 @@ func (e StatusUpdatedPayloadChangesCategoryFrom) Valid() bool {
 		return true
 	case StatusUpdatedPayloadChangesCategoryFromInProgress:
 		return true
+	case StatusUpdatedPayloadChangesCategoryFromReview:
+		return true
 	case StatusUpdatedPayloadChangesCategoryFromTodo:
 		return true
 	default:
@@ -5781,6 +6843,7 @@ const (
 	StatusUpdatedPayloadChangesCategoryToCancelled  StatusUpdatedPayloadChangesCategoryTo = "cancelled"
 	StatusUpdatedPayloadChangesCategoryToDone       StatusUpdatedPayloadChangesCategoryTo = "done"
 	StatusUpdatedPayloadChangesCategoryToInProgress StatusUpdatedPayloadChangesCategoryTo = "in_progress"
+	StatusUpdatedPayloadChangesCategoryToReview     StatusUpdatedPayloadChangesCategoryTo = "review"
 	StatusUpdatedPayloadChangesCategoryToTodo       StatusUpdatedPayloadChangesCategoryTo = "todo"
 )
 
@@ -5794,6 +6857,8 @@ func (e StatusUpdatedPayloadChangesCategoryTo) Valid() bool {
 	case StatusUpdatedPayloadChangesCategoryToDone:
 		return true
 	case StatusUpdatedPayloadChangesCategoryToInProgress:
+		return true
+	case StatusUpdatedPayloadChangesCategoryToReview:
 		return true
 	case StatusUpdatedPayloadChangesCategoryToTodo:
 		return true
@@ -6132,6 +7197,36 @@ func (e UnarchiveProjectMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for UnfollowProjectMutationName.
+const (
+	UnfollowProjectMutationNameUnfollowProject UnfollowProjectMutationName = "unfollowProject"
+)
+
+// Valid indicates whether the value is a known member of the UnfollowProjectMutationName enum.
+func (e UnfollowProjectMutationName) Valid() bool {
+	switch e {
+	case UnfollowProjectMutationNameUnfollowProject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UnfollowProjectMutationVersion.
+const (
+	UnfollowProjectMutationVersionN1 UnfollowProjectMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the UnfollowProjectMutationVersion enum.
+func (e UnfollowProjectMutationVersion) Valid() bool {
+	switch e {
+	case UnfollowProjectMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UnlinkItemsArgsKind.
 const (
 	UnlinkItemsArgsKindBlocks     UnlinkItemsArgsKind = "blocks"
@@ -6177,6 +7272,36 @@ const (
 func (e UnlinkItemsMutationVersion) Valid() bool {
 	switch e {
 	case UnlinkItemsMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UnresolveCommentMutationName.
+const (
+	UnresolveCommentMutationNameUnresolveComment UnresolveCommentMutationName = "unresolveComment"
+)
+
+// Valid indicates whether the value is a known member of the UnresolveCommentMutationName enum.
+func (e UnresolveCommentMutationName) Valid() bool {
+	switch e {
+	case UnresolveCommentMutationNameUnresolveComment:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UnresolveCommentMutationVersion.
+const (
+	UnresolveCommentMutationVersionN1 UnresolveCommentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the UnresolveCommentMutationVersion enum.
+func (e UnresolveCommentMutationVersion) Valid() bool {
+	switch e {
+	case UnresolveCommentMutationVersionN1:
 		return true
 	default:
 		return false
@@ -6384,6 +7509,36 @@ func (e UpdateCycleMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for UpdateDocumentMutationName.
+const (
+	UpdateDocumentMutationNameUpdateDocument UpdateDocumentMutationName = "updateDocument"
+)
+
+// Valid indicates whether the value is a known member of the UpdateDocumentMutationName enum.
+func (e UpdateDocumentMutationName) Valid() bool {
+	switch e {
+	case UpdateDocumentMutationNameUpdateDocument:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateDocumentMutationVersion.
+const (
+	UpdateDocumentMutationVersionN1 UpdateDocumentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the UpdateDocumentMutationVersion enum.
+func (e UpdateDocumentMutationVersion) Valid() bool {
+	switch e {
+	case UpdateDocumentMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UpdateFieldArgsFieldsOptionsColor.
 const (
 	UpdateFieldArgsFieldsOptionsColorBlue   UpdateFieldArgsFieldsOptionsColor = "blue"
@@ -6453,6 +7608,36 @@ func (e UpdateFieldMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for UpdateInitiativeMutationName.
+const (
+	UpdateInitiativeMutationNameUpdateInitiative UpdateInitiativeMutationName = "updateInitiative"
+)
+
+// Valid indicates whether the value is a known member of the UpdateInitiativeMutationName enum.
+func (e UpdateInitiativeMutationName) Valid() bool {
+	switch e {
+	case UpdateInitiativeMutationNameUpdateInitiative:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateInitiativeMutationVersion.
+const (
+	UpdateInitiativeMutationVersionN1 UpdateInitiativeMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the UpdateInitiativeMutationVersion enum.
+func (e UpdateInitiativeMutationVersion) Valid() bool {
+	switch e {
+	case UpdateInitiativeMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UpdateItemFieldsMutationName.
 const (
 	UpdateItemFieldsMutationNameUpdateItemFields UpdateItemFieldsMutationName = "updateItemFields"
@@ -6477,6 +7662,36 @@ const (
 func (e UpdateItemFieldsMutationVersion) Valid() bool {
 	switch e {
 	case UpdateItemFieldsMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateItemTemplateMutationName.
+const (
+	UpdateItemTemplateMutationNameUpdateItemTemplate UpdateItemTemplateMutationName = "updateItemTemplate"
+)
+
+// Valid indicates whether the value is a known member of the UpdateItemTemplateMutationName enum.
+func (e UpdateItemTemplateMutationName) Valid() bool {
+	switch e {
+	case UpdateItemTemplateMutationNameUpdateItemTemplate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateItemTemplateMutationVersion.
+const (
+	UpdateItemTemplateMutationVersionN1 UpdateItemTemplateMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the UpdateItemTemplateMutationVersion enum.
+func (e UpdateItemTemplateMutationVersion) Valid() bool {
+	switch e {
+	case UpdateItemTemplateMutationVersionN1:
 		return true
 	default:
 		return false
@@ -6660,6 +7875,7 @@ const (
 	UpdateStatusArgsFieldsCategoryCancelled  UpdateStatusArgsFieldsCategory = "cancelled"
 	UpdateStatusArgsFieldsCategoryDone       UpdateStatusArgsFieldsCategory = "done"
 	UpdateStatusArgsFieldsCategoryInProgress UpdateStatusArgsFieldsCategory = "in_progress"
+	UpdateStatusArgsFieldsCategoryReview     UpdateStatusArgsFieldsCategory = "review"
 	UpdateStatusArgsFieldsCategoryTodo       UpdateStatusArgsFieldsCategory = "todo"
 )
 
@@ -6673,6 +7889,8 @@ func (e UpdateStatusArgsFieldsCategory) Valid() bool {
 	case UpdateStatusArgsFieldsCategoryDone:
 		return true
 	case UpdateStatusArgsFieldsCategoryInProgress:
+		return true
+	case UpdateStatusArgsFieldsCategoryReview:
 		return true
 	case UpdateStatusArgsFieldsCategoryTodo:
 		return true
@@ -7179,6 +8397,7 @@ const (
 	ListItemsParamsStatusCategoryCancelled  ListItemsParamsStatusCategory = "cancelled"
 	ListItemsParamsStatusCategoryDone       ListItemsParamsStatusCategory = "done"
 	ListItemsParamsStatusCategoryInProgress ListItemsParamsStatusCategory = "in_progress"
+	ListItemsParamsStatusCategoryReview     ListItemsParamsStatusCategory = "review"
 	ListItemsParamsStatusCategoryTodo       ListItemsParamsStatusCategory = "todo"
 )
 
@@ -7192,6 +8411,8 @@ func (e ListItemsParamsStatusCategory) Valid() bool {
 	case ListItemsParamsStatusCategoryDone:
 		return true
 	case ListItemsParamsStatusCategoryInProgress:
+		return true
+	case ListItemsParamsStatusCategoryReview:
 		return true
 	case ListItemsParamsStatusCategoryTodo:
 		return true
@@ -7248,6 +8469,7 @@ const (
 	SearchItemsParamsStatusCategoryCancelled  SearchItemsParamsStatusCategory = "cancelled"
 	SearchItemsParamsStatusCategoryDone       SearchItemsParamsStatusCategory = "done"
 	SearchItemsParamsStatusCategoryInProgress SearchItemsParamsStatusCategory = "in_progress"
+	SearchItemsParamsStatusCategoryReview     SearchItemsParamsStatusCategory = "review"
 	SearchItemsParamsStatusCategoryTodo       SearchItemsParamsStatusCategory = "todo"
 )
 
@@ -7261,6 +8483,8 @@ func (e SearchItemsParamsStatusCategory) Valid() bool {
 	case SearchItemsParamsStatusCategoryDone:
 		return true
 	case SearchItemsParamsStatusCategoryInProgress:
+		return true
+	case SearchItemsParamsStatusCategoryReview:
 		return true
 	case SearchItemsParamsStatusCategoryTodo:
 		return true
@@ -7405,6 +8629,9 @@ type AddCommentArgs struct {
 
 	// ItemId The item.
 	ItemId openapi_types.UUID `json:"item_id"`
+
+	// ParentCommentId The comment this one replies to. It must be a top-level comment on the same item; replies are one level deep.
+	ParentCommentId nullable.Nullable[openapi_types.UUID] `json:"parent_comment_id,omitempty"`
 }
 
 // AddCommentMutation defines model for AddCommentMutation.
@@ -7435,6 +8662,44 @@ type AddCommentMutationName string
 
 // AddCommentMutationVersion defines model for AddCommentMutation.Version.
 type AddCommentMutationVersion int
+
+// AddInitiativeProjectArgs Put a project in an initiative. See specs/mutations/addInitiativeProject.md.
+type AddInitiativeProjectArgs struct {
+	// InitiativeId The initiative.
+	InitiativeId openapi_types.UUID `json:"initiative_id"`
+
+	// ProjectId The project.
+	ProjectId openapi_types.UUID `json:"project_id"`
+}
+
+// AddInitiativeProjectMutation defines model for AddInitiativeProjectMutation.
+type AddInitiativeProjectMutation struct {
+	// Args Put a project in an initiative. See specs/mutations/addInitiativeProject.md.
+	Args AddInitiativeProjectArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                          `json:"issued_at,omitempty"`
+	Name     AddInitiativeProjectMutationName    `json:"name"`
+	Version  AddInitiativeProjectMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// AddInitiativeProjectMutationName defines model for AddInitiativeProjectMutation.Name.
+type AddInitiativeProjectMutationName string
+
+// AddInitiativeProjectMutationVersion defines model for AddInitiativeProjectMutation.Version.
+type AddInitiativeProjectMutationVersion int
 
 // AddLabelArgs Add a label to an item. See specs/mutations/addLabel.md.
 type AddLabelArgs struct {
@@ -7474,6 +8739,48 @@ type AddLabelMutationName string
 // AddLabelMutationVersion defines model for AddLabelMutation.Version.
 type AddLabelMutationVersion int
 
+// AddProjectLinkArgs Add a link to a project. See specs/mutations/addProjectLink.md.
+type AddProjectLinkArgs struct {
+	// LinkId Id of the new link, a client-generated UUIDv7.
+	LinkId openapi_types.UUID `json:"link_id"`
+
+	// ProjectId The project.
+	ProjectId openapi_types.UUID `json:"project_id"`
+	Title     string             `json:"title"`
+
+	// Url An absolute https URL without user info.
+	Url string `json:"url"`
+}
+
+// AddProjectLinkMutation defines model for AddProjectLinkMutation.
+type AddProjectLinkMutation struct {
+	// Args Add a link to a project. See specs/mutations/addProjectLink.md.
+	Args AddProjectLinkArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
+	Name     AddProjectLinkMutationName    `json:"name"`
+	Version  AddProjectLinkMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// AddProjectLinkMutationName defines model for AddProjectLinkMutation.Name.
+type AddProjectLinkMutationName string
+
+// AddProjectLinkMutationVersion defines model for AddProjectLinkMutation.Version.
+type AddProjectLinkMutationVersion int
+
 // AddProjectMemberArgs Add an actor to a project's members. See specs/mutations/addProjectMember.md.
 type AddProjectMemberArgs struct {
 	// ActorId A human, agent or app of the workspace.
@@ -7511,6 +8818,44 @@ type AddProjectMemberMutationName string
 
 // AddProjectMemberMutationVersion defines model for AddProjectMemberMutation.Version.
 type AddProjectMemberMutationVersion int
+
+// AddReactionArgs Add the caller's reaction to a comment. See specs/mutations/addReaction.md.
+type AddReactionArgs struct {
+	// CommentId The comment.
+	CommentId openapi_types.UUID `json:"comment_id"`
+
+	// Emoji One emoji, possibly a sequence such as a skin-tone variant, a flag or a keycap. Plain text is rejected.
+	Emoji string `json:"emoji"`
+}
+
+// AddReactionMutation defines model for AddReactionMutation.
+type AddReactionMutation struct {
+	// Args Add the caller's reaction to a comment. See specs/mutations/addReaction.md.
+	Args AddReactionArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
+	Name     AddReactionMutationName    `json:"name"`
+	Version  AddReactionMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// AddReactionMutationName defines model for AddReactionMutation.Name.
+type AddReactionMutationName string
+
+// AddReactionMutationVersion defines model for AddReactionMutation.Version.
+type AddReactionMutationVersion int
 
 // AddTeamMemberArgs Add a person or agent to a team. See specs/mutations/addTeamMember.md.
 type AddTeamMemberArgs struct {
@@ -7557,7 +8902,10 @@ type Agent struct {
 	// ClientId The current OAuth client, if credentials exist
 	ClientId nullable.Nullable[openapi_types.UUID] `json:"client_id,omitempty"`
 	Details  AgentDetails                          `json:"details"`
-	Status   AgentStatus                           `json:"status"`
+
+	// PausedAt When a person paused the agent (pauseAgent); null while it may work. A paused agent keeps its credentials and can read, but every mutation it sends is rejected with agent.paused.
+	PausedAt nullable.Nullable[time.Time] `json:"paused_at,omitempty"`
+	Status   AgentStatus                  `json:"status"`
 }
 
 // AgentStatus defines model for Agent.Status.
@@ -7594,6 +8942,14 @@ type AgentDetailsAutonomyLevel string
 
 // AgentDetailsBuiltin Present only for an agent the server creates and runs itself, such as a person's setup assistant (specs/assistant.md) or Automations agent (specs/automations.md). A built-in agent can't be changed with updateAgent or get client credentials, but can be disabled and enabled.
 type AgentDetailsBuiltin string
+
+// AgentPausedPayload Payload of `agent.paused`.
+type AgentPausedPayload struct {
+	PausedAt time.Time `json:"paused_at"`
+}
+
+// AgentResumedPayload Payload of `agent.resumed`.
+type AgentResumedPayload = map[string]any
 
 // AgentStats defines model for AgentStats.
 type AgentStats struct {
@@ -8937,6 +10293,44 @@ type ChangeSetUpdatedPayload struct {
 	ChangeSet ChangeSet `json:"change_set"`
 }
 
+// ClaimItemArgs Claim an item while working on it, or renew one's own claim. See specs/mutations/claimItem.md.
+type ClaimItemArgs struct {
+	// ItemId The item.
+	ItemId openapi_types.UUID `json:"item_id"`
+
+	// LeaseMinutes How long the claim holds unless it is renewed, in minutes.
+	LeaseMinutes *int `json:"lease_minutes,omitempty"`
+}
+
+// ClaimItemMutation defines model for ClaimItemMutation.
+type ClaimItemMutation struct {
+	// Args Claim an item while working on it, or renew one's own claim. See specs/mutations/claimItem.md.
+	Args ClaimItemArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time               `json:"issued_at,omitempty"`
+	Name     ClaimItemMutationName    `json:"name"`
+	Version  ClaimItemMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// ClaimItemMutationName defines model for ClaimItemMutation.Name.
+type ClaimItemMutationName string
+
+// ClaimItemMutationVersion defines model for ClaimItemMutation.Version.
+type ClaimItemMutationVersion int
+
 // Comment defines model for Comment.
 type Comment struct {
 	AuthorActorId     openapi_types.UUID                    `json:"author_actor_id"`
@@ -8946,6 +10340,18 @@ type Comment struct {
 	Id                openapi_types.UUID                    `json:"id"`
 	ItemId            openapi_types.UUID                    `json:"item_id"`
 	OnBehalfOfActorId nullable.Nullable[openapi_types.UUID] `json:"on_behalf_of_actor_id,omitempty"`
+
+	// ParentCommentId The top-level comment this one replies to, or null for a top-level comment. Always present in responses and events; export documents written before replies existed leave it out.
+	ParentCommentId nullable.Nullable[openapi_types.UUID] `json:"parent_comment_id,omitempty"`
+
+	// Reactions Emoji reactions, ordered by each emoji's earliest reaction still present. Always present in responses and events; export documents written before reactions existed leave it out.
+	Reactions *[]Reaction `json:"reactions,omitempty"`
+
+	// ResolvedAt When the thread was resolved, or null while it is open. Only top-level comments are resolved, and a resolved thread includes its replies; clients usually collapse it. Always present in responses and events; export documents written before resolving existed leave it out.
+	ResolvedAt nullable.Nullable[time.Time] `json:"resolved_at,omitempty"`
+
+	// ResolvedByActorId Who resolved the thread, or null while it is open. Present whenever `resolved_at` is.
+	ResolvedByActorId nullable.Nullable[openapi_types.UUID] `json:"resolved_by_actor_id,omitempty"`
 }
 
 // CommentCreatedPayload Payload of `comment.created`.
@@ -8967,6 +10373,32 @@ type CommentEditedPayload struct {
 		} `json:"body_md"`
 	} `json:"changes"`
 	EditedAt time.Time `json:"edited_at"`
+}
+
+// CommentReactionPayload Payload of `comment.reaction_added` and `comment.reaction_removed`.
+type CommentReactionPayload struct {
+	// ActorId Who reacted. For a live reaction this is the event's `actor_id`; an import is written by the importer on behalf of the original actors.
+	ActorId openapi_types.UUID `json:"actor_id"`
+	Emoji   string             `json:"emoji"`
+
+	// ItemId The comment's item.
+	ItemId openapi_types.UUID `json:"item_id"`
+}
+
+// CommentResolvedPayload Payload of `comment.resolved`.
+type CommentResolvedPayload struct {
+	// ItemId The comment's item.
+	ItemId     openapi_types.UUID `json:"item_id"`
+	ResolvedAt time.Time          `json:"resolved_at"`
+
+	// ResolvedByActorId Who resolved the thread. For a live change this is the event's `actor_id`; an import is written by the importer on behalf of the original actors.
+	ResolvedByActorId openapi_types.UUID `json:"resolved_by_actor_id"`
+}
+
+// CommentUnresolvedPayload Payload of `comment.unresolved`.
+type CommentUnresolvedPayload struct {
+	// ItemId The comment's item.
+	ItemId openapi_types.UUID `json:"item_id"`
 }
 
 // ConfigSchema How the workspace can be configured. Generated from this document. See specs/config.md.
@@ -9158,7 +10590,10 @@ type CreateCycleArgs struct {
 	// CycleId Id of the new cycle, a client-generated UUIDv7.
 	CycleId openapi_types.UUID `json:"cycle_id"`
 	EndsOn  openapi_types.Date `json:"ends_on"`
-	Name    string             `json:"name"`
+
+	// Goal What the cycle sets out to achieve, in plain text. Surrounding whitespace is trimmed. (default empty)
+	Goal *string `json:"goal,omitempty"`
+	Name string  `json:"name"`
 
 	// ProjectId The project.
 	ProjectId openapi_types.UUID `json:"project_id"`
@@ -9193,6 +10628,48 @@ type CreateCycleMutationName string
 
 // CreateCycleMutationVersion defines model for CreateCycleMutation.Version.
 type CreateCycleMutationVersion int
+
+// CreateDocumentArgs Create a document in a project. See specs/mutations/createDocument.md.
+type CreateDocumentArgs struct {
+	// BodyMd CommonMark plus GFM tables and task lists. Raw HTML is stripped on write.
+	BodyMd *string `json:"body_md,omitempty"`
+
+	// DocumentId Id of the new document, a client-generated UUIDv7.
+	DocumentId openapi_types.UUID `json:"document_id"`
+
+	// ProjectId The project.
+	ProjectId openapi_types.UUID `json:"project_id"`
+	Title     string             `json:"title"`
+}
+
+// CreateDocumentMutation defines model for CreateDocumentMutation.
+type CreateDocumentMutation struct {
+	// Args Create a document in a project. See specs/mutations/createDocument.md.
+	Args CreateDocumentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
+	Name     CreateDocumentMutationName    `json:"name"`
+	Version  CreateDocumentMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// CreateDocumentMutationName defines model for CreateDocumentMutation.Name.
+type CreateDocumentMutationName string
+
+// CreateDocumentMutationVersion defines model for CreateDocumentMutation.Version.
+type CreateDocumentMutationVersion int
 
 // CreateFieldArgs Define a custom field for the workspace or one project. See specs/mutations/createField.md.
 type CreateFieldArgs struct {
@@ -9253,6 +10730,56 @@ type CreateFieldMutationName string
 
 // CreateFieldMutationVersion defines model for CreateFieldMutation.Version.
 type CreateFieldMutationVersion int
+
+// CreateInitiativeArgs Create an initiative. See specs/mutations/createInitiative.md.
+type CreateInitiativeArgs struct {
+	// DescriptionMd What the initiative is for. CommonMark plus GFM tables and task lists. Raw HTML is stripped on write.
+	DescriptionMd *string `json:"description_md,omitempty"`
+
+	// InitiativeId Id of the new initiative, a client-generated UUIDv7.
+	InitiativeId openapi_types.UUID `json:"initiative_id"`
+
+	// LeadActorId An active actor of the workspace. Default: none.
+	LeadActorId nullable.Nullable[openapi_types.UUID] `json:"lead_actor_id,omitempty"`
+
+	// Name Unique in the workspace (compared case-insensitively).
+	Name string `json:"name"`
+
+	// Status Where an initiative stands.
+	Status *InitiativeStatus `json:"status,omitempty"`
+
+	// TargetOn The day it should be done. Default: none.
+	TargetOn nullable.Nullable[openapi_types.Date] `json:"target_on,omitempty"`
+}
+
+// CreateInitiativeMutation defines model for CreateInitiativeMutation.
+type CreateInitiativeMutation struct {
+	// Args Create an initiative. See specs/mutations/createInitiative.md.
+	Args CreateInitiativeArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
+	Name     CreateInitiativeMutationName    `json:"name"`
+	Version  CreateInitiativeMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// CreateInitiativeMutationName defines model for CreateInitiativeMutation.Name.
+type CreateInitiativeMutationName string
+
+// CreateInitiativeMutationVersion defines model for CreateInitiativeMutation.Version.
+type CreateInitiativeMutationVersion int
 
 // CreateItemArgs Create an item in a project. See specs/mutations/createItem.md.
 type CreateItemArgs struct {
@@ -9332,14 +10859,82 @@ type CreateItemMutationName string
 // CreateItemMutationVersion defines model for CreateItemMutation.Version.
 type CreateItemMutationVersion int
 
+// CreateItemTemplateArgs Create an item template in a project. See specs/mutations/createItemTemplate.md.
+type CreateItemTemplateArgs struct {
+	// AssigneeActorId The person or agent new items are assigned to: an active actor of the workspace who can see the project. Default: none.
+	AssigneeActorId nullable.Nullable[openapi_types.UUID] `json:"assignee_actor_id,omitempty"`
+
+	// BodyMd The description new items start with. CommonMark plus GFM tables and task lists. Raw HTML is stripped on write.
+	BodyMd *string `json:"body_md,omitempty"`
+
+	// Estimate Estimate in the project's own units. Default: none.
+	Estimate nullable.Nullable[int] `json:"estimate,omitempty"`
+
+	// ItemTemplateId Id of the new template, a client-generated UUIDv7.
+	ItemTemplateId openapi_types.UUID `json:"item_template_id"`
+
+	// LabelIds Labels of the same project.
+	LabelIds *[]openapi_types.UUID `json:"label_ids,omitempty"`
+
+	// Name What people pick, unique in the project (compared case-insensitively).
+	Name string `json:"name"`
+
+	// Priority 0 none, 1 urgent, 2 high, 3 medium, 4 low.
+	Priority *int `json:"priority,omitempty"`
+
+	// ProjectId The project.
+	ProjectId openapi_types.UUID `json:"project_id"`
+
+	// StatusId The status new items start in, of the same project. Default: none, so new items start in the project's default status.
+	StatusId nullable.Nullable[openapi_types.UUID] `json:"status_id,omitempty"`
+
+	// Title The title new items start with. Plain text, trimmed.
+	Title *string `json:"title,omitempty"`
+}
+
+// CreateItemTemplateMutation defines model for CreateItemTemplateMutation.
+type CreateItemTemplateMutation struct {
+	// Args Create an item template in a project. See specs/mutations/createItemTemplate.md.
+	Args CreateItemTemplateArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                        `json:"issued_at,omitempty"`
+	Name     CreateItemTemplateMutationName    `json:"name"`
+	Version  CreateItemTemplateMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// CreateItemTemplateMutationName defines model for CreateItemTemplateMutation.Name.
+type CreateItemTemplateMutationName string
+
+// CreateItemTemplateMutationVersion defines model for CreateItemTemplateMutation.Version.
+type CreateItemTemplateMutationVersion int
+
 // CreateLabelArgs Create a label in a project. See specs/mutations/createLabel.md.
 type CreateLabelArgs struct {
 	// Color Colour token. Clients map it to theme colours that meet the contrast rules.
 	Color CreateLabelArgsColor `json:"color"`
 
+	// Description What the label means, in one or two sentences, so people and agents pick the right label. Plain text.
+	Description *string `json:"description,omitempty"`
+
 	// LabelId Id of the new label, a client-generated UUIDv7.
 	LabelId openapi_types.UUID `json:"label_id"`
 	Name    string             `json:"name"`
+
+	// ParentLabelId The label group to put the label in, a top-level label of the same project that no item carries. Null or left out for a top-level label.
+	ParentLabelId nullable.Nullable[openapi_types.UUID] `json:"parent_label_id,omitempty"`
 
 	// ProjectId The project.
 	ProjectId openapi_types.UUID `json:"project_id"`
@@ -9382,18 +10977,33 @@ type CreateProjectArgs struct {
 	// DescriptionMd What the project is for. CommonMark plus GFM tables and task lists.
 	DescriptionMd *string `json:"description_md,omitempty"`
 
+	// EstimateScale How a project sizes its items, and so which values an item's `estimate` may take. `points` and `hours` take 0–1000; `fibonacci` takes 0, 1, 2, 3, 5, 8, 13, 21, 34, 55 and 89; `tshirt` takes 1–6, shown as XS, S, M, L, XL and XXL. New estimates outside the scale are rejected with `item.estimate_not_in_scale`; changing the scale keeps existing estimates. Always present in responses and events; export documents written before estimate scales existed leave it out, and those projects import with `points`. See specs/data-model.md.
+	EstimateScale *EstimateScale `json:"estimate_scale,omitempty"`
+
 	// Features Optional parts of the project that clients show. They never limit what the API accepts. See specs/data-model.md.
 	Features *[]CreateProjectArgsFeatures `json:"features,omitempty"`
+
+	// Icon One emoji shown next to the project name, possibly a sequence such as a flag or a skin-tone variant; null for the default icon. Plain text is rejected.
+	Icon nullable.Nullable[string] `json:"icon,omitempty"`
 
 	// Key Short project key used in item references such as `MDW-12`: 2–10 upper-case letters or digits, starting with a letter. Unique in the workspace.
 	Key string `json:"key"`
 
 	// LeadActorId The person or agent who leads the project. Default: none. Must be an active member of the workspace who can see the project.
 	LeadActorId nullable.Nullable[openapi_types.UUID] `json:"lead_actor_id,omitempty"`
-	Name        string                                `json:"name"`
+
+	// Method How the project plans its work. `scrum` plans in cycles with estimates, `kanban` pulls work and limits what is in progress, and `relay` is built for agents doing the work while people brief and review it. The method decides a new project's default statuses and features and what clients put first; it never limits what the API accepts, and changing it changes nothing else. Always present in responses and events; export documents written before methods existed leave it out, and those projects import with `kanban`, or `scrum` when they have the `cycles` feature. See specs/data-model.md.
+	Method *ProjectMethod `json:"method,omitempty"`
+	Name   string         `json:"name"`
 
 	// ProjectId Id of the new project, a client-generated UUIDv7.
 	ProjectId openapi_types.UUID `json:"project_id"`
+
+	// StartsOn The planned start day. Null for none.
+	StartsOn nullable.Nullable[openapi_types.Date] `json:"starts_on,omitempty"`
+
+	// State Where a project stands. `planned` hasn't started, `active` is under way, `paused` is on hold, and `completed` and `cancelled` are finished. Archiving is separate and hides the project. Always present in responses and events; export documents written before project states existed leave it out, and those projects import as `active`.
+	State *ProjectState `json:"state,omitempty"`
 
 	// StatusIds Ids for the default statuses, client-generated UUIDv7s by category, so that later mutations can refer to them before the server confirms the project. The server chooses the ids of categories left out.
 	StatusIds *struct {
@@ -9401,8 +11011,14 @@ type CreateProjectArgs struct {
 		Cancelled  *openapi_types.UUID `json:"cancelled,omitempty"`
 		Done       *openapi_types.UUID `json:"done,omitempty"`
 		InProgress *openapi_types.UUID `json:"in_progress,omitempty"`
-		Todo       *openapi_types.UUID `json:"todo,omitempty"`
+
+		// Review Only for relay projects.
+		Review *openapi_types.UUID `json:"review,omitempty"`
+		Todo   *openapi_types.UUID `json:"todo,omitempty"`
 	} `json:"status_ids,omitempty"`
+
+	// TargetOn The planned day to finish; not before `starts_on`. Null for none.
+	TargetOn nullable.Nullable[openapi_types.Date] `json:"target_on,omitempty"`
 
 	// TeamId Default: none. The team the project belongs to. The caller must be a member of it, unless an owner or admin.
 	TeamId nullable.Nullable[openapi_types.UUID] `json:"team_id,omitempty"`
@@ -9549,6 +11165,9 @@ type CreateStatusArgs struct {
 
 	// StatusId Id of the new status, a client-generated UUIDv7.
 	StatusId openapi_types.UUID `json:"status_id"`
+
+	// WipLimit How many items the status should hold at most, or null for no limit. Clients warn when it is passed; the server never rejects a change for it (specs/data-model.md, Rules).
+	WipLimit nullable.Nullable[int] `json:"wip_limit,omitempty"`
 }
 
 // CreateStatusArgsCategory defines model for CreateStatusArgs.Category.
@@ -9590,6 +11209,9 @@ type CreateTeamArgs struct {
 
 	// DescriptionMd What the team does. Default: empty.
 	DescriptionMd *string `json:"description_md,omitempty"`
+
+	// Icon One emoji shown next to the team name, possibly a sequence such as a flag or a skin-tone variant; null for the default icon. Plain text is rejected. Default: null.
+	Icon nullable.Nullable[string] `json:"icon,omitempty"`
 
 	// Key Short key used in addresses such as /teams/WEB: 2–10 upper-case letters or digits, starting with a letter. Unique among teams.
 	Key  string `json:"key"`
@@ -9633,6 +11255,9 @@ type CreateTeamMutationVersion int
 
 // CreateViewArgs Save a view. See specs/mutations/createView.md. Defaults: personal (shared false), layout list, filter {"all": []}, no grouping, order by rank, and the properties key, status, priority and assignee.
 type CreateViewArgs struct {
+	// Description What the view is for, in plain text. Surrounding whitespace is trimmed. (default empty)
+	Description *string `json:"description,omitempty"`
+
 	// Filter An item filter: a group (all, any, not) or a condition. The fields,
 	// operators, values and limits are defined in specs/filters.md; this
 	// schema gives the shape only. Default when omitted: {"all": []},
@@ -9697,7 +11322,10 @@ type CustomFieldValue = any
 
 // Cycle defines model for Cycle.
 type Cycle struct {
-	EndsOn    openapi_types.Date `json:"ends_on"`
+	EndsOn openapi_types.Date `json:"ends_on"`
+
+	// Goal What the cycle sets out to achieve; empty when it has none. Optional in export documents written before cycles had goals.
+	Goal      *string            `json:"goal,omitempty"`
 	Id        openapi_types.UUID `json:"id"`
 	Name      string             `json:"name"`
 	ProjectId openapi_types.UUID `json:"project_id"`
@@ -9721,6 +11349,10 @@ type CycleUpdatedPayload struct {
 			From openapi_types.Date `json:"from"`
 			To   openapi_types.Date `json:"to"`
 		} `json:"ends_on,omitempty"`
+		Goal *struct {
+			From string `json:"from"`
+			To   string `json:"to"`
+		} `json:"goal,omitempty"`
 		Name *struct {
 			From string `json:"from"`
 			To   string `json:"to"`
@@ -9839,6 +11471,76 @@ type DeleteCycleMutationName string
 // DeleteCycleMutationVersion defines model for DeleteCycleMutation.Version.
 type DeleteCycleMutationVersion int
 
+// DeleteDocumentArgs Delete a document. See specs/mutations/deleteDocument.md.
+type DeleteDocumentArgs struct {
+	// DocumentId The document.
+	DocumentId openapi_types.UUID `json:"document_id"`
+}
+
+// DeleteDocumentMutation defines model for DeleteDocumentMutation.
+type DeleteDocumentMutation struct {
+	// Args Delete a document. See specs/mutations/deleteDocument.md.
+	Args DeleteDocumentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
+	Name     DeleteDocumentMutationName    `json:"name"`
+	Version  DeleteDocumentMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// DeleteDocumentMutationName defines model for DeleteDocumentMutation.Name.
+type DeleteDocumentMutationName string
+
+// DeleteDocumentMutationVersion defines model for DeleteDocumentMutation.Version.
+type DeleteDocumentMutationVersion int
+
+// DeleteInitiativeArgs Delete an initiative. See specs/mutations/deleteInitiative.md.
+type DeleteInitiativeArgs struct {
+	// InitiativeId The initiative.
+	InitiativeId openapi_types.UUID `json:"initiative_id"`
+}
+
+// DeleteInitiativeMutation defines model for DeleteInitiativeMutation.
+type DeleteInitiativeMutation struct {
+	// Args Delete an initiative. See specs/mutations/deleteInitiative.md.
+	Args DeleteInitiativeArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
+	Name     DeleteInitiativeMutationName    `json:"name"`
+	Version  DeleteInitiativeMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// DeleteInitiativeMutationName defines model for DeleteInitiativeMutation.Name.
+type DeleteInitiativeMutationName string
+
+// DeleteInitiativeMutationVersion defines model for DeleteInitiativeMutation.Version.
+type DeleteInitiativeMutationVersion int
+
 // DeleteItemArgs Delete an item. See specs/mutations/deleteItem.md.
 type DeleteItemArgs struct {
 	// ItemId The item.
@@ -9874,6 +11576,41 @@ type DeleteItemMutationName string
 // DeleteItemMutationVersion defines model for DeleteItemMutation.Version.
 type DeleteItemMutationVersion int
 
+// DeleteItemTemplateArgs Delete an item template. See specs/mutations/deleteItemTemplate.md.
+type DeleteItemTemplateArgs struct {
+	// ItemTemplateId The template.
+	ItemTemplateId openapi_types.UUID `json:"item_template_id"`
+}
+
+// DeleteItemTemplateMutation defines model for DeleteItemTemplateMutation.
+type DeleteItemTemplateMutation struct {
+	// Args Delete an item template. See specs/mutations/deleteItemTemplate.md.
+	Args DeleteItemTemplateArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                        `json:"issued_at,omitempty"`
+	Name     DeleteItemTemplateMutationName    `json:"name"`
+	Version  DeleteItemTemplateMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// DeleteItemTemplateMutationName defines model for DeleteItemTemplateMutation.Name.
+type DeleteItemTemplateMutationName string
+
+// DeleteItemTemplateMutationVersion defines model for DeleteItemTemplateMutation.Version.
+type DeleteItemTemplateMutationVersion int
+
 // DeleteLabelArgs Delete a label and remove it from every item. See specs/mutations/deleteLabel.md.
 type DeleteLabelArgs struct {
 	// LabelId The label.
@@ -9908,6 +11645,41 @@ type DeleteLabelMutationName string
 
 // DeleteLabelMutationVersion defines model for DeleteLabelMutation.Version.
 type DeleteLabelMutationVersion int
+
+// DeleteProjectUpdateArgs Delete a project update. See specs/mutations/deleteProjectUpdate.md.
+type DeleteProjectUpdateArgs struct {
+	// UpdateId The update.
+	UpdateId openapi_types.UUID `json:"update_id"`
+}
+
+// DeleteProjectUpdateMutation defines model for DeleteProjectUpdateMutation.
+type DeleteProjectUpdateMutation struct {
+	// Args Delete a project update. See specs/mutations/deleteProjectUpdate.md.
+	Args DeleteProjectUpdateArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                         `json:"issued_at,omitempty"`
+	Name     DeleteProjectUpdateMutationName    `json:"name"`
+	Version  DeleteProjectUpdateMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// DeleteProjectUpdateMutationName defines model for DeleteProjectUpdateMutation.Name.
+type DeleteProjectUpdateMutationName string
+
+// DeleteProjectUpdateMutationVersion defines model for DeleteProjectUpdateMutation.Version.
+type DeleteProjectUpdateMutationVersion int
 
 // DeleteReleaseArgs Delete a release and take its items out of it. See specs/mutations/deleteRelease.md.
 type DeleteReleaseArgs struct {
@@ -10052,6 +11824,41 @@ type DeleteViewMutationName string
 // DeleteViewMutationVersion defines model for DeleteViewMutation.Version.
 type DeleteViewMutationVersion int
 
+// DeleteWorklogArgs Delete a worklog. See specs/mutations/deleteWorklog.md.
+type DeleteWorklogArgs struct {
+	// WorklogId The worklog.
+	WorklogId openapi_types.UUID `json:"worklog_id"`
+}
+
+// DeleteWorklogMutation defines model for DeleteWorklogMutation.
+type DeleteWorklogMutation struct {
+	// Args Delete a worklog. See specs/mutations/deleteWorklog.md.
+	Args DeleteWorklogArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                   `json:"issued_at,omitempty"`
+	Name     DeleteWorklogMutationName    `json:"name"`
+	Version  DeleteWorklogMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// DeleteWorklogMutationName defines model for DeleteWorklogMutation.Name.
+type DeleteWorklogMutationName string
+
+// DeleteWorklogMutationVersion defines model for DeleteWorklogMutation.Version.
+type DeleteWorklogMutationVersion int
+
 // DisableAgentArgs Disable an agent and revoke its credentials. See specs/mutations/disableAgent.md.
 type DisableAgentArgs struct {
 	// AgentId The agent's actor id.
@@ -10121,6 +11928,39 @@ type DiscardChangeSetMutationName string
 
 // DiscardChangeSetMutationVersion defines model for DiscardChangeSetMutation.Version.
 type DiscardChangeSetMutationVersion int
+
+// Document A long-form page that belongs to a project, such as a spec, a plan or meeting notes. See specs/mutations/createDocument.md.
+type Document struct {
+	BodyMd           string             `json:"body_md"`
+	CreatedAt        time.Time          `json:"created_at"`
+	CreatedByActorId openapi_types.UUID `json:"created_by_actor_id"`
+	Id               openapi_types.UUID `json:"id"`
+	ProjectId        openapi_types.UUID `json:"project_id"`
+	Title            string             `json:"title"`
+	UpdatedAt        time.Time          `json:"updated_at"`
+
+	// UpdatedByActorId Who last changed the title or body.
+	UpdatedByActorId openapi_types.UUID `json:"updated_by_actor_id"`
+
+	// Version Goes up by one with every change; pass it as expected_version to updateDocument.
+	Version int64 `json:"version"`
+}
+
+// DocumentCreatedPayload Payload of `document.created`.
+type DocumentCreatedPayload struct {
+	// Document A long-form page that belongs to a project, such as a spec, a plan or meeting notes. See specs/mutations/createDocument.md.
+	Document Document `json:"document"`
+}
+
+// DocumentDeletedPayload Payload of `document.deleted`.
+type DocumentDeletedPayload = map[string]any
+
+// DocumentUpdatedPayload Payload of `document.updated`.
+type DocumentUpdatedPayload struct {
+	// Changes The changed fields (title, body_md), `{from, to}` each.
+	Changes map[string]map[string]any `json:"changes"`
+	Version int64                     `json:"version"`
+}
 
 // EditCommentArgs Replace the body of a comment. See specs/mutations/editComment.md.
 type EditCommentArgs struct {
@@ -10194,6 +12034,9 @@ type EnableAgentMutationName string
 
 // EnableAgentMutationVersion defines model for EnableAgentMutation.Version.
 type EnableAgentMutationVersion int
+
+// EstimateScale How a project sizes its items, and so which values an item's `estimate` may take. `points` and `hours` take 0–1000; `fibonacci` takes 0, 1, 2, 3, 5, 8, 13, 21, 34, 55 and 89; `tshirt` takes 1–6, shown as XS, S, M, L, XL and XXL. New estimates outside the scale are rejected with `item.estimate_not_in_scale`; changing the scale keeps existing estimates. Always present in responses and events; export documents written before estimate scales existed leave it out, and those projects import with `points`. See specs/data-model.md.
+type EstimateScale string
 
 // Event One event. `type` selects the payload schema, listed in x-meadowboard-event-payloads; see specs/events.md. Consumers skip types they do not know.
 type Event struct {
@@ -10300,24 +12143,39 @@ type ExportDocument struct {
 	Comments    []Comment    `json:"comments"`
 	Cycles      []Cycle      `json:"cycles"`
 
+	// Documents Absent in documents from before project documents existed
+	Documents *[]Document `json:"documents,omitempty"`
+
 	// Events Present only with include_events
 	Events        *[]Event                    `json:"events,omitempty"`
 	ExportedAt    time.Time                   `json:"exported_at"`
 	Format        ExportDocumentFormat        `json:"format"`
 	FormatVersion ExportDocumentFormatVersion `json:"format_version"`
-	ItemAccess    []struct {
+
+	// Initiatives Initiatives with at least one exported project, listing only exported projects. Absent in documents from before initiatives existed
+	Initiatives *[]Initiative `json:"initiatives,omitempty"`
+	ItemAccess  []struct {
 		ActorId openapi_types.UUID `json:"actor_id"`
 		ItemId  openapi_types.UUID `json:"item_id"`
 	} `json:"item_access"`
-	ItemLinks      []ItemLink `json:"item_links"`
-	Items          []Item     `json:"items"`
-	Labels         []Label    `json:"labels"`
+	ItemLinks []ItemLink `json:"item_links"`
+
+	// ItemTemplates Absent in documents from before item templates existed
+	ItemTemplates *[]ItemTemplate `json:"item_templates,omitempty"`
+	Items         []Item          `json:"items"`
+	Labels        []Label         `json:"labels"`
+
+	// ProjectLinks Absent in documents from before project links existed
+	ProjectLinks   *[]ProjectLink `json:"project_links,omitempty"`
 	ProjectMembers []struct {
 		ActorId   openapi_types.UUID `json:"actor_id"`
 		ProjectId openapi_types.UUID `json:"project_id"`
 	} `json:"project_members"`
-	Projects  []Project  `json:"projects"`
-	Proposals []Proposal `json:"proposals"`
+
+	// ProjectUpdates Absent in documents from before project updates existed
+	ProjectUpdates *[]ProjectUpdate `json:"project_updates,omitempty"`
+	Projects       []Project        `json:"projects"`
+	Proposals      []Proposal       `json:"proposals"`
 
 	// Releases Absent in documents from before releases existed
 	Releases *[]Release `json:"releases,omitempty"`
@@ -10332,6 +12190,9 @@ type ExportDocument struct {
 
 	// Teams The teams of the exported projects. Absent in documents from before teams existed
 	Teams *[]Team `json:"teams,omitempty"`
+
+	// Worklogs Worklogs of the exported items. Absent in documents from before worklogs existed
+	Worklogs *[]Worklog `json:"worklogs,omitempty"`
 }
 
 // ExportDocumentActorsKind defines model for ExportDocument.Actors.Kind.
@@ -10435,6 +12296,41 @@ type FieldUpdatedPayload struct {
 	Version int64                     `json:"version"`
 }
 
+// FollowProjectArgs Follow a project to be notified about its updates. See specs/mutations/followProject.md.
+type FollowProjectArgs struct {
+	// ProjectId The project.
+	ProjectId openapi_types.UUID `json:"project_id"`
+}
+
+// FollowProjectMutation defines model for FollowProjectMutation.
+type FollowProjectMutation struct {
+	// Args Follow a project to be notified about its updates. See specs/mutations/followProject.md.
+	Args FollowProjectArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                   `json:"issued_at,omitempty"`
+	Name     FollowProjectMutationName    `json:"name"`
+	Version  FollowProjectMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// FollowProjectMutationName defines model for FollowProjectMutation.Name.
+type FollowProjectMutationName string
+
+// FollowProjectMutationVersion defines model for FollowProjectMutation.Version.
+type FollowProjectMutationVersion int
+
 // GrantItemAccessArgs Give an actor explicit access to a restricted item. See specs/mutations/grantItemAccess.md.
 type GrantItemAccessArgs struct {
 	// ActorId A human, agent or app of the workspace.
@@ -10510,12 +12406,54 @@ type ImportProblem struct {
 	ReasonKey string `json:"reason_key"`
 }
 
+// Initiative A workspace-wide goal that groups projects. See specs/initiatives.md.
+type Initiative struct {
+	CreatedAt     time.Time                             `json:"created_at"`
+	DescriptionMd string                                `json:"description_md"`
+	Id            openapi_types.UUID                    `json:"id"`
+	LeadActorId   nullable.Nullable[openapi_types.UUID] `json:"lead_actor_id"`
+	Name          string                                `json:"name"`
+
+	// ProjectIds The projects in it that the reader can see, sorted by id.
+	ProjectIds []openapi_types.UUID `json:"project_ids"`
+
+	// Status Where an initiative stands.
+	Status    InitiativeStatus                      `json:"status"`
+	TargetOn  nullable.Nullable[openapi_types.Date] `json:"target_on"`
+	UpdatedAt time.Time                             `json:"updated_at"`
+	Version   int64                                 `json:"version"`
+}
+
+// InitiativeCreatedPayload Payload of `initiative.created`. The initiative has no projects yet.
+type InitiativeCreatedPayload struct {
+	// Initiative A workspace-wide goal that groups projects. See specs/initiatives.md.
+	Initiative Initiative `json:"initiative"`
+}
+
+// InitiativeDeletedPayload Payload of `initiative.deleted`.
+type InitiativeDeletedPayload = map[string]any
+
+// InitiativeProjectPayload Payload of `initiative.project_added` and `initiative.project_removed`. The event's subject carries the project too, so only readers who can see it receive the event.
+type InitiativeProjectPayload struct {
+	ProjectId openapi_types.UUID `json:"project_id"`
+}
+
+// InitiativeStatus Where an initiative stands.
+type InitiativeStatus string
+
+// InitiativeUpdatedPayload Payload of `initiative.updated`.
+type InitiativeUpdatedPayload struct {
+	// Changes The changed fields (name, description_md, status, lead_actor_id, target_on), `{from, to}` each.
+	Changes map[string]map[string]any `json:"changes"`
+	Version int64                     `json:"version"`
+}
+
 // InsightPoint defines model for InsightPoint.
 type InsightPoint struct {
 	// Date The first day of the bucket.
 	Date openapi_types.Date `json:"date"`
 
-	// Values The chart's values for the bucket, by name: scope and completed (burn_up); backlog, todo, in_progress, done and cancelled (cumulative_flow); completed, p50_hours and p85_hours (cycle_time).
+	// Values The chart's values for the bucket, by name: scope and completed (burn_up); backlog, todo, in_progress, review, done and cancelled (cumulative_flow); completed, p50_hours and p85_hours (cycle_time).
 	Values map[string]*float32 `json:"values"`
 }
 
@@ -10655,9 +12593,15 @@ type InviteMemberMutationVersion int
 // Item defines model for Item.
 type Item struct {
 	// ArchivedAt When the item was archived (archiveItem); null while it is not. Lists leave archived items out unless asked.
-	ArchivedAt       nullable.Nullable[time.Time]          `json:"archived_at"`
-	AssigneeActorId  nullable.Nullable[openapi_types.UUID] `json:"assignee_actor_id"`
-	BodyMd           string                                `json:"body_md"`
+	ArchivedAt      nullable.Nullable[time.Time]          `json:"archived_at"`
+	AssigneeActorId nullable.Nullable[openapi_types.UUID] `json:"assignee_actor_id"`
+	BodyMd          string                                `json:"body_md"`
+
+	// ClaimExpiresAt When the claim lapses unless renewed; null exactly when claimed_by_actor_id is. A claim whose time has passed is free and may still be shown until someone claims or releases the item.
+	ClaimExpiresAt nullable.Nullable[time.Time] `json:"claim_expires_at,omitempty"`
+
+	// ClaimedByActorId The actor working on the item under a claim (claimItem), or null. Always present in responses and events; export documents may leave it out.
+	ClaimedByActorId nullable.Nullable[openapi_types.UUID] `json:"claimed_by_actor_id,omitempty"`
 	Confidential     bool                                  `json:"confidential"`
 	CreatedAt        time.Time                             `json:"created_at"`
 	CreatedByActorId openapi_types.UUID                    `json:"created_by_actor_id"`
@@ -10670,7 +12614,7 @@ type Item struct {
 	DueOn        nullable.Nullable[openapi_types.Date] `json:"due_on"`
 	EmbargoUntil nullable.Nullable[time.Time]          `json:"embargo_until"`
 
-	// Estimate Estimated size in the project's own units (such as points); null when not estimated.
+	// Estimate Estimated size on the project's estimate scale (Project.estimate_scale); null when not estimated.
 	Estimate nullable.Nullable[int] `json:"estimate"`
 	Id       openapi_types.UUID     `json:"id"`
 	LabelIds []openapi_types.UUID   `json:"label_ids"`
@@ -10852,6 +12796,44 @@ type ItemQuery struct {
 	Today *openapi_types.Date `json:"today,omitempty"`
 }
 
+// ItemTemplate A project's starting point for new items. See specs/item-templates.md.
+type ItemTemplate struct {
+	// AssigneeActorId Who new items are assigned to; null for nobody. Optional in export documents written before templates had an assignee.
+	AssigneeActorId nullable.Nullable[openapi_types.UUID] `json:"assignee_actor_id,omitempty"`
+	BodyMd          string                                `json:"body_md"`
+	CreatedAt       time.Time                             `json:"created_at"`
+	Estimate        nullable.Nullable[int]                `json:"estimate"`
+	Id              openapi_types.UUID                    `json:"id"`
+
+	// LabelIds Sorted by id.
+	LabelIds  []openapi_types.UUID `json:"label_ids"`
+	Name      string               `json:"name"`
+	Priority  int                  `json:"priority"`
+	ProjectId openapi_types.UUID   `json:"project_id"`
+
+	// StatusId The status new items start in; null for the project's default. Optional in export documents written before templates had a status.
+	StatusId  nullable.Nullable[openapi_types.UUID] `json:"status_id,omitempty"`
+	Title     string                                `json:"title"`
+	UpdatedAt time.Time                             `json:"updated_at"`
+	Version   int64                                 `json:"version"`
+}
+
+// ItemTemplateCreatedPayload Payload of `item_template.created`.
+type ItemTemplateCreatedPayload struct {
+	// ItemTemplate A project's starting point for new items. See specs/item-templates.md.
+	ItemTemplate ItemTemplate `json:"item_template"`
+}
+
+// ItemTemplateDeletedPayload Payload of `item_template.deleted`.
+type ItemTemplateDeletedPayload = map[string]any
+
+// ItemTemplateUpdatedPayload Payload of `item_template.updated`.
+type ItemTemplateUpdatedPayload struct {
+	// Changes The changed fields (name, title, body_md, priority, estimate, status_id, assignee_actor_id, label_ids), `{from, to}` each.
+	Changes map[string]map[string]any `json:"changes"`
+	Version int64                     `json:"version"`
+}
+
 // ItemUpdatedPayload Payload of `item.updated`.
 type ItemUpdatedPayload struct {
 	// Changes Only the fields that changed. label_ids records the set change instead of before and after; custom_fields is nested by app and key.
@@ -10868,6 +12850,14 @@ type ItemUpdatedPayload struct {
 			From string `json:"from"`
 			To   string `json:"to"`
 		} `json:"body_md,omitempty"`
+		ClaimExpiresAt *struct {
+			From nullable.Nullable[time.Time] `json:"from"`
+			To   nullable.Nullable[time.Time] `json:"to"`
+		} `json:"claim_expires_at,omitempty"`
+		ClaimedByActorId *struct {
+			From nullable.Nullable[openapi_types.UUID] `json:"from"`
+			To   nullable.Nullable[openapi_types.UUID] `json:"to"`
+		} `json:"claimed_by_actor_id,omitempty"`
 
 		// CustomFields Changed custom field values by the app's manifest id, then field key. A missing value is null.
 		CustomFields *map[string]map[string]struct {
@@ -10942,11 +12932,17 @@ type ItemWatchChangedPayload struct {
 
 // Label defines model for Label.
 type Label struct {
-	Color     LabelColor         `json:"color"`
-	Id        openapi_types.UUID `json:"id"`
-	Name      string             `json:"name"`
-	ProjectId openapi_types.UUID `json:"project_id"`
-	Version   int                `json:"version"`
+	Color LabelColor `json:"color"`
+
+	// Description What the label means; empty when not described. Always present in responses and events; export documents written before label descriptions existed leave it out.
+	Description *string            `json:"description,omitempty"`
+	Id          openapi_types.UUID `json:"id"`
+	Name        string             `json:"name"`
+
+	// ParentLabelId The label group this label belongs to, or null for a top-level label. A label that other labels belong to is a group and is never put on items. Always present in responses and events; export documents written before label groups existed leave it out.
+	ParentLabelId nullable.Nullable[openapi_types.UUID] `json:"parent_label_id,omitempty"`
+	ProjectId     openapi_types.UUID                    `json:"project_id"`
+	Version       int                                   `json:"version"`
 }
 
 // LabelColor defines model for Label.Color.
@@ -10968,10 +12964,18 @@ type LabelUpdatedPayload struct {
 			From LabelUpdatedPayloadChangesColorFrom `json:"from"`
 			To   LabelUpdatedPayloadChangesColorTo   `json:"to"`
 		} `json:"color,omitempty"`
+		Description *struct {
+			From string `json:"from"`
+			To   string `json:"to"`
+		} `json:"description,omitempty"`
 		Name *struct {
 			From string `json:"from"`
 			To   string `json:"to"`
 		} `json:"name,omitempty"`
+		ParentLabelId *struct {
+			From nullable.Nullable[openapi_types.UUID] `json:"from"`
+			To   nullable.Nullable[openapi_types.UUID] `json:"to"`
+		} `json:"parent_label_id,omitempty"`
 	} `json:"changes"`
 
 	// Version The label version after this change.
@@ -11027,6 +13031,53 @@ type LinkItemsMutationName string
 
 // LinkItemsMutationVersion defines model for LinkItemsMutation.Version.
 type LinkItemsMutationVersion int
+
+// LogWorkArgs Log time spent on an item. See specs/mutations/logWork.md.
+type LogWorkArgs struct {
+	// ItemId The item.
+	ItemId openapi_types.UUID `json:"item_id"`
+
+	// Minutes Time spent, in minutes; at most one day.
+	Minutes int `json:"minutes"`
+
+	// Note Plain text on what the time went into.
+	Note *string `json:"note,omitempty"`
+
+	// SpentOn The day the time was spent, in the workspace's calendar.
+	SpentOn openapi_types.Date `json:"spent_on"`
+
+	// WorklogId Id of the new worklog, a client-generated UUIDv7.
+	WorklogId openapi_types.UUID `json:"worklog_id"`
+}
+
+// LogWorkMutation defines model for LogWorkMutation.
+type LogWorkMutation struct {
+	// Args Log time spent on an item. See specs/mutations/logWork.md.
+	Args LogWorkArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time             `json:"issued_at,omitempty"`
+	Name     LogWorkMutationName    `json:"name"`
+	Version  LogWorkMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// LogWorkMutationName defines model for LogWorkMutation.Name.
+type LogWorkMutationName string
+
+// LogWorkMutationVersion defines model for LogWorkMutation.Version.
+type LogWorkMutationVersion int
 
 // MarkNotificationsReadArgs Mark the caller's notifications as read. See specs/mutations/markNotificationsRead.md.
 type MarkNotificationsReadArgs struct {
@@ -11355,6 +13406,18 @@ type MutationResult struct {
 // MutationResultStatus defines model for MutationResult.Status.
 type MutationResultStatus string
 
+// NextItem The item claimNextItem claimed for the caller, or why there is none.
+type NextItem struct {
+	// Item The claimed item; null when nothing was claimed.
+	Item nullable.Nullable[Item] `json:"item"`
+
+	// Reason Null when an item was claimed. review_full: a review status of the project holds at least its limit, so people should review before more work starts. empty: no item fits.
+	Reason nullable.Nullable[NextItemReason] `json:"reason"`
+}
+
+// NextItemReason Null when an item was claimed. review_full: a review status of the project holds at least its limit, so people should review before more work starts. empty: no item fits.
+type NextItemReason string
+
 // Notification One inbox entry. See specs/notifications.md. Text is built by the client from reason and event.
 type Notification struct {
 	CreatedAt time.Time `json:"created_at"`
@@ -11382,24 +13445,38 @@ type NotificationCreatedPayload struct {
 	Notification Notification `json:"notification"`
 }
 
-// NotificationPreferences Whether each kind of notification is also pushed to the person's devices. In-app notifications can't be turned off.
+// NotificationPreferences Whether each kind of notification is also pushed to the person's devices, and until when pushes are paused. In-app notifications can't be turned off.
 type NotificationPreferences struct {
 	Push struct {
-		Assigned         bool `json:"assigned"`
-		ChangeSetDecided bool `json:"change_set_decided"`
-		ChangeSetWaiting bool `json:"change_set_waiting"`
-		Commented        bool `json:"commented"`
-		Mentioned        bool `json:"mentioned"`
-		ProposalDecided  bool `json:"proposal_decided"`
-		ReviewRequested  bool `json:"review_requested"`
-		StatusChanged    bool `json:"status_changed"`
+		Assigned            bool `json:"assigned"`
+		ChangeSetDecided    bool `json:"change_set_decided"`
+		ChangeSetWaiting    bool `json:"change_set_waiting"`
+		Commented           bool `json:"commented"`
+		Mentioned           bool `json:"mentioned"`
+		ProjectUpdatePosted bool `json:"project_update_posted"`
+		ProposalDecided     bool `json:"proposal_decided"`
+		Replied             bool `json:"replied"`
+		ReviewRequested     bool `json:"review_requested"`
+		StatusChanged       bool `json:"status_changed"`
 	} `json:"push"`
+
+	// PushPausedUntil While this time is in the future, no notification is pushed to the person's devices. Notifications still reach the inbox. Null when pushes are not paused.
+	PushPausedUntil nullable.Nullable[time.Time] `json:"push_paused_until"`
+
+	// PushQuietHours A daily window in which nothing is pushed to the person's devices, or null.
+	PushQuietHours nullable.Nullable[PushQuietHours] `json:"push_quiet_hours"`
 }
 
 // NotificationPreferencesChangedPayload Payload of `notification.preferences_changed`. Delivered only to the person.
 type NotificationPreferencesChangedPayload struct {
 	// Push The full push setting per reason after the change.
 	Push map[string]bool `json:"push"`
+
+	// PushPausedUntil Until when pushes are paused after the change, or null.
+	PushPausedUntil nullable.Nullable[time.Time] `json:"push_paused_until"`
+
+	// PushQuietHours The quiet hours after the change, or null.
+	PushQuietHours nullable.Nullable[PushQuietHours] `json:"push_quiet_hours"`
 }
 
 // NotificationReadPayload Payload of `notification.read`. Delivered only to the recipient. The subject is the first notification in the list.
@@ -11524,6 +13601,41 @@ type Passkey struct {
 	Name       string                       `json:"name"`
 }
 
+// PauseAgentArgs Pause an agent; the server rejects its mutations until it is resumed. See specs/mutations/pauseAgent.md.
+type PauseAgentArgs struct {
+	// AgentId The agent's actor id.
+	AgentId openapi_types.UUID `json:"agent_id"`
+}
+
+// PauseAgentMutation defines model for PauseAgentMutation.
+type PauseAgentMutation struct {
+	// Args Pause an agent; the server rejects its mutations until it is resumed. See specs/mutations/pauseAgent.md.
+	Args PauseAgentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                `json:"issued_at,omitempty"`
+	Name     PauseAgentMutationName    `json:"name"`
+	Version  PauseAgentMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// PauseAgentMutationName defines model for PauseAgentMutation.Name.
+type PauseAgentMutationName string
+
+// PauseAgentMutationVersion defines model for PauseAgentMutation.Version.
+type PauseAgentMutationVersion int
+
 // Playbook A setup playbook as the server embeds it. Text is given as message keys. See specs/playbooks.md.
 type Playbook struct {
 	DescriptionKey string `json:"description_key"`
@@ -11603,6 +13715,50 @@ type PlaybookSummary struct {
 // PlaybookSummaryQuestionsType defines model for PlaybookSummary.Questions.Type.
 type PlaybookSummaryQuestionsType string
 
+// PostProjectUpdateArgs Post an update on how a project is going. See specs/mutations/postProjectUpdate.md.
+type PostProjectUpdateArgs struct {
+	// BodyMd What happened and what comes next. CommonMark plus GFM tables and task lists. Raw HTML is stripped on write.
+	BodyMd string `json:"body_md"`
+
+	// Health How a project is going, as its update says.
+	Health ProjectHealth `json:"health"`
+
+	// ProjectId The project.
+	ProjectId openapi_types.UUID `json:"project_id"`
+
+	// UpdateId Id of the new update, a client-generated UUIDv7.
+	UpdateId openapi_types.UUID `json:"update_id"`
+}
+
+// PostProjectUpdateMutation defines model for PostProjectUpdateMutation.
+type PostProjectUpdateMutation struct {
+	// Args Post an update on how a project is going. See specs/mutations/postProjectUpdate.md.
+	Args PostProjectUpdateArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                       `json:"issued_at,omitempty"`
+	Name     PostProjectUpdateMutationName    `json:"name"`
+	Version  PostProjectUpdateMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// PostProjectUpdateMutationName defines model for PostProjectUpdateMutation.Name.
+type PostProjectUpdateMutationName string
+
+// PostProjectUpdateMutationVersion defines model for PostProjectUpdateMutation.Version.
+type PostProjectUpdateMutationVersion int
+
 // PreferenceContrast defines model for PreferenceContrast.
 type PreferenceContrast string
 
@@ -11621,6 +13777,12 @@ type PreferenceSidebar string
 // PreferenceTheme defines model for PreferenceTheme.
 type PreferenceTheme string
 
+// PreferenceTimeFormat Whether times show on a 12-hour or a 24-hour clock. system follows the language and region.
+type PreferenceTimeFormat string
+
+// PreferenceWeekStart The first day of the week in calendars and date pickers. system follows the language and region.
+type PreferenceWeekStart string
+
 // Preferences How a person likes the client to look and read (specs/preferences.md). system follows the operating system or browser.
 type Preferences struct {
 	Contrast PreferenceContrast `json:"contrast"`
@@ -11633,6 +13795,12 @@ type Preferences struct {
 	// Sidebar The side of the navigation sidebar, in the writing direction. start is left in left-to-right languages.
 	Sidebar PreferenceSidebar `json:"sidebar"`
 	Theme   PreferenceTheme   `json:"theme"`
+
+	// TimeFormat Whether times show on a 12-hour or a 24-hour clock. system follows the language and region.
+	TimeFormat PreferenceTimeFormat `json:"time_format"`
+
+	// WeekStart The first day of the week in calendars and date pickers. system follows the language and region.
+	WeekStart PreferenceWeekStart `json:"week_start"`
 }
 
 // PreferencesChangedPayload Payload of `preferences.changed`, with every key after the change. Delivered only to the person.
@@ -11671,12 +13839,30 @@ type Project struct {
 	CreatedAt     time.Time                    `json:"created_at"`
 	DescriptionMd string                       `json:"description_md"`
 
+	// EstimateScale How a project sizes its items, and so which values an item's `estimate` may take. `points` and `hours` take 0–1000; `fibonacci` takes 0, 1, 2, 3, 5, 8, 13, 21, 34, 55 and 89; `tshirt` takes 1–6, shown as XS, S, M, L, XL and XXL. New estimates outside the scale are rejected with `item.estimate_not_in_scale`; changing the scale keeps existing estimates. Always present in responses and events; export documents written before estimate scales existed leave it out, and those projects import with `points`. See specs/data-model.md.
+	EstimateScale *EstimateScale `json:"estimate_scale,omitempty"`
+
 	// Features Optional parts of the project that clients show: cycles, releases, estimates.
-	Features    []ProjectFeatures                     `json:"features"`
+	Features []ProjectFeatures `json:"features"`
+
+	// Icon One emoji shown next to the name, or null for the default icon. Always present in responses and events; export documents written before icons existed leave it out.
+	Icon        nullable.Nullable[string]             `json:"icon,omitempty"`
 	Id          openapi_types.UUID                    `json:"id"`
 	Key         string                                `json:"key"`
 	LeadActorId nullable.Nullable[openapi_types.UUID] `json:"lead_actor_id"`
-	Name        string                                `json:"name"`
+
+	// Method How the project plans its work. `scrum` plans in cycles with estimates, `kanban` pulls work and limits what is in progress, and `relay` is built for agents doing the work while people brief and review it. The method decides a new project's default statuses and features and what clients put first; it never limits what the API accepts, and changing it changes nothing else. Always present in responses and events; export documents written before methods existed leave it out, and those projects import with `kanban`, or `scrum` when they have the `cycles` feature. See specs/data-model.md.
+	Method *ProjectMethod `json:"method,omitempty"`
+	Name   string         `json:"name"`
+
+	// StartsOn The planned start day, or null. Always present in responses and events; export documents written before project dates existed leave it out.
+	StartsOn nullable.Nullable[openapi_types.Date] `json:"starts_on,omitempty"`
+
+	// State Where a project stands. `planned` hasn't started, `active` is under way, `paused` is on hold, and `completed` and `cancelled` are finished. Archiving is separate and hides the project. Always present in responses and events; export documents written before project states existed leave it out, and those projects import as `active`.
+	State *ProjectState `json:"state,omitempty"`
+
+	// TargetOn The planned day to finish, or null. Not before `starts_on`. Always present in responses and events; export documents written before project dates existed leave it out.
+	TargetOn nullable.Nullable[openapi_types.Date] `json:"target_on,omitempty"`
 
 	// TeamId The team the project belongs to, if any.
 	TeamId     nullable.Nullable[openapi_types.UUID] `json:"team_id"`
@@ -11705,6 +13891,33 @@ type ProjectCreatedPayload struct {
 	Statuses []Status `json:"statuses"`
 }
 
+// ProjectFollowChangedPayload Payload of `project.follow_changed`. Delivered only to the person who chose.
+type ProjectFollowChangedPayload struct {
+	Following bool `json:"following"`
+}
+
+// ProjectHealth How a project is going, as its update says.
+type ProjectHealth string
+
+// ProjectLink A web page a project points to. See specs/mutations/addProjectLink.md.
+type ProjectLink struct {
+	CreatedAt        time.Time          `json:"created_at"`
+	CreatedByActorId openapi_types.UUID `json:"created_by_actor_id"`
+	Id               openapi_types.UUID `json:"id"`
+	ProjectId        openapi_types.UUID `json:"project_id"`
+	Title            string             `json:"title"`
+	Url              string             `json:"url"`
+}
+
+// ProjectLinkAddedPayload Payload of `project_link.added`.
+type ProjectLinkAddedPayload struct {
+	// Link A web page a project points to. See specs/mutations/addProjectLink.md.
+	Link ProjectLink `json:"link"`
+}
+
+// ProjectLinkRemovedPayload Payload of `project_link.removed`.
+type ProjectLinkRemovedPayload = map[string]any
+
 // ProjectMemberAddedPayload Payload of `project.member_added`.
 type ProjectMemberAddedPayload struct {
 	ActorId openapi_types.UUID `json:"actor_id"`
@@ -11715,10 +13928,40 @@ type ProjectMemberRemovedPayload struct {
 	ActorId openapi_types.UUID `json:"actor_id"`
 }
 
+// ProjectMethod How the project plans its work. `scrum` plans in cycles with estimates, `kanban` pulls work and limits what is in progress, and `relay` is built for agents doing the work while people brief and review it. The method decides a new project's default statuses and features and what clients put first; it never limits what the API accepts, and changing it changes nothing else. Always present in responses and events; export documents written before methods existed leave it out, and those projects import with `kanban`, or `scrum` when they have the `cycles` feature. See specs/data-model.md.
+type ProjectMethod string
+
+// ProjectState Where a project stands. `planned` hasn't started, `active` is under way, `paused` is on hold, and `completed` and `cancelled` are finished. Archiving is separate and hides the project. Always present in responses and events; export documents written before project states existed leave it out, and those projects import as `active`.
+type ProjectState string
+
 // ProjectUnarchivedPayload Payload of `project.unarchived`.
 type ProjectUnarchivedPayload struct {
 	// Version The project version after this change.
 	Version int `json:"version"`
+}
+
+// ProjectUpdate A post on how a project is going. See specs/mutations/postProjectUpdate.md.
+type ProjectUpdate struct {
+	AuthorActorId openapi_types.UUID `json:"author_actor_id"`
+	BodyMd        string             `json:"body_md"`
+	CreatedAt     time.Time          `json:"created_at"`
+
+	// Health How a project is going, as its update says.
+	Health ProjectHealth      `json:"health"`
+	Id     openapi_types.UUID `json:"id"`
+
+	// OnBehalfOfActorId The principal an agent or app posted for; null when the author posted for itself.
+	OnBehalfOfActorId nullable.Nullable[openapi_types.UUID] `json:"on_behalf_of_actor_id"`
+	ProjectId         openapi_types.UUID                    `json:"project_id"`
+}
+
+// ProjectUpdateDeletedPayload Payload of `project_update.deleted`.
+type ProjectUpdateDeletedPayload = map[string]any
+
+// ProjectUpdatePostedPayload Payload of `project_update.posted`.
+type ProjectUpdatePostedPayload struct {
+	// Update A post on how a project is going. See specs/mutations/postProjectUpdate.md.
+	Update ProjectUpdate `json:"update"`
 }
 
 // ProjectUpdatedPayload Payload of `project.updated`.
@@ -11729,18 +13972,51 @@ type ProjectUpdatedPayload struct {
 			From string `json:"from"`
 			To   string `json:"to"`
 		} `json:"description_md,omitempty"`
+		EstimateScale *struct {
+			// From How a project sizes its items, and so which values an item's `estimate` may take. `points` and `hours` take 0–1000; `fibonacci` takes 0, 1, 2, 3, 5, 8, 13, 21, 34, 55 and 89; `tshirt` takes 1–6, shown as XS, S, M, L, XL and XXL. New estimates outside the scale are rejected with `item.estimate_not_in_scale`; changing the scale keeps existing estimates. Always present in responses and events; export documents written before estimate scales existed leave it out, and those projects import with `points`. See specs/data-model.md.
+			From EstimateScale `json:"from"`
+
+			// To How a project sizes its items, and so which values an item's `estimate` may take. `points` and `hours` take 0–1000; `fibonacci` takes 0, 1, 2, 3, 5, 8, 13, 21, 34, 55 and 89; `tshirt` takes 1–6, shown as XS, S, M, L, XL and XXL. New estimates outside the scale are rejected with `item.estimate_not_in_scale`; changing the scale keeps existing estimates. Always present in responses and events; export documents written before estimate scales existed leave it out, and those projects import with `points`. See specs/data-model.md.
+			To EstimateScale `json:"to"`
+		} `json:"estimate_scale,omitempty"`
 		Features *struct {
 			From []string `json:"from"`
 			To   []string `json:"to"`
 		} `json:"features,omitempty"`
+		Icon *struct {
+			From nullable.Nullable[string] `json:"from"`
+			To   nullable.Nullable[string] `json:"to"`
+		} `json:"icon,omitempty"`
 		LeadActorId *struct {
 			From nullable.Nullable[openapi_types.UUID] `json:"from"`
 			To   nullable.Nullable[openapi_types.UUID] `json:"to"`
 		} `json:"lead_actor_id,omitempty"`
+		Method *struct {
+			// From How the project plans its work. `scrum` plans in cycles with estimates, `kanban` pulls work and limits what is in progress, and `relay` is built for agents doing the work while people brief and review it. The method decides a new project's default statuses and features and what clients put first; it never limits what the API accepts, and changing it changes nothing else. Always present in responses and events; export documents written before methods existed leave it out, and those projects import with `kanban`, or `scrum` when they have the `cycles` feature. See specs/data-model.md.
+			From ProjectMethod `json:"from"`
+
+			// To How the project plans its work. `scrum` plans in cycles with estimates, `kanban` pulls work and limits what is in progress, and `relay` is built for agents doing the work while people brief and review it. The method decides a new project's default statuses and features and what clients put first; it never limits what the API accepts, and changing it changes nothing else. Always present in responses and events; export documents written before methods existed leave it out, and those projects import with `kanban`, or `scrum` when they have the `cycles` feature. See specs/data-model.md.
+			To ProjectMethod `json:"to"`
+		} `json:"method,omitempty"`
 		Name *struct {
 			From string `json:"from"`
 			To   string `json:"to"`
 		} `json:"name,omitempty"`
+		StartsOn *struct {
+			From nullable.Nullable[openapi_types.Date] `json:"from"`
+			To   nullable.Nullable[openapi_types.Date] `json:"to"`
+		} `json:"starts_on,omitempty"`
+		State *struct {
+			// From Where a project stands. `planned` hasn't started, `active` is under way, `paused` is on hold, and `completed` and `cancelled` are finished. Archiving is separate and hides the project. Always present in responses and events; export documents written before project states existed leave it out, and those projects import as `active`.
+			From ProjectState `json:"from"`
+
+			// To Where a project stands. `planned` hasn't started, `active` is under way, `paused` is on hold, and `completed` and `cancelled` are finished. Archiving is separate and hides the project. Always present in responses and events; export documents written before project states existed leave it out, and those projects import as `active`.
+			To ProjectState `json:"to"`
+		} `json:"state,omitempty"`
+		TargetOn *struct {
+			From nullable.Nullable[openapi_types.Date] `json:"from"`
+			To   nullable.Nullable[openapi_types.Date] `json:"to"`
+		} `json:"target_on,omitempty"`
 		TeamId *struct {
 			From nullable.Nullable[openapi_types.UUID] `json:"from"`
 			To   nullable.Nullable[openapi_types.UUID] `json:"to"`
@@ -11810,6 +14086,11 @@ type ProposalRejectedPayload struct {
 	ReviewedByActorId openapi_types.UUID        `json:"reviewed_by_actor_id"`
 }
 
+// ProposalReopenedPayload Payload of `proposal.reopened`.
+type ProposalReopenedPayload struct {
+	ReopenedByActorId openapi_types.UUID `json:"reopened_by_actor_id"`
+}
+
 // ProposalSupersededPayload Payload of `proposal.superseded`. A newer proposal from the same proposer replaced it, or the proposer was disabled, in which case `superseded_by_proposal_id` is null.
 type ProposalSupersededPayload struct {
 	SupersededByProposalId nullable.Nullable[openapi_types.UUID] `json:"superseded_by_proposal_id,omitempty"`
@@ -11828,6 +14109,18 @@ type ProposedMutation struct {
 // ProposedMutationName defines model for ProposedMutation.Name.
 type ProposedMutationName string
 
+// PushQuietHours A daily window, on the wall clock of a time zone, in which nothing is pushed to the person's devices. A window whose end is not after its start runs over midnight, such as 22:00 to 07:00. The start is inside the window and the end is not.
+type PushQuietHours struct {
+	// End Time of day as HH:MM, 24-hour clock. Must differ from start.
+	End string `json:"end"`
+
+	// Start Time of day as HH:MM, 24-hour clock.
+	Start string `json:"start"`
+
+	// TimeZone An IANA time zone name, such as Europe/Prague.
+	TimeZone string `json:"time_zone"`
+}
+
 // PushSubscription defines model for PushSubscription.
 type PushSubscription struct {
 	Channel     PushSubscriptionChannel      `json:"channel"`
@@ -11839,6 +14132,13 @@ type PushSubscription struct {
 
 // PushSubscriptionChannel defines model for PushSubscription.Channel.
 type PushSubscriptionChannel string
+
+// Reaction defines model for Reaction.
+type Reaction struct {
+	// ActorIds Who reacted with this emoji, earliest first.
+	ActorIds []openapi_types.UUID `json:"actor_ids"`
+	Emoji    string               `json:"emoji"`
+}
 
 // RejectProposalArgs Reject an open proposal. See specs/mutations/rejectProposal.md.
 type RejectProposalArgs struct {
@@ -11893,6 +14193,41 @@ type Release struct {
 	TargetOn nullable.Nullable[openapi_types.Date] `json:"target_on"`
 	Version  int                                   `json:"version"`
 }
+
+// ReleaseClaimArgs Release a claim on an item. See specs/mutations/releaseClaim.md.
+type ReleaseClaimArgs struct {
+	// ItemId The item.
+	ItemId openapi_types.UUID `json:"item_id"`
+}
+
+// ReleaseClaimMutation defines model for ReleaseClaimMutation.
+type ReleaseClaimMutation struct {
+	// Args Release a claim on an item. See specs/mutations/releaseClaim.md.
+	Args ReleaseClaimArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                  `json:"issued_at,omitempty"`
+	Name     ReleaseClaimMutationName    `json:"name"`
+	Version  ReleaseClaimMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// ReleaseClaimMutationName defines model for ReleaseClaimMutation.Name.
+type ReleaseClaimMutationName string
+
+// ReleaseClaimMutationVersion defines model for ReleaseClaimMutation.Version.
+type ReleaseClaimMutationVersion int
 
 // ReleaseCreatedPayload Payload of `release.created`.
 type ReleaseCreatedPayload struct {
@@ -11968,6 +14303,44 @@ type RemoveAttachmentMutationName string
 // RemoveAttachmentMutationVersion defines model for RemoveAttachmentMutation.Version.
 type RemoveAttachmentMutationVersion int
 
+// RemoveInitiativeProjectArgs Take a project out of an initiative. See specs/mutations/removeInitiativeProject.md.
+type RemoveInitiativeProjectArgs struct {
+	// InitiativeId The initiative.
+	InitiativeId openapi_types.UUID `json:"initiative_id"`
+
+	// ProjectId The project.
+	ProjectId openapi_types.UUID `json:"project_id"`
+}
+
+// RemoveInitiativeProjectMutation defines model for RemoveInitiativeProjectMutation.
+type RemoveInitiativeProjectMutation struct {
+	// Args Take a project out of an initiative. See specs/mutations/removeInitiativeProject.md.
+	Args RemoveInitiativeProjectArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                             `json:"issued_at,omitempty"`
+	Name     RemoveInitiativeProjectMutationName    `json:"name"`
+	Version  RemoveInitiativeProjectMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// RemoveInitiativeProjectMutationName defines model for RemoveInitiativeProjectMutation.Name.
+type RemoveInitiativeProjectMutationName string
+
+// RemoveInitiativeProjectMutationVersion defines model for RemoveInitiativeProjectMutation.Version.
+type RemoveInitiativeProjectMutationVersion int
+
 // RemoveLabelArgs Remove a label from an item. See specs/mutations/removeLabel.md.
 type RemoveLabelArgs struct {
 	// ItemId The item.
@@ -12041,6 +14414,41 @@ type RemoveMemberMutationName string
 // RemoveMemberMutationVersion defines model for RemoveMemberMutation.Version.
 type RemoveMemberMutationVersion int
 
+// RemoveProjectLinkArgs Remove a link from a project. See specs/mutations/removeProjectLink.md.
+type RemoveProjectLinkArgs struct {
+	// LinkId The link.
+	LinkId openapi_types.UUID `json:"link_id"`
+}
+
+// RemoveProjectLinkMutation defines model for RemoveProjectLinkMutation.
+type RemoveProjectLinkMutation struct {
+	// Args Remove a link from a project. See specs/mutations/removeProjectLink.md.
+	Args RemoveProjectLinkArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                       `json:"issued_at,omitempty"`
+	Name     RemoveProjectLinkMutationName    `json:"name"`
+	Version  RemoveProjectLinkMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// RemoveProjectLinkMutationName defines model for RemoveProjectLinkMutation.Name.
+type RemoveProjectLinkMutationName string
+
+// RemoveProjectLinkMutationVersion defines model for RemoveProjectLinkMutation.Version.
+type RemoveProjectLinkMutationVersion int
+
 // RemoveProjectMemberArgs Remove an actor from a project's members. See specs/mutations/removeProjectMember.md.
 type RemoveProjectMemberArgs struct {
 	// ActorId A human, agent or app of the workspace.
@@ -12078,6 +14486,44 @@ type RemoveProjectMemberMutationName string
 
 // RemoveProjectMemberMutationVersion defines model for RemoveProjectMemberMutation.Version.
 type RemoveProjectMemberMutationVersion int
+
+// RemoveReactionArgs Remove the caller's reaction from a comment. See specs/mutations/removeReaction.md.
+type RemoveReactionArgs struct {
+	// CommentId The comment.
+	CommentId openapi_types.UUID `json:"comment_id"`
+
+	// Emoji One emoji, possibly a sequence such as a skin-tone variant, a flag or a keycap. Plain text is rejected.
+	Emoji string `json:"emoji"`
+}
+
+// RemoveReactionMutation defines model for RemoveReactionMutation.
+type RemoveReactionMutation struct {
+	// Args Remove the caller's reaction from a comment. See specs/mutations/removeReaction.md.
+	Args RemoveReactionArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
+	Name     RemoveReactionMutationName    `json:"name"`
+	Version  RemoveReactionMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// RemoveReactionMutationName defines model for RemoveReactionMutation.Name.
+type RemoveReactionMutationName string
+
+// RemoveReactionMutationVersion defines model for RemoveReactionMutation.Version.
+type RemoveReactionMutationVersion int
 
 // RemoveTeamMemberArgs Remove a person or agent from a team. See specs/mutations/removeTeamMember.md.
 type RemoveTeamMemberArgs struct {
@@ -12126,6 +14572,41 @@ type RenderedPlaybook struct {
 	// Title A title for the change set, in the workspace's default language
 	Title string `json:"title"`
 }
+
+// ReopenProposalArgs Take back the rejection of a proposal, so it waits for review again. See specs/mutations/reopenProposal.md.
+type ReopenProposalArgs struct {
+	// ProposalId The rejected proposal.
+	ProposalId openapi_types.UUID `json:"proposal_id"`
+}
+
+// ReopenProposalMutation defines model for ReopenProposalMutation.
+type ReopenProposalMutation struct {
+	// Args Take back the rejection of a proposal, so it waits for review again. See specs/mutations/reopenProposal.md.
+	Args ReopenProposalArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
+	Name     ReopenProposalMutationName    `json:"name"`
+	Version  ReopenProposalMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// ReopenProposalMutationName defines model for ReopenProposalMutation.Name.
+type ReopenProposalMutationName string
+
+// ReopenProposalMutationVersion defines model for ReopenProposalMutation.Version.
+type ReopenProposalMutationVersion int
 
 // ReopenReleaseArgs Mark a released release as not released. See specs/mutations/reopenRelease.md.
 type ReopenReleaseArgs struct {
@@ -12199,6 +14680,76 @@ type ReorderFieldsMutationName string
 
 // ReorderFieldsMutationVersion defines model for ReorderFieldsMutation.Version.
 type ReorderFieldsMutationVersion int
+
+// ResolveCommentArgs Mark a comment's thread resolved. See specs/mutations/resolveComment.md.
+type ResolveCommentArgs struct {
+	// CommentId A top-level comment.
+	CommentId openapi_types.UUID `json:"comment_id"`
+}
+
+// ResolveCommentMutation defines model for ResolveCommentMutation.
+type ResolveCommentMutation struct {
+	// Args Mark a comment's thread resolved. See specs/mutations/resolveComment.md.
+	Args ResolveCommentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
+	Name     ResolveCommentMutationName    `json:"name"`
+	Version  ResolveCommentMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// ResolveCommentMutationName defines model for ResolveCommentMutation.Name.
+type ResolveCommentMutationName string
+
+// ResolveCommentMutationVersion defines model for ResolveCommentMutation.Version.
+type ResolveCommentMutationVersion int
+
+// ResumeAgentArgs Let a paused agent work again. See specs/mutations/resumeAgent.md.
+type ResumeAgentArgs struct {
+	// AgentId The agent's actor id.
+	AgentId openapi_types.UUID `json:"agent_id"`
+}
+
+// ResumeAgentMutation defines model for ResumeAgentMutation.
+type ResumeAgentMutation struct {
+	// Args Let a paused agent work again. See specs/mutations/resumeAgent.md.
+	Args ResumeAgentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
+	Name     ResumeAgentMutationName    `json:"name"`
+	Version  ResumeAgentMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// ResumeAgentMutationName defines model for ResumeAgentMutation.Name.
+type ResumeAgentMutationName string
+
+// ResumeAgentMutationVersion defines model for ResumeAgentMutation.Version.
+type ResumeAgentMutationVersion int
 
 // RevertChangeSetArgs Draft a change set that undoes an applied one. See specs/mutations/revertChangeSet.md.
 type RevertChangeSetArgs struct {
@@ -12451,24 +15002,32 @@ type SetFavoritesMutationName string
 // SetFavoritesMutationVersion defines model for SetFavoritesMutation.Version.
 type SetFavoritesMutationVersion int
 
-// SetNotificationPreferencesArgs Choose which notifications are also pushed to the caller's devices. See specs/mutations/setNotificationPreferences.md.
+// SetNotificationPreferencesArgs Choose which notifications are also pushed to the caller's devices, and pause pushes for a while. See specs/mutations/setNotificationPreferences.md.
 type SetNotificationPreferencesArgs struct {
 	// Push Per reason, whether to push. Reasons not given keep their current setting.
-	Push struct {
-		Assigned         *bool `json:"assigned,omitempty"`
-		ChangeSetDecided *bool `json:"change_set_decided,omitempty"`
-		ChangeSetWaiting *bool `json:"change_set_waiting,omitempty"`
-		Commented        *bool `json:"commented,omitempty"`
-		Mentioned        *bool `json:"mentioned,omitempty"`
-		ProposalDecided  *bool `json:"proposal_decided,omitempty"`
-		ReviewRequested  *bool `json:"review_requested,omitempty"`
-		StatusChanged    *bool `json:"status_changed,omitempty"`
-	} `json:"push"`
+	Push *struct {
+		Assigned            *bool `json:"assigned,omitempty"`
+		ChangeSetDecided    *bool `json:"change_set_decided,omitempty"`
+		ChangeSetWaiting    *bool `json:"change_set_waiting,omitempty"`
+		Commented           *bool `json:"commented,omitempty"`
+		Mentioned           *bool `json:"mentioned,omitempty"`
+		ProjectUpdatePosted *bool `json:"project_update_posted,omitempty"`
+		ProposalDecided     *bool `json:"proposal_decided,omitempty"`
+		Replied             *bool `json:"replied,omitempty"`
+		ReviewRequested     *bool `json:"review_requested,omitempty"`
+		StatusChanged       *bool `json:"status_changed,omitempty"`
+	} `json:"push,omitempty"`
+
+	// PushPausedUntil Pause pushes until this time; null resumes them. Left out, the pause stays as it is.
+	PushPausedUntil nullable.Nullable[time.Time] `json:"push_paused_until,omitempty"`
+
+	// PushQuietHours A daily window in which nothing is pushed; null removes it. Left out, it stays as it is.
+	PushQuietHours nullable.Nullable[PushQuietHours] `json:"push_quiet_hours,omitempty"`
 }
 
 // SetNotificationPreferencesMutation defines model for SetNotificationPreferencesMutation.
 type SetNotificationPreferencesMutation struct {
-	// Args Choose which notifications are also pushed to the caller's devices. See specs/mutations/setNotificationPreferences.md.
+	// Args Choose which notifications are also pushed to the caller's devices, and pause pushes for a while. See specs/mutations/setNotificationPreferences.md.
 	Args SetNotificationPreferencesArgs `json:"args"`
 
 	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
@@ -12509,6 +15068,12 @@ type SetPreferencesArgs struct {
 		// Sidebar The side of the navigation sidebar, in the writing direction. start is left in left-to-right languages.
 		Sidebar *PreferenceSidebar `json:"sidebar,omitempty"`
 		Theme   *PreferenceTheme   `json:"theme,omitempty"`
+
+		// TimeFormat Whether times show on a 12-hour or a 24-hour clock. system follows the language and region.
+		TimeFormat *PreferenceTimeFormat `json:"time_format,omitempty"`
+
+		// WeekStart The first day of the week in calendars and date pickers. system follows the language and region.
+		WeekStart *PreferenceWeekStart `json:"week_start,omitempty"`
 	} `json:"preferences"`
 }
 
@@ -12716,11 +15281,14 @@ type Status struct {
 	// Name Custom name; null for a default status shown through name_key.
 	Name nullable.Nullable[string] `json:"name"`
 
-	// NameKey Message key of a default status (status.backlog, status.todo, status.in_progress, status.done or status.cancelled; see specs/data-model.md); null when the status has a custom name. Clients that do not know a key show it through their fallback catalogue.
+	// NameKey Message key of a default status (status.backlog, status.todo, status.in_progress, status.review, status.done or status.cancelled; see specs/data-model.md); null when the status has a custom name. Clients that do not know a key show it through their fallback catalogue.
 	NameKey   nullable.Nullable[string] `json:"name_key"`
 	Position  int                       `json:"position"`
 	ProjectId openapi_types.UUID        `json:"project_id"`
 	Version   int                       `json:"version"`
+
+	// WipLimit How many items the status should hold at most, or null for no limit. Always present in responses and events; export documents written before limits existed leave it out.
+	WipLimit nullable.Nullable[int] `json:"wip_limit,omitempty"`
 }
 
 // StatusCategory defines model for Status.Category.
@@ -12756,6 +15324,10 @@ type StatusUpdatedPayload struct {
 			From int `json:"from"`
 			To   int `json:"to"`
 		} `json:"position,omitempty"`
+		WipLimit *struct {
+			From nullable.Nullable[int] `json:"from"`
+			To   nullable.Nullable[int] `json:"to"`
+		} `json:"wip_limit,omitempty"`
 	} `json:"changes"`
 
 	// Version The status version after this change.
@@ -12882,11 +15454,14 @@ type SyncServerMessage6Type string
 
 // Team A group of people and agents with the projects they work on. See specs/teams.md.
 type Team struct {
-	ColorToken    TeamColorToken     `json:"color_token"`
-	CreatedAt     time.Time          `json:"created_at"`
-	DescriptionMd string             `json:"description_md"`
-	Id            openapi_types.UUID `json:"id"`
-	Key           string             `json:"key"`
+	ColorToken    TeamColorToken `json:"color_token"`
+	CreatedAt     time.Time      `json:"created_at"`
+	DescriptionMd string         `json:"description_md"`
+
+	// Icon One emoji shown next to the name, or null for the default icon. Always present in responses and events; export documents written before team icons existed leave it out.
+	Icon nullable.Nullable[string] `json:"icon,omitempty"`
+	Id   openapi_types.UUID        `json:"id"`
+	Key  string                    `json:"key"`
 
 	// MemberActorIds People and agents in the team, sorted by id
 	MemberActorIds []openapi_types.UUID `json:"member_actor_ids"`
@@ -12929,6 +15504,10 @@ type TeamUpdatedPayload struct {
 			From string `json:"from"`
 			To   string `json:"to"`
 		} `json:"description_md,omitempty"`
+		Icon *struct {
+			From nullable.Nullable[string] `json:"from"`
+			To   nullable.Nullable[string] `json:"to"`
+		} `json:"icon,omitempty"`
 		Name *struct {
 			From string `json:"from"`
 			To   string `json:"to"`
@@ -13090,6 +15669,41 @@ type UnarchiveProjectMutationName string
 // UnarchiveProjectMutationVersion defines model for UnarchiveProjectMutation.Version.
 type UnarchiveProjectMutationVersion int
 
+// UnfollowProjectArgs Stop following a project's updates. See specs/mutations/unfollowProject.md.
+type UnfollowProjectArgs struct {
+	// ProjectId The project.
+	ProjectId openapi_types.UUID `json:"project_id"`
+}
+
+// UnfollowProjectMutation defines model for UnfollowProjectMutation.
+type UnfollowProjectMutation struct {
+	// Args Stop following a project's updates. See specs/mutations/unfollowProject.md.
+	Args UnfollowProjectArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                     `json:"issued_at,omitempty"`
+	Name     UnfollowProjectMutationName    `json:"name"`
+	Version  UnfollowProjectMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// UnfollowProjectMutationName defines model for UnfollowProjectMutation.Name.
+type UnfollowProjectMutationName string
+
+// UnfollowProjectMutationVersion defines model for UnfollowProjectMutation.Version.
+type UnfollowProjectMutationVersion int
+
 // UnlinkItemsArgs Remove a link between two items. See specs/mutations/unlinkItems.md.
 type UnlinkItemsArgs struct {
 	// FromItemId The item the link starts from. `base.item_version` refers to this item.
@@ -13133,6 +15747,41 @@ type UnlinkItemsMutationName string
 
 // UnlinkItemsMutationVersion defines model for UnlinkItemsMutation.Version.
 type UnlinkItemsMutationVersion int
+
+// UnresolveCommentArgs Open a resolved thread again. See specs/mutations/unresolveComment.md.
+type UnresolveCommentArgs struct {
+	// CommentId A top-level comment.
+	CommentId openapi_types.UUID `json:"comment_id"`
+}
+
+// UnresolveCommentMutation defines model for UnresolveCommentMutation.
+type UnresolveCommentMutation struct {
+	// Args Open a resolved thread again. See specs/mutations/unresolveComment.md.
+	Args UnresolveCommentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
+	Name     UnresolveCommentMutationName    `json:"name"`
+	Version  UnresolveCommentMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// UnresolveCommentMutationName defines model for UnresolveCommentMutation.Name.
+type UnresolveCommentMutationName string
+
+// UnresolveCommentMutationVersion defines model for UnresolveCommentMutation.Version.
+type UnresolveCommentMutationVersion int
 
 // UnsnoozeNotificationsArgs Bring snoozed notifications of the caller back now. See specs/mutations/unsnoozeNotifications.md.
 type UnsnoozeNotificationsArgs struct {
@@ -13346,14 +15995,17 @@ type UpdateChangeSetMutationName string
 // UpdateChangeSetMutationVersion defines model for UpdateChangeSetMutation.Version.
 type UpdateChangeSetMutationVersion int
 
-// UpdateCycleArgs Rename a cycle or change its dates. See specs/mutations/updateCycle.md.
+// UpdateCycleArgs Rename a cycle or change its dates or goal. See specs/mutations/updateCycle.md.
 type UpdateCycleArgs struct {
 	// CycleId The cycle.
 	CycleId openapi_types.UUID `json:"cycle_id"`
 
 	// Fields Only the fields to change.
 	Fields struct {
-		EndsOn   *openapi_types.Date `json:"ends_on,omitempty"`
+		EndsOn *openapi_types.Date `json:"ends_on,omitempty"`
+
+		// Goal An empty string clears the goal.
+		Goal     *string             `json:"goal,omitempty"`
 		Name     *string             `json:"name,omitempty"`
 		StartsOn *openapi_types.Date `json:"starts_on,omitempty"`
 	} `json:"fields"`
@@ -13361,7 +16013,7 @@ type UpdateCycleArgs struct {
 
 // UpdateCycleMutation defines model for UpdateCycleMutation.
 type UpdateCycleMutation struct {
-	// Args Rename a cycle or change its dates. See specs/mutations/updateCycle.md.
+	// Args Rename a cycle or change its dates or goal. See specs/mutations/updateCycle.md.
 	Args UpdateCycleArgs `json:"args"`
 
 	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
@@ -13387,6 +16039,48 @@ type UpdateCycleMutationName string
 
 // UpdateCycleMutationVersion defines model for UpdateCycleMutation.Version.
 type UpdateCycleMutationVersion int
+
+// UpdateDocumentArgs Change a document's title or body. See specs/mutations/updateDocument.md.
+type UpdateDocumentArgs struct {
+	// DocumentId The document.
+	DocumentId openapi_types.UUID `json:"document_id"`
+
+	// ExpectedVersion The document version the change is based on. When given and the document has changed since, the result is a conflict and nothing changes.
+	ExpectedVersion *int64 `json:"expected_version,omitempty"`
+	Fields          struct {
+		BodyMd *string `json:"body_md,omitempty"`
+		Title  *string `json:"title,omitempty"`
+	} `json:"fields"`
+}
+
+// UpdateDocumentMutation defines model for UpdateDocumentMutation.
+type UpdateDocumentMutation struct {
+	// Args Change a document's title or body. See specs/mutations/updateDocument.md.
+	Args UpdateDocumentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
+	Name     UpdateDocumentMutationName    `json:"name"`
+	Version  UpdateDocumentMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// UpdateDocumentMutationName defines model for UpdateDocumentMutation.Name.
+type UpdateDocumentMutationName string
+
+// UpdateDocumentMutationVersion defines model for UpdateDocumentMutation.Version.
+type UpdateDocumentMutationVersion int
 
 // UpdateFieldArgs Rename a field, change its options or move it. See specs/mutations/updateField.md.
 type UpdateFieldArgs struct {
@@ -13441,6 +16135,52 @@ type UpdateFieldMutationName string
 
 // UpdateFieldMutationVersion defines model for UpdateFieldMutation.Version.
 type UpdateFieldMutationVersion int
+
+// UpdateInitiativeArgs Change an initiative. See specs/mutations/updateInitiative.md.
+type UpdateInitiativeArgs struct {
+	// Fields Only the fields to change.
+	Fields struct {
+		DescriptionMd *string                               `json:"description_md,omitempty"`
+		LeadActorId   nullable.Nullable[openapi_types.UUID] `json:"lead_actor_id,omitempty"`
+		Name          *string                               `json:"name,omitempty"`
+
+		// Status Where an initiative stands.
+		Status   *InitiativeStatus                     `json:"status,omitempty"`
+		TargetOn nullable.Nullable[openapi_types.Date] `json:"target_on,omitempty"`
+	} `json:"fields"`
+
+	// InitiativeId The initiative.
+	InitiativeId openapi_types.UUID `json:"initiative_id"`
+}
+
+// UpdateInitiativeMutation defines model for UpdateInitiativeMutation.
+type UpdateInitiativeMutation struct {
+	// Args Change an initiative. See specs/mutations/updateInitiative.md.
+	Args UpdateInitiativeArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                      `json:"issued_at,omitempty"`
+	Name     UpdateInitiativeMutationName    `json:"name"`
+	Version  UpdateInitiativeMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// UpdateInitiativeMutationName defines model for UpdateInitiativeMutation.Name.
+type UpdateInitiativeMutationName string
+
+// UpdateInitiativeMutationVersion defines model for UpdateInitiativeMutation.Version.
+type UpdateInitiativeMutationVersion int
 
 // UpdateItemFieldsArgs Change the title, body, priority, cycle, release, parent, dates or estimate of an item. See specs/mutations/updateItemFields.md.
 type UpdateItemFieldsArgs struct {
@@ -13507,13 +16247,71 @@ type UpdateItemFieldsMutationName string
 // UpdateItemFieldsMutationVersion defines model for UpdateItemFieldsMutation.Version.
 type UpdateItemFieldsMutationVersion int
 
-// UpdateLabelArgs Rename or recolour a label. See specs/mutations/updateLabel.md.
+// UpdateItemTemplateArgs Change an item template. See specs/mutations/updateItemTemplate.md.
+type UpdateItemTemplateArgs struct {
+	// Fields Only the fields to change.
+	Fields struct {
+		// AssigneeActorId An active actor of the workspace who can see the project, or null to leave new items unassigned.
+		AssigneeActorId nullable.Nullable[openapi_types.UUID] `json:"assignee_actor_id,omitempty"`
+		BodyMd          *string                               `json:"body_md,omitempty"`
+		Estimate        nullable.Nullable[int]                `json:"estimate,omitempty"`
+
+		// LabelIds Replaces the template's labels.
+		LabelIds *[]openapi_types.UUID `json:"label_ids,omitempty"`
+		Name     *string               `json:"name,omitempty"`
+		Priority *int                  `json:"priority,omitempty"`
+
+		// StatusId A status of the same project, or null for the project's default.
+		StatusId nullable.Nullable[openapi_types.UUID] `json:"status_id,omitempty"`
+		Title    *string                               `json:"title,omitempty"`
+	} `json:"fields"`
+
+	// ItemTemplateId The template.
+	ItemTemplateId openapi_types.UUID `json:"item_template_id"`
+}
+
+// UpdateItemTemplateMutation defines model for UpdateItemTemplateMutation.
+type UpdateItemTemplateMutation struct {
+	// Args Change an item template. See specs/mutations/updateItemTemplate.md.
+	Args UpdateItemTemplateArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                        `json:"issued_at,omitempty"`
+	Name     UpdateItemTemplateMutationName    `json:"name"`
+	Version  UpdateItemTemplateMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// UpdateItemTemplateMutationName defines model for UpdateItemTemplateMutation.Name.
+type UpdateItemTemplateMutationName string
+
+// UpdateItemTemplateMutationVersion defines model for UpdateItemTemplateMutation.Version.
+type UpdateItemTemplateMutationVersion int
+
+// UpdateLabelArgs Rename, recolour, describe or regroup a label. See specs/mutations/updateLabel.md.
 type UpdateLabelArgs struct {
 	// Fields Only the fields to change.
 	Fields struct {
 		// Color Colour token. Clients map it to theme colours that meet the contrast rules.
 		Color *UpdateLabelArgsFieldsColor `json:"color,omitempty"`
-		Name  *string                     `json:"name,omitempty"`
+
+		// Description What the label means. Plain text; empty clears it.
+		Description *string `json:"description,omitempty"`
+		Name        *string `json:"name,omitempty"`
+
+		// ParentLabelId The label group to move the label into, or null to make it a top-level label.
+		ParentLabelId nullable.Nullable[openapi_types.UUID] `json:"parent_label_id,omitempty"`
 	} `json:"fields"`
 
 	// LabelId The label.
@@ -13525,7 +16323,7 @@ type UpdateLabelArgsFieldsColor string
 
 // UpdateLabelMutation defines model for UpdateLabelMutation.
 type UpdateLabelMutation struct {
-	// Args Rename or recolour a label. See specs/mutations/updateLabel.md.
+	// Args Rename, recolour, describe or regroup a label. See specs/mutations/updateLabel.md.
 	Args UpdateLabelArgs `json:"args"`
 
 	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
@@ -13559,12 +16357,30 @@ type UpdateProjectArgs struct {
 		// DescriptionMd What the project is for. CommonMark plus GFM tables and task lists.
 		DescriptionMd *string `json:"description_md,omitempty"`
 
+		// EstimateScale How a project sizes its items, and so which values an item's `estimate` may take. `points` and `hours` take 0–1000; `fibonacci` takes 0, 1, 2, 3, 5, 8, 13, 21, 34, 55 and 89; `tshirt` takes 1–6, shown as XS, S, M, L, XL and XXL. New estimates outside the scale are rejected with `item.estimate_not_in_scale`; changing the scale keeps existing estimates. Always present in responses and events; export documents written before estimate scales existed leave it out, and those projects import with `points`. See specs/data-model.md.
+		EstimateScale *EstimateScale `json:"estimate_scale,omitempty"`
+
 		// Features Optional parts of the project that clients show. They never limit what the API accepts. See specs/data-model.md.
 		Features *[]UpdateProjectArgsFieldsFeatures `json:"features,omitempty"`
 
+		// Icon One emoji shown next to the project name, possibly a sequence such as a flag or a skin-tone variant; null for the default icon. Plain text is rejected.
+		Icon nullable.Nullable[string] `json:"icon,omitempty"`
+
 		// LeadActorId The person or agent who leads the project. Must be an active member of the workspace who can see the project.
 		LeadActorId nullable.Nullable[openapi_types.UUID] `json:"lead_actor_id,omitempty"`
-		Name        *string                               `json:"name,omitempty"`
+
+		// Method How the project plans its work. `scrum` plans in cycles with estimates, `kanban` pulls work and limits what is in progress, and `relay` is built for agents doing the work while people brief and review it. The method decides a new project's default statuses and features and what clients put first; it never limits what the API accepts, and changing it changes nothing else. Always present in responses and events; export documents written before methods existed leave it out, and those projects import with `kanban`, or `scrum` when they have the `cycles` feature. See specs/data-model.md.
+		Method *ProjectMethod `json:"method,omitempty"`
+		Name   *string        `json:"name,omitempty"`
+
+		// StartsOn The planned start day. Null for none.
+		StartsOn nullable.Nullable[openapi_types.Date] `json:"starts_on,omitempty"`
+
+		// State Where a project stands. `planned` hasn't started, `active` is under way, `paused` is on hold, and `completed` and `cancelled` are finished. Archiving is separate and hides the project. Always present in responses and events; export documents written before project states existed leave it out, and those projects import as `active`.
+		State *ProjectState `json:"state,omitempty"`
+
+		// TargetOn The planned day to finish; not before `starts_on`. Null for none.
+		TargetOn nullable.Nullable[openapi_types.Date] `json:"target_on,omitempty"`
 
 		// TeamId Null for none. The team the project belongs to. The caller must be a member of it, unless an owner or admin.
 		TeamId nullable.Nullable[openapi_types.UUID] `json:"team_id,omitempty"`
@@ -13659,7 +16475,7 @@ type UpdateReleaseMutationName string
 // UpdateReleaseMutationVersion defines model for UpdateReleaseMutation.Version.
 type UpdateReleaseMutationVersion int
 
-// UpdateStatusArgs Rename, recategorise or reorder a status. See specs/mutations/updateStatus.md.
+// UpdateStatusArgs Rename, recategorise or reorder a status, or change its limit. See specs/mutations/updateStatus.md.
 type UpdateStatusArgs struct {
 	// Fields Only the fields to change.
 	Fields struct {
@@ -13669,6 +16485,9 @@ type UpdateStatusArgs struct {
 
 		// Name A custom name. It replaces the translated default name for every locale.
 		Name *string `json:"name,omitempty"`
+
+		// WipLimit How many items the status should hold at most, or null for no limit. Clients warn when it is passed; the server never rejects a change for it (specs/data-model.md, Rules).
+		WipLimit nullable.Nullable[int] `json:"wip_limit,omitempty"`
 	} `json:"fields"`
 
 	// StatusId The status.
@@ -13680,7 +16499,7 @@ type UpdateStatusArgsFieldsCategory string
 
 // UpdateStatusMutation defines model for UpdateStatusMutation.
 type UpdateStatusMutation struct {
-	// Args Rename, recategorise or reorder a status. See specs/mutations/updateStatus.md.
+	// Args Rename, recategorise or reorder a status, or change its limit. See specs/mutations/updateStatus.md.
 	Args UpdateStatusArgs `json:"args"`
 
 	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
@@ -13707,13 +16526,16 @@ type UpdateStatusMutationName string
 // UpdateStatusMutationVersion defines model for UpdateStatusMutation.Version.
 type UpdateStatusMutationVersion int
 
-// UpdateTeamArgs Rename a team or change its description or colour. See specs/mutations/updateTeam.md.
+// UpdateTeamArgs Rename a team or change its description, colour or icon. See specs/mutations/updateTeam.md.
 type UpdateTeamArgs struct {
 	// Fields Only the fields to change.
 	Fields struct {
 		ColorToken    *UpdateTeamArgsFieldsColorToken `json:"color_token,omitempty"`
 		DescriptionMd *string                         `json:"description_md,omitempty"`
-		Name          *string                         `json:"name,omitempty"`
+
+		// Icon One emoji, or null for the default icon.
+		Icon nullable.Nullable[string] `json:"icon,omitempty"`
+		Name *string                   `json:"name,omitempty"`
 	} `json:"fields"`
 
 	// TeamId The team.
@@ -13725,7 +16547,7 @@ type UpdateTeamArgsFieldsColorToken string
 
 // UpdateTeamMutation defines model for UpdateTeamMutation.
 type UpdateTeamMutation struct {
-	// Args Rename a team or change its description or colour. See specs/mutations/updateTeam.md.
+	// Args Rename a team or change its description, colour or icon. See specs/mutations/updateTeam.md.
 	Args UpdateTeamArgs `json:"args"`
 
 	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
@@ -13756,6 +16578,9 @@ type UpdateTeamMutationVersion int
 type UpdateViewArgs struct {
 	// Fields Only the fields to change.
 	Fields struct {
+		// Description An empty string clears it.
+		Description *string `json:"description,omitempty"`
+
 		// Filter An item filter: a group (all, any, not) or a condition. The fields,
 		// operators, values and limits are defined in specs/filters.md; this
 		// schema gives the shape only. Default when omitted: {"all": []},
@@ -13864,6 +16689,9 @@ type UpdateWorkspaceSettingsMutationVersion int
 type View struct {
 	CreatedAt time.Time `json:"created_at"`
 
+	// Description What the view is for; empty when not described.
+	Description string `json:"description"`
+
 	// Filter An item filter: a group (all, any, not) or a condition. The fields,
 	// operators, values and limits are defined in specs/filters.md; this
 	// schema gives the shape only. Default when omitted: {"all": []},
@@ -13944,6 +16772,10 @@ type ViewScope struct {
 type ViewUpdatedPayload struct {
 	// Changes Only the fields that changed, each with its value before and after.
 	Changes struct {
+		Description *struct {
+			From string `json:"from"`
+			To   string `json:"to"`
+		} `json:"description,omitempty"`
 		Filter *struct {
 			// From An item filter: a group (all, any, not) or a condition. The fields,
 			// operators, values and limits are defined in specs/filters.md; this
@@ -14044,6 +16876,32 @@ type WebhookSecret struct {
 	Secret string `json:"secret"`
 }
 
+// Worklog Time an actor spent on an item on one day. See specs/mutations/logWork.md.
+type Worklog struct {
+	// ActorId Who spent the time and logged it.
+	ActorId   openapi_types.UUID `json:"actor_id"`
+	CreatedAt time.Time          `json:"created_at"`
+	Id        openapi_types.UUID `json:"id"`
+	ItemId    openapi_types.UUID `json:"item_id"`
+	Minutes   int                `json:"minutes"`
+	Note      string             `json:"note"`
+
+	// OnBehalfOfActorId The principal an agent or app logged the time for; null when the actor logged it for itself.
+	OnBehalfOfActorId nullable.Nullable[openapi_types.UUID] `json:"on_behalf_of_actor_id"`
+	SpentOn           openapi_types.Date                    `json:"spent_on"`
+}
+
+// WorklogDeletedPayload Payload of `worklog.deleted`.
+type WorklogDeletedPayload struct {
+	ItemId openapi_types.UUID `json:"item_id"`
+}
+
+// WorklogLoggedPayload Payload of `worklog.logged`.
+type WorklogLoggedPayload struct {
+	// Worklog Time an actor spent on an item on one day. See specs/mutations/logWork.md.
+	Worklog Worklog `json:"worklog"`
+}
+
 // WorkspaceConfig The workspace configuration the caller may see. See specs/config.md.
 type WorkspaceConfig struct {
 	// Apps Installed apps, ordered by manifest id
@@ -14066,10 +16924,16 @@ type WorkspaceConfig struct {
 	// Fields Workspace-wide fields, then the fields of the projects in projects, each ordered by position and id; archived ones included
 	Fields []Field `json:"fields"`
 
+	// Initiatives Every initiative, by name then id, each with the projects in it that the caller can see; empty for guests. See specs/initiatives.md.
+	Initiatives []Initiative `json:"initiatives"`
+
 	// Projects Every project the caller can see, archived ones included, ordered by key
 	Projects []struct {
 		Cycles []Cycle `json:"cycles"`
-		Labels []Label `json:"labels"`
+
+		// ItemTemplates Ordered by name, then id; see specs/item-templates.md
+		ItemTemplates []ItemTemplate `json:"item_templates"`
+		Labels        []Label        `json:"labels"`
 
 		// MemberActorIds Explicit project members, sorted by id; see specs/permissions.md
 		MemberActorIds []openapi_types.UUID `json:"member_actor_ids"`
@@ -14110,6 +16974,9 @@ type WorkspaceSettings struct {
 // WorkspaceSettingsWeekStartsOn Default monday.
 type WorkspaceSettingsWeekStartsOn string
 
+// ActorId defines model for actorId.
+type ActorId = openapi_types.UUID
+
 // AppId defines model for appId.
 type AppId = openapi_types.UUID
 
@@ -14131,6 +16998,12 @@ type RequestId = openapi_types.UUID
 // TeamId defines model for teamId.
 type TeamId = openapi_types.UUID
 
+// ActorActivity defines model for ActorActivity.
+type ActorActivity struct {
+	Events     []Event                   `json:"events"`
+	NextCursor nullable.Nullable[string] `json:"next_cursor"`
+}
+
 // ChangeSetList defines model for ChangeSetList.
 type ChangeSetList struct {
 	ChangeSets []ChangeSet               `json:"change_sets"`
@@ -14143,12 +17016,23 @@ type CommentList struct {
 	NextCursor nullable.Nullable[string] `json:"next_cursor"`
 }
 
+// DocumentList defines model for DocumentList.
+type DocumentList struct {
+	Documents  []Document                `json:"documents"`
+	NextCursor nullable.Nullable[string] `json:"next_cursor"`
+}
+
 // EventList defines model for EventList.
 type EventList struct {
 	Events []Event `json:"events"`
 
 	// NextAfter Pass as after to continue. The last event's seq on a full page; otherwise the head of the log, which can be past the last returned event.
 	NextAfter int64 `json:"next_after"`
+}
+
+// InitiativeList defines model for InitiativeList.
+type InitiativeList struct {
+	Initiatives []Initiative `json:"initiatives"`
 }
 
 // ItemDetail defines model for ItemDetail.
@@ -14175,6 +17059,11 @@ type ItemSearchResults struct {
 	NextCursor nullable.Nullable[string] `json:"next_cursor"`
 }
 
+// ItemTemplateList defines model for ItemTemplateList.
+type ItemTemplateList struct {
+	Templates []ItemTemplate `json:"templates"`
+}
+
 // OAuthRedirect defines model for OAuthRedirect.
 type OAuthRedirect struct {
 	RedirectTo string `json:"redirect_to"`
@@ -14182,9 +17071,15 @@ type OAuthRedirect struct {
 
 // ProjectDetail defines model for ProjectDetail.
 type ProjectDetail struct {
-	Cycles  []Cycle `json:"cycles"`
-	Labels  []Label `json:"labels"`
-	Project Project `json:"project"`
+	Cycles []Cycle `json:"cycles"`
+
+	// Following Whether the caller follows the project's updates (specs/notifications.md). Present for humans only.
+	Following *bool   `json:"following,omitempty"`
+	Labels    []Label `json:"labels"`
+
+	// LatestUpdate The project's newest update, with its health, or null when it has none. See specs/mutations/postProjectUpdate.md.
+	LatestUpdate nullable.Nullable[ProjectUpdate] `json:"latest_update"`
+	Project      Project                          `json:"project"`
 
 	// Releases Unreleased first, by target day, then released ones, newest first
 	Releases []Release `json:"releases"`
@@ -14195,8 +17090,16 @@ type ProjectDetail struct {
 
 // ProjectList defines model for ProjectList.
 type ProjectList struct {
+	// LatestUpdates The newest update of each project on this page that has one, so a list can show every project's health in one request. Ordered by project id. See specs/mutations/postProjectUpdate.md.
+	LatestUpdates []ProjectUpdate           `json:"latest_updates"`
+	NextCursor    nullable.Nullable[string] `json:"next_cursor"`
+	Projects      []Project                 `json:"projects"`
+}
+
+// ProjectUpdateList defines model for ProjectUpdateList.
+type ProjectUpdateList struct {
 	NextCursor nullable.Nullable[string] `json:"next_cursor"`
-	Projects   []Project                 `json:"projects"`
+	Updates    []ProjectUpdate           `json:"updates"`
 }
 
 // ProposalList defines model for ProposalList.
@@ -14212,6 +17115,15 @@ type SignedIn = Me
 type Timeline struct {
 	Events     []Event                   `json:"events"`
 	NextCursor nullable.Nullable[string] `json:"next_cursor"`
+}
+
+// WorklogList defines model for WorklogList.
+type WorklogList struct {
+	NextCursor nullable.Nullable[string] `json:"next_cursor"`
+
+	// TotalMinutes Minutes logged on the item in total
+	TotalMinutes int64     `json:"total_minutes"`
+	Worklogs     []Worklog `json:"worklogs"`
 }
 
 // ListActorsParams defines parameters for ListActors.
@@ -14240,6 +17152,16 @@ type ListActorsParams struct {
 
 // ListActorsParamsKind defines parameters for ListActors.
 type ListActorsParamsKind string
+
+// GetActorActivityParams defines parameters for GetActorActivity.
+type GetActorActivityParams struct {
+	// Project Only events about this project and what is in it
+	Project *openapi_types.UUID `form:"project,omitempty" json:"project,omitempty"`
+
+	// Cursor Opaque cursor from a previous next_cursor
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
+}
 
 // ListAgentsParams defines parameters for ListAgents.
 type ListAgentsParams struct {
@@ -14401,6 +17323,13 @@ type GetItemTimelineParams struct {
 	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
+// ListWorklogsParams defines parameters for ListWorklogs.
+type ListWorklogsParams struct {
+	// Cursor Opaque cursor from a previous next_cursor
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
 // AddPasskeyJSONBody defines body for AddPasskey for application/json ContentType.
 type AddPasskeyJSONBody struct {
 	ChallengeId openapi_types.UUID `json:"challenge_id"`
@@ -14462,6 +17391,16 @@ type ListProjectsParams struct {
 	// Team Only projects of this team
 	Team *openapi_types.UUID `form:"team,omitempty" json:"team,omitempty"`
 
+	// State Only projects in this state
+	State *ProjectState `form:"state,omitempty" json:"state,omitempty"`
+
+	// Cursor Opaque cursor from a previous next_cursor
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// ListDocumentsParams defines parameters for ListDocuments.
+type ListDocumentsParams struct {
 	// Cursor Opaque cursor from a previous next_cursor
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
 	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
@@ -14490,6 +17429,22 @@ type ListItemsParams struct {
 
 // ListItemsParamsStatusCategory defines parameters for ListItems.
 type ListItemsParamsStatusCategory string
+
+// ClaimNextItemJSONBody defines body for ClaimNextItem for application/json ContentType.
+type ClaimNextItemJSONBody struct {
+	// LabelIds Only items with at least one of these labels, for example the areas an agent is suited for.
+	LabelIds *[]openapi_types.UUID `json:"label_ids,omitempty"`
+
+	// LeaseMinutes The claim's lease, as for claimItem.
+	LeaseMinutes *int `json:"lease_minutes,omitempty"`
+}
+
+// ListProjectUpdatesParams defines parameters for ListProjectUpdates.
+type ListProjectUpdatesParams struct {
+	// Cursor Opaque cursor from a previous next_cursor
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
+}
 
 // ListProposalsParams defines parameters for ListProposals.
 type ListProposalsParams struct {
@@ -14690,6 +17645,9 @@ type UpdateOidcProviderJSONRequestBody = OidcProviderInput
 
 // RenderPlaybookJSONRequestBody defines body for RenderPlaybook for application/json ContentType.
 type RenderPlaybookJSONRequestBody RenderPlaybookJSONBody
+
+// ClaimNextItemJSONRequestBody defines body for ClaimNextItem for application/json ContentType.
+type ClaimNextItemJSONRequestBody ClaimNextItemJSONBody
 
 // CreatePushSubscriptionJSONRequestBody defines body for CreatePushSubscription for application/json ContentType.
 type CreatePushSubscriptionJSONRequestBody CreatePushSubscriptionJSONBody
@@ -16352,6 +19310,142 @@ func (t *Mutation) MergeDeleteCommentMutation(v DeleteCommentMutation) error {
 	return err
 }
 
+// AsAddReactionMutation returns the union data inside the Mutation as a AddReactionMutation
+func (t Mutation) AsAddReactionMutation() (AddReactionMutation, error) {
+	var body AddReactionMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAddReactionMutation overwrites any union data inside the Mutation as the provided AddReactionMutation
+func (t *Mutation) FromAddReactionMutation(v AddReactionMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"addReaction"}`))
+	t.union = b
+	return err
+}
+
+// MergeAddReactionMutation performs a merge with any union data inside the Mutation, using the provided AddReactionMutation
+func (t *Mutation) MergeAddReactionMutation(v AddReactionMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"addReaction"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveReactionMutation returns the union data inside the Mutation as a RemoveReactionMutation
+func (t Mutation) AsRemoveReactionMutation() (RemoveReactionMutation, error) {
+	var body RemoveReactionMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveReactionMutation overwrites any union data inside the Mutation as the provided RemoveReactionMutation
+func (t *Mutation) FromRemoveReactionMutation(v RemoveReactionMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeReaction"}`))
+	t.union = b
+	return err
+}
+
+// MergeRemoveReactionMutation performs a merge with any union data inside the Mutation, using the provided RemoveReactionMutation
+func (t *Mutation) MergeRemoveReactionMutation(v RemoveReactionMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeReaction"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResolveCommentMutation returns the union data inside the Mutation as a ResolveCommentMutation
+func (t Mutation) AsResolveCommentMutation() (ResolveCommentMutation, error) {
+	var body ResolveCommentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResolveCommentMutation overwrites any union data inside the Mutation as the provided ResolveCommentMutation
+func (t *Mutation) FromResolveCommentMutation(v ResolveCommentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"resolveComment"}`))
+	t.union = b
+	return err
+}
+
+// MergeResolveCommentMutation performs a merge with any union data inside the Mutation, using the provided ResolveCommentMutation
+func (t *Mutation) MergeResolveCommentMutation(v ResolveCommentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"resolveComment"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUnresolveCommentMutation returns the union data inside the Mutation as a UnresolveCommentMutation
+func (t Mutation) AsUnresolveCommentMutation() (UnresolveCommentMutation, error) {
+	var body UnresolveCommentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUnresolveCommentMutation overwrites any union data inside the Mutation as the provided UnresolveCommentMutation
+func (t *Mutation) FromUnresolveCommentMutation(v UnresolveCommentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"unresolveComment"}`))
+	t.union = b
+	return err
+}
+
+// MergeUnresolveCommentMutation performs a merge with any union data inside the Mutation, using the provided UnresolveCommentMutation
+func (t *Mutation) MergeUnresolveCommentMutation(v UnresolveCommentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"unresolveComment"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsAddAttachmentMutation returns the union data inside the Mutation as a AddAttachmentMutation
 func (t Mutation) AsAddAttachmentMutation() (AddAttachmentMutation, error) {
 	var body AddAttachmentMutation
@@ -17474,6 +20568,584 @@ func (t *Mutation) MergeDeleteReleaseMutation(v DeleteReleaseMutation) error {
 	return err
 }
 
+// AsPostProjectUpdateMutation returns the union data inside the Mutation as a PostProjectUpdateMutation
+func (t Mutation) AsPostProjectUpdateMutation() (PostProjectUpdateMutation, error) {
+	var body PostProjectUpdateMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPostProjectUpdateMutation overwrites any union data inside the Mutation as the provided PostProjectUpdateMutation
+func (t *Mutation) FromPostProjectUpdateMutation(v PostProjectUpdateMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"postProjectUpdate"}`))
+	t.union = b
+	return err
+}
+
+// MergePostProjectUpdateMutation performs a merge with any union data inside the Mutation, using the provided PostProjectUpdateMutation
+func (t *Mutation) MergePostProjectUpdateMutation(v PostProjectUpdateMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"postProjectUpdate"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDeleteProjectUpdateMutation returns the union data inside the Mutation as a DeleteProjectUpdateMutation
+func (t Mutation) AsDeleteProjectUpdateMutation() (DeleteProjectUpdateMutation, error) {
+	var body DeleteProjectUpdateMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDeleteProjectUpdateMutation overwrites any union data inside the Mutation as the provided DeleteProjectUpdateMutation
+func (t *Mutation) FromDeleteProjectUpdateMutation(v DeleteProjectUpdateMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteProjectUpdate"}`))
+	t.union = b
+	return err
+}
+
+// MergeDeleteProjectUpdateMutation performs a merge with any union data inside the Mutation, using the provided DeleteProjectUpdateMutation
+func (t *Mutation) MergeDeleteProjectUpdateMutation(v DeleteProjectUpdateMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteProjectUpdate"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateDocumentMutation returns the union data inside the Mutation as a CreateDocumentMutation
+func (t Mutation) AsCreateDocumentMutation() (CreateDocumentMutation, error) {
+	var body CreateDocumentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateDocumentMutation overwrites any union data inside the Mutation as the provided CreateDocumentMutation
+func (t *Mutation) FromCreateDocumentMutation(v CreateDocumentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createDocument"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateDocumentMutation performs a merge with any union data inside the Mutation, using the provided CreateDocumentMutation
+func (t *Mutation) MergeCreateDocumentMutation(v CreateDocumentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createDocument"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateDocumentMutation returns the union data inside the Mutation as a UpdateDocumentMutation
+func (t Mutation) AsUpdateDocumentMutation() (UpdateDocumentMutation, error) {
+	var body UpdateDocumentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateDocumentMutation overwrites any union data inside the Mutation as the provided UpdateDocumentMutation
+func (t *Mutation) FromUpdateDocumentMutation(v UpdateDocumentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateDocument"}`))
+	t.union = b
+	return err
+}
+
+// MergeUpdateDocumentMutation performs a merge with any union data inside the Mutation, using the provided UpdateDocumentMutation
+func (t *Mutation) MergeUpdateDocumentMutation(v UpdateDocumentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateDocument"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDeleteDocumentMutation returns the union data inside the Mutation as a DeleteDocumentMutation
+func (t Mutation) AsDeleteDocumentMutation() (DeleteDocumentMutation, error) {
+	var body DeleteDocumentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDeleteDocumentMutation overwrites any union data inside the Mutation as the provided DeleteDocumentMutation
+func (t *Mutation) FromDeleteDocumentMutation(v DeleteDocumentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteDocument"}`))
+	t.union = b
+	return err
+}
+
+// MergeDeleteDocumentMutation performs a merge with any union data inside the Mutation, using the provided DeleteDocumentMutation
+func (t *Mutation) MergeDeleteDocumentMutation(v DeleteDocumentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteDocument"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsLogWorkMutation returns the union data inside the Mutation as a LogWorkMutation
+func (t Mutation) AsLogWorkMutation() (LogWorkMutation, error) {
+	var body LogWorkMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromLogWorkMutation overwrites any union data inside the Mutation as the provided LogWorkMutation
+func (t *Mutation) FromLogWorkMutation(v LogWorkMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"logWork"}`))
+	t.union = b
+	return err
+}
+
+// MergeLogWorkMutation performs a merge with any union data inside the Mutation, using the provided LogWorkMutation
+func (t *Mutation) MergeLogWorkMutation(v LogWorkMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"logWork"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDeleteWorklogMutation returns the union data inside the Mutation as a DeleteWorklogMutation
+func (t Mutation) AsDeleteWorklogMutation() (DeleteWorklogMutation, error) {
+	var body DeleteWorklogMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDeleteWorklogMutation overwrites any union data inside the Mutation as the provided DeleteWorklogMutation
+func (t *Mutation) FromDeleteWorklogMutation(v DeleteWorklogMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteWorklog"}`))
+	t.union = b
+	return err
+}
+
+// MergeDeleteWorklogMutation performs a merge with any union data inside the Mutation, using the provided DeleteWorklogMutation
+func (t *Mutation) MergeDeleteWorklogMutation(v DeleteWorklogMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteWorklog"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAddProjectLinkMutation returns the union data inside the Mutation as a AddProjectLinkMutation
+func (t Mutation) AsAddProjectLinkMutation() (AddProjectLinkMutation, error) {
+	var body AddProjectLinkMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAddProjectLinkMutation overwrites any union data inside the Mutation as the provided AddProjectLinkMutation
+func (t *Mutation) FromAddProjectLinkMutation(v AddProjectLinkMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"addProjectLink"}`))
+	t.union = b
+	return err
+}
+
+// MergeAddProjectLinkMutation performs a merge with any union data inside the Mutation, using the provided AddProjectLinkMutation
+func (t *Mutation) MergeAddProjectLinkMutation(v AddProjectLinkMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"addProjectLink"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectLinkMutation returns the union data inside the Mutation as a RemoveProjectLinkMutation
+func (t Mutation) AsRemoveProjectLinkMutation() (RemoveProjectLinkMutation, error) {
+	var body RemoveProjectLinkMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectLinkMutation overwrites any union data inside the Mutation as the provided RemoveProjectLinkMutation
+func (t *Mutation) FromRemoveProjectLinkMutation(v RemoveProjectLinkMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeProjectLink"}`))
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectLinkMutation performs a merge with any union data inside the Mutation, using the provided RemoveProjectLinkMutation
+func (t *Mutation) MergeRemoveProjectLinkMutation(v RemoveProjectLinkMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeProjectLink"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateItemTemplateMutation returns the union data inside the Mutation as a CreateItemTemplateMutation
+func (t Mutation) AsCreateItemTemplateMutation() (CreateItemTemplateMutation, error) {
+	var body CreateItemTemplateMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateItemTemplateMutation overwrites any union data inside the Mutation as the provided CreateItemTemplateMutation
+func (t *Mutation) FromCreateItemTemplateMutation(v CreateItemTemplateMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createItemTemplate"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateItemTemplateMutation performs a merge with any union data inside the Mutation, using the provided CreateItemTemplateMutation
+func (t *Mutation) MergeCreateItemTemplateMutation(v CreateItemTemplateMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createItemTemplate"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateItemTemplateMutation returns the union data inside the Mutation as a UpdateItemTemplateMutation
+func (t Mutation) AsUpdateItemTemplateMutation() (UpdateItemTemplateMutation, error) {
+	var body UpdateItemTemplateMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateItemTemplateMutation overwrites any union data inside the Mutation as the provided UpdateItemTemplateMutation
+func (t *Mutation) FromUpdateItemTemplateMutation(v UpdateItemTemplateMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateItemTemplate"}`))
+	t.union = b
+	return err
+}
+
+// MergeUpdateItemTemplateMutation performs a merge with any union data inside the Mutation, using the provided UpdateItemTemplateMutation
+func (t *Mutation) MergeUpdateItemTemplateMutation(v UpdateItemTemplateMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateItemTemplate"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDeleteItemTemplateMutation returns the union data inside the Mutation as a DeleteItemTemplateMutation
+func (t Mutation) AsDeleteItemTemplateMutation() (DeleteItemTemplateMutation, error) {
+	var body DeleteItemTemplateMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDeleteItemTemplateMutation overwrites any union data inside the Mutation as the provided DeleteItemTemplateMutation
+func (t *Mutation) FromDeleteItemTemplateMutation(v DeleteItemTemplateMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteItemTemplate"}`))
+	t.union = b
+	return err
+}
+
+// MergeDeleteItemTemplateMutation performs a merge with any union data inside the Mutation, using the provided DeleteItemTemplateMutation
+func (t *Mutation) MergeDeleteItemTemplateMutation(v DeleteItemTemplateMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteItemTemplate"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateInitiativeMutation returns the union data inside the Mutation as a CreateInitiativeMutation
+func (t Mutation) AsCreateInitiativeMutation() (CreateInitiativeMutation, error) {
+	var body CreateInitiativeMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateInitiativeMutation overwrites any union data inside the Mutation as the provided CreateInitiativeMutation
+func (t *Mutation) FromCreateInitiativeMutation(v CreateInitiativeMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createInitiative"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateInitiativeMutation performs a merge with any union data inside the Mutation, using the provided CreateInitiativeMutation
+func (t *Mutation) MergeCreateInitiativeMutation(v CreateInitiativeMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"createInitiative"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateInitiativeMutation returns the union data inside the Mutation as a UpdateInitiativeMutation
+func (t Mutation) AsUpdateInitiativeMutation() (UpdateInitiativeMutation, error) {
+	var body UpdateInitiativeMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateInitiativeMutation overwrites any union data inside the Mutation as the provided UpdateInitiativeMutation
+func (t *Mutation) FromUpdateInitiativeMutation(v UpdateInitiativeMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateInitiative"}`))
+	t.union = b
+	return err
+}
+
+// MergeUpdateInitiativeMutation performs a merge with any union data inside the Mutation, using the provided UpdateInitiativeMutation
+func (t *Mutation) MergeUpdateInitiativeMutation(v UpdateInitiativeMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"updateInitiative"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDeleteInitiativeMutation returns the union data inside the Mutation as a DeleteInitiativeMutation
+func (t Mutation) AsDeleteInitiativeMutation() (DeleteInitiativeMutation, error) {
+	var body DeleteInitiativeMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDeleteInitiativeMutation overwrites any union data inside the Mutation as the provided DeleteInitiativeMutation
+func (t *Mutation) FromDeleteInitiativeMutation(v DeleteInitiativeMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteInitiative"}`))
+	t.union = b
+	return err
+}
+
+// MergeDeleteInitiativeMutation performs a merge with any union data inside the Mutation, using the provided DeleteInitiativeMutation
+func (t *Mutation) MergeDeleteInitiativeMutation(v DeleteInitiativeMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"deleteInitiative"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAddInitiativeProjectMutation returns the union data inside the Mutation as a AddInitiativeProjectMutation
+func (t Mutation) AsAddInitiativeProjectMutation() (AddInitiativeProjectMutation, error) {
+	var body AddInitiativeProjectMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAddInitiativeProjectMutation overwrites any union data inside the Mutation as the provided AddInitiativeProjectMutation
+func (t *Mutation) FromAddInitiativeProjectMutation(v AddInitiativeProjectMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"addInitiativeProject"}`))
+	t.union = b
+	return err
+}
+
+// MergeAddInitiativeProjectMutation performs a merge with any union data inside the Mutation, using the provided AddInitiativeProjectMutation
+func (t *Mutation) MergeAddInitiativeProjectMutation(v AddInitiativeProjectMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"addInitiativeProject"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveInitiativeProjectMutation returns the union data inside the Mutation as a RemoveInitiativeProjectMutation
+func (t Mutation) AsRemoveInitiativeProjectMutation() (RemoveInitiativeProjectMutation, error) {
+	var body RemoveInitiativeProjectMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveInitiativeProjectMutation overwrites any union data inside the Mutation as the provided RemoveInitiativeProjectMutation
+func (t *Mutation) FromRemoveInitiativeProjectMutation(v RemoveInitiativeProjectMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeInitiativeProject"}`))
+	t.union = b
+	return err
+}
+
+// MergeRemoveInitiativeProjectMutation performs a merge with any union data inside the Mutation, using the provided RemoveInitiativeProjectMutation
+func (t *Mutation) MergeRemoveInitiativeProjectMutation(v RemoveInitiativeProjectMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"removeInitiativeProject"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsCreateProposalMutation returns the union data inside the Mutation as a CreateProposalMutation
 func (t Mutation) AsCreateProposalMutation() (CreateProposalMutation, error) {
 	var body CreateProposalMutation
@@ -17567,6 +21239,40 @@ func (t *Mutation) MergeRejectProposalMutation(v RejectProposalMutation) error {
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"name":"rejectProposal"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsReopenProposalMutation returns the union data inside the Mutation as a ReopenProposalMutation
+func (t Mutation) AsReopenProposalMutation() (ReopenProposalMutation, error) {
+	var body ReopenProposalMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromReopenProposalMutation overwrites any union data inside the Mutation as the provided ReopenProposalMutation
+func (t *Mutation) FromReopenProposalMutation(v ReopenProposalMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"reopenProposal"}`))
+	t.union = b
+	return err
+}
+
+// MergeReopenProposalMutation performs a merge with any union data inside the Mutation, using the provided ReopenProposalMutation
+func (t *Mutation) MergeReopenProposalMutation(v ReopenProposalMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"reopenProposal"}`))
 	if err != nil {
 		return err
 	}
@@ -18188,6 +21894,74 @@ func (t *Mutation) MergeEnableAgentMutation(v EnableAgentMutation) error {
 	return err
 }
 
+// AsPauseAgentMutation returns the union data inside the Mutation as a PauseAgentMutation
+func (t Mutation) AsPauseAgentMutation() (PauseAgentMutation, error) {
+	var body PauseAgentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPauseAgentMutation overwrites any union data inside the Mutation as the provided PauseAgentMutation
+func (t *Mutation) FromPauseAgentMutation(v PauseAgentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"pauseAgent"}`))
+	t.union = b
+	return err
+}
+
+// MergePauseAgentMutation performs a merge with any union data inside the Mutation, using the provided PauseAgentMutation
+func (t *Mutation) MergePauseAgentMutation(v PauseAgentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"pauseAgent"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResumeAgentMutation returns the union data inside the Mutation as a ResumeAgentMutation
+func (t Mutation) AsResumeAgentMutation() (ResumeAgentMutation, error) {
+	var body ResumeAgentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResumeAgentMutation overwrites any union data inside the Mutation as the provided ResumeAgentMutation
+func (t *Mutation) FromResumeAgentMutation(v ResumeAgentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"resumeAgent"}`))
+	t.union = b
+	return err
+}
+
+// MergeResumeAgentMutation performs a merge with any union data inside the Mutation, using the provided ResumeAgentMutation
+func (t *Mutation) MergeResumeAgentMutation(v ResumeAgentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"resumeAgent"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsInviteMemberMutation returns the union data inside the Mutation as a InviteMemberMutation
 func (t Mutation) AsInviteMemberMutation() (InviteMemberMutation, error) {
 	var body InviteMemberMutation
@@ -18383,6 +22157,142 @@ func (t *Mutation) MergeUnwatchItemMutation(v UnwatchItemMutation) error {
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"name":"unwatchItem"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsClaimItemMutation returns the union data inside the Mutation as a ClaimItemMutation
+func (t Mutation) AsClaimItemMutation() (ClaimItemMutation, error) {
+	var body ClaimItemMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromClaimItemMutation overwrites any union data inside the Mutation as the provided ClaimItemMutation
+func (t *Mutation) FromClaimItemMutation(v ClaimItemMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"claimItem"}`))
+	t.union = b
+	return err
+}
+
+// MergeClaimItemMutation performs a merge with any union data inside the Mutation, using the provided ClaimItemMutation
+func (t *Mutation) MergeClaimItemMutation(v ClaimItemMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"claimItem"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsReleaseClaimMutation returns the union data inside the Mutation as a ReleaseClaimMutation
+func (t Mutation) AsReleaseClaimMutation() (ReleaseClaimMutation, error) {
+	var body ReleaseClaimMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromReleaseClaimMutation overwrites any union data inside the Mutation as the provided ReleaseClaimMutation
+func (t *Mutation) FromReleaseClaimMutation(v ReleaseClaimMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"releaseClaim"}`))
+	t.union = b
+	return err
+}
+
+// MergeReleaseClaimMutation performs a merge with any union data inside the Mutation, using the provided ReleaseClaimMutation
+func (t *Mutation) MergeReleaseClaimMutation(v ReleaseClaimMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"releaseClaim"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFollowProjectMutation returns the union data inside the Mutation as a FollowProjectMutation
+func (t Mutation) AsFollowProjectMutation() (FollowProjectMutation, error) {
+	var body FollowProjectMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFollowProjectMutation overwrites any union data inside the Mutation as the provided FollowProjectMutation
+func (t *Mutation) FromFollowProjectMutation(v FollowProjectMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"followProject"}`))
+	t.union = b
+	return err
+}
+
+// MergeFollowProjectMutation performs a merge with any union data inside the Mutation, using the provided FollowProjectMutation
+func (t *Mutation) MergeFollowProjectMutation(v FollowProjectMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"followProject"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUnfollowProjectMutation returns the union data inside the Mutation as a UnfollowProjectMutation
+func (t Mutation) AsUnfollowProjectMutation() (UnfollowProjectMutation, error) {
+	var body UnfollowProjectMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUnfollowProjectMutation overwrites any union data inside the Mutation as the provided UnfollowProjectMutation
+func (t *Mutation) FromUnfollowProjectMutation(v UnfollowProjectMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"unfollowProject"}`))
+	t.union = b
+	return err
+}
+
+// MergeUnfollowProjectMutation performs a merge with any union data inside the Mutation, using the provided UnfollowProjectMutation
+func (t *Mutation) MergeUnfollowProjectMutation(v UnfollowProjectMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"unfollowProject"}`))
 	if err != nil {
 		return err
 	}
@@ -18716,10 +22626,16 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsAddAttachmentMutation()
 	case "addComment":
 		return t.AsAddCommentMutation()
+	case "addInitiativeProject":
+		return t.AsAddInitiativeProjectMutation()
 	case "addLabel":
 		return t.AsAddLabelMutation()
+	case "addProjectLink":
+		return t.AsAddProjectLinkMutation()
 	case "addProjectMember":
 		return t.AsAddProjectMemberMutation()
+	case "addReaction":
+		return t.AsAddReactionMutation()
 	case "addTeamMember":
 		return t.AsAddTeamMemberMutation()
 	case "applyChangeSet":
@@ -18738,6 +22654,8 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsAssignMutation()
 	case "changeMemberRole":
 		return t.AsChangeMemberRoleMutation()
+	case "claimItem":
+		return t.AsClaimItemMutation()
 	case "createAgent":
 		return t.AsCreateAgentMutation()
 	case "createAutomation":
@@ -18746,10 +22664,16 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsCreateChangeSetMutation()
 	case "createCycle":
 		return t.AsCreateCycleMutation()
+	case "createDocument":
+		return t.AsCreateDocumentMutation()
 	case "createField":
 		return t.AsCreateFieldMutation()
+	case "createInitiative":
+		return t.AsCreateInitiativeMutation()
 	case "createItem":
 		return t.AsCreateItemMutation()
+	case "createItemTemplate":
+		return t.AsCreateItemTemplateMutation()
 	case "createLabel":
 		return t.AsCreateLabelMutation()
 	case "createProject":
@@ -18770,10 +22694,18 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsDeleteCommentMutation()
 	case "deleteCycle":
 		return t.AsDeleteCycleMutation()
+	case "deleteDocument":
+		return t.AsDeleteDocumentMutation()
+	case "deleteInitiative":
+		return t.AsDeleteInitiativeMutation()
 	case "deleteItem":
 		return t.AsDeleteItemMutation()
+	case "deleteItemTemplate":
+		return t.AsDeleteItemTemplateMutation()
 	case "deleteLabel":
 		return t.AsDeleteLabelMutation()
+	case "deleteProjectUpdate":
+		return t.AsDeleteProjectUpdateMutation()
 	case "deleteRelease":
 		return t.AsDeleteReleaseMutation()
 	case "deleteStatus":
@@ -18782,6 +22714,8 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsDeleteTeamMutation()
 	case "deleteView":
 		return t.AsDeleteViewMutation()
+	case "deleteWorklog":
+		return t.AsDeleteWorklogMutation()
 	case "disableAgent":
 		return t.AsDisableAgentMutation()
 	case "discardChangeSet":
@@ -18790,34 +22724,56 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsEditCommentMutation()
 	case "enableAgent":
 		return t.AsEnableAgentMutation()
+	case "followProject":
+		return t.AsFollowProjectMutation()
 	case "grantItemAccess":
 		return t.AsGrantItemAccessMutation()
 	case "inviteMember":
 		return t.AsInviteMemberMutation()
 	case "linkItems":
 		return t.AsLinkItemsMutation()
+	case "logWork":
+		return t.AsLogWorkMutation()
 	case "markNotificationsRead":
 		return t.AsMarkNotificationsReadMutation()
 	case "markNotificationsUnread":
 		return t.AsMarkNotificationsUnreadMutation()
 	case "moveItem":
 		return t.AsMoveItemMutation()
+	case "pauseAgent":
+		return t.AsPauseAgentMutation()
+	case "postProjectUpdate":
+		return t.AsPostProjectUpdateMutation()
 	case "rejectProposal":
 		return t.AsRejectProposalMutation()
+	case "releaseClaim":
+		return t.AsReleaseClaimMutation()
 	case "removeAttachment":
 		return t.AsRemoveAttachmentMutation()
+	case "removeInitiativeProject":
+		return t.AsRemoveInitiativeProjectMutation()
 	case "removeLabel":
 		return t.AsRemoveLabelMutation()
 	case "removeMember":
 		return t.AsRemoveMemberMutation()
+	case "removeProjectLink":
+		return t.AsRemoveProjectLinkMutation()
 	case "removeProjectMember":
 		return t.AsRemoveProjectMemberMutation()
+	case "removeReaction":
+		return t.AsRemoveReactionMutation()
 	case "removeTeamMember":
 		return t.AsRemoveTeamMemberMutation()
+	case "reopenProposal":
+		return t.AsReopenProposalMutation()
 	case "reopenRelease":
 		return t.AsReopenReleaseMutation()
 	case "reorderFields":
 		return t.AsReorderFieldsMutation()
+	case "resolveComment":
+		return t.AsResolveCommentMutation()
+	case "resumeAgent":
+		return t.AsResumeAgentMutation()
 	case "revertChangeSet":
 		return t.AsRevertChangeSetMutation()
 	case "revokeInvitation":
@@ -18848,8 +22804,12 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsUnarchiveNotificationsMutation()
 	case "unarchiveProject":
 		return t.AsUnarchiveProjectMutation()
+	case "unfollowProject":
+		return t.AsUnfollowProjectMutation()
 	case "unlinkItems":
 		return t.AsUnlinkItemsMutation()
+	case "unresolveComment":
+		return t.AsUnresolveCommentMutation()
 	case "unsnoozeNotifications":
 		return t.AsUnsnoozeNotificationsMutation()
 	case "unwatchItem":
@@ -18862,10 +22822,16 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsUpdateChangeSetMutation()
 	case "updateCycle":
 		return t.AsUpdateCycleMutation()
+	case "updateDocument":
+		return t.AsUpdateDocumentMutation()
 	case "updateField":
 		return t.AsUpdateFieldMutation()
+	case "updateInitiative":
+		return t.AsUpdateInitiativeMutation()
 	case "updateItemFields":
 		return t.AsUpdateItemFieldsMutation()
+	case "updateItemTemplate":
+		return t.AsUpdateItemTemplateMutation()
 	case "updateLabel":
 		return t.AsUpdateLabelMutation()
 	case "updateProject":
@@ -19422,6 +23388,13 @@ type ClientInterface interface {
 	// Corresponds with GET /actors (the `ListActors` operationId).
 	ListActors(ctx context.Context, params *ListActorsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetActorActivity Get what a person, agent or app did
+	//
+	// The events the actor made (as the event's actor, not those made on its behalf), newest first: the audit view of one actor across items and projects. Each event is included only if the caller may receive it in the pull feed (specs/permissions.md and specs/events.md), so events about items the caller cannot see, or that were deleted, are left out. Disabled actors are included. 404 actor.not_found when the caller cannot see the actor (specs/permissions.md, Actors), and project.not_found when `project` names a project the caller cannot see.
+	//
+	// Corresponds with GET /actors/{actorId}/events (the `GetActorActivity` operationId).
+	GetActorActivity(ctx context.Context, actorId ActorId, params *GetActorActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListAgents List the workspace's agents
 	//
 	// Ordered by when the agent was created, oldest first, then by id.
@@ -19791,6 +23764,13 @@ type ClientInterface interface {
 	// Corresponds with GET /config/schema (the `GetConfigSchema` operationId).
 	GetConfigSchema(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetDocument Get a document
+	//
+	// A document is visible exactly when its project is; one the caller cannot see is document.not_found.
+	//
+	// Corresponds with GET /documents/{documentId} (the `GetDocument` operationId).
+	GetDocument(ctx context.Context, documentId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CreateExportWithBody Start an export of what the caller can see
 	//
 	// See specs/export.md.
@@ -19854,6 +23834,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /imports/{importId} (the `GetImport` operationId).
 	GetImport(ctx context.Context, importId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListInitiatives List the initiatives of the workspace
+	//
+	// Workspace-wide goals that group projects, ordered by name and then id, each with the projects in it that the caller can see. Not paged: a workspace has at most 500. Guests get an empty list. See specs/initiatives.md.
+	//
+	// Corresponds with GET /initiatives (the `ListInitiatives` operationId).
+	ListInitiatives(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetInsightSeriesWithBody Chart how the items that match a filter moved over time
 	//
@@ -19943,6 +23930,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /items/{itemId}/events (the `GetItemTimeline` operationId).
 	GetItemTimeline(ctx context.Context, itemId ItemId, params *GetItemTimelineParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListWorklogs List the time logged on an item, latest day first
+	//
+	// Ordered by spent_on, latest first, then by created_at and id, descending. total_minutes adds up every worklog of the item, not only this page. item.not_found when the caller cannot see the item. See specs/mutations/logWork.md.
+	//
+	// Corresponds with GET /items/{itemId}/worklogs (the `ListWorklogs` operationId).
+	ListWorklogs(ctx context.Context, itemId ItemId, params *ListWorklogsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMe Get the current actor
 	//
@@ -20070,7 +24064,7 @@ type ClientInterface interface {
 	// reason_key: 400 for mutation.unknown, mutation.version_unsupported,
 	// mutation.args_invalid (detail is a JSON pointer to the failing field),
 	// mutation.id_conflict and project.archived; 403 for
-	// permission.scope_missing, permission.denied and the mutation's own
+	// permission.scope_missing, permission.denied, agent.paused and the mutation's own
 	// permission reasons; 404 for <kind>.not_found; 422 for the mutation's
 	// other validation reasons; 501 for mutation.not_implemented. Resending a
 	// mutation returns the same result or problem, except for the transient
@@ -20094,7 +24088,7 @@ type ClientInterface interface {
 	// reason_key: 400 for mutation.unknown, mutation.version_unsupported,
 	// mutation.args_invalid (detail is a JSON pointer to the failing field),
 	// mutation.id_conflict and project.archived; 403 for
-	// permission.scope_missing, permission.denied and the mutation's own
+	// permission.scope_missing, permission.denied, agent.paused and the mutation's own
 	// permission reasons; 404 for <kind>.not_found; 422 for the mutation's
 	// other validation reasons; 501 for mutation.not_implemented. Resending a
 	// mutation returns the same result or problem, except for the transient
@@ -20266,12 +24260,58 @@ type ClientInterface interface {
 	// Corresponds with GET /projects/{projectId} (the `GetProject` operationId).
 	GetProject(ctx context.Context, projectId ProjectId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListDocuments List the documents of a project, most recently changed first
+	//
+	// Long-form pages of the project, such as specs, plans and meeting notes, with their bodies. Ordered by updated_at, newest first, then by id, descending. project.not_found when the caller cannot see the project. See specs/mutations/createDocument.md.
+	//
+	// Corresponds with GET /projects/{projectId}/documents (the `ListDocuments` operationId).
+	ListDocuments(ctx context.Context, projectId ProjectId, params *ListDocumentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListItems List items in a project
 	//
 	// Ordered by rank, then by number.
 	//
 	// Corresponds with GET /projects/{projectId}/items (the `ListItems` operationId).
 	ListItems(ctx context.Context, projectId ProjectId, params *ListItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListProjectLinks List the links of a project, oldest first
+	//
+	// Web pages the project points to, such as a design file, a dashboard or a chat channel. Ordered by created_at, then id. Not paged: a project has at most 50. project.not_found when the caller cannot see the project. See specs/mutations/addProjectLink.md.
+	//
+	// Corresponds with GET /projects/{projectId}/links (the `ListProjectLinks` operationId).
+	ListProjectLinks(ctx context.Context, projectId ProjectId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ClaimNextItemWithBody Claim the next item to work on
+	//
+	// For agents (and people) pulling work: claims the best item the caller may take next with claimItem and returns it. The best item is the first in rank order that is ready (a status of the todo category), not archived, unassigned or assigned to the caller, without another actor's claim that still holds, and with one of label_ids when given. While a review status of the project holds at least its wip_limit, nothing is claimed and reason is review_full; when no item fits, reason is empty. The claim is recorded like any claimItem, so its item.updated event names the caller. See specs/dispatch.md.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /projects/{projectId}/next-item (the `ClaimNextItem` operationId).
+	ClaimNextItemWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ClaimNextItem Claim the next item to work on
+	//
+	// For agents (and people) pulling work: claims the best item the caller may take next with claimItem and returns it. The best item is the first in rank order that is ready (a status of the todo category), not archived, unassigned or assigned to the caller, without another actor's claim that still holds, and with one of label_ids when given. While a review status of the project holds at least its wip_limit, nothing is claimed and reason is review_full; when no item fits, reason is empty. The claim is recorded like any claimItem, so its item.updated event names the caller. See specs/dispatch.md.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /projects/{projectId}/next-item (the `ClaimNextItem` operationId).
+	ClaimNextItem(ctx context.Context, projectId openapi_types.UUID, body ClaimNextItemJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListItemTemplates List the item templates of a project
+	//
+	// Starting points for new items, ordered by name and then id. Not paged: a project has at most 100. project.not_found when the caller cannot see the project. See specs/item-templates.md.
+	//
+	// Corresponds with GET /projects/{projectId}/templates (the `ListItemTemplates` operationId).
+	ListItemTemplates(ctx context.Context, projectId ProjectId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListProjectUpdates List the updates of a project, newest first
+	//
+	// Posts on how the project is going, each with a health. Ordered by created_at, newest first, then by id, descending. project.not_found when the caller cannot see the project. See specs/mutations/postProjectUpdate.md.
+	//
+	// Corresponds with GET /projects/{projectId}/updates (the `ListProjectUpdates` operationId).
+	ListProjectUpdates(ctx context.Context, projectId ProjectId, params *ListProjectUpdatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListProposals List proposals, newest first
 	//
@@ -20433,6 +24473,23 @@ type ClientInterface interface {
 // Corresponds with GET /actors (the `ListActors` operationId).
 func (c *Client) ListActors(ctx context.Context, params *ListActorsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListActorsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetActorActivity Get what a person, agent or app did
+//
+// The events the actor made (as the event's actor, not those made on its behalf), newest first: the audit view of one actor across items and projects. Each event is included only if the caller may receive it in the pull feed (specs/permissions.md and specs/events.md), so events about items the caller cannot see, or that were deleted, are left out. Disabled actors are included. 404 actor.not_found when the caller cannot see the actor (specs/permissions.md, Actors), and project.not_found when `project` names a project the caller cannot see.
+//
+// Corresponds with GET /actors/{actorId}/events (the `GetActorActivity` operationId).
+func (c *Client) GetActorActivity(ctx context.Context, actorId ActorId, params *GetActorActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetActorActivityRequest(c.Server, actorId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -21212,6 +25269,23 @@ func (c *Client) GetConfigSchema(ctx context.Context, reqEditors ...RequestEdito
 	return c.Client.Do(req)
 }
 
+// GetDocument Get a document
+//
+// A document is visible exactly when its project is; one the caller cannot see is document.not_found.
+//
+// Corresponds with GET /documents/{documentId} (the `GetDocument` operationId).
+func (c *Client) GetDocument(ctx context.Context, documentId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDocumentRequest(c.Server, documentId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // CreateExportWithBody Start an export of what the caller can see
 //
 // See specs/export.md.
@@ -21346,6 +25420,23 @@ func (c *Client) CreateImport(ctx context.Context, params *CreateImportParams, b
 // Corresponds with GET /imports/{importId} (the `GetImport` operationId).
 func (c *Client) GetImport(ctx context.Context, importId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetImportRequest(c.Server, importId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListInitiatives List the initiatives of the workspace
+//
+// Workspace-wide goals that group projects, ordered by name and then id, each with the projects in it that the caller can see. Not paged: a workspace has at most 500. Guests get an empty list. See specs/initiatives.md.
+//
+// Corresponds with GET /initiatives (the `ListInitiatives` operationId).
+func (c *Client) ListInitiatives(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListInitiativesRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -21525,6 +25616,23 @@ func (c *Client) ListComments(ctx context.Context, itemId ItemId, params *ListCo
 // Corresponds with GET /items/{itemId}/events (the `GetItemTimeline` operationId).
 func (c *Client) GetItemTimeline(ctx context.Context, itemId ItemId, params *GetItemTimelineParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetItemTimelineRequest(c.Server, itemId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListWorklogs List the time logged on an item, latest day first
+//
+// Ordered by spent_on, latest first, then by created_at and id, descending. total_minutes adds up every worklog of the item, not only this page. item.not_found when the caller cannot see the item. See specs/mutations/logWork.md.
+//
+// Corresponds with GET /items/{itemId}/worklogs (the `ListWorklogs` operationId).
+func (c *Client) ListWorklogs(ctx context.Context, itemId ItemId, params *ListWorklogsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListWorklogsRequest(c.Server, itemId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -21831,7 +25939,7 @@ func (c *Client) ListMutations(ctx context.Context, reqEditors ...RequestEditorF
 // reason_key: 400 for mutation.unknown, mutation.version_unsupported,
 // mutation.args_invalid (detail is a JSON pointer to the failing field),
 // mutation.id_conflict and project.archived; 403 for
-// permission.scope_missing, permission.denied and the mutation's own
+// permission.scope_missing, permission.denied, agent.paused and the mutation's own
 // permission reasons; 404 for <kind>.not_found; 422 for the mutation's
 // other validation reasons; 501 for mutation.not_implemented. Resending a
 // mutation returns the same result or problem, except for the transient
@@ -21865,7 +25973,7 @@ func (c *Client) SubmitMutationWithBody(ctx context.Context, contentType string,
 // reason_key: 400 for mutation.unknown, mutation.version_unsupported,
 // mutation.args_invalid (detail is a JSON pointer to the failing field),
 // mutation.id_conflict and project.archived; 403 for
-// permission.scope_missing, permission.denied and the mutation's own
+// permission.scope_missing, permission.denied, agent.paused and the mutation's own
 // permission reasons; 404 for <kind>.not_found; 422 for the mutation's
 // other validation reasons; 501 for mutation.not_implemented. Resending a
 // mutation returns the same result or problem, except for the transient
@@ -22237,6 +26345,23 @@ func (c *Client) GetProject(ctx context.Context, projectId ProjectId, reqEditors
 	return c.Client.Do(req)
 }
 
+// ListDocuments List the documents of a project, most recently changed first
+//
+// Long-form pages of the project, such as specs, plans and meeting notes, with their bodies. Ordered by updated_at, newest first, then by id, descending. project.not_found when the caller cannot see the project. See specs/mutations/createDocument.md.
+//
+// Corresponds with GET /projects/{projectId}/documents (the `ListDocuments` operationId).
+func (c *Client) ListDocuments(ctx context.Context, projectId ProjectId, params *ListDocumentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDocumentsRequest(c.Server, projectId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListItems List items in a project
 //
 // Ordered by rank, then by number.
@@ -22244,6 +26369,95 @@ func (c *Client) GetProject(ctx context.Context, projectId ProjectId, reqEditors
 // Corresponds with GET /projects/{projectId}/items (the `ListItems` operationId).
 func (c *Client) ListItems(ctx context.Context, projectId ProjectId, params *ListItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListItemsRequest(c.Server, projectId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListProjectLinks List the links of a project, oldest first
+//
+// Web pages the project points to, such as a design file, a dashboard or a chat channel. Ordered by created_at, then id. Not paged: a project has at most 50. project.not_found when the caller cannot see the project. See specs/mutations/addProjectLink.md.
+//
+// Corresponds with GET /projects/{projectId}/links (the `ListProjectLinks` operationId).
+func (c *Client) ListProjectLinks(ctx context.Context, projectId ProjectId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListProjectLinksRequest(c.Server, projectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ClaimNextItemWithBody Claim the next item to work on
+//
+// For agents (and people) pulling work: claims the best item the caller may take next with claimItem and returns it. The best item is the first in rank order that is ready (a status of the todo category), not archived, unassigned or assigned to the caller, without another actor's claim that still holds, and with one of label_ids when given. While a review status of the project holds at least its wip_limit, nothing is claimed and reason is review_full; when no item fits, reason is empty. The claim is recorded like any claimItem, so its item.updated event names the caller. See specs/dispatch.md.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /projects/{projectId}/next-item (the `ClaimNextItem` operationId).
+func (c *Client) ClaimNextItemWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewClaimNextItemRequestWithBody(c.Server, projectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ClaimNextItem Claim the next item to work on
+//
+// For agents (and people) pulling work: claims the best item the caller may take next with claimItem and returns it. The best item is the first in rank order that is ready (a status of the todo category), not archived, unassigned or assigned to the caller, without another actor's claim that still holds, and with one of label_ids when given. While a review status of the project holds at least its wip_limit, nothing is claimed and reason is review_full; when no item fits, reason is empty. The claim is recorded like any claimItem, so its item.updated event names the caller. See specs/dispatch.md.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /projects/{projectId}/next-item (the `ClaimNextItem` operationId).
+func (c *Client) ClaimNextItem(ctx context.Context, projectId openapi_types.UUID, body ClaimNextItemJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewClaimNextItemRequest(c.Server, projectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListItemTemplates List the item templates of a project
+//
+// Starting points for new items, ordered by name and then id. Not paged: a project has at most 100. project.not_found when the caller cannot see the project. See specs/item-templates.md.
+//
+// Corresponds with GET /projects/{projectId}/templates (the `ListItemTemplates` operationId).
+func (c *Client) ListItemTemplates(ctx context.Context, projectId ProjectId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListItemTemplatesRequest(c.Server, projectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListProjectUpdates List the updates of a project, newest first
+//
+// Posts on how the project is going, each with a health. Ordered by created_at, newest first, then by id, descending. project.not_found when the caller cannot see the project. See specs/mutations/postProjectUpdate.md.
+//
+// Corresponds with GET /projects/{projectId}/updates (the `ListProjectUpdates` operationId).
+func (c *Client) ListProjectUpdates(ctx context.Context, projectId ProjectId, params *ListProjectUpdatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListProjectUpdatesRequest(c.Server, projectId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -22661,6 +26875,91 @@ func NewListActorsRequest(server string, params *ListActorsParams) (*http.Reques
 		if params.Id != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "id", *params.Id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetActorActivityRequest constructs an http.Request for the GetActorActivity method
+func NewGetActorActivityRequest(server string, actorId ActorId, params *GetActorActivityParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "actorId", actorId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/actors/" + pathParam0 + "/events"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Project != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project", *params.Project, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -23952,6 +28251,40 @@ func NewGetConfigSchemaRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewGetDocumentRequest constructs an http.Request for the GetDocument method
+func NewGetDocumentRequest(server string, documentId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "documentId", documentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/documents/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewCreateExportRequest calls the generic CreateExport builder with application/json body
 func NewCreateExportRequest(server string, body CreateExportJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -24206,6 +28539,33 @@ func NewGetImportRequest(server string, importId openapi_types.UUID) (*http.Requ
 	}
 
 	operationPath := "/imports/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListInitiativesRequest constructs an http.Request for the ListInitiatives method
+func NewListInitiativesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/initiatives"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -24566,6 +28926,79 @@ func NewGetItemTimelineRequest(server string, itemId ItemId, params *GetItemTime
 	}
 
 	operationPath := "/items/" + pathParam0 + "/events"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListWorklogsRequest constructs an http.Request for the ListWorklogs method
+func NewListWorklogsRequest(server string, itemId ItemId, params *ListWorklogsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "itemId", itemId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/items/" + pathParam0 + "/worklogs"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -25727,6 +30160,18 @@ func NewListProjectsRequest(server string, params *ListProjectsParams) (*http.Re
 
 		}
 
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Cursor != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -25789,6 +30234,79 @@ func NewGetProjectRequest(server string, projectId ProjectId) (*http.Request, er
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListDocumentsRequest constructs an http.Request for the ListDocuments method
+func NewListDocumentsRequest(server string, projectId ProjectId, params *ListDocumentsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectId", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/projects/" + pathParam0 + "/documents"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -25905,6 +30423,194 @@ func NewListItemsRequest(server string, projectId ProjectId, params *ListItemsPa
 			}
 
 		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListProjectLinksRequest constructs an http.Request for the ListProjectLinks method
+func NewListProjectLinksRequest(server string, projectId ProjectId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectId", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/projects/" + pathParam0 + "/links"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewClaimNextItemRequest calls the generic ClaimNextItem builder with application/json body
+func NewClaimNextItemRequest(server string, projectId openapi_types.UUID, body ClaimNextItemJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewClaimNextItemRequestWithBody(server, projectId, "application/json", bodyReader)
+}
+
+// NewClaimNextItemRequestWithBody constructs an http.Request for the ClaimNextItem method, with any body, and a specified content type
+func NewClaimNextItemRequestWithBody(server string, projectId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectId", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/projects/" + pathParam0 + "/next-item"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListItemTemplatesRequest constructs an http.Request for the ListItemTemplates method
+func NewListItemTemplatesRequest(server string, projectId ProjectId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectId", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/projects/" + pathParam0 + "/templates"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListProjectUpdatesRequest constructs an http.Request for the ListProjectUpdates method
+func NewListProjectUpdatesRequest(server string, projectId ProjectId, params *ListProjectUpdatesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectId", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/projects/" + pathParam0 + "/updates"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
 
 		if params.Cursor != nil {
 
@@ -26835,6 +31541,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /actors (the `ListActors` operationId).
 	ListActorsWithResponse(ctx context.Context, params *ListActorsParams, reqEditors ...RequestEditorFn) (*ListActorsResponse, error)
 
+	// GetActorActivityWithResponse Get what a person, agent or app did
+	//
+	// The events the actor made (as the event's actor, not those made on its behalf), newest first: the audit view of one actor across items and projects. Each event is included only if the caller may receive it in the pull feed (specs/permissions.md and specs/events.md), so events about items the caller cannot see, or that were deleted, are left out. Disabled actors are included. 404 actor.not_found when the caller cannot see the actor (specs/permissions.md, Actors), and project.not_found when `project` names a project the caller cannot see.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /actors/{actorId}/events (the `GetActorActivity` operationId).
+	GetActorActivityWithResponse(ctx context.Context, actorId ActorId, params *GetActorActivityParams, reqEditors ...RequestEditorFn) (*GetActorActivityResponse, error)
+
 	// ListAgentsWithResponse List the workspace's agents
 	//
 	// Ordered by when the agent was created, oldest first, then by id.
@@ -27240,6 +31955,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /config/schema (the `GetConfigSchema` operationId).
 	GetConfigSchemaWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetConfigSchemaResponse, error)
 
+	// GetDocumentWithResponse Get a document
+	//
+	// A document is visible exactly when its project is; one the caller cannot see is document.not_found.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /documents/{documentId} (the `GetDocument` operationId).
+	GetDocumentWithResponse(ctx context.Context, documentId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDocumentResponse, error)
+
 	// CreateExportWithBodyWithResponse Start an export of what the caller can see
 	//
 	// See specs/export.md.
@@ -27311,6 +32035,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /imports/{importId} (the `GetImport` operationId).
 	GetImportWithResponse(ctx context.Context, importId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetImportResponse, error)
+
+	// ListInitiativesWithResponse List the initiatives of the workspace
+	//
+	// Workspace-wide goals that group projects, ordered by name and then id, each with the projects in it that the caller can see. Not paged: a workspace has at most 500. Guests get an empty list. See specs/initiatives.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /initiatives (the `ListInitiatives` operationId).
+	ListInitiativesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListInitiativesResponse, error)
 
 	// GetInsightSeriesWithBodyWithResponse Chart how the items that match a filter moved over time
 	//
@@ -27410,6 +32143,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /items/{itemId}/events (the `GetItemTimeline` operationId).
 	GetItemTimelineWithResponse(ctx context.Context, itemId ItemId, params *GetItemTimelineParams, reqEditors ...RequestEditorFn) (*GetItemTimelineResponse, error)
+
+	// ListWorklogsWithResponse List the time logged on an item, latest day first
+	//
+	// Ordered by spent_on, latest first, then by created_at and id, descending. total_minutes adds up every worklog of the item, not only this page. item.not_found when the caller cannot see the item. See specs/mutations/logWork.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /items/{itemId}/worklogs (the `ListWorklogs` operationId).
+	ListWorklogsWithResponse(ctx context.Context, itemId ItemId, params *ListWorklogsParams, reqEditors ...RequestEditorFn) (*ListWorklogsResponse, error)
 
 	// GetMeWithResponse Get the current actor
 	//
@@ -27563,7 +32305,7 @@ type ClientWithResponsesInterface interface {
 	// reason_key: 400 for mutation.unknown, mutation.version_unsupported,
 	// mutation.args_invalid (detail is a JSON pointer to the failing field),
 	// mutation.id_conflict and project.archived; 403 for
-	// permission.scope_missing, permission.denied and the mutation's own
+	// permission.scope_missing, permission.denied, agent.paused and the mutation's own
 	// permission reasons; 404 for <kind>.not_found; 422 for the mutation's
 	// other validation reasons; 501 for mutation.not_implemented. Resending a
 	// mutation returns the same result or problem, except for the transient
@@ -27587,7 +32329,7 @@ type ClientWithResponsesInterface interface {
 	// reason_key: 400 for mutation.unknown, mutation.version_unsupported,
 	// mutation.args_invalid (detail is a JSON pointer to the failing field),
 	// mutation.id_conflict and project.archived; 403 for
-	// permission.scope_missing, permission.denied and the mutation's own
+	// permission.scope_missing, permission.denied, agent.paused and the mutation's own
 	// permission reasons; 404 for <kind>.not_found; 422 for the mutation's
 	// other validation reasons; 501 for mutation.not_implemented. Resending a
 	// mutation returns the same result or problem, except for the transient
@@ -27781,6 +32523,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /projects/{projectId} (the `GetProject` operationId).
 	GetProjectWithResponse(ctx context.Context, projectId ProjectId, reqEditors ...RequestEditorFn) (*GetProjectResponse, error)
 
+	// ListDocumentsWithResponse List the documents of a project, most recently changed first
+	//
+	// Long-form pages of the project, such as specs, plans and meeting notes, with their bodies. Ordered by updated_at, newest first, then by id, descending. project.not_found when the caller cannot see the project. See specs/mutations/createDocument.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /projects/{projectId}/documents (the `ListDocuments` operationId).
+	ListDocumentsWithResponse(ctx context.Context, projectId ProjectId, params *ListDocumentsParams, reqEditors ...RequestEditorFn) (*ListDocumentsResponse, error)
+
 	// ListItemsWithResponse List items in a project
 	//
 	// Ordered by rank, then by number.
@@ -27789,6 +32540,51 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /projects/{projectId}/items (the `ListItems` operationId).
 	ListItemsWithResponse(ctx context.Context, projectId ProjectId, params *ListItemsParams, reqEditors ...RequestEditorFn) (*ListItemsResponse, error)
+
+	// ListProjectLinksWithResponse List the links of a project, oldest first
+	//
+	// Web pages the project points to, such as a design file, a dashboard or a chat channel. Ordered by created_at, then id. Not paged: a project has at most 50. project.not_found when the caller cannot see the project. See specs/mutations/addProjectLink.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /projects/{projectId}/links (the `ListProjectLinks` operationId).
+	ListProjectLinksWithResponse(ctx context.Context, projectId ProjectId, reqEditors ...RequestEditorFn) (*ListProjectLinksResponse, error)
+
+	// ClaimNextItemWithBodyWithResponse Claim the next item to work on
+	//
+	// For agents (and people) pulling work: claims the best item the caller may take next with claimItem and returns it. The best item is the first in rank order that is ready (a status of the todo category), not archived, unassigned or assigned to the caller, without another actor's claim that still holds, and with one of label_ids when given. While a review status of the project holds at least its wip_limit, nothing is claimed and reason is review_full; when no item fits, reason is empty. The claim is recorded like any claimItem, so its item.updated event names the caller. See specs/dispatch.md.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /projects/{projectId}/next-item (the `ClaimNextItem` operationId).
+	ClaimNextItemWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ClaimNextItemResponse, error)
+
+	// ClaimNextItemWithResponse Claim the next item to work on
+	//
+	// For agents (and people) pulling work: claims the best item the caller may take next with claimItem and returns it. The best item is the first in rank order that is ready (a status of the todo category), not archived, unassigned or assigned to the caller, without another actor's claim that still holds, and with one of label_ids when given. While a review status of the project holds at least its wip_limit, nothing is claimed and reason is review_full; when no item fits, reason is empty. The claim is recorded like any claimItem, so its item.updated event names the caller. See specs/dispatch.md.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /projects/{projectId}/next-item (the `ClaimNextItem` operationId).
+	ClaimNextItemWithResponse(ctx context.Context, projectId openapi_types.UUID, body ClaimNextItemJSONRequestBody, reqEditors ...RequestEditorFn) (*ClaimNextItemResponse, error)
+
+	// ListItemTemplatesWithResponse List the item templates of a project
+	//
+	// Starting points for new items, ordered by name and then id. Not paged: a project has at most 100. project.not_found when the caller cannot see the project. See specs/item-templates.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /projects/{projectId}/templates (the `ListItemTemplates` operationId).
+	ListItemTemplatesWithResponse(ctx context.Context, projectId ProjectId, reqEditors ...RequestEditorFn) (*ListItemTemplatesResponse, error)
+
+	// ListProjectUpdatesWithResponse List the updates of a project, newest first
+	//
+	// Posts on how the project is going, each with a health. Ordered by created_at, newest first, then by id, descending. project.not_found when the caller cannot see the project. See specs/mutations/postProjectUpdate.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /projects/{projectId}/updates (the `ListProjectUpdates` operationId).
+	ListProjectUpdatesWithResponse(ctx context.Context, projectId ProjectId, params *ListProjectUpdatesParams, reqEditors ...RequestEditorFn) (*ListProjectUpdatesResponse, error)
 
 	// ListProposalsWithResponse List proposals, newest first
 	//
@@ -28018,6 +32814,68 @@ func (r ListActorsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListActorsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetActorActivityResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ActorActivity
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetActorActivityResponse) GetJSON200() *ActorActivity {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r GetActorActivityResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetActorActivityResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetActorActivityResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetActorActivityResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetActorActivityResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetActorActivityResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetActorActivityResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -29650,6 +34508,61 @@ func (r GetConfigSchemaResponse) ContentType() string {
 	return ""
 }
 
+type GetDocumentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Document
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDocumentResponse) GetJSON200() *Document {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetDocumentResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetDocumentResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDocumentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDocumentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDocumentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDocumentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type CreateExportResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -29950,6 +34863,54 @@ func (r GetImportResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetImportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListInitiativesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *InitiativeList
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListInitiativesResponse) GetJSON200() *InitiativeList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListInitiativesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ListInitiativesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListInitiativesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListInitiativesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListInitiativesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -30375,6 +35336,68 @@ func (r GetItemTimelineResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetItemTimelineResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListWorklogsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorklogList
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListWorklogsResponse) GetJSON200() *WorklogList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListWorklogsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListWorklogsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListWorklogsResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ListWorklogsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListWorklogsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListWorklogsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListWorklogsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -32152,6 +37175,68 @@ func (r GetProjectResponse) ContentType() string {
 	return ""
 }
 
+type ListDocumentsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DocumentList
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDocumentsResponse) GetJSON200() *DocumentList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListDocumentsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListDocumentsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListDocumentsResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDocumentsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDocumentsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDocumentsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDocumentsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListItemsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -32208,6 +37293,244 @@ func (r ListItemsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListItemsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListProjectLinksResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Links []ProjectLink `json:"links"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListProjectLinksResponse) GetJSON200() *struct {
+	Links []ProjectLink `json:"links"`
+} {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListProjectLinksResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListProjectLinksResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ListProjectLinksResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListProjectLinksResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListProjectLinksResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListProjectLinksResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ClaimNextItemResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *NextItem
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ClaimNextItemResponse) GetJSON200() *NextItem {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ClaimNextItemResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ClaimNextItemResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ClaimNextItemResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ClaimNextItemResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ClaimNextItemResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ClaimNextItemResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ClaimNextItemResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListItemTemplatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ItemTemplateList
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListItemTemplatesResponse) GetJSON200() *ItemTemplateList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListItemTemplatesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListItemTemplatesResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ListItemTemplatesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListItemTemplatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListItemTemplatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListItemTemplatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListProjectUpdatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProjectUpdateList
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListProjectUpdatesResponse) GetJSON200() *ProjectUpdateList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListProjectUpdatesResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListProjectUpdatesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListProjectUpdatesResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ListProjectUpdatesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListProjectUpdatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListProjectUpdatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListProjectUpdatesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -33101,6 +38424,21 @@ func (c *ClientWithResponses) ListActorsWithResponse(ctx context.Context, params
 	return ParseListActorsResponse(rsp)
 }
 
+// GetActorActivityWithResponse Get what a person, agent or app did
+//
+// The events the actor made (as the event's actor, not those made on its behalf), newest first: the audit view of one actor across items and projects. Each event is included only if the caller may receive it in the pull feed (specs/permissions.md and specs/events.md), so events about items the caller cannot see, or that were deleted, are left out. Disabled actors are included. 404 actor.not_found when the caller cannot see the actor (specs/permissions.md, Actors), and project.not_found when `project` names a project the caller cannot see.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /actors/{actorId}/events (the `GetActorActivity` operationId).
+func (c *ClientWithResponses) GetActorActivityWithResponse(ctx context.Context, actorId ActorId, params *GetActorActivityParams, reqEditors ...RequestEditorFn) (*GetActorActivityResponse, error) {
+	rsp, err := c.GetActorActivity(ctx, actorId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetActorActivityResponse(rsp)
+}
+
 // ListAgentsWithResponse List the workspace's agents
 //
 // Ordered by when the agent was created, oldest first, then by id.
@@ -33746,6 +39084,21 @@ func (c *ClientWithResponses) GetConfigSchemaWithResponse(ctx context.Context, r
 	return ParseGetConfigSchemaResponse(rsp)
 }
 
+// GetDocumentWithResponse Get a document
+//
+// A document is visible exactly when its project is; one the caller cannot see is document.not_found.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /documents/{documentId} (the `GetDocument` operationId).
+func (c *ClientWithResponses) GetDocumentWithResponse(ctx context.Context, documentId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDocumentResponse, error) {
+	rsp, err := c.GetDocument(ctx, documentId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDocumentResponse(rsp)
+}
+
 // CreateExportWithBodyWithResponse Start an export of what the caller can see
 //
 // See specs/export.md.
@@ -33864,6 +39217,21 @@ func (c *ClientWithResponses) GetImportWithResponse(ctx context.Context, importI
 		return nil, err
 	}
 	return ParseGetImportResponse(rsp)
+}
+
+// ListInitiativesWithResponse List the initiatives of the workspace
+//
+// Workspace-wide goals that group projects, ordered by name and then id, each with the projects in it that the caller can see. Not paged: a workspace has at most 500. Guests get an empty list. See specs/initiatives.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /initiatives (the `ListInitiatives` operationId).
+func (c *ClientWithResponses) ListInitiativesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListInitiativesResponse, error) {
+	rsp, err := c.ListInitiatives(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListInitiativesResponse(rsp)
 }
 
 // GetInsightSeriesWithBodyWithResponse Chart how the items that match a filter moved over time
@@ -34017,6 +39385,21 @@ func (c *ClientWithResponses) GetItemTimelineWithResponse(ctx context.Context, i
 		return nil, err
 	}
 	return ParseGetItemTimelineResponse(rsp)
+}
+
+// ListWorklogsWithResponse List the time logged on an item, latest day first
+//
+// Ordered by spent_on, latest first, then by created_at and id, descending. total_minutes adds up every worklog of the item, not only this page. item.not_found when the caller cannot see the item. See specs/mutations/logWork.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /items/{itemId}/worklogs (the `ListWorklogs` operationId).
+func (c *ClientWithResponses) ListWorklogsWithResponse(ctx context.Context, itemId ItemId, params *ListWorklogsParams, reqEditors ...RequestEditorFn) (*ListWorklogsResponse, error) {
+	rsp, err := c.ListWorklogs(ctx, itemId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListWorklogsResponse(rsp)
 }
 
 // GetMeWithResponse Get the current actor
@@ -34273,7 +39656,7 @@ func (c *ClientWithResponses) ListMutationsWithResponse(ctx context.Context, req
 // reason_key: 400 for mutation.unknown, mutation.version_unsupported,
 // mutation.args_invalid (detail is a JSON pointer to the failing field),
 // mutation.id_conflict and project.archived; 403 for
-// permission.scope_missing, permission.denied and the mutation's own
+// permission.scope_missing, permission.denied, agent.paused and the mutation's own
 // permission reasons; 404 for <kind>.not_found; 422 for the mutation's
 // other validation reasons; 501 for mutation.not_implemented. Resending a
 // mutation returns the same result or problem, except for the transient
@@ -34303,7 +39686,7 @@ func (c *ClientWithResponses) SubmitMutationWithBodyWithResponse(ctx context.Con
 // reason_key: 400 for mutation.unknown, mutation.version_unsupported,
 // mutation.args_invalid (detail is a JSON pointer to the failing field),
 // mutation.id_conflict and project.archived; 403 for
-// permission.scope_missing, permission.denied and the mutation's own
+// permission.scope_missing, permission.denied, agent.paused and the mutation's own
 // permission reasons; 404 for <kind>.not_found; 422 for the mutation's
 // other validation reasons; 501 for mutation.not_implemented. Resending a
 // mutation returns the same result or problem, except for the transient
@@ -34617,6 +40000,21 @@ func (c *ClientWithResponses) GetProjectWithResponse(ctx context.Context, projec
 	return ParseGetProjectResponse(rsp)
 }
 
+// ListDocumentsWithResponse List the documents of a project, most recently changed first
+//
+// Long-form pages of the project, such as specs, plans and meeting notes, with their bodies. Ordered by updated_at, newest first, then by id, descending. project.not_found when the caller cannot see the project. See specs/mutations/createDocument.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /projects/{projectId}/documents (the `ListDocuments` operationId).
+func (c *ClientWithResponses) ListDocumentsWithResponse(ctx context.Context, projectId ProjectId, params *ListDocumentsParams, reqEditors ...RequestEditorFn) (*ListDocumentsResponse, error) {
+	rsp, err := c.ListDocuments(ctx, projectId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDocumentsResponse(rsp)
+}
+
 // ListItemsWithResponse List items in a project
 //
 // Ordered by rank, then by number.
@@ -34630,6 +40028,81 @@ func (c *ClientWithResponses) ListItemsWithResponse(ctx context.Context, project
 		return nil, err
 	}
 	return ParseListItemsResponse(rsp)
+}
+
+// ListProjectLinksWithResponse List the links of a project, oldest first
+//
+// Web pages the project points to, such as a design file, a dashboard or a chat channel. Ordered by created_at, then id. Not paged: a project has at most 50. project.not_found when the caller cannot see the project. See specs/mutations/addProjectLink.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /projects/{projectId}/links (the `ListProjectLinks` operationId).
+func (c *ClientWithResponses) ListProjectLinksWithResponse(ctx context.Context, projectId ProjectId, reqEditors ...RequestEditorFn) (*ListProjectLinksResponse, error) {
+	rsp, err := c.ListProjectLinks(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListProjectLinksResponse(rsp)
+}
+
+// ClaimNextItemWithBodyWithResponse Claim the next item to work on
+//
+// For agents (and people) pulling work: claims the best item the caller may take next with claimItem and returns it. The best item is the first in rank order that is ready (a status of the todo category), not archived, unassigned or assigned to the caller, without another actor's claim that still holds, and with one of label_ids when given. While a review status of the project holds at least its wip_limit, nothing is claimed and reason is review_full; when no item fits, reason is empty. The claim is recorded like any claimItem, so its item.updated event names the caller. See specs/dispatch.md.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /projects/{projectId}/next-item (the `ClaimNextItem` operationId).
+func (c *ClientWithResponses) ClaimNextItemWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ClaimNextItemResponse, error) {
+	rsp, err := c.ClaimNextItemWithBody(ctx, projectId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseClaimNextItemResponse(rsp)
+}
+
+// ClaimNextItemWithResponse Claim the next item to work on
+//
+// For agents (and people) pulling work: claims the best item the caller may take next with claimItem and returns it. The best item is the first in rank order that is ready (a status of the todo category), not archived, unassigned or assigned to the caller, without another actor's claim that still holds, and with one of label_ids when given. While a review status of the project holds at least its wip_limit, nothing is claimed and reason is review_full; when no item fits, reason is empty. The claim is recorded like any claimItem, so its item.updated event names the caller. See specs/dispatch.md.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /projects/{projectId}/next-item (the `ClaimNextItem` operationId).
+func (c *ClientWithResponses) ClaimNextItemWithResponse(ctx context.Context, projectId openapi_types.UUID, body ClaimNextItemJSONRequestBody, reqEditors ...RequestEditorFn) (*ClaimNextItemResponse, error) {
+	rsp, err := c.ClaimNextItem(ctx, projectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseClaimNextItemResponse(rsp)
+}
+
+// ListItemTemplatesWithResponse List the item templates of a project
+//
+// Starting points for new items, ordered by name and then id. Not paged: a project has at most 100. project.not_found when the caller cannot see the project. See specs/item-templates.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /projects/{projectId}/templates (the `ListItemTemplates` operationId).
+func (c *ClientWithResponses) ListItemTemplatesWithResponse(ctx context.Context, projectId ProjectId, reqEditors ...RequestEditorFn) (*ListItemTemplatesResponse, error) {
+	rsp, err := c.ListItemTemplates(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListItemTemplatesResponse(rsp)
+}
+
+// ListProjectUpdatesWithResponse List the updates of a project, newest first
+//
+// Posts on how the project is going, each with a health. Ordered by created_at, newest first, then by id, descending. project.not_found when the caller cannot see the project. See specs/mutations/postProjectUpdate.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /projects/{projectId}/updates (the `ListProjectUpdates` operationId).
+func (c *ClientWithResponses) ListProjectUpdatesWithResponse(ctx context.Context, projectId ProjectId, params *ListProjectUpdatesParams, reqEditors ...RequestEditorFn) (*ListProjectUpdatesResponse, error) {
+	rsp, err := c.ListProjectUpdates(ctx, projectId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListProjectUpdatesResponse(rsp)
 }
 
 // ListProposalsWithResponse List proposals, newest first
@@ -34929,6 +40402,53 @@ func ParseListActorsResponse(rsp *http.Response) (*ListActorsResponse, error) {
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetActorActivityResponse parses an HTTP response from a GetActorActivityWithResponse call
+func ParseGetActorActivityResponse(rsp *http.Response) (*GetActorActivityResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetActorActivityResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ActorActivity
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest Problem
@@ -36152,6 +41672,46 @@ func ParseGetConfigSchemaResponse(rsp *http.Response) (*GetConfigSchemaResponse,
 	return response, nil
 }
 
+// ParseGetDocumentResponse parses an HTTP response from a GetDocumentWithResponse call
+func ParseGetDocumentResponse(rsp *http.Response) (*GetDocumentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDocumentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Document
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCreateExportResponse parses an HTTP response from a CreateExportWithResponse call
 func ParseCreateExportResponse(rsp *http.Response) (*CreateExportResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -36360,6 +41920,39 @@ func ParseGetImportResponse(rsp *http.Response) (*GetImportResponse, error) {
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListInitiativesResponse parses an HTTP response from a ListInitiativesWithResponse call
+func ParseListInitiativesResponse(rsp *http.Response) (*ListInitiativesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListInitiativesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest InitiativeList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
 
 	}
 
@@ -36649,6 +42242,53 @@ func ParseGetItemTimelineResponse(rsp *http.Response) (*GetItemTimelineResponse,
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest Timeline
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListWorklogsResponse parses an HTTP response from a ListWorklogsWithResponse call
+func ParseListWorklogsResponse(rsp *http.Response) (*ListWorklogsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListWorklogsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorklogList
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -37978,6 +43618,53 @@ func ParseGetProjectResponse(rsp *http.Response) (*GetProjectResponse, error) {
 	return response, nil
 }
 
+// ParseListDocumentsResponse parses an HTTP response from a ListDocumentsWithResponse call
+func ParseListDocumentsResponse(rsp *http.Response) (*ListDocumentsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDocumentsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DocumentList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListItemsResponse parses an HTTP response from a ListItemsWithResponse call
 func ParseListItemsResponse(rsp *http.Response) (*ListItemsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -37994,6 +43681,182 @@ func ParseListItemsResponse(rsp *http.Response) (*ListItemsResponse, error) {
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ItemList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListProjectLinksResponse parses an HTTP response from a ListProjectLinksWithResponse call
+func ParseListProjectLinksResponse(rsp *http.Response) (*ListProjectLinksResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListProjectLinksResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Links []ProjectLink `json:"links"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseClaimNextItemResponse parses an HTTP response from a ClaimNextItemWithResponse call
+func ParseClaimNextItemResponse(rsp *http.Response) (*ClaimNextItemResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ClaimNextItemResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest NextItem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListItemTemplatesResponse parses an HTTP response from a ListItemTemplatesWithResponse call
+func ParseListItemTemplatesResponse(rsp *http.Response) (*ListItemTemplatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListItemTemplatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ItemTemplateList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListProjectUpdatesResponse parses an HTTP response from a ListProjectUpdatesWithResponse call
+func ParseListProjectUpdatesResponse(rsp *http.Response) (*ListProjectUpdatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListProjectUpdatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProjectUpdateList
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
