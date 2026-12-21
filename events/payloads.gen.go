@@ -13,6 +13,8 @@ const (
 	TypeActorDisabled                  = "actor.disabled"
 	TypeActorEnabled                   = "actor.enabled"
 	TypeAgentClientSecretCreated       = "agent.client_secret_created"
+	TypeAgentPaused                    = "agent.paused"
+	TypeAgentResumed                   = "agent.resumed"
 	TypeAgentUpdated                   = "agent.updated"
 	TypeAppInstalled                   = "app.installed"
 	TypeAppScopesChanged               = "app.scopes_changed"
@@ -34,9 +36,16 @@ const (
 	TypeCommentCreated                 = "comment.created"
 	TypeCommentDeleted                 = "comment.deleted"
 	TypeCommentEdited                  = "comment.edited"
+	TypeCommentReactionAdded           = "comment.reaction_added"
+	TypeCommentReactionRemoved         = "comment.reaction_removed"
+	TypeCommentResolved                = "comment.resolved"
+	TypeCommentUnresolved              = "comment.unresolved"
 	TypeCycleCreated                   = "cycle.created"
 	TypeCycleDeleted                   = "cycle.deleted"
 	TypeCycleUpdated                   = "cycle.updated"
+	TypeDocumentCreated                = "document.created"
+	TypeDocumentDeleted                = "document.deleted"
+	TypeDocumentUpdated                = "document.updated"
 	TypeExportCreated                  = "export.created"
 	TypeExportReady                    = "export.ready"
 	TypeFavoritesChanged               = "favorites.changed"
@@ -45,6 +54,11 @@ const (
 	TypeFieldUnarchived                = "field.unarchived"
 	TypeFieldUpdated                   = "field.updated"
 	TypeImportCompleted                = "import.completed"
+	TypeInitiativeCreated              = "initiative.created"
+	TypeInitiativeDeleted              = "initiative.deleted"
+	TypeInitiativeProjectAdded         = "initiative.project_added"
+	TypeInitiativeProjectRemoved       = "initiative.project_removed"
+	TypeInitiativeUpdated              = "initiative.updated"
 	TypeInvitationAccepted             = "invitation.accepted"
 	TypeInvitationCreated              = "invitation.created"
 	TypeInvitationRevoked              = "invitation.revoked"
@@ -58,6 +72,9 @@ const (
 	TypeItemLinkRemoved                = "item.link_removed"
 	TypeItemUpdated                    = "item.updated"
 	TypeItemWatchChanged               = "item.watch_changed"
+	TypeItemTemplateCreated            = "item_template.created"
+	TypeItemTemplateDeleted            = "item_template.deleted"
+	TypeItemTemplateUpdated            = "item_template.updated"
 	TypeLabelCreated                   = "label.created"
 	TypeLabelDeleted                   = "label.deleted"
 	TypeLabelUpdated                   = "label.updated"
@@ -77,14 +94,20 @@ const (
 	TypePreferencesChanged             = "preferences.changed"
 	TypeProjectArchived                = "project.archived"
 	TypeProjectCreated                 = "project.created"
+	TypeProjectFollowChanged           = "project.follow_changed"
 	TypeProjectMemberAdded             = "project.member_added"
 	TypeProjectMemberRemoved           = "project.member_removed"
 	TypeProjectUnarchived              = "project.unarchived"
 	TypeProjectUpdated                 = "project.updated"
+	TypeProjectLinkAdded               = "project_link.added"
+	TypeProjectLinkRemoved             = "project_link.removed"
+	TypeProjectUpdateDeleted           = "project_update.deleted"
+	TypeProjectUpdatePosted            = "project_update.posted"
 	TypeProposalApproved               = "proposal.approved"
 	TypeProposalConflict               = "proposal.conflict"
 	TypeProposalCreated                = "proposal.created"
 	TypeProposalRejected               = "proposal.rejected"
+	TypeProposalReopened               = "proposal.reopened"
 	TypeProposalSuperseded             = "proposal.superseded"
 	TypeReleaseCreated                 = "release.created"
 	TypeReleaseDeleted                 = "release.deleted"
@@ -103,6 +126,8 @@ const (
 	TypeViewCreated                    = "view.created"
 	TypeViewDeleted                    = "view.deleted"
 	TypeViewUpdated                    = "view.updated"
+	TypeWorklogDeleted                 = "worklog.deleted"
+	TypeWorklogLogged                  = "worklog.logged"
 )
 
 // Types lists every event type in the pinned specs, sorted.
@@ -114,6 +139,8 @@ func Types() []string {
 		TypeActorDisabled,
 		TypeActorEnabled,
 		TypeAgentClientSecretCreated,
+		TypeAgentPaused,
+		TypeAgentResumed,
 		TypeAgentUpdated,
 		TypeAppInstalled,
 		TypeAppScopesChanged,
@@ -135,9 +162,16 @@ func Types() []string {
 		TypeCommentCreated,
 		TypeCommentDeleted,
 		TypeCommentEdited,
+		TypeCommentReactionAdded,
+		TypeCommentReactionRemoved,
+		TypeCommentResolved,
+		TypeCommentUnresolved,
 		TypeCycleCreated,
 		TypeCycleDeleted,
 		TypeCycleUpdated,
+		TypeDocumentCreated,
+		TypeDocumentDeleted,
+		TypeDocumentUpdated,
 		TypeExportCreated,
 		TypeExportReady,
 		TypeFavoritesChanged,
@@ -146,6 +180,11 @@ func Types() []string {
 		TypeFieldUnarchived,
 		TypeFieldUpdated,
 		TypeImportCompleted,
+		TypeInitiativeCreated,
+		TypeInitiativeDeleted,
+		TypeInitiativeProjectAdded,
+		TypeInitiativeProjectRemoved,
+		TypeInitiativeUpdated,
 		TypeInvitationAccepted,
 		TypeInvitationCreated,
 		TypeInvitationRevoked,
@@ -159,6 +198,9 @@ func Types() []string {
 		TypeItemLinkRemoved,
 		TypeItemUpdated,
 		TypeItemWatchChanged,
+		TypeItemTemplateCreated,
+		TypeItemTemplateDeleted,
+		TypeItemTemplateUpdated,
 		TypeLabelCreated,
 		TypeLabelDeleted,
 		TypeLabelUpdated,
@@ -178,14 +220,20 @@ func Types() []string {
 		TypePreferencesChanged,
 		TypeProjectArchived,
 		TypeProjectCreated,
+		TypeProjectFollowChanged,
 		TypeProjectMemberAdded,
 		TypeProjectMemberRemoved,
 		TypeProjectUnarchived,
 		TypeProjectUpdated,
+		TypeProjectLinkAdded,
+		TypeProjectLinkRemoved,
+		TypeProjectUpdateDeleted,
+		TypeProjectUpdatePosted,
 		TypeProposalApproved,
 		TypeProposalConflict,
 		TypeProposalCreated,
 		TypeProposalRejected,
+		TypeProposalReopened,
 		TypeProposalSuperseded,
 		TypeReleaseCreated,
 		TypeReleaseDeleted,
@@ -204,6 +252,8 @@ func Types() []string {
 		TypeViewCreated,
 		TypeViewDeleted,
 		TypeViewUpdated,
+		TypeWorklogDeleted,
+		TypeWorklogLogged,
 	}
 }
 
@@ -223,6 +273,10 @@ func newPayload(eventType string) any {
 		return new(gen.ActorEnabledPayload)
 	case TypeAgentClientSecretCreated:
 		return new(gen.AgentClientSecretCreatedPayload)
+	case TypeAgentPaused:
+		return new(gen.AgentPausedPayload)
+	case TypeAgentResumed:
+		return new(gen.AgentResumedPayload)
 	case TypeAgentUpdated:
 		return new(gen.AgentUpdatedPayload)
 	case TypeAppInstalled:
@@ -265,12 +319,26 @@ func newPayload(eventType string) any {
 		return new(gen.CommentDeletedPayload)
 	case TypeCommentEdited:
 		return new(gen.CommentEditedPayload)
+	case TypeCommentReactionAdded:
+		return new(gen.CommentReactionPayload)
+	case TypeCommentReactionRemoved:
+		return new(gen.CommentReactionPayload)
+	case TypeCommentResolved:
+		return new(gen.CommentResolvedPayload)
+	case TypeCommentUnresolved:
+		return new(gen.CommentUnresolvedPayload)
 	case TypeCycleCreated:
 		return new(gen.CycleCreatedPayload)
 	case TypeCycleDeleted:
 		return new(gen.CycleDeletedPayload)
 	case TypeCycleUpdated:
 		return new(gen.CycleUpdatedPayload)
+	case TypeDocumentCreated:
+		return new(gen.DocumentCreatedPayload)
+	case TypeDocumentDeleted:
+		return new(gen.DocumentDeletedPayload)
+	case TypeDocumentUpdated:
+		return new(gen.DocumentUpdatedPayload)
 	case TypeExportCreated:
 		return new(gen.ExportCreatedPayload)
 	case TypeExportReady:
@@ -287,6 +355,16 @@ func newPayload(eventType string) any {
 		return new(gen.FieldUpdatedPayload)
 	case TypeImportCompleted:
 		return new(gen.ImportCompletedPayload)
+	case TypeInitiativeCreated:
+		return new(gen.InitiativeCreatedPayload)
+	case TypeInitiativeDeleted:
+		return new(gen.InitiativeDeletedPayload)
+	case TypeInitiativeProjectAdded:
+		return new(gen.InitiativeProjectPayload)
+	case TypeInitiativeProjectRemoved:
+		return new(gen.InitiativeProjectPayload)
+	case TypeInitiativeUpdated:
+		return new(gen.InitiativeUpdatedPayload)
 	case TypeInvitationAccepted:
 		return new(gen.InvitationAcceptedPayload)
 	case TypeInvitationCreated:
@@ -313,6 +391,12 @@ func newPayload(eventType string) any {
 		return new(gen.ItemUpdatedPayload)
 	case TypeItemWatchChanged:
 		return new(gen.ItemWatchChangedPayload)
+	case TypeItemTemplateCreated:
+		return new(gen.ItemTemplateCreatedPayload)
+	case TypeItemTemplateDeleted:
+		return new(gen.ItemTemplateDeletedPayload)
+	case TypeItemTemplateUpdated:
+		return new(gen.ItemTemplateUpdatedPayload)
 	case TypeLabelCreated:
 		return new(gen.LabelCreatedPayload)
 	case TypeLabelDeleted:
@@ -351,6 +435,8 @@ func newPayload(eventType string) any {
 		return new(gen.ProjectArchivedPayload)
 	case TypeProjectCreated:
 		return new(gen.ProjectCreatedPayload)
+	case TypeProjectFollowChanged:
+		return new(gen.ProjectFollowChangedPayload)
 	case TypeProjectMemberAdded:
 		return new(gen.ProjectMemberAddedPayload)
 	case TypeProjectMemberRemoved:
@@ -359,6 +445,14 @@ func newPayload(eventType string) any {
 		return new(gen.ProjectUnarchivedPayload)
 	case TypeProjectUpdated:
 		return new(gen.ProjectUpdatedPayload)
+	case TypeProjectLinkAdded:
+		return new(gen.ProjectLinkAddedPayload)
+	case TypeProjectLinkRemoved:
+		return new(gen.ProjectLinkRemovedPayload)
+	case TypeProjectUpdateDeleted:
+		return new(gen.ProjectUpdateDeletedPayload)
+	case TypeProjectUpdatePosted:
+		return new(gen.ProjectUpdatePostedPayload)
 	case TypeProposalApproved:
 		return new(gen.ProposalApprovedPayload)
 	case TypeProposalConflict:
@@ -367,6 +461,8 @@ func newPayload(eventType string) any {
 		return new(gen.ProposalCreatedPayload)
 	case TypeProposalRejected:
 		return new(gen.ProposalRejectedPayload)
+	case TypeProposalReopened:
+		return new(gen.ProposalReopenedPayload)
 	case TypeProposalSuperseded:
 		return new(gen.ProposalSupersededPayload)
 	case TypeReleaseCreated:
@@ -403,6 +499,10 @@ func newPayload(eventType string) any {
 		return new(gen.ViewDeletedPayload)
 	case TypeViewUpdated:
 		return new(gen.ViewUpdatedPayload)
+	case TypeWorklogDeleted:
+		return new(gen.WorklogDeletedPayload)
+	case TypeWorklogLogged:
+		return new(gen.WorklogLoggedPayload)
 	}
 	return nil
 }
