@@ -5,7 +5,7 @@ Each example is a small program that runs against a Meadowboard server. They rea
 | Variable | Used by | Meaning |
 |---|---|---|
 | `MEADOWBOARD_URL` | all | API base URL including `/v1`, e.g. `https://example.meadowboard.com/v1` |
-| `MEADOWBOARD_TOKEN` | list-items, follow-events, auto-label, find-duplicates | A bearer token |
+| `MEADOWBOARD_TOKEN` | list-items, follow-events, auto-label, find-duplicates, stuck-work | A bearer token |
 | `MEADOWBOARD_CLIENT_ID`, `MEADOWBOARD_CLIENT_SECRET` | agent-auth | OAuth client credentials of an agent |
 | `MEADOWBOARD_CLIENT_ID` | app-login | Client ID of a public app registered with the redirect URI `http://127.0.0.1/callback` |
 | `WELCOME_BASE_URL`, plus `MEADOWBOARD_CLIENT_ID`, `MEADOWBOARD_CLIENT_SECRET` and `MEADOWBOARD_SIGNING_SECRET` once installed | welcome-app | The `https` address the app is reached at, and the credentials its installation returned |
@@ -18,6 +18,7 @@ Each example is a small program that runs against a Meadowboard server. They rea
 | [`app-login`](app-login) | Signing a person in from a command-line app with the authorization code grant, PKCE and a loopback redirect |
 | [`auto-label`](auto-label) | A small agent: labels new items that match a keyword, using typed event payloads and mutations |
 | [`welcome-app`](welcome-app) | A complete installable app: manifest, message catalogue, a webhook that verifies signatures, OAuth client credentials, and a comment on every new item |
+| [`stuck-work`](stuck-work) | Combining an insight with a query: lists the items in progress or in review for longer than 85% of recently finished work took, using the cycle time summary and a `status_changed_at` filter |
 | [`find-duplicates`](find-duplicates) | A triage agent that keeps a person in the loop: finds semantically similar items and proposes "duplicates" links for review instead of applying them |
 
 ```sh
