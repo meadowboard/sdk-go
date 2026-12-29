@@ -71,6 +71,10 @@ const (
 	NameDeleteDocument             = "deleteDocument"
 	NameLogWork                    = "logWork"
 	NameDeleteWorklog              = "deleteWorklog"
+	NameEraseItem                  = "eraseItem"
+	NameEraseComment               = "eraseComment"
+	NameSetErasureHold             = "setErasureHold"
+	NameErasePerson                = "erasePerson"
 	NameStartTimer                 = "startTimer"
 	NameStopTimer                  = "stopTimer"
 	NameDiscardTimer               = "discardTimer"
@@ -195,6 +199,10 @@ var Catalog = map[string]Info{
 	NameDeleteDocument:             {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"document.deleted"}, Commutative: true, Risk: "low", Reasons: map[string]int{"document.not_found": 404, "project.archived": 400}},
 	NameLogWork:                    {Version: 1, Scopes: []string{"items:write"}, Events: []string{"worklog.logged"}, Commutative: false, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "project.archived": 400}},
 	NameDeleteWorklog:              {Version: 1, Scopes: []string{"items:write"}, Events: []string{"worklog.deleted"}, Commutative: true, Risk: "low", Reasons: map[string]int{"project.archived": 400, "worklog.not_allowed": 403, "worklog.not_found": 404}},
+	NameEraseItem:                  {Version: 1, Scopes: []string{}, Events: []string{"item.erased"}, Commutative: true, Risk: "high", Reasons: map[string]int{"erasure.held": 422, "item.not_deleted": 422, "item.not_found": 404}},
+	NameEraseComment:               {Version: 1, Scopes: []string{}, Events: []string{"comment.erased"}, Commutative: true, Risk: "high", Reasons: map[string]int{"comment.not_deleted": 422, "comment.not_found": 404, "erasure.held": 422}},
+	NameSetErasureHold:             {Version: 1, Scopes: []string{}, Events: []string{"project.erasure_hold_changed"}, Commutative: true, Risk: "high", Reasons: map[string]int{"project.not_found": 404}},
+	NameErasePerson:                {Version: 1, Scopes: []string{}, Events: []string{"actor.erased"}, Commutative: true, Risk: "high", Reasons: map[string]int{"actor.not_found": 404, "erasure.held": 422, "member.still_member": 422}},
 	NameStartTimer:                 {Version: 1, Scopes: []string{"items:write"}, Events: []string{"timer.started"}, Commutative: false, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "project.archived": 400, "timer.already_running": 422}},
 	NameStopTimer:                  {Version: 1, Scopes: []string{"items:write"}, Events: []string{"worklog.logged", "timer.stopped"}, Commutative: false, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "project.archived": 400, "timer.not_running": 422, "timer.too_long": 422}},
 	NameDiscardTimer:               {Version: 1, Scopes: []string{"items:write"}, Events: []string{"timer.stopped"}, Commutative: true, Risk: "low", Reasons: map[string]int{}},
@@ -1035,6 +1043,58 @@ func DeleteWorklog(ctx context.Context, c *meadowboard.Client, args gen.DeleteWo
 // DeleteWorklog submits deleteWorklog version 1. See the package-level DeleteWorklog.
 func (s *Submitter) DeleteWorklog(ctx context.Context, args gen.DeleteWorklogArgs, opts ...Option) (*Result, error) {
 	return s.Submit(ctx, newRequest(NameDeleteWorklog, 1, args, opts))
+}
+
+// EraseItem submits eraseItem version 1.
+// Erase the text of a deleted item from the event log. See specs/mutations/eraseItem.md.
+//
+// No token scope: only humans signed in with a session may submit it. Events: item.erased.
+func EraseItem(ctx context.Context, c *meadowboard.Client, args gen.EraseItemArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).EraseItem(ctx, args, opts...)
+}
+
+// EraseItem submits eraseItem version 1. See the package-level EraseItem.
+func (s *Submitter) EraseItem(ctx context.Context, args gen.EraseItemArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameEraseItem, 1, args, opts))
+}
+
+// EraseComment submits eraseComment version 1.
+// Erase the text of a deleted comment from the event log. See specs/mutations/eraseComment.md.
+//
+// No token scope: only humans signed in with a session may submit it. Events: comment.erased.
+func EraseComment(ctx context.Context, c *meadowboard.Client, args gen.EraseCommentArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).EraseComment(ctx, args, opts...)
+}
+
+// EraseComment submits eraseComment version 1. See the package-level EraseComment.
+func (s *Submitter) EraseComment(ctx context.Context, args gen.EraseCommentArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameEraseComment, 1, args, opts))
+}
+
+// SetErasureHold submits setErasureHold version 1.
+// Forbid or allow erasing content of a project. See specs/mutations/setErasureHold.md.
+//
+// No token scope: only humans signed in with a session may submit it. Events: project.erasure_hold_changed.
+func SetErasureHold(ctx context.Context, c *meadowboard.Client, args gen.SetErasureHoldArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).SetErasureHold(ctx, args, opts...)
+}
+
+// SetErasureHold submits setErasureHold version 1. See the package-level SetErasureHold.
+func (s *Submitter) SetErasureHold(ctx context.Context, args gen.SetErasureHoldArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameSetErasureHold, 1, args, opts))
+}
+
+// ErasePerson submits erasePerson version 1.
+// Erase the personal data of someone who left the workspace. See specs/mutations/erasePerson.md.
+//
+// No token scope: only humans signed in with a session may submit it. Events: actor.erased.
+func ErasePerson(ctx context.Context, c *meadowboard.Client, args gen.ErasePersonArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).ErasePerson(ctx, args, opts...)
+}
+
+// ErasePerson submits erasePerson version 1. See the package-level ErasePerson.
+func (s *Submitter) ErasePerson(ctx context.Context, args gen.ErasePersonArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameErasePerson, 1, args, opts))
 }
 
 // StartTimer submits startTimer version 1.

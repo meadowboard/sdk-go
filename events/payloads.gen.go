@@ -12,6 +12,7 @@ const (
 	TypeActorCreated                   = "actor.created"
 	TypeActorDisabled                  = "actor.disabled"
 	TypeActorEnabled                   = "actor.enabled"
+	TypeActorErased                    = "actor.erased"
 	TypeAgentClientSecretCreated       = "agent.client_secret_created"
 	TypeAgentPaused                    = "agent.paused"
 	TypeAgentResumed                   = "agent.resumed"
@@ -36,6 +37,7 @@ const (
 	TypeCommentCreated                 = "comment.created"
 	TypeCommentDeleted                 = "comment.deleted"
 	TypeCommentEdited                  = "comment.edited"
+	TypeCommentErased                  = "comment.erased"
 	TypeCommentReactionAdded           = "comment.reaction_added"
 	TypeCommentReactionRemoved         = "comment.reaction_removed"
 	TypeCommentResolved                = "comment.resolved"
@@ -69,6 +71,7 @@ const (
 	TypeItemDeleted                    = "item.deleted"
 	TypeItemDueSoon                    = "item.due_soon"
 	TypeItemEmbargoEnded               = "item.embargo_ended"
+	TypeItemErased                     = "item.erased"
 	TypeItemLinkAdded                  = "item.link_added"
 	TypeItemLinkRemoved                = "item.link_removed"
 	TypeItemOverdue                    = "item.overdue"
@@ -96,6 +99,7 @@ const (
 	TypePreferencesChanged             = "preferences.changed"
 	TypeProjectArchived                = "project.archived"
 	TypeProjectCreated                 = "project.created"
+	TypeProjectErasureHoldChanged      = "project.erasure_hold_changed"
 	TypeProjectFollowChanged           = "project.follow_changed"
 	TypeProjectMemberAdded             = "project.member_added"
 	TypeProjectMemberRemoved           = "project.member_removed"
@@ -142,6 +146,7 @@ func Types() []string {
 		TypeActorCreated,
 		TypeActorDisabled,
 		TypeActorEnabled,
+		TypeActorErased,
 		TypeAgentClientSecretCreated,
 		TypeAgentPaused,
 		TypeAgentResumed,
@@ -166,6 +171,7 @@ func Types() []string {
 		TypeCommentCreated,
 		TypeCommentDeleted,
 		TypeCommentEdited,
+		TypeCommentErased,
 		TypeCommentReactionAdded,
 		TypeCommentReactionRemoved,
 		TypeCommentResolved,
@@ -199,6 +205,7 @@ func Types() []string {
 		TypeItemDeleted,
 		TypeItemDueSoon,
 		TypeItemEmbargoEnded,
+		TypeItemErased,
 		TypeItemLinkAdded,
 		TypeItemLinkRemoved,
 		TypeItemOverdue,
@@ -226,6 +233,7 @@ func Types() []string {
 		TypePreferencesChanged,
 		TypeProjectArchived,
 		TypeProjectCreated,
+		TypeProjectErasureHoldChanged,
 		TypeProjectFollowChanged,
 		TypeProjectMemberAdded,
 		TypeProjectMemberRemoved,
@@ -279,6 +287,8 @@ func newPayload(eventType string) any {
 		return new(gen.ActorDisabledPayload)
 	case TypeActorEnabled:
 		return new(gen.ActorEnabledPayload)
+	case TypeActorErased:
+		return new(gen.ActorErasedPayload)
 	case TypeAgentClientSecretCreated:
 		return new(gen.AgentClientSecretCreatedPayload)
 	case TypeAgentPaused:
@@ -327,6 +337,8 @@ func newPayload(eventType string) any {
 		return new(gen.CommentDeletedPayload)
 	case TypeCommentEdited:
 		return new(gen.CommentEditedPayload)
+	case TypeCommentErased:
+		return new(gen.CommentErasedPayload)
 	case TypeCommentReactionAdded:
 		return new(gen.CommentReactionPayload)
 	case TypeCommentReactionRemoved:
@@ -393,6 +405,8 @@ func newPayload(eventType string) any {
 		return new(gen.ItemDueSoonPayload)
 	case TypeItemEmbargoEnded:
 		return new(gen.ItemEmbargoEndedPayload)
+	case TypeItemErased:
+		return new(gen.ItemErasedPayload)
 	case TypeItemLinkAdded:
 		return new(gen.ItemLinkAddedPayload)
 	case TypeItemLinkRemoved:
@@ -447,6 +461,8 @@ func newPayload(eventType string) any {
 		return new(gen.ProjectArchivedPayload)
 	case TypeProjectCreated:
 		return new(gen.ProjectCreatedPayload)
+	case TypeProjectErasureHoldChanged:
+		return new(gen.ProjectErasureHoldChangedPayload)
 	case TypeProjectFollowChanged:
 		return new(gen.ProjectFollowChangedPayload)
 	case TypeProjectMemberAdded:
