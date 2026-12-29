@@ -68,6 +68,38 @@ http.HandleFunc("/meadowboard", func(w http.ResponseWriter, r *http.Request) {
 
 During a secret rotation, pass both secrets: `webhooks.NewVerifier(current, previous)`.
 
+## Tools for agents
+
+An app can offer agents MCP tools (`mcp_tools` in its manifest). The `apptools` package answers their calls: it verifies the signature, runs the tool and writes the result. Set `act_for_caller` on a tool that reads or changes the workspace. `call.Client()` then sees exactly what the caller sees, and an agent whose changes need a review gets a proposal.
+
+```go
+http.Handle("POST /tools", &apptools.Handler{
+	Verifier: verifier, // webhooks.NewVerifier(signingSecret)
+	BaseURL:  "https://example.meadowboard.com/v1",
+	Tools: map[string]apptools.Tool{
+		"attach_file": func(ctx context.Context, call *apptools.Call) (*apptools.Result, error) {
+			var args struct {
+				ItemID uuid.UUID `json:"item_id"`
+				Path   string    `json:"path"`
+			}
+			if err := call.Decode(&args); err != nil {
+				return nil, err
+			}
+			c, err := call.Client()
+			if err != nil {
+				return nil, err
+			}
+			// Submit addAttachment with c, never with the app's own client.
+			res, err := mutations.AddAttachment(ctx, c, attachment(args.ItemID, args.Path))
+			if err := mutations.Check(res, err); err != nil {
+				return nil, err // the agent is told why
+			}
+			return &apptools.Result{Text: "Attached.", Structured: map[string]any{"status": res.Status}}, nil
+		},
+	},
+})
+```
+
 ## Syncing with another tracker
 
 The `extsync` package keeps items in sync with issues in an external tracker, such as GitHub issues, in both directions. An app implements `extsync.Tracker` for the tracker's API and `extsync.Store` for its own storage (`extsync.MemoryStore` works for trying things out), and a `Syncer` does the rest: it pushes Meadowboard's changes to linked issues, proposes the tracker's changes for review, copies comments without echoing them, and resolves edits made on both sides by keeping the newer one.
