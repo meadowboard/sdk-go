@@ -118,6 +118,8 @@ go s.Run(ctx) // follows the event feed and pushes Meadowboard's changes
 go s.IssueChanged(ctx, "acme/api#12")
 ```
 
+To let someone link an item with an issue that already exists, for example from an app's tool, call `RequestLink` with a client that acts for them. The link starts at once, or when a person approves it if their changes need a review. The issue isn't written when the link starts: what differs is proposed as a change of the item.
+
 ## Linking pull requests, branches and commits
 
 The `devlinks` package records which pull requests, branches and commits on a code forge name which items, such as `MDW-12` in a branch name, a commit message or a pull request title. It resolves each reference through the API, so it only links items the app may see. When a pull request that says it closes an item ("Fixes MDW-12", "closes", "resolves") is merged, it proposes moving the item to done, with the pull request as evidence.
@@ -134,4 +136,6 @@ err := l.PullRequest(ctx, devlinks.PullRequestEvent{
 	Body: "Fixes MDW-12.", Branch: "mdw-12-checkout", State: "merged", UpdatedAt: time.Now(),
 })
 ```
+
+`LinkPullRequest` links a pull request with an item it doesn't name. If the store also implements `devlinks.PullRequestStore`, later events of that pull request update the link.
 
