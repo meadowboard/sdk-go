@@ -71,6 +71,9 @@ const (
 	NameDeleteDocument             = "deleteDocument"
 	NameLogWork                    = "logWork"
 	NameDeleteWorklog              = "deleteWorklog"
+	NameStartTimer                 = "startTimer"
+	NameStopTimer                  = "stopTimer"
+	NameDiscardTimer               = "discardTimer"
 	NameAddProjectLink             = "addProjectLink"
 	NameRemoveProjectLink          = "removeProjectLink"
 	NameCreateItemTemplate         = "createItemTemplate"
@@ -192,6 +195,9 @@ var Catalog = map[string]Info{
 	NameDeleteDocument:             {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"document.deleted"}, Commutative: true, Risk: "low", Reasons: map[string]int{"document.not_found": 404, "project.archived": 400}},
 	NameLogWork:                    {Version: 1, Scopes: []string{"items:write"}, Events: []string{"worklog.logged"}, Commutative: false, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "project.archived": 400}},
 	NameDeleteWorklog:              {Version: 1, Scopes: []string{"items:write"}, Events: []string{"worklog.deleted"}, Commutative: true, Risk: "low", Reasons: map[string]int{"project.archived": 400, "worklog.not_allowed": 403, "worklog.not_found": 404}},
+	NameStartTimer:                 {Version: 1, Scopes: []string{"items:write"}, Events: []string{"timer.started"}, Commutative: false, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "project.archived": 400, "timer.already_running": 422}},
+	NameStopTimer:                  {Version: 1, Scopes: []string{"items:write"}, Events: []string{"worklog.logged", "timer.stopped"}, Commutative: false, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "project.archived": 400, "timer.not_running": 422, "timer.too_long": 422}},
+	NameDiscardTimer:               {Version: 1, Scopes: []string{"items:write"}, Events: []string{"timer.stopped"}, Commutative: true, Risk: "low", Reasons: map[string]int{}},
 	NameAddProjectLink:             {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project_link.added"}, Commutative: false, Risk: "low", Reasons: map[string]int{"project.archived": 400, "project.links_full": 422, "project.not_found": 404}},
 	NameRemoveProjectLink:          {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"project_link.removed"}, Commutative: true, Risk: "low", Reasons: map[string]int{"project.archived": 400, "project_link.not_found": 404}},
 	NameCreateItemTemplate:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"item_template.created"}, Commutative: false, Risk: "low", Reasons: map[string]int{"assignee.cannot_see_item": 422, "assignee.not_member": 422, "item.estimate_not_in_scale": 422, "item_template.limit_reached": 422, "item_template.name_taken": 422, "label.group_conflict": 422, "label.is_group": 422, "label.not_in_project": 422, "project.archived": 400, "project.not_found": 404, "status.not_in_project": 422}},
@@ -1029,6 +1035,45 @@ func DeleteWorklog(ctx context.Context, c *meadowboard.Client, args gen.DeleteWo
 // DeleteWorklog submits deleteWorklog version 1. See the package-level DeleteWorklog.
 func (s *Submitter) DeleteWorklog(ctx context.Context, args gen.DeleteWorklogArgs, opts ...Option) (*Result, error) {
 	return s.Submit(ctx, newRequest(NameDeleteWorklog, 1, args, opts))
+}
+
+// StartTimer submits startTimer version 1.
+// Start a person's timer on an item, the caller's own or that of the person an agent acts for. They have at most one. See specs/mutations/startTimer.md.
+//
+// Scopes: items:write. Events: timer.started.
+func StartTimer(ctx context.Context, c *meadowboard.Client, args gen.StartTimerArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).StartTimer(ctx, args, opts...)
+}
+
+// StartTimer submits startTimer version 1. See the package-level StartTimer.
+func (s *Submitter) StartTimer(ctx context.Context, args gen.StartTimerArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameStartTimer, 1, args, opts))
+}
+
+// StopTimer submits stopTimer version 1.
+// Stop a person's timer and log the time it ran as theirs. Read the timer with getTimer first. See specs/mutations/stopTimer.md.
+//
+// Scopes: items:write. Events: worklog.logged, timer.stopped.
+func StopTimer(ctx context.Context, c *meadowboard.Client, args gen.StopTimerArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).StopTimer(ctx, args, opts...)
+}
+
+// StopTimer submits stopTimer version 1. See the package-level StopTimer.
+func (s *Submitter) StopTimer(ctx context.Context, args gen.StopTimerArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameStopTimer, 1, args, opts))
+}
+
+// DiscardTimer submits discardTimer version 1.
+// Stop a person's timer without logging any time. See specs/mutations/discardTimer.md.
+//
+// Scopes: items:write. Events: timer.stopped.
+func DiscardTimer(ctx context.Context, c *meadowboard.Client, args gen.DiscardTimerArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).DiscardTimer(ctx, args, opts...)
+}
+
+// DiscardTimer submits discardTimer version 1. See the package-level DiscardTimer.
+func (s *Submitter) DiscardTimer(ctx context.Context, args gen.DiscardTimerArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameDiscardTimer, 1, args, opts))
 }
 
 // AddProjectLink submits addProjectLink version 1.
