@@ -123,6 +123,8 @@ const (
 	TypeTeamMemberAdded                = "team.member_added"
 	TypeTeamMemberRemoved              = "team.member_removed"
 	TypeTeamUpdated                    = "team.updated"
+	TypeTimerStarted                   = "timer.started"
+	TypeTimerStopped                   = "timer.stopped"
 	TypeTokenIssued                    = "token.issued"
 	TypeTokenRevoked                   = "token.revoked"
 	TypeViewCreated                    = "view.created"
@@ -251,6 +253,8 @@ func Types() []string {
 		TypeTeamMemberAdded,
 		TypeTeamMemberRemoved,
 		TypeTeamUpdated,
+		TypeTimerStarted,
+		TypeTimerStopped,
 		TypeTokenIssued,
 		TypeTokenRevoked,
 		TypeViewCreated,
@@ -497,6 +501,10 @@ func newPayload(eventType string) any {
 		return new(gen.TeamMemberRemovedPayload)
 	case TypeTeamUpdated:
 		return new(gen.TeamUpdatedPayload)
+	case TypeTimerStarted:
+		return new(gen.TimerStartedPayload)
+	case TypeTimerStopped:
+		return new(gen.TimerStoppedPayload)
 	case TypeTokenIssued:
 		return new(gen.TokenIssuedPayload)
 	case TypeTokenRevoked:

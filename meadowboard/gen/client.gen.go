@@ -2994,6 +2994,36 @@ func (e DiscardChangeSetMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for DiscardTimerMutationName.
+const (
+	DiscardTimerMutationNameDiscardTimer DiscardTimerMutationName = "discardTimer"
+)
+
+// Valid indicates whether the value is a known member of the DiscardTimerMutationName enum.
+func (e DiscardTimerMutationName) Valid() bool {
+	switch e {
+	case DiscardTimerMutationNameDiscardTimer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DiscardTimerMutationVersion.
+const (
+	DiscardTimerMutationVersionN1 DiscardTimerMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the DiscardTimerMutationVersion enum.
+func (e DiscardTimerMutationVersion) Valid() bool {
+	switch e {
+	case DiscardTimerMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EditCommentMutationName.
 const (
 	EditCommentMutationNameEditComment EditCommentMutationName = "editComment"
@@ -3292,6 +3322,8 @@ const (
 	EventTypeTeamMemberAdded                EventType = "team.member_added"
 	EventTypeTeamMemberRemoved              EventType = "team.member_removed"
 	EventTypeTeamUpdated                    EventType = "team.updated"
+	EventTypeTimerStarted                   EventType = "timer.started"
+	EventTypeTimerStopped                   EventType = "timer.stopped"
 	EventTypeTokenIssued                    EventType = "token.issued"
 	EventTypeTokenRevoked                   EventType = "token.revoked"
 	EventTypeViewCreated                    EventType = "view.created"
@@ -3535,6 +3567,10 @@ func (e EventType) Valid() bool {
 	case EventTypeTeamMemberRemoved:
 		return true
 	case EventTypeTeamUpdated:
+		return true
+	case EventTypeTimerStarted:
+		return true
+	case EventTypeTimerStopped:
 		return true
 	case EventTypeTokenIssued:
 		return true
@@ -4560,6 +4596,24 @@ func (e LinkItemsMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for LogWorkArgsSpentBy.
+const (
+	LogWorkArgsSpentByActor     LogWorkArgsSpentBy = "actor"
+	LogWorkArgsSpentByPrincipal LogWorkArgsSpentBy = "principal"
+)
+
+// Valid indicates whether the value is a known member of the LogWorkArgsSpentBy enum.
+func (e LogWorkArgsSpentBy) Valid() bool {
+	switch e {
+	case LogWorkArgsSpentByActor:
+		return true
+	case LogWorkArgsSpentByPrincipal:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for LogWorkMutationName.
 const (
 	LogWorkMutationNameLogWork LogWorkMutationName = "logWork"
@@ -4981,6 +5035,7 @@ const (
 	MutationNameDeleteWorklog              MutationName = "deleteWorklog"
 	MutationNameDisableAgent               MutationName = "disableAgent"
 	MutationNameDiscardChangeSet           MutationName = "discardChangeSet"
+	MutationNameDiscardTimer               MutationName = "discardTimer"
 	MutationNameEditComment                MutationName = "editComment"
 	MutationNameEnableAgent                MutationName = "enableAgent"
 	MutationNameFollowProject              MutationName = "followProject"
@@ -5021,6 +5076,8 @@ const (
 	MutationNameSetStatus                  MutationName = "setStatus"
 	MutationNameShipRelease                MutationName = "shipRelease"
 	MutationNameSnoozeNotifications        MutationName = "snoozeNotifications"
+	MutationNameStartTimer                 MutationName = "startTimer"
+	MutationNameStopTimer                  MutationName = "stopTimer"
 	MutationNameUnarchiveField             MutationName = "unarchiveField"
 	MutationNameUnarchiveItem              MutationName = "unarchiveItem"
 	MutationNameUnarchiveNotifications     MutationName = "unarchiveNotifications"
@@ -5153,6 +5210,8 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameDiscardChangeSet:
 		return true
+	case MutationNameDiscardTimer:
+		return true
 	case MutationNameEditComment:
 		return true
 	case MutationNameEnableAgent:
@@ -5232,6 +5291,10 @@ func (e MutationName) Valid() bool {
 	case MutationNameShipRelease:
 		return true
 	case MutationNameSnoozeNotifications:
+		return true
+	case MutationNameStartTimer:
+		return true
+	case MutationNameStopTimer:
 		return true
 	case MutationNameUnarchiveField:
 		return true
@@ -6957,6 +7020,36 @@ func (e SnoozeNotificationsMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for StartTimerMutationName.
+const (
+	StartTimerMutationNameStartTimer StartTimerMutationName = "startTimer"
+)
+
+// Valid indicates whether the value is a known member of the StartTimerMutationName enum.
+func (e StartTimerMutationName) Valid() bool {
+	switch e {
+	case StartTimerMutationNameStartTimer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for StartTimerMutationVersion.
+const (
+	StartTimerMutationVersionN1 StartTimerMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the StartTimerMutationVersion enum.
+func (e StartTimerMutationVersion) Valid() bool {
+	switch e {
+	case StartTimerMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for StatusCategory.
 const (
 	StatusCategoryBacklog    StatusCategory = "backlog"
@@ -7041,6 +7134,36 @@ func (e StatusUpdatedPayloadChangesCategoryTo) Valid() bool {
 	case StatusUpdatedPayloadChangesCategoryToReview:
 		return true
 	case StatusUpdatedPayloadChangesCategoryToTodo:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for StopTimerMutationName.
+const (
+	StopTimerMutationNameStopTimer StopTimerMutationName = "stopTimer"
+)
+
+// Valid indicates whether the value is a known member of the StopTimerMutationName enum.
+func (e StopTimerMutationName) Valid() bool {
+	switch e {
+	case StopTimerMutationNameStopTimer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for StopTimerMutationVersion.
+const (
+	StopTimerMutationVersionN1 StopTimerMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the StopTimerMutationVersion enum.
+func (e StopTimerMutationVersion) Valid() bool {
+	switch e {
+	case StopTimerMutationVersionN1:
 		return true
 	default:
 		return false
@@ -9618,6 +9741,9 @@ type AppManifest struct {
 	// McpToolPrefix Prefix of the app's MCP tool names, which the core MCP server exposes as <mcp_tool_prefix>__<name>. Required when mcp_tools is present. Unique among the apps installed in a workspace. See specs/mcp.md.
 	McpToolPrefix *string `json:"mcp_tool_prefix,omitempty"`
 	McpTools      *[]struct {
+		// ActForCaller Calls carry an access_token with which the app acts for the caller, with the caller's visibility and autonomy level, until the call ends. See specs/app-manifest.md (Acting for the caller).
+		ActForCaller *bool `json:"act_for_caller,omitempty"`
+
 		// DescriptionKey Key in the app's own message catalogue
 		DescriptionKey AppMessageKey `json:"description_key"`
 
@@ -12203,6 +12329,41 @@ type DiscardChangeSetMutationName string
 // DiscardChangeSetMutationVersion defines model for DiscardChangeSetMutation.Version.
 type DiscardChangeSetMutationVersion int
 
+// DiscardTimerArgs Stop a person's timer without logging any time. See specs/mutations/discardTimer.md.
+type DiscardTimerArgs struct {
+	// ItemId The item the timer runs on.
+	ItemId openapi_types.UUID `json:"item_id"`
+}
+
+// DiscardTimerMutation defines model for DiscardTimerMutation.
+type DiscardTimerMutation struct {
+	// Args Stop a person's timer without logging any time. See specs/mutations/discardTimer.md.
+	Args DiscardTimerArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                  `json:"issued_at,omitempty"`
+	Name     DiscardTimerMutationName    `json:"name"`
+	Version  DiscardTimerMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// DiscardTimerMutationName defines model for DiscardTimerMutation.Name.
+type DiscardTimerMutationName string
+
+// DiscardTimerMutationVersion defines model for DiscardTimerMutation.Version.
+type DiscardTimerMutationVersion int
+
 // Document A long-form page that belongs to a project, such as a spec, a plan or meeting notes. See specs/mutations/createDocument.md.
 type Document struct {
 	BodyMd           string             `json:"body_md"`
@@ -13381,12 +13542,18 @@ type LogWorkArgs struct {
 	// Note Plain text on what the time went into.
 	Note *string `json:"note,omitempty"`
 
+	// SpentBy Whose time it is. actor is time the caller spent itself. principal is time the person the caller acts for spent, for an agent or app logging it at their request. The same for a person logging their own time.
+	SpentBy *LogWorkArgsSpentBy `json:"spent_by,omitempty"`
+
 	// SpentOn The day the time was spent, in the workspace's calendar.
 	SpentOn openapi_types.Date `json:"spent_on"`
 
 	// WorklogId Id of the new worklog, a client-generated UUIDv7.
 	WorklogId openapi_types.UUID `json:"worklog_id"`
 }
+
+// LogWorkArgsSpentBy Whose time it is. actor is time the caller spent itself. principal is time the person the caller acts for spent, for an agent or app logging it at their request. The same for a person logging their own time.
+type LogWorkArgsSpentBy string
 
 // LogWorkMutation defines model for LogWorkMutation.
 type LogWorkMutation struct {
@@ -15725,6 +15892,41 @@ type SnoozeNotificationsMutationName string
 // SnoozeNotificationsMutationVersion defines model for SnoozeNotificationsMutation.Version.
 type SnoozeNotificationsMutationVersion int
 
+// StartTimerArgs Start a person's timer on an item, the caller's own or that of the person an agent acts for. They have at most one. See specs/mutations/startTimer.md.
+type StartTimerArgs struct {
+	// ItemId The item the person starts working on.
+	ItemId openapi_types.UUID `json:"item_id"`
+}
+
+// StartTimerMutation defines model for StartTimerMutation.
+type StartTimerMutation struct {
+	// Args Start a person's timer on an item, the caller's own or that of the person an agent acts for. They have at most one. See specs/mutations/startTimer.md.
+	Args StartTimerArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                `json:"issued_at,omitempty"`
+	Name     StartTimerMutationName    `json:"name"`
+	Version  StartTimerMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// StartTimerMutationName defines model for StartTimerMutation.Name.
+type StartTimerMutationName string
+
+// StartTimerMutationVersion defines model for StartTimerMutation.Version.
+type StartTimerMutationVersion int
+
 // Status defines model for Status.
 type Status struct {
 	Category StatusCategory     `json:"category"`
@@ -15791,6 +15993,50 @@ type StatusUpdatedPayloadChangesCategoryFrom string
 
 // StatusUpdatedPayloadChangesCategoryTo defines model for StatusUpdatedPayload.Changes.Category.To.
 type StatusUpdatedPayloadChangesCategoryTo string
+
+// StopTimerArgs Stop a person's timer and log the time it ran as theirs. Read the timer with getTimer first. See specs/mutations/stopTimer.md.
+type StopTimerArgs struct {
+	// ItemId The item the timer runs on.
+	ItemId openapi_types.UUID `json:"item_id"`
+
+	// Note Plain text on what the time went into.
+	Note *string `json:"note,omitempty"`
+
+	// SpentOn The day to log the time on, normally the day the timer was started in the person's time zone.
+	SpentOn openapi_types.Date `json:"spent_on"`
+
+	// WorklogId Id of the new worklog, a client-generated UUIDv7.
+	WorklogId openapi_types.UUID `json:"worklog_id"`
+}
+
+// StopTimerMutation defines model for StopTimerMutation.
+type StopTimerMutation struct {
+	// Args Stop a person's timer and log the time it ran as theirs. Read the timer with getTimer first. See specs/mutations/stopTimer.md.
+	Args StopTimerArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time               `json:"issued_at,omitempty"`
+	Name     StopTimerMutationName    `json:"name"`
+	Version  StopTimerMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// StopTimerMutationName defines model for StopTimerMutation.Name.
+type StopTimerMutationName string
+
+// StopTimerMutationVersion defines model for StopTimerMutation.Version.
+type StopTimerMutationVersion int
 
 // SyncClientMessage A frame the client sends on the sync stream. The server ignores unknown types.
 type SyncClientMessage struct {
@@ -15968,6 +16214,55 @@ type TeamUpdatedPayload struct {
 
 	// Version The team version after this change.
 	Version int `json:"version"`
+}
+
+// TimerStartedPayload Payload of `timer.started`. Delivered only to the person.
+type TimerStartedPayload struct {
+	// Timer The timer a person has running on an item. See specs/time-tracking.md.
+	Timer WorkTimer `json:"timer"`
+}
+
+// TimerStoppedPayload Payload of `timer.stopped`. Delivered only to the person.
+type TimerStoppedPayload struct {
+	ItemId openapi_types.UUID `json:"item_id"`
+
+	// WorklogId The worklog the time was logged as, or null when the timer was discarded.
+	WorklogId nullable.Nullable[openapi_types.UUID] `json:"worklog_id"`
+}
+
+// Timesheet Time spent per person, project and day. See specs/time-tracking.md.
+type Timesheet struct {
+	From openapi_types.Date `json:"from"`
+	Rows []TimesheetRow     `json:"rows"`
+	To   openapi_types.Date `json:"to"`
+
+	// TotalMinutes The minutes of every row
+	TotalMinutes int64 `json:"total_minutes"`
+}
+
+// TimesheetEntry A worklog with the item it is about.
+type TimesheetEntry struct {
+	// ItemRef The item's reference, such as MDW-12
+	ItemRef   string             `json:"item_ref"`
+	ItemTitle string             `json:"item_title"`
+	ProjectId openapi_types.UUID `json:"project_id"`
+
+	// Worklog Time spent on an item on one day. See specs/time-tracking.md.
+	Worklog Worklog `json:"worklog"`
+}
+
+// TimesheetRow The time one person or agent spent in one project.
+type TimesheetRow struct {
+	// Days The days with time on them, earliest first.
+	Days []struct {
+		Date    openapi_types.Date `json:"date"`
+		Minutes int64              `json:"minutes"`
+	} `json:"days"`
+	ProjectId openapi_types.UUID `json:"project_id"`
+
+	// SpentByActorId Whose time it is
+	SpentByActorId openapi_types.UUID `json:"spent_by_actor_id"`
+	TotalMinutes   int64              `json:"total_minutes"`
 }
 
 // TokenIssuedPayload Payload of `token.issued`. Never contains the token. Visible to admins only.
@@ -17373,9 +17668,18 @@ type WebhookSecret struct {
 	Secret string `json:"secret"`
 }
 
-// Worklog Time an actor spent on an item on one day. See specs/mutations/logWork.md.
+// WorkTimer The timer a person has running on an item. See specs/time-tracking.md.
+type WorkTimer struct {
+	// ItemId The item the person is working on.
+	ItemId openapi_types.UUID `json:"item_id"`
+
+	// StartedAt When the timer was started, by the server's clock.
+	StartedAt time.Time `json:"started_at"`
+}
+
+// Worklog Time spent on an item on one day. See specs/time-tracking.md.
 type Worklog struct {
-	// ActorId Who spent the time and logged it.
+	// ActorId Who logged the time.
 	ActorId   openapi_types.UUID `json:"actor_id"`
 	CreatedAt time.Time          `json:"created_at"`
 	Id        openapi_types.UUID `json:"id"`
@@ -17385,7 +17689,10 @@ type Worklog struct {
 
 	// OnBehalfOfActorId The principal an agent or app logged the time for; null when the actor logged it for itself.
 	OnBehalfOfActorId nullable.Nullable[openapi_types.UUID] `json:"on_behalf_of_actor_id"`
-	SpentOn           openapi_types.Date                    `json:"spent_on"`
+
+	// SpentByActorId Whose time it is, actor_id or its principal. Absent only in exports and events from before it existed, where it is actor_id.
+	SpentByActorId *openapi_types.UUID `json:"spent_by_actor_id,omitempty"`
+	SpentOn        openapi_types.Date  `json:"spent_on"`
 }
 
 // WorklogDeletedPayload Payload of `worklog.deleted`.
@@ -17395,7 +17702,7 @@ type WorklogDeletedPayload struct {
 
 // WorklogLoggedPayload Payload of `worklog.logged`.
 type WorklogLoggedPayload struct {
-	// Worklog Time an actor spent on an item on one day. See specs/mutations/logWork.md.
+	// Worklog Time spent on an item on one day. See specs/time-tracking.md.
 	Worklog Worklog `json:"worklog"`
 }
 
@@ -18038,6 +18345,40 @@ type SyncStreamParams struct {
 
 // ListTeamsParams defines parameters for ListTeams.
 type ListTeamsParams struct {
+	// Cursor Opaque cursor from a previous next_cursor
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetTimesheetParams defines parameters for GetTimesheet.
+type GetTimesheetParams struct {
+	// From The first day covered
+	From openapi_types.Date `form:"from" json:"from"`
+
+	// To The last day covered, at most 366 days in all
+	To openapi_types.Date `form:"to" json:"to"`
+
+	// ProjectId Only time spent in these projects
+	ProjectId *[]openapi_types.UUID `form:"project_id,omitempty" json:"project_id,omitempty"`
+
+	// SpentBy Only the time of these people or agents (actor ids)
+	SpentBy *[]openapi_types.UUID `form:"spent_by,omitempty" json:"spent_by,omitempty"`
+}
+
+// ListTimesheetEntriesParams defines parameters for ListTimesheetEntries.
+type ListTimesheetEntriesParams struct {
+	// From The first day covered
+	From openapi_types.Date `form:"from" json:"from"`
+
+	// To The last day covered, at most 366 days in all
+	To openapi_types.Date `form:"to" json:"to"`
+
+	// ProjectId Only time spent in these projects
+	ProjectId *[]openapi_types.UUID `form:"project_id,omitempty" json:"project_id,omitempty"`
+
+	// SpentBy Only the time of these people or agents (actor ids)
+	SpentBy *[]openapi_types.UUID `form:"spent_by,omitempty" json:"spent_by,omitempty"`
+
 	// Cursor Opaque cursor from a previous next_cursor
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
 	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
@@ -21303,6 +21644,108 @@ func (t *Mutation) MergeDeleteWorklogMutation(v DeleteWorklogMutation) error {
 	return err
 }
 
+// AsStartTimerMutation returns the union data inside the Mutation as a StartTimerMutation
+func (t Mutation) AsStartTimerMutation() (StartTimerMutation, error) {
+	var body StartTimerMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromStartTimerMutation overwrites any union data inside the Mutation as the provided StartTimerMutation
+func (t *Mutation) FromStartTimerMutation(v StartTimerMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"startTimer"}`))
+	t.union = b
+	return err
+}
+
+// MergeStartTimerMutation performs a merge with any union data inside the Mutation, using the provided StartTimerMutation
+func (t *Mutation) MergeStartTimerMutation(v StartTimerMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"startTimer"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsStopTimerMutation returns the union data inside the Mutation as a StopTimerMutation
+func (t Mutation) AsStopTimerMutation() (StopTimerMutation, error) {
+	var body StopTimerMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromStopTimerMutation overwrites any union data inside the Mutation as the provided StopTimerMutation
+func (t *Mutation) FromStopTimerMutation(v StopTimerMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"stopTimer"}`))
+	t.union = b
+	return err
+}
+
+// MergeStopTimerMutation performs a merge with any union data inside the Mutation, using the provided StopTimerMutation
+func (t *Mutation) MergeStopTimerMutation(v StopTimerMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"stopTimer"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDiscardTimerMutation returns the union data inside the Mutation as a DiscardTimerMutation
+func (t Mutation) AsDiscardTimerMutation() (DiscardTimerMutation, error) {
+	var body DiscardTimerMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDiscardTimerMutation overwrites any union data inside the Mutation as the provided DiscardTimerMutation
+func (t *Mutation) FromDiscardTimerMutation(v DiscardTimerMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"discardTimer"}`))
+	t.union = b
+	return err
+}
+
+// MergeDiscardTimerMutation performs a merge with any union data inside the Mutation, using the provided DiscardTimerMutation
+func (t *Mutation) MergeDiscardTimerMutation(v DiscardTimerMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"discardTimer"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsAddProjectLinkMutation returns the union data inside the Mutation as a AddProjectLinkMutation
 func (t Mutation) AsAddProjectLinkMutation() (AddProjectLinkMutation, error) {
 	var body AddProjectLinkMutation
@@ -23355,6 +23798,8 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsDisableAgentMutation()
 	case "discardChangeSet":
 		return t.AsDiscardChangeSetMutation()
+	case "discardTimer":
+		return t.AsDiscardTimerMutation()
 	case "editComment":
 		return t.AsEditCommentMutation()
 	case "enableAgent":
@@ -23435,6 +23880,10 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsShipReleaseMutation()
 	case "snoozeNotifications":
 		return t.AsSnoozeNotificationsMutation()
+	case "startTimer":
+		return t.AsStartTimerMutation()
+	case "stopTimer":
+		return t.AsStopTimerMutation()
 	case "unarchiveField":
 		return t.AsUnarchiveFieldMutation()
 	case "unarchiveItem":
@@ -25085,6 +25534,27 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /teams/{teamId} (the `GetTeam` operationId).
 	GetTeam(ctx context.Context, teamId TeamId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetTimer Get the caller's running timer
+	//
+	// The timer of the caller, or of the person an agent or app acts for. timer is null when none is running, or when it runs on an item the caller can't see. permission.denied for an app acting for itself. Changed with startTimer, stopTimer and discardTimer. See specs/time-tracking.md.
+	//
+	// Corresponds with GET /timer (the `GetTimer` operationId).
+	GetTimer(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetTimesheet Get the time spent per person, project and day
+	//
+	// Adds up the worklogs on items the caller can see. Each row is one person (or agent) in one project, ordered by spent_by_actor_id and then project_id, with the days that have time on them. See specs/time-tracking.md.
+	//
+	// Corresponds with GET /timesheet (the `GetTimesheet` operationId).
+	GetTimesheet(ctx context.Context, params *GetTimesheetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListTimesheetEntries List the worklogs a timesheet adds up, latest day first
+	//
+	// The worklogs behind getTimesheet for the same parameters, each with its item. Ordered by spent_on, latest first, then by created_at and id, descending. See specs/time-tracking.md.
+	//
+	// Corresponds with GET /timesheet/entries (the `ListTimesheetEntries` operationId).
+	ListTimesheetEntries(ctx context.Context, params *ListTimesheetEntriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListViews List the saved views the caller can see
 	//
@@ -27381,6 +27851,57 @@ func (c *Client) ListTeams(ctx context.Context, params *ListTeamsParams, reqEdit
 // Corresponds with GET /teams/{teamId} (the `GetTeam` operationId).
 func (c *Client) GetTeam(ctx context.Context, teamId TeamId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetTeamRequest(c.Server, teamId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetTimer Get the caller's running timer
+//
+// The timer of the caller, or of the person an agent or app acts for. timer is null when none is running, or when it runs on an item the caller can't see. permission.denied for an app acting for itself. Changed with startTimer, stopTimer and discardTimer. See specs/time-tracking.md.
+//
+// Corresponds with GET /timer (the `GetTimer` operationId).
+func (c *Client) GetTimer(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetTimerRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetTimesheet Get the time spent per person, project and day
+//
+// Adds up the worklogs on items the caller can see. Each row is one person (or agent) in one project, ordered by spent_by_actor_id and then project_id, with the days that have time on them. See specs/time-tracking.md.
+//
+// Corresponds with GET /timesheet (the `GetTimesheet` operationId).
+func (c *Client) GetTimesheet(ctx context.Context, params *GetTimesheetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetTimesheetRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListTimesheetEntries List the worklogs a timesheet adds up, latest day first
+//
+// The worklogs behind getTimesheet for the same parameters, each with its item. Ordered by spent_on, latest first, then by created_at and id, descending. See specs/time-tracking.md.
+//
+// Corresponds with GET /timesheet/entries (the `ListTimesheetEntries` operationId).
+func (c *Client) ListTimesheetEntries(ctx context.Context, params *ListTimesheetEntriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListTimesheetEntriesRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -31999,6 +32520,221 @@ func NewGetTeamRequest(server string, teamId TeamId) (*http.Request, error) {
 	return req, nil
 }
 
+// NewGetTimerRequest constructs an http.Request for the GetTimer method
+func NewGetTimerRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/timer"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetTimesheetRequest constructs an http.Request for the GetTimesheet method
+func NewGetTimesheetRequest(server string, params *GetTimesheetParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/timesheet"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.ProjectId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "project_id", *params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SpentBy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "spent_by", *params.SpentBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListTimesheetEntriesRequest constructs an http.Request for the ListTimesheetEntries method
+func NewListTimesheetEntriesRequest(server string, params *ListTimesheetEntriesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/timesheet/entries"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.ProjectId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "project_id", *params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SpentBy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "spent_by", *params.SpentBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListViewsRequest constructs an http.Request for the ListViews method
 func NewListViewsRequest(server string, params *ListViewsParams) (*http.Request, error) {
 	var err error
@@ -33380,6 +34116,33 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /teams/{teamId} (the `GetTeam` operationId).
 	GetTeamWithResponse(ctx context.Context, teamId TeamId, reqEditors ...RequestEditorFn) (*GetTeamResponse, error)
+
+	// GetTimerWithResponse Get the caller's running timer
+	//
+	// The timer of the caller, or of the person an agent or app acts for. timer is null when none is running, or when it runs on an item the caller can't see. permission.denied for an app acting for itself. Changed with startTimer, stopTimer and discardTimer. See specs/time-tracking.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /timer (the `GetTimer` operationId).
+	GetTimerWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetTimerResponse, error)
+
+	// GetTimesheetWithResponse Get the time spent per person, project and day
+	//
+	// Adds up the worklogs on items the caller can see. Each row is one person (or agent) in one project, ordered by spent_by_actor_id and then project_id, with the days that have time on them. See specs/time-tracking.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /timesheet (the `GetTimesheet` operationId).
+	GetTimesheetWithResponse(ctx context.Context, params *GetTimesheetParams, reqEditors ...RequestEditorFn) (*GetTimesheetResponse, error)
+
+	// ListTimesheetEntriesWithResponse List the worklogs a timesheet adds up, latest day first
+	//
+	// The worklogs behind getTimesheet for the same parameters, each with its item. Ordered by spent_on, latest first, then by created_at and id, descending. See specs/time-tracking.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /timesheet/entries (the `ListTimesheetEntries` operationId).
+	ListTimesheetEntriesWithResponse(ctx context.Context, params *ListTimesheetEntriesParams, reqEditors ...RequestEditorFn) (*ListTimesheetEntriesResponse, error)
 
 	// ListViewsWithResponse List the saved views the caller can see
 	//
@@ -38928,6 +39691,174 @@ func (r GetTeamResponse) ContentType() string {
 	return ""
 }
 
+type GetTimerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Timer nullable.Nullable[WorkTimer] `json:"timer"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetTimerResponse) GetJSON200() *struct {
+	Timer nullable.Nullable[WorkTimer] `json:"timer"`
+} {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetTimerResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r GetTimerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetTimerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetTimerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetTimerResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetTimesheetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Timesheet
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetTimesheetResponse) GetJSON200() *Timesheet {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r GetTimesheetResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetTimesheetResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r GetTimesheetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetTimesheetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetTimesheetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetTimesheetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListTimesheetEntriesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Entries    []TimesheetEntry          `json:"entries"`
+		NextCursor nullable.Nullable[string] `json:"next_cursor"`
+	}
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListTimesheetEntriesResponse) GetJSON200() *struct {
+	Entries    []TimesheetEntry          `json:"entries"`
+	NextCursor nullable.Nullable[string] `json:"next_cursor"`
+} {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListTimesheetEntriesResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListTimesheetEntriesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ListTimesheetEntriesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListTimesheetEntriesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListTimesheetEntriesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListTimesheetEntriesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListViewsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -40988,6 +41919,51 @@ func (c *ClientWithResponses) GetTeamWithResponse(ctx context.Context, teamId Te
 		return nil, err
 	}
 	return ParseGetTeamResponse(rsp)
+}
+
+// GetTimerWithResponse Get the caller's running timer
+//
+// The timer of the caller, or of the person an agent or app acts for. timer is null when none is running, or when it runs on an item the caller can't see. permission.denied for an app acting for itself. Changed with startTimer, stopTimer and discardTimer. See specs/time-tracking.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /timer (the `GetTimer` operationId).
+func (c *ClientWithResponses) GetTimerWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetTimerResponse, error) {
+	rsp, err := c.GetTimer(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetTimerResponse(rsp)
+}
+
+// GetTimesheetWithResponse Get the time spent per person, project and day
+//
+// Adds up the worklogs on items the caller can see. Each row is one person (or agent) in one project, ordered by spent_by_actor_id and then project_id, with the days that have time on them. See specs/time-tracking.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /timesheet (the `GetTimesheet` operationId).
+func (c *ClientWithResponses) GetTimesheetWithResponse(ctx context.Context, params *GetTimesheetParams, reqEditors ...RequestEditorFn) (*GetTimesheetResponse, error) {
+	rsp, err := c.GetTimesheet(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetTimesheetResponse(rsp)
+}
+
+// ListTimesheetEntriesWithResponse List the worklogs a timesheet adds up, latest day first
+//
+// The worklogs behind getTimesheet for the same parameters, each with its item. Ordered by spent_on, latest first, then by created_at and id, descending. See specs/time-tracking.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /timesheet/entries (the `ListTimesheetEntries` operationId).
+func (c *ClientWithResponses) ListTimesheetEntriesWithResponse(ctx context.Context, params *ListTimesheetEntriesParams, reqEditors ...RequestEditorFn) (*ListTimesheetEntriesResponse, error) {
+	rsp, err := c.ListTimesheetEntries(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListTimesheetEntriesResponse(rsp)
 }
 
 // ListViewsWithResponse List the saved views the caller can see
@@ -45073,6 +46049,124 @@ func ParseGetTeamResponse(rsp *http.Response) (*GetTeamResponse, error) {
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetTimerResponse parses an HTTP response from a GetTimerWithResponse call
+func ParseGetTimerResponse(rsp *http.Response) (*GetTimerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetTimerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Timer nullable.Nullable[WorkTimer] `json:"timer"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetTimesheetResponse parses an HTTP response from a GetTimesheetWithResponse call
+func ParseGetTimesheetResponse(rsp *http.Response) (*GetTimesheetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetTimesheetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Timesheet
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListTimesheetEntriesResponse parses an HTTP response from a ListTimesheetEntriesWithResponse call
+func ParseListTimesheetEntriesResponse(rsp *http.Response) (*ListTimesheetEntriesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListTimesheetEntriesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Entries    []TimesheetEntry          `json:"entries"`
+			NextCursor nullable.Nullable[string] `json:"next_cursor"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
 
 	}
 
