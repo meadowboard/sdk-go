@@ -165,3 +165,38 @@ func TestCommitsAndBranches(t *testing.T) {
 		t.Errorf("links = %+v", st.links)
 	}
 }
+
+type prStore struct{ memStore }
+
+func (m *prStore) PullRequestLinks(_ context.Context, repo, number string) ([]Link, error) {
+	var out []Link
+	for _, l := range m.links {
+		if l.Kind == PullRequest && l.Repository == repo && l.Ref == number {
+			out = append(out, l)
+		}
+	}
+	return out, nil
+}
+
+func TestLinkPullRequest_LinksAnItemItDoesNotNameAndStaysUpToDate(t *testing.T) {
+	l, a, _ := newLinker(t, todo)
+	st := &prStore{}
+	l.Store = st
+	pr := PullRequestEvent{Repository: "octo/hello", Number: 5, URL: "https://github.com/octo/hello/pull/5", Title: "Fix the crash", State: "open"}
+	if err := l.LinkPullRequest(context.Background(), itemID, pr); err != nil {
+		t.Fatal(err)
+	}
+	if len(st.links) != 1 || st.links[0].ItemID != itemID || st.links[0].State != "open" {
+		t.Fatalf("links = %+v", st.links)
+	}
+	pr.State = "merged"
+	if err := l.PullRequest(context.Background(), pr); err != nil {
+		t.Fatal(err)
+	}
+	if len(st.links) != 1 || st.links[0].State != "merged" {
+		t.Errorf("links after the merge = %+v", st.links)
+	}
+	if len(a.mutations) != 0 {
+		t.Errorf("a pull request that closes nothing proposed %v", a.mutations)
+	}
+}

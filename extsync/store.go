@@ -12,8 +12,8 @@ import (
 type LinkState string
 
 const (
-	// Pending: the issue was proposed as a new item and a person hasn't
-	// decided yet.
+	// Pending: the issue was proposed as a new item, or RequestLink asked
+	// to link it with an existing one, and a person hasn't decided yet.
 	Pending LinkState = "pending"
 	// Linked: the item and the issue are kept in sync.
 	Linked LinkState = "linked"
@@ -54,11 +54,19 @@ type Link struct {
 	// Synced is the last state both sides agreed on.
 	Synced State
 	// Proposed is the issue's state as last proposed, so the same change
-	// isn't proposed twice.
+	// isn't proposed twice. It is nil for a Pending link that RequestLink
+	// made.
 	Proposed *State
 	// Proposals are the Syncer's open proposals for this link.
 	Proposals []Proposal
 }
+
+// live says that the link is in use or may still be.
+func (l *Link) live() bool { return l.State == Linked || l.State == Pending }
+
+// requested says that the link waits for the approval of a RequestLink. A
+// Pending link that proposes a new item has a Proposed state.
+func (l *Link) requested() bool { return l.State == Pending && l.Proposed == nil }
 
 // Store keeps the Syncer's state. Lookups return nil and no error when
 // nothing matches. The Syncer calls a Store from one goroutine at a time.

@@ -235,10 +235,8 @@ func (s *Syncer) handleEvent(ctx context.Context, ev events.Event) error {
 		return s.commentCreated(ctx, ev)
 	case "item.deleted", "access.revoked":
 		return s.unlink(ctx, ev)
-	case "proposal.approved", "proposal.superseded":
-		return s.proposalClosed(ctx, ev.Subject.Id, false)
-	case "proposal.rejected":
-		return s.proposalClosed(ctx, ev.Subject.Id, true)
+	case "proposal.approved", "proposal.superseded", "proposal.rejected":
+		return s.proposalClosed(ctx, ev.Subject.Id, ev.Type)
 	case "status.created", "status.updated", "status.deleted":
 		if ev.Subject.ProjectId != nil {
 			delete(s.statuses, *ev.Subject.ProjectId)
@@ -254,6 +252,9 @@ func (s *Syncer) itemChanged(ctx context.Context, ev events.Event) error {
 	link, err := s.Store.LinkByItem(ctx, ev.Subject.Id)
 	if err != nil {
 		return err
+	}
+	if link != nil && link.requested() {
+		return nil // starts when its proposal is approved
 	}
 	if link == nil {
 		if ev.Type != "item.created" || ev.Actor.Id == s.self || ev.Subject.ProjectId == nil {
@@ -444,7 +445,12 @@ func (s *Syncer) issueChanged(ctx context.Context, key string) error {
 	if err != nil {
 		return err
 	}
+	return s.proposeChanges(ctx, link, item, local, remote)
+}
 
+// proposeChanges proposes what changed in the issue since the last agreed
+// state, and stores the link.
+func (s *Syncer) proposeChanges(ctx context.Context, link *Link, item *gen.Item, local State, remote *Issue) error {
 	var changed []Field
 	for _, f := range Fields {
 		l, r, synced := get(local, f), get(remote.State, f), get(link.Synced, f)
@@ -553,15 +559,18 @@ func (s *Syncer) propose(ctx context.Context, name string, args any, rationale s
 	return id, nil
 }
 
-func (s *Syncer) proposalClosed(ctx context.Context, proposalID uuid.UUID, rejected bool) error {
+func (s *Syncer) proposalClosed(ctx context.Context, proposalID uuid.UUID, event string) error {
 	link, err := s.Store.LinkByProposal(ctx, proposalID)
 	if err != nil || link == nil {
 		return err
 	}
+	if link.requested() {
+		return s.requestClosed(ctx, link, event == "proposal.approved")
+	}
 	i := slices.IndexFunc(link.Proposals, func(p Proposal) bool { return p.ID == proposalID })
 	fields := link.Proposals[i].Fields
 	link.Proposals = slices.Delete(link.Proposals, i, i+1)
-	if !rejected {
+	if event != "proposal.rejected" {
 		return s.Store.PutLink(ctx, link)
 	}
 	if link.State == Pending {
@@ -724,7 +733,11 @@ func (s *Syncer) setIssueFields(ctx context.Context, link *Link) error {
 var errItemGone = errors.New("extsync: item gone")
 
 func (s *Syncer) item(ctx context.Context, id uuid.UUID) (*gen.Item, error) {
-	res, err := s.Client.GetItemWithResponse(ctx, id)
+	return readItem(ctx, s.Client, id)
+}
+
+func readItem(ctx context.Context, c *meadowboard.Client, id uuid.UUID) (*gen.Item, error) {
+	res, err := c.GetItemWithResponse(ctx, id)
 	if err == nil {
 		err = meadowboard.CheckResponse(res.HTTPResponse, res.Body)
 	}
@@ -841,20 +854,7 @@ func (s *Syncer) actorName(ctx context.Context, id uuid.UUID) (string, error) {
 	return s.names[id], nil
 }
 
-func check(res *mutations.Result, err error) error {
-	if err != nil {
-		return err
-	}
-	switch res.Status {
-	case mutations.Applied, mutations.Proposed:
-		return nil
-	}
-	reason := ""
-	if res.ReasonKey != nil {
-		reason = *res.ReasonKey
-	}
-	return fmt.Errorf("mutation %s: %s", res.Status, reason)
-}
+func check(res *mutations.Result, err error) error { return mutations.Check(res, err) }
 
 func get(s State, f Field) State {
 	switch f {

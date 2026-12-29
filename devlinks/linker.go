@@ -57,6 +57,14 @@ type Store interface {
 	DevLinks(ctx context.Context, itemID uuid.UUID) ([]Link, error)
 }
 
+// PullRequestStore is a Store that also finds the links of one pull
+// request. With it, a pull request linked with LinkPullRequest stays up to
+// date although it doesn't name the item.
+type PullRequestStore interface {
+	Store
+	PullRequestLinks(ctx context.Context, repository, number string) ([]Link, error)
+}
+
 // Messages writes the text the Linker puts on proposals.
 type Messages interface {
 	// MergedRationale says that a merged pull request closes the item.
@@ -104,15 +112,7 @@ type Linker struct {
 func (l *Linker) PullRequest(ctx context.Context, pr PullRequestEvent) error {
 	l.mu.Lock()
 	defer l.mu.Unlock()
-	link := Link{
-		Kind:       PullRequest,
-		Repository: pr.Repository,
-		Ref:        fmt.Sprint(pr.Number),
-		URL:        pr.URL,
-		Title:      pr.Title,
-		State:      pr.State,
-		UpdatedAt:  pr.UpdatedAt,
-	}
+	link := pullRequestLink(pr)
 	refs := Refs(pr.Title + "\n" + pr.Branch + "\n" + pr.Body)
 	closing := ClosingRefs(pr.Title + "\n" + pr.Body)
 	for _, ref := range refs {
@@ -133,7 +133,44 @@ func (l *Linker) PullRequest(ctx context.Context, pr PullRequestEvent) error {
 			}
 		}
 	}
+	store, ok := l.Store.(PullRequestStore)
+	if !ok {
+		return nil
+	}
+	links, err := store.PullRequestLinks(ctx, link.Repository, link.Ref)
+	if err != nil {
+		return err
+	}
+	for _, old := range links {
+		link.ItemID = old.ItemID
+		if err := store.PutDevLink(ctx, link); err != nil {
+			return err
+		}
+	}
 	return nil
+}
+
+// LinkPullRequest links a pull request with an item it doesn't name. The
+// caller has checked that whoever asks may see the item. It never proposes a
+// change of the item.
+func (l *Linker) LinkPullRequest(ctx context.Context, itemID uuid.UUID, pr PullRequestEvent) error {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	link := pullRequestLink(pr)
+	link.ItemID = itemID
+	return l.Store.PutDevLink(ctx, link)
+}
+
+func pullRequestLink(pr PullRequestEvent) Link {
+	return Link{
+		Kind:       PullRequest,
+		Repository: pr.Repository,
+		Ref:        fmt.Sprint(pr.Number),
+		URL:        pr.URL,
+		Title:      pr.Title,
+		State:      pr.State,
+		UpdatedAt:  pr.UpdatedAt,
+	}
 }
 
 // BranchCreated records a new branch.
