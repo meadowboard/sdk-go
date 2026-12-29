@@ -2934,6 +2934,24 @@ func (e DeleteWorklogMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for DeletedContentKind.
+const (
+	DeletedContentKindComment DeletedContentKind = "comment"
+	DeletedContentKindItem    DeletedContentKind = "item"
+)
+
+// Valid indicates whether the value is a known member of the DeletedContentKind enum.
+func (e DeletedContentKind) Valid() bool {
+	switch e {
+	case DeletedContentKindComment:
+		return true
+	case DeletedContentKindItem:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DisableAgentMutationName.
 const (
 	DisableAgentMutationNameDisableAgent DisableAgentMutationName = "disableAgent"
@@ -3084,6 +3102,96 @@ func (e EnableAgentMutationVersion) Valid() bool {
 	}
 }
 
+// Defines values for EraseCommentMutationName.
+const (
+	EraseCommentMutationNameEraseComment EraseCommentMutationName = "eraseComment"
+)
+
+// Valid indicates whether the value is a known member of the EraseCommentMutationName enum.
+func (e EraseCommentMutationName) Valid() bool {
+	switch e {
+	case EraseCommentMutationNameEraseComment:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EraseCommentMutationVersion.
+const (
+	EraseCommentMutationVersionN1 EraseCommentMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the EraseCommentMutationVersion enum.
+func (e EraseCommentMutationVersion) Valid() bool {
+	switch e {
+	case EraseCommentMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EraseItemMutationName.
+const (
+	EraseItemMutationNameEraseItem EraseItemMutationName = "eraseItem"
+)
+
+// Valid indicates whether the value is a known member of the EraseItemMutationName enum.
+func (e EraseItemMutationName) Valid() bool {
+	switch e {
+	case EraseItemMutationNameEraseItem:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EraseItemMutationVersion.
+const (
+	EraseItemMutationVersionN1 EraseItemMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the EraseItemMutationVersion enum.
+func (e EraseItemMutationVersion) Valid() bool {
+	switch e {
+	case EraseItemMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ErasePersonMutationName.
+const (
+	ErasePersonMutationNameErasePerson ErasePersonMutationName = "erasePerson"
+)
+
+// Valid indicates whether the value is a known member of the ErasePersonMutationName enum.
+func (e ErasePersonMutationName) Valid() bool {
+	switch e {
+	case ErasePersonMutationNameErasePerson:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ErasePersonMutationVersion.
+const (
+	ErasePersonMutationVersionN1 ErasePersonMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the ErasePersonMutationVersion enum.
+func (e ErasePersonMutationVersion) Valid() bool {
+	switch e {
+	case ErasePersonMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EstimateScale.
 const (
 	Fibonacci EstimateScale = "fibonacci"
@@ -3211,6 +3319,7 @@ const (
 	EventTypeActorCreated                   EventType = "actor.created"
 	EventTypeActorDisabled                  EventType = "actor.disabled"
 	EventTypeActorEnabled                   EventType = "actor.enabled"
+	EventTypeActorErased                    EventType = "actor.erased"
 	EventTypeAgentClientSecretCreated       EventType = "agent.client_secret_created"
 	EventTypeAgentPaused                    EventType = "agent.paused"
 	EventTypeAgentResumed                   EventType = "agent.resumed"
@@ -3235,6 +3344,7 @@ const (
 	EventTypeCommentCreated                 EventType = "comment.created"
 	EventTypeCommentDeleted                 EventType = "comment.deleted"
 	EventTypeCommentEdited                  EventType = "comment.edited"
+	EventTypeCommentErased                  EventType = "comment.erased"
 	EventTypeCommentReactionAdded           EventType = "comment.reaction_added"
 	EventTypeCommentReactionRemoved         EventType = "comment.reaction_removed"
 	EventTypeCommentResolved                EventType = "comment.resolved"
@@ -3268,6 +3378,7 @@ const (
 	EventTypeItemDeleted                    EventType = "item.deleted"
 	EventTypeItemDueSoon                    EventType = "item.due_soon"
 	EventTypeItemEmbargoEnded               EventType = "item.embargo_ended"
+	EventTypeItemErased                     EventType = "item.erased"
 	EventTypeItemLinkAdded                  EventType = "item.link_added"
 	EventTypeItemLinkRemoved                EventType = "item.link_removed"
 	EventTypeItemOverdue                    EventType = "item.overdue"
@@ -3295,6 +3406,7 @@ const (
 	EventTypePreferencesChanged             EventType = "preferences.changed"
 	EventTypeProjectArchived                EventType = "project.archived"
 	EventTypeProjectCreated                 EventType = "project.created"
+	EventTypeProjectErasureHoldChanged      EventType = "project.erasure_hold_changed"
 	EventTypeProjectFollowChanged           EventType = "project.follow_changed"
 	EventTypeProjectLinkAdded               EventType = "project_link.added"
 	EventTypeProjectLinkRemoved             EventType = "project_link.removed"
@@ -3346,6 +3458,8 @@ func (e EventType) Valid() bool {
 		return true
 	case EventTypeActorEnabled:
 		return true
+	case EventTypeActorErased:
+		return true
 	case EventTypeAgentClientSecretCreated:
 		return true
 	case EventTypeAgentPaused:
@@ -3393,6 +3507,8 @@ func (e EventType) Valid() bool {
 	case EventTypeCommentDeleted:
 		return true
 	case EventTypeCommentEdited:
+		return true
+	case EventTypeCommentErased:
 		return true
 	case EventTypeCommentReactionAdded:
 		return true
@@ -3460,6 +3576,8 @@ func (e EventType) Valid() bool {
 		return true
 	case EventTypeItemEmbargoEnded:
 		return true
+	case EventTypeItemErased:
+		return true
 	case EventTypeItemLinkAdded:
 		return true
 	case EventTypeItemLinkRemoved:
@@ -3513,6 +3631,8 @@ func (e EventType) Valid() bool {
 	case EventTypeProjectArchived:
 		return true
 	case EventTypeProjectCreated:
+		return true
+	case EventTypeProjectErasureHoldChanged:
 		return true
 	case EventTypeProjectFollowChanged:
 		return true
@@ -5038,6 +5158,9 @@ const (
 	MutationNameDiscardTimer               MutationName = "discardTimer"
 	MutationNameEditComment                MutationName = "editComment"
 	MutationNameEnableAgent                MutationName = "enableAgent"
+	MutationNameEraseComment               MutationName = "eraseComment"
+	MutationNameEraseItem                  MutationName = "eraseItem"
+	MutationNameErasePerson                MutationName = "erasePerson"
 	MutationNameFollowProject              MutationName = "followProject"
 	MutationNameGrantItemAccess            MutationName = "grantItemAccess"
 	MutationNameInviteMember               MutationName = "inviteMember"
@@ -5069,6 +5192,7 @@ const (
 	MutationNameRevokeItemAccess           MutationName = "revokeItemAccess"
 	MutationNameSetConfidential            MutationName = "setConfidential"
 	MutationNameSetCustomFieldValue        MutationName = "setCustomFieldValue"
+	MutationNameSetErasureHold             MutationName = "setErasureHold"
 	MutationNameSetFavorites               MutationName = "setFavorites"
 	MutationNameSetItemRecurrence          MutationName = "setItemRecurrence"
 	MutationNameSetNotificationPreferences MutationName = "setNotificationPreferences"
@@ -5216,6 +5340,12 @@ func (e MutationName) Valid() bool {
 		return true
 	case MutationNameEnableAgent:
 		return true
+	case MutationNameEraseComment:
+		return true
+	case MutationNameEraseItem:
+		return true
+	case MutationNameErasePerson:
+		return true
 	case MutationNameFollowProject:
 		return true
 	case MutationNameGrantItemAccess:
@@ -5277,6 +5407,8 @@ func (e MutationName) Valid() bool {
 	case MutationNameSetConfidential:
 		return true
 	case MutationNameSetCustomFieldValue:
+		return true
+	case MutationNameSetErasureHold:
 		return true
 	case MutationNameSetFavorites:
 		return true
@@ -6804,6 +6936,36 @@ const (
 func (e SetCustomFieldValueMutationVersion) Valid() bool {
 	switch e {
 	case SetCustomFieldValueMutationVersionN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SetErasureHoldMutationName.
+const (
+	SetErasureHoldMutationNameSetErasureHold SetErasureHoldMutationName = "setErasureHold"
+)
+
+// Valid indicates whether the value is a known member of the SetErasureHoldMutationName enum.
+func (e SetErasureHoldMutationName) Valid() bool {
+	switch e {
+	case SetErasureHoldMutationNameSetErasureHold:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SetErasureHoldMutationVersion.
+const (
+	SetErasureHoldMutationVersionN1 SetErasureHoldMutationVersion = 1
+)
+
+// Valid indicates whether the value is a known member of the SetErasureHoldMutationVersion enum.
+func (e SetErasureHoldMutationVersion) Valid() bool {
+	switch e {
+	case SetErasureHoldMutationVersionN1:
 		return true
 	default:
 		return false
@@ -8871,9 +9033,12 @@ type AccessRevokedPayloadReason string
 
 // Actor defines model for Actor.
 type Actor struct {
-	DisplayName string             `json:"display_name"`
-	Id          openapi_types.UUID `json:"id"`
-	Kind        ActorKind          `json:"kind"`
+	DisplayName string `json:"display_name"`
+
+	// Erased Present and true when the person's data was erased (specs/erasure.md). display_name is then a placeholder in the workspace's default language; clients show their own translation instead.
+	Erased *bool              `json:"erased,omitempty"`
+	Id     openapi_types.UUID `json:"id"`
+	Kind   ActorKind          `json:"kind"`
 }
 
 // ActorKind defines model for Actor.Kind.
@@ -8891,12 +9056,20 @@ type ActorDisabledPayload = map[string]any
 // ActorEnabledPayload Payload of `actor.enabled`.
 type ActorEnabledPayload = map[string]any
 
+// ActorErasedPayload Payload of `actor.erased`. The person's data was erased (specs/erasure.md). Holds none of it.
+type ActorErasedPayload struct {
+	Actor Actor `json:"actor"`
+}
+
 // ActorListEntry defines model for ActorListEntry.
 type ActorListEntry struct {
-	DisplayName string               `json:"display_name"`
-	Id          openapi_types.UUID   `json:"id"`
-	Kind        ActorListEntryKind   `json:"kind"`
-	Status      ActorListEntryStatus `json:"status"`
+	DisplayName string `json:"display_name"`
+
+	// Erased Present and true when the person's data was erased (specs/erasure.md). display_name is then a placeholder in the workspace's default language; clients show their own translation instead.
+	Erased *bool                `json:"erased,omitempty"`
+	Id     openapi_types.UUID   `json:"id"`
+	Kind   ActorListEntryKind   `json:"kind"`
+	Status ActorListEntryStatus `json:"status"`
 }
 
 // ActorListEntryKind defines model for ActorListEntry.Kind.
@@ -10758,6 +10931,11 @@ type CommentEditedPayload struct {
 	EditedAt time.Time `json:"edited_at"`
 }
 
+// CommentErasedPayload Payload of `comment.erased`. The text of a deleted comment was erased from the event log (specs/erasure.md).
+type CommentErasedPayload struct {
+	ItemId openapi_types.UUID `json:"item_id"`
+}
+
 // CommentReactionPayload Payload of `comment.reaction_added` and `comment.reaction_removed`.
 type CommentReactionPayload struct {
 	// ActorId Who reacted. For a live reaction this is the event's `actor_id`; an import is written by the importer on behalf of the original actors.
@@ -12259,6 +12437,38 @@ type DeleteWorklogMutationName string
 // DeleteWorklogMutationVersion defines model for DeleteWorklogMutation.Version.
 type DeleteWorklogMutationVersion int
 
+// DeletedContent A deleted item or comment that the event log remembers. See specs/erasure.md.
+type DeletedContent struct {
+	// AuthorId The actor that created it.
+	AuthorId  openapi_types.UUID `json:"author_id"`
+	DeletedAt time.Time          `json:"deleted_at"`
+	DeletedBy openapi_types.UUID `json:"deleted_by"`
+
+	// ErasedAt When its text was erased.
+	ErasedAt nullable.Nullable[time.Time]          `json:"erased_at"`
+	ErasedBy nullable.Nullable[openapi_types.UUID] `json:"erased_by"`
+
+	// Held Whether an erasure hold keeps it from being erased.
+	Held bool               `json:"held"`
+	Id   openapi_types.UUID `json:"id"`
+
+	// ItemId The item of a comment. Null for an item.
+	ItemId nullable.Nullable[openapi_types.UUID] `json:"item_id"`
+	Kind   DeletedContentKind                    `json:"kind"`
+
+	// ProjectId The project it was in when it was deleted.
+	ProjectId openapi_types.UUID `json:"project_id"`
+
+	// Reference The reference of the item, or of the comment's item, such as MEAD-42.
+	Reference string `json:"reference"`
+
+	// Title The item's last title. Null for a comment and once the text was erased.
+	Title nullable.Nullable[string] `json:"title"`
+}
+
+// DeletedContentKind defines model for DeletedContent.Kind.
+type DeletedContentKind string
+
 // DisableAgentArgs Disable an agent and revoke its credentials. See specs/mutations/disableAgent.md.
 type DisableAgentArgs struct {
 	// AgentId The agent's actor id.
@@ -12470,6 +12680,120 @@ type EnableAgentMutationName string
 // EnableAgentMutationVersion defines model for EnableAgentMutation.Version.
 type EnableAgentMutationVersion int
 
+// EraseCommentArgs Erase the text of a deleted comment from the event log. See specs/mutations/eraseComment.md.
+type EraseCommentArgs struct {
+	// CommentId The deleted comment.
+	CommentId openapi_types.UUID `json:"comment_id"`
+}
+
+// EraseCommentMutation defines model for EraseCommentMutation.
+type EraseCommentMutation struct {
+	// Args Erase the text of a deleted comment from the event log. See specs/mutations/eraseComment.md.
+	Args EraseCommentArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                  `json:"issued_at,omitempty"`
+	Name     EraseCommentMutationName    `json:"name"`
+	Version  EraseCommentMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// EraseCommentMutationName defines model for EraseCommentMutation.Name.
+type EraseCommentMutationName string
+
+// EraseCommentMutationVersion defines model for EraseCommentMutation.Version.
+type EraseCommentMutationVersion int
+
+// EraseItemArgs Erase the text of a deleted item from the event log. See specs/mutations/eraseItem.md.
+type EraseItemArgs struct {
+	// ItemId The deleted item.
+	ItemId openapi_types.UUID `json:"item_id"`
+}
+
+// EraseItemMutation defines model for EraseItemMutation.
+type EraseItemMutation struct {
+	// Args Erase the text of a deleted item from the event log. See specs/mutations/eraseItem.md.
+	Args EraseItemArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time               `json:"issued_at,omitempty"`
+	Name     EraseItemMutationName    `json:"name"`
+	Version  EraseItemMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// EraseItemMutationName defines model for EraseItemMutation.Name.
+type EraseItemMutationName string
+
+// EraseItemMutationVersion defines model for EraseItemMutation.Version.
+type EraseItemMutationVersion int
+
+// ErasePersonArgs Erase the personal data of someone who left the workspace. See specs/mutations/erasePerson.md.
+type ErasePersonArgs struct {
+	// ActorId The person's human actor.
+	ActorId openapi_types.UUID `json:"actor_id"`
+}
+
+// ErasePersonMutation defines model for ErasePersonMutation.
+type ErasePersonMutation struct {
+	// Args Erase the personal data of someone who left the workspace. See specs/mutations/erasePerson.md.
+	Args ErasePersonArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                 `json:"issued_at,omitempty"`
+	Name     ErasePersonMutationName    `json:"name"`
+	Version  ErasePersonMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// ErasePersonMutationName defines model for ErasePersonMutation.Name.
+type ErasePersonMutationName string
+
+// ErasePersonMutationVersion defines model for ErasePersonMutation.Version.
+type ErasePersonMutationVersion int
+
+// ErasureHold A project whose content can't be erased for now. See specs/erasure.md.
+type ErasureHold struct {
+	HeldAt time.Time `json:"held_at"`
+
+	// HeldBy The owner who set the hold.
+	HeldBy    openapi_types.UUID `json:"held_by"`
+	ProjectId openapi_types.UUID `json:"project_id"`
+}
+
 // EstimateScale How a project sizes its items, and so which values an item's `estimate` may take. `points` and `hours` take 0–1000; `fibonacci` takes 0, 1, 2, 3, 5, 8, 13, 21, 34, 55 and 89; `tshirt` takes 1–6, shown as XS, S, M, L, XL and XXL. New estimates outside the scale are rejected with `item.estimate_not_in_scale`; changing the scale keeps existing estimates. Always present in responses and events; export documents written before estimate scales existed leave it out, and those projects import with `points`. See specs/data-model.md.
 type EstimateScale string
 
@@ -12479,7 +12803,10 @@ type Event struct {
 
 	// AutomationId Present when an automation's run caused the event (specs/automations.md).
 	AutomationId *openapi_types.UUID `json:"automation_id,omitempty"`
-	Id           openapi_types.UUID  `json:"id"`
+
+	// ErasedAt Present when the event's text was erased, with the time it was (specs/erasure.md). Text fields in the payload are then empty strings or null; everything else is as it was.
+	ErasedAt *time.Time         `json:"erased_at,omitempty"`
+	Id       openapi_types.UUID `json:"id"`
 
 	// ImportId Present when the event was written by an import, or, with `imported`, brought in by one (specs/export.md).
 	ImportId *openapi_types.UUID `json:"import_id,omitempty"`
@@ -12569,10 +12896,13 @@ type ExportCreatedPayload struct {
 type ExportDocument struct {
 	// Actors Every actor the document refers to. Never emails, credentials or secrets.
 	Actors []struct {
-		DisplayName string                     `json:"display_name"`
-		Id          openapi_types.UUID         `json:"id"`
-		Kind        ExportDocumentActorsKind   `json:"kind"`
-		Status      ExportDocumentActorsStatus `json:"status"`
+		DisplayName string `json:"display_name"`
+
+		// Erased Present and true when the person's data was erased (specs/erasure.md). display_name is then a placeholder in the workspace's default language; clients show their own translation instead.
+		Erased *bool                      `json:"erased,omitempty"`
+		Id     openapi_types.UUID         `json:"id"`
+		Kind   ExportDocumentActorsKind   `json:"kind"`
+		Status ExportDocumentActorsStatus `json:"status"`
 	} `json:"actors"`
 	Attachments []Attachment `json:"attachments"`
 	Comments    []Comment    `json:"comments"`
@@ -12975,7 +13305,8 @@ type InvitationAcceptedPayload struct {
 
 // InvitationCreatedPayload Payload of `invitation.created`. Visible to owners and admins only, because it contains an email address.
 type InvitationCreatedPayload struct {
-	Email     openapi_types.Email          `json:"email"`
+	// Email The address the invitation was sent to. Empty once the person's data was erased (specs/erasure.md).
+	Email     string                       `json:"email"`
 	ExpiresAt time.Time                    `json:"expires_at"`
 	Role      InvitationCreatedPayloadRole `json:"role"`
 }
@@ -13135,6 +13466,9 @@ type ItemEmbargoEndedPayload struct {
 	// EmbargoUntil The embargo that ended. The item itself is unchanged, so its version stays the same.
 	EmbargoUntil time.Time `json:"embargo_until"`
 }
+
+// ItemErasedPayload Payload of `item.erased`. The text of a deleted item was erased from the event log (specs/erasure.md). Carries no content.
+type ItemErasedPayload = map[string]any
 
 // ItemFilter An item filter: a group (all, any, not) or a condition. The fields,
 // operators, values and limits are defined in specs/filters.md; this
@@ -14416,6 +14750,12 @@ type ProjectCreatedPayload struct {
 	Statuses []Status `json:"statuses"`
 }
 
+// ProjectErasureHoldChangedPayload Payload of `project.erasure_hold_changed`.
+type ProjectErasureHoldChangedPayload struct {
+	// Held Whether content of the project is kept from being erased (specs/erasure.md).
+	Held bool `json:"held"`
+}
+
 // ProjectFollowChangedPayload Payload of `project.follow_changed`. Delivered only to the person who chose.
 type ProjectFollowChangedPayload struct {
 	Following bool `json:"following"`
@@ -15529,6 +15869,44 @@ type SetCustomFieldValueMutationName string
 
 // SetCustomFieldValueMutationVersion defines model for SetCustomFieldValueMutation.Version.
 type SetCustomFieldValueMutationVersion int
+
+// SetErasureHoldArgs Forbid or allow erasing content of a project. See specs/mutations/setErasureHold.md.
+type SetErasureHoldArgs struct {
+	// Held Whether content of the project is kept from being erased.
+	Held bool `json:"held"`
+
+	// ProjectId The project.
+	ProjectId openapi_types.UUID `json:"project_id"`
+}
+
+// SetErasureHoldMutation defines model for SetErasureHoldMutation.
+type SetErasureHoldMutation struct {
+	// Args Forbid or allow erasing content of a project. See specs/mutations/setErasureHold.md.
+	Args SetErasureHoldArgs `json:"args"`
+
+	// Base What the client based the mutation on, for the three-way check. Omit for last-writer-wins.
+	Base *MutationBase `json:"base,omitempty"`
+
+	// ClientMutationId Client-generated UUIDv7. Resending a mutation with the same id returns the original result.
+	ClientMutationId openapi_types.UUID `json:"client_mutation_id"`
+
+	// Evidence What an agent or app offers as proof for a change. Shown to reviewers; never trusted for permission decisions.
+	Evidence *Evidence `json:"evidence,omitempty"`
+
+	// IssuedAt When the client issued the mutation. Informational; the server orders by arrival.
+	IssuedAt *time.Time                    `json:"issued_at,omitempty"`
+	Name     SetErasureHoldMutationName    `json:"name"`
+	Version  SetErasureHoldMutationVersion `json:"version"`
+
+	// ViaApp Set only by a signed-in user's client when the mutation was requested by an installed app through the app bridge (specs/app-bridge.md): the app's actor id. The server then records the app as the actor and the user as on_behalf_of, and requires both the user's permissions and the app's granted scopes.
+	ViaApp *openapi_types.UUID `json:"via_app,omitempty"`
+}
+
+// SetErasureHoldMutationName defines model for SetErasureHoldMutation.Name.
+type SetErasureHoldMutationName string
+
+// SetErasureHoldMutationVersion defines model for SetErasureHoldMutation.Version.
+type SetErasureHoldMutationVersion int
 
 // SetFavoritesArgs Replace the caller's favourites. See specs/mutations/setFavorites.md.
 type SetFavoritesArgs struct {
@@ -18067,6 +18445,22 @@ type ListChangeSetsParams struct {
 
 // ListChangeSetsParamsStatus defines parameters for ListChangeSets.
 type ListChangeSetsParamsStatus string
+
+// ListDeletedContentParams defines parameters for ListDeletedContent.
+type ListDeletedContentParams struct {
+	// ProjectId Only content that was in this project when it was deleted.
+	ProjectId *openapi_types.UUID `form:"project_id,omitempty" json:"project_id,omitempty"`
+
+	// AuthorId Only content this actor created.
+	AuthorId *openapi_types.UUID `form:"author_id,omitempty" json:"author_id,omitempty"`
+
+	// Erased Only content whose text was erased (true) or wasn't (false).
+	Erased *bool `form:"erased,omitempty" json:"erased,omitempty"`
+
+	// Cursor Opaque cursor from a previous next_cursor
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit  *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
+}
 
 // CreateExportJSONBody defines body for CreateExport for application/json ContentType.
 type CreateExportJSONBody struct {
@@ -21644,6 +22038,142 @@ func (t *Mutation) MergeDeleteWorklogMutation(v DeleteWorklogMutation) error {
 	return err
 }
 
+// AsEraseItemMutation returns the union data inside the Mutation as a EraseItemMutation
+func (t Mutation) AsEraseItemMutation() (EraseItemMutation, error) {
+	var body EraseItemMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEraseItemMutation overwrites any union data inside the Mutation as the provided EraseItemMutation
+func (t *Mutation) FromEraseItemMutation(v EraseItemMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"eraseItem"}`))
+	t.union = b
+	return err
+}
+
+// MergeEraseItemMutation performs a merge with any union data inside the Mutation, using the provided EraseItemMutation
+func (t *Mutation) MergeEraseItemMutation(v EraseItemMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"eraseItem"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEraseCommentMutation returns the union data inside the Mutation as a EraseCommentMutation
+func (t Mutation) AsEraseCommentMutation() (EraseCommentMutation, error) {
+	var body EraseCommentMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEraseCommentMutation overwrites any union data inside the Mutation as the provided EraseCommentMutation
+func (t *Mutation) FromEraseCommentMutation(v EraseCommentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"eraseComment"}`))
+	t.union = b
+	return err
+}
+
+// MergeEraseCommentMutation performs a merge with any union data inside the Mutation, using the provided EraseCommentMutation
+func (t *Mutation) MergeEraseCommentMutation(v EraseCommentMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"eraseComment"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSetErasureHoldMutation returns the union data inside the Mutation as a SetErasureHoldMutation
+func (t Mutation) AsSetErasureHoldMutation() (SetErasureHoldMutation, error) {
+	var body SetErasureHoldMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSetErasureHoldMutation overwrites any union data inside the Mutation as the provided SetErasureHoldMutation
+func (t *Mutation) FromSetErasureHoldMutation(v SetErasureHoldMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"setErasureHold"}`))
+	t.union = b
+	return err
+}
+
+// MergeSetErasureHoldMutation performs a merge with any union data inside the Mutation, using the provided SetErasureHoldMutation
+func (t *Mutation) MergeSetErasureHoldMutation(v SetErasureHoldMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"setErasureHold"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErasePersonMutation returns the union data inside the Mutation as a ErasePersonMutation
+func (t Mutation) AsErasePersonMutation() (ErasePersonMutation, error) {
+	var body ErasePersonMutation
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErasePersonMutation overwrites any union data inside the Mutation as the provided ErasePersonMutation
+func (t *Mutation) FromErasePersonMutation(v ErasePersonMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"erasePerson"}`))
+	t.union = b
+	return err
+}
+
+// MergeErasePersonMutation performs a merge with any union data inside the Mutation, using the provided ErasePersonMutation
+func (t *Mutation) MergeErasePersonMutation(v ErasePersonMutation) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"erasePerson"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsStartTimerMutation returns the union data inside the Mutation as a StartTimerMutation
 func (t Mutation) AsStartTimerMutation() (StartTimerMutation, error) {
 	var body StartTimerMutation
@@ -23804,6 +24334,12 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsEditCommentMutation()
 	case "enableAgent":
 		return t.AsEnableAgentMutation()
+	case "eraseComment":
+		return t.AsEraseCommentMutation()
+	case "eraseItem":
+		return t.AsEraseItemMutation()
+	case "erasePerson":
+		return t.AsErasePersonMutation()
 	case "followProject":
 		return t.AsFollowProjectMutation()
 	case "grantItemAccess":
@@ -23866,6 +24402,8 @@ func (t Mutation) ValueByDiscriminator() (any, error) {
 		return t.AsSetConfidentialMutation()
 	case "setCustomFieldValue":
 		return t.AsSetCustomFieldValueMutation()
+	case "setErasureHold":
+		return t.AsSetErasureHoldMutation()
 	case "setFavorites":
 		return t.AsSetFavoritesMutation()
 	case "setItemRecurrence":
@@ -24854,12 +25392,29 @@ type ClientInterface interface {
 	// Corresponds with GET /config/schema (the `GetConfigSchema` operationId).
 	GetConfigSchema(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListDeletedContent List deleted items and comments
+	//
+	// Owners and admins only, with a session. Latest deletion first. What
+	// was deleted together with its item is covered by the item and not
+	// listed on its own. Erase the text of an entry with the eraseItem and
+	// eraseComment mutations. See specs/erasure.md.
+	//
+	// Corresponds with GET /deleted-content (the `ListDeletedContent` operationId).
+	ListDeletedContent(ctx context.Context, params *ListDeletedContentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetDocument Get a document
 	//
 	// A document is visible exactly when its project is; one the caller cannot see is document.not_found.
 	//
 	// Corresponds with GET /documents/{documentId} (the `GetDocument` operationId).
 	GetDocument(ctx context.Context, documentId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListErasureHolds List the projects whose content can't be erased
+	//
+	// Owners and admins only, with a session. Set and release holds with the setErasureHold mutation. See specs/erasure.md.
+	//
+	// Corresponds with GET /erasure-holds (the `ListErasureHolds` operationId).
+	ListErasureHolds(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateExportWithBody Start an export of what the caller can see
 	//
@@ -26380,6 +26935,26 @@ func (c *Client) GetConfigSchema(ctx context.Context, reqEditors ...RequestEdito
 	return c.Client.Do(req)
 }
 
+// ListDeletedContent List deleted items and comments
+//
+// Owners and admins only, with a session. Latest deletion first. What
+// was deleted together with its item is covered by the item and not
+// listed on its own. Erase the text of an entry with the eraseItem and
+// eraseComment mutations. See specs/erasure.md.
+//
+// Corresponds with GET /deleted-content (the `ListDeletedContent` operationId).
+func (c *Client) ListDeletedContent(ctx context.Context, params *ListDeletedContentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDeletedContentRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetDocument Get a document
 //
 // A document is visible exactly when its project is; one the caller cannot see is document.not_found.
@@ -26387,6 +26962,23 @@ func (c *Client) GetConfigSchema(ctx context.Context, reqEditors ...RequestEdito
 // Corresponds with GET /documents/{documentId} (the `GetDocument` operationId).
 func (c *Client) GetDocument(ctx context.Context, documentId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDocumentRequest(c.Server, documentId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListErasureHolds List the projects whose content can't be erased
+//
+// Owners and admins only, with a session. Set and release holds with the setErasureHold mutation. See specs/erasure.md.
+//
+// Corresponds with GET /erasure-holds (the `ListErasureHolds` operationId).
+func (c *Client) ListErasureHolds(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListErasureHoldsRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -29413,6 +30005,108 @@ func NewGetConfigSchemaRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewListDeletedContentRequest constructs an http.Request for the ListDeletedContent method
+func NewListDeletedContentRequest(server string, params *ListDeletedContentParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/deleted-content"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.ProjectId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_id", *params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.AuthorId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "author_id", *params.AuthorId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Erased != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "erased", *params.Erased, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetDocumentRequest constructs an http.Request for the GetDocument method
 func NewGetDocumentRequest(server string, documentId openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -29430,6 +30124,33 @@ func NewGetDocumentRequest(server string, documentId openapi_types.UUID) (*http.
 	}
 
 	operationPath := "/documents/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListErasureHoldsRequest constructs an http.Request for the ListErasureHolds method
+func NewListErasureHoldsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/erasure-holds"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -33332,6 +34053,18 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /config/schema (the `GetConfigSchema` operationId).
 	GetConfigSchemaWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetConfigSchemaResponse, error)
 
+	// ListDeletedContentWithResponse List deleted items and comments
+	//
+	// Owners and admins only, with a session. Latest deletion first. What
+	// was deleted together with its item is covered by the item and not
+	// listed on its own. Erase the text of an entry with the eraseItem and
+	// eraseComment mutations. See specs/erasure.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /deleted-content (the `ListDeletedContent` operationId).
+	ListDeletedContentWithResponse(ctx context.Context, params *ListDeletedContentParams, reqEditors ...RequestEditorFn) (*ListDeletedContentResponse, error)
+
 	// GetDocumentWithResponse Get a document
 	//
 	// A document is visible exactly when its project is; one the caller cannot see is document.not_found.
@@ -33340,6 +34073,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /documents/{documentId} (the `GetDocument` operationId).
 	GetDocumentWithResponse(ctx context.Context, documentId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDocumentResponse, error)
+
+	// ListErasureHoldsWithResponse List the projects whose content can't be erased
+	//
+	// Owners and admins only, with a session. Set and release holds with the setErasureHold mutation. See specs/erasure.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /erasure-holds (the `ListErasureHolds` operationId).
+	ListErasureHoldsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListErasureHoldsResponse, error)
 
 	// CreateExportWithBodyWithResponse Start an export of what the caller can see
 	//
@@ -35912,6 +36654,67 @@ func (r GetConfigSchemaResponse) ContentType() string {
 	return ""
 }
 
+type ListDeletedContentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		DeletedContent []DeletedContent          `json:"deleted_content"`
+		NextCursor     nullable.Nullable[string] `json:"next_cursor"`
+	}
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDeletedContentResponse) GetJSON200() *struct {
+	DeletedContent []DeletedContent          `json:"deleted_content"`
+	NextCursor     nullable.Nullable[string] `json:"next_cursor"`
+} {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListDeletedContentResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListDeletedContentResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDeletedContentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDeletedContentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDeletedContentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDeletedContentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetDocumentResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -35961,6 +36764,58 @@ func (r GetDocumentResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetDocumentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListErasureHoldsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Holds []ErasureHold `json:"holds"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListErasureHoldsResponse) GetJSON200() *struct {
+	Holds []ErasureHold `json:"holds"`
+} {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListErasureHoldsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ListErasureHoldsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListErasureHoldsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListErasureHoldsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListErasureHoldsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -40656,6 +41511,24 @@ func (c *ClientWithResponses) GetConfigSchemaWithResponse(ctx context.Context, r
 	return ParseGetConfigSchemaResponse(rsp)
 }
 
+// ListDeletedContentWithResponse List deleted items and comments
+//
+// Owners and admins only, with a session. Latest deletion first. What
+// was deleted together with its item is covered by the item and not
+// listed on its own. Erase the text of an entry with the eraseItem and
+// eraseComment mutations. See specs/erasure.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /deleted-content (the `ListDeletedContent` operationId).
+func (c *ClientWithResponses) ListDeletedContentWithResponse(ctx context.Context, params *ListDeletedContentParams, reqEditors ...RequestEditorFn) (*ListDeletedContentResponse, error) {
+	rsp, err := c.ListDeletedContent(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDeletedContentResponse(rsp)
+}
+
 // GetDocumentWithResponse Get a document
 //
 // A document is visible exactly when its project is; one the caller cannot see is document.not_found.
@@ -40669,6 +41542,21 @@ func (c *ClientWithResponses) GetDocumentWithResponse(ctx context.Context, docum
 		return nil, err
 	}
 	return ParseGetDocumentResponse(rsp)
+}
+
+// ListErasureHoldsWithResponse List the projects whose content can't be erased
+//
+// Owners and admins only, with a session. Set and release holds with the setErasureHold mutation. See specs/erasure.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /erasure-holds (the `ListErasureHolds` operationId).
+func (c *ClientWithResponses) ListErasureHoldsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListErasureHoldsResponse, error) {
+	rsp, err := c.ListErasureHolds(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListErasureHoldsResponse(rsp)
 }
 
 // CreateExportWithBodyWithResponse Start an export of what the caller can see
@@ -43289,6 +44177,49 @@ func ParseGetConfigSchemaResponse(rsp *http.Response) (*GetConfigSchemaResponse,
 	return response, nil
 }
 
+// ParseListDeletedContentResponse parses an HTTP response from a ListDeletedContentWithResponse call
+func ParseListDeletedContentResponse(rsp *http.Response) (*ListDeletedContentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDeletedContentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			DeletedContent []DeletedContent          `json:"deleted_content"`
+			NextCursor     nullable.Nullable[string] `json:"next_cursor"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetDocumentResponse parses an HTTP response from a GetDocumentWithResponse call
 func ParseGetDocumentResponse(rsp *http.Response) (*GetDocumentResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -43323,6 +44254,41 @@ func ParseGetDocumentResponse(rsp *http.Response) (*GetDocumentResponse, error) 
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListErasureHoldsResponse parses an HTTP response from a ListErasureHoldsWithResponse call
+func ParseListErasureHoldsResponse(rsp *http.Response) (*ListErasureHoldsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListErasureHoldsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Holds []ErasureHold `json:"holds"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
 
 	}
 
