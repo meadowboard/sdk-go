@@ -27,6 +27,7 @@ meadowboard/gen/      GENERATED from the pinned specs release. Never edit by han
 mutations/            Typed helpers for every named mutation, with idempotency keys
 events/               Event-stream consumer and pull-feed client with resume by seq
 webhooks/             Webhook signature verification (HMAC-SHA256, timestamped)
+apptools/             Handler for an app's MCP tools, acting for the caller
 oauth/                OAuth 2.1 client for agents and apps
 extsync/              Two-way sync between items and issues in an external tracker
 devlinks/             Links pull requests, branches and commits on a code forge to the items they name

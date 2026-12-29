@@ -41,6 +41,7 @@ Meadowboard is an open-source project tracker built for teams where coding agent
 | [`mutations`](mutations) | A typed helper for every named mutation, with idempotent retries, and `Propose` to ask a person first |
 | [`events`](events) | Follows the event feed and resumes from a saved cursor |
 | [`webhooks`](webhooks) | Verifies signed webhook deliveries |
+| [`apptools`](apptools) | Answers calls of an app's MCP tools, with the caller's own access |
 | [`oauth`](oauth) | Signs in agents and apps with OAuth 2.1 |
 | [`extsync`](extsync) | Keeps items and issues in another tracker, such as GitHub, in sync in both directions |
 | [`devlinks`](devlinks) | Links pull requests, branches and commits on a code forge to the items they name |
