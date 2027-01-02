@@ -42,6 +42,8 @@ const (
 	TypeCommentReactionRemoved         = "comment.reaction_removed"
 	TypeCommentResolved                = "comment.resolved"
 	TypeCommentUnresolved              = "comment.unresolved"
+	TypeContactBlocked                 = "contact.blocked"
+	TypeContactUnblocked               = "contact.unblocked"
 	TypeCycleCreated                   = "cycle.created"
 	TypeCycleDeleted                   = "cycle.deleted"
 	TypeCycleUpdated                   = "cycle.updated"
@@ -56,12 +58,16 @@ const (
 	TypeFieldCreated                   = "field.created"
 	TypeFieldUnarchived                = "field.unarchived"
 	TypeFieldUpdated                   = "field.updated"
+	TypeHeldSubmissionDeclined         = "held_submission.declined"
 	TypeImportCompleted                = "import.completed"
 	TypeInitiativeCreated              = "initiative.created"
 	TypeInitiativeDeleted              = "initiative.deleted"
 	TypeInitiativeProjectAdded         = "initiative.project_added"
 	TypeInitiativeProjectRemoved       = "initiative.project_removed"
 	TypeInitiativeUpdated              = "initiative.updated"
+	TypeIntakeCreated                  = "intake.created"
+	TypeIntakeDeleted                  = "intake.deleted"
+	TypeIntakeUpdated                  = "intake.updated"
 	TypeInvitationAccepted             = "invitation.accepted"
 	TypeInvitationCreated              = "invitation.created"
 	TypeInvitationRevoked              = "invitation.revoked"
@@ -120,6 +126,12 @@ const (
 	TypeReleaseCreated                 = "release.created"
 	TypeReleaseDeleted                 = "release.deleted"
 	TypeReleaseUpdated                 = "release.updated"
+	TypeRequestItemLinked              = "request.item_linked"
+	TypeRequestItemUnlinked            = "request.item_unlinked"
+	TypeRequestMessageAdded            = "request.message_added"
+	TypeRequestNoteAdded               = "request.note_added"
+	TypeRequestSubmitted               = "request.submitted"
+	TypeRequestUpdated                 = "request.updated"
 	TypeSettingsUpdated                = "settings.updated"
 	TypeStatusCreated                  = "status.created"
 	TypeStatusDeleted                  = "status.deleted"
@@ -178,6 +190,8 @@ func Types() []string {
 		TypeCommentReactionRemoved,
 		TypeCommentResolved,
 		TypeCommentUnresolved,
+		TypeContactBlocked,
+		TypeContactUnblocked,
 		TypeCycleCreated,
 		TypeCycleDeleted,
 		TypeCycleUpdated,
@@ -192,12 +206,16 @@ func Types() []string {
 		TypeFieldCreated,
 		TypeFieldUnarchived,
 		TypeFieldUpdated,
+		TypeHeldSubmissionDeclined,
 		TypeImportCompleted,
 		TypeInitiativeCreated,
 		TypeInitiativeDeleted,
 		TypeInitiativeProjectAdded,
 		TypeInitiativeProjectRemoved,
 		TypeInitiativeUpdated,
+		TypeIntakeCreated,
+		TypeIntakeDeleted,
+		TypeIntakeUpdated,
 		TypeInvitationAccepted,
 		TypeInvitationCreated,
 		TypeInvitationRevoked,
@@ -256,6 +274,12 @@ func Types() []string {
 		TypeReleaseCreated,
 		TypeReleaseDeleted,
 		TypeReleaseUpdated,
+		TypeRequestItemLinked,
+		TypeRequestItemUnlinked,
+		TypeRequestMessageAdded,
+		TypeRequestNoteAdded,
+		TypeRequestSubmitted,
+		TypeRequestUpdated,
 		TypeSettingsUpdated,
 		TypeStatusCreated,
 		TypeStatusDeleted,
@@ -351,6 +375,10 @@ func newPayload(eventType string) any {
 		return new(gen.CommentResolvedPayload)
 	case TypeCommentUnresolved:
 		return new(gen.CommentUnresolvedPayload)
+	case TypeContactBlocked:
+		return new(gen.ContactBlockedPayload)
+	case TypeContactUnblocked:
+		return new(gen.ContactUnblockedPayload)
 	case TypeCycleCreated:
 		return new(gen.CycleCreatedPayload)
 	case TypeCycleDeleted:
@@ -379,6 +407,8 @@ func newPayload(eventType string) any {
 		return new(gen.FieldArchivedPayload)
 	case TypeFieldUpdated:
 		return new(gen.FieldUpdatedPayload)
+	case TypeHeldSubmissionDeclined:
+		return new(gen.HeldSubmissionDeclinedPayload)
 	case TypeImportCompleted:
 		return new(gen.ImportCompletedPayload)
 	case TypeInitiativeCreated:
@@ -391,6 +421,12 @@ func newPayload(eventType string) any {
 		return new(gen.InitiativeProjectPayload)
 	case TypeInitiativeUpdated:
 		return new(gen.InitiativeUpdatedPayload)
+	case TypeIntakeCreated:
+		return new(gen.IntakeCreatedPayload)
+	case TypeIntakeDeleted:
+		return new(gen.IntakeDeletedPayload)
+	case TypeIntakeUpdated:
+		return new(gen.IntakeUpdatedPayload)
 	case TypeInvitationAccepted:
 		return new(gen.InvitationAcceptedPayload)
 	case TypeInvitationCreated:
@@ -507,6 +543,18 @@ func newPayload(eventType string) any {
 		return new(gen.ReleaseDeletedPayload)
 	case TypeReleaseUpdated:
 		return new(gen.ReleaseUpdatedPayload)
+	case TypeRequestItemLinked:
+		return new(gen.RequestItemLinkedPayload)
+	case TypeRequestItemUnlinked:
+		return new(gen.RequestItemUnlinkedPayload)
+	case TypeRequestMessageAdded:
+		return new(gen.RequestMessageAddedPayload)
+	case TypeRequestNoteAdded:
+		return new(gen.RequestNoteAddedPayload)
+	case TypeRequestSubmitted:
+		return new(gen.RequestSubmittedPayload)
+	case TypeRequestUpdated:
+		return new(gen.RequestUpdatedPayload)
 	case TypeSettingsUpdated:
 		return new(gen.SettingsUpdatedPayload)
 	case TypeStatusCreated:

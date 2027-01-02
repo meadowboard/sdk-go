@@ -85,6 +85,20 @@ const (
 	NameCreateItemTemplate         = "createItemTemplate"
 	NameUpdateItemTemplate         = "updateItemTemplate"
 	NameDeleteItemTemplate         = "deleteItemTemplate"
+	NameCreateIntake               = "createIntake"
+	NameUpdateIntake               = "updateIntake"
+	NameDeleteIntake               = "deleteIntake"
+	NameSubmitRequest              = "submitRequest"
+	NameAddContactMessage          = "addContactMessage"
+	NameReplyToRequest             = "replyToRequest"
+	NameAddRequestNote             = "addRequestNote"
+	NameSetRequestState            = "setRequestState"
+	NameAssignRequest              = "assignRequest"
+	NameAcceptHeldSubmission       = "acceptHeldSubmission"
+	NameDeclineHeldSubmission      = "declineHeldSubmission"
+	NameBlockContact               = "blockContact"
+	NameLinkRequestItem            = "linkRequestItem"
+	NameUnlinkRequestItem          = "unlinkRequestItem"
 	NameCreateInitiative           = "createInitiative"
 	NameUpdateInitiative           = "updateInitiative"
 	NameDeleteInitiative           = "deleteInitiative"
@@ -215,6 +229,20 @@ var Catalog = map[string]Info{
 	NameCreateItemTemplate:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"item_template.created"}, Commutative: false, Risk: "low", Reasons: map[string]int{"assignee.cannot_see_item": 422, "assignee.not_member": 422, "item.estimate_not_in_scale": 422, "item_template.limit_reached": 422, "item_template.name_taken": 422, "label.group_conflict": 422, "label.is_group": 422, "label.not_in_project": 422, "project.archived": 400, "project.not_found": 404, "status.not_in_project": 422}},
 	NameUpdateItemTemplate:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"item_template.updated"}, Commutative: false, Risk: "low", Reasons: map[string]int{"assignee.cannot_see_item": 422, "assignee.not_member": 422, "item.estimate_not_in_scale": 422, "item_template.name_taken": 422, "item_template.not_found": 404, "label.group_conflict": 422, "label.is_group": 422, "label.not_in_project": 422, "project.archived": 400, "status.not_in_project": 422}},
 	NameDeleteItemTemplate:         {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"item_template.deleted"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item_template.not_found": 404, "project.archived": 400}},
+	NameCreateIntake:               {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"intake.created"}, Commutative: false, Risk: "high", Reasons: map[string]int{"intake.handler_cannot_see_project": 422, "intake.handler_not_member": 422, "intake.key_taken": 422, "intake.limit_reached": 422, "intake.name_taken": 422, "project.archived": 400, "project.not_found": 404}},
+	NameUpdateIntake:               {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"intake.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"intake.handler_cannot_see_project": 422, "intake.handler_not_member": 422, "intake.key_taken": 422, "intake.name_taken": 422, "intake.not_found": 404, "project.archived": 400}},
+	NameDeleteIntake:               {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"intake.deleted"}, Commutative: true, Risk: "high", Reasons: map[string]int{"intake.has_requests": 422, "intake.not_found": 404, "project.archived": 400}},
+	NameSubmitRequest:              {Version: 1, Scopes: []string{"requests:submit"}, Events: []string{"request.submitted", "request.message_added"}, Commutative: false, Risk: "low", Reasons: map[string]int{"intake.not_accepting": 422, "intake.not_found": 404}},
+	NameAddContactMessage:          {Version: 1, Scopes: []string{"requests:submit"}, Events: []string{"request.message_added", "request.updated"}, Commutative: true, Risk: "low", Reasons: map[string]int{"request.not_found": 404}},
+	NameReplyToRequest:             {Version: 1, Scopes: []string{"requests:reply"}, Events: []string{"request.message_added", "request.updated"}, Commutative: true, Risk: "high", Reasons: map[string]int{"request.not_found": 404}},
+	NameAddRequestNote:             {Version: 1, Scopes: []string{"requests:write"}, Events: []string{"request.note_added"}, Commutative: true, Risk: "low", Reasons: map[string]int{"request.not_found": 404}},
+	NameSetRequestState:            {Version: 1, Scopes: []string{"requests:write"}, Events: []string{"request.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"request.not_found": 404}},
+	NameAssignRequest:              {Version: 1, Scopes: []string{"requests:write"}, Events: []string{"request.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"request.assignee_cannot_see": 422, "request.assignee_not_member": 422, "request.not_found": 404}},
+	NameAcceptHeldSubmission:       {Version: 1, Scopes: []string{"requests:write"}, Events: []string{"request.submitted", "request.message_added", "request.updated"}, Commutative: false, Risk: "high", Reasons: map[string]int{"held_submission.not_found": 404}},
+	NameDeclineHeldSubmission:      {Version: 1, Scopes: []string{"requests:write"}, Events: []string{"held_submission.declined"}, Commutative: false, Risk: "low", Reasons: map[string]int{"held_submission.not_found": 404}},
+	NameBlockContact:               {Version: 1, Scopes: []string{"requests:write"}, Events: []string{"contact.blocked", "contact.unblocked"}, Commutative: false, Risk: "high", Reasons: map[string]int{"contact.not_found": 404}},
+	NameLinkRequestItem:            {Version: 1, Scopes: []string{"requests:write"}, Events: []string{"request.item_linked"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "request.item_limit_reached": 422, "request.not_found": 404}},
+	NameUnlinkRequestItem:          {Version: 1, Scopes: []string{"requests:write"}, Events: []string{"request.item_unlinked"}, Commutative: true, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "request.not_found": 404}},
 	NameCreateInitiative:           {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"initiative.created"}, Commutative: false, Risk: "low", Reasons: map[string]int{"initiative.lead_not_member": 422, "initiative.limit_reached": 422, "initiative.name_taken": 422}},
 	NameUpdateInitiative:           {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"initiative.updated"}, Commutative: false, Risk: "low", Reasons: map[string]int{"initiative.lead_not_member": 422, "initiative.name_taken": 422, "initiative.not_found": 404}},
 	NameDeleteInitiative:           {Version: 1, Scopes: []string{"projects:write"}, Events: []string{"initiative.deleted"}, Commutative: true, Risk: "low", Reasons: map[string]int{"initiative.not_found": 404}},
@@ -1229,6 +1257,188 @@ func DeleteItemTemplate(ctx context.Context, c *meadowboard.Client, args gen.Del
 // DeleteItemTemplate submits deleteItemTemplate version 1. See the package-level DeleteItemTemplate.
 func (s *Submitter) DeleteItemTemplate(ctx context.Context, args gen.DeleteItemTemplateArgs, opts ...Option) (*Result, error) {
 	return s.Submit(ctx, newRequest(NameDeleteItemTemplate, 1, args, opts))
+}
+
+// CreateIntake submits createIntake version 1.
+// Create an intake. See specs/mutations/createIntake.md.
+//
+// Scopes: projects:write. Events: intake.created.
+func CreateIntake(ctx context.Context, c *meadowboard.Client, args gen.CreateIntakeArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).CreateIntake(ctx, args, opts...)
+}
+
+// CreateIntake submits createIntake version 1. See the package-level CreateIntake.
+func (s *Submitter) CreateIntake(ctx context.Context, args gen.CreateIntakeArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameCreateIntake, 1, args, opts))
+}
+
+// UpdateIntake submits updateIntake version 1.
+// Change an intake. See specs/mutations/updateIntake.md.
+//
+// Scopes: projects:write. Events: intake.updated.
+func UpdateIntake(ctx context.Context, c *meadowboard.Client, args gen.UpdateIntakeArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UpdateIntake(ctx, args, opts...)
+}
+
+// UpdateIntake submits updateIntake version 1. See the package-level UpdateIntake.
+func (s *Submitter) UpdateIntake(ctx context.Context, args gen.UpdateIntakeArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUpdateIntake, 1, args, opts))
+}
+
+// DeleteIntake submits deleteIntake version 1.
+// Delete an intake. See specs/mutations/deleteIntake.md.
+//
+// Scopes: projects:write. Events: intake.deleted.
+func DeleteIntake(ctx context.Context, c *meadowboard.Client, args gen.DeleteIntakeArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).DeleteIntake(ctx, args, opts...)
+}
+
+// DeleteIntake submits deleteIntake version 1. See the package-level DeleteIntake.
+func (s *Submitter) DeleteIntake(ctx context.Context, args gen.DeleteIntakeArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameDeleteIntake, 1, args, opts))
+}
+
+// SubmitRequest submits submitRequest version 1.
+// Submit a new request through an intake. See specs/mutations/submitRequest.md.
+//
+// Scopes: requests:submit. Events: request.submitted, request.message_added.
+func SubmitRequest(ctx context.Context, c *meadowboard.Client, args gen.SubmitRequestArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).SubmitRequest(ctx, args, opts...)
+}
+
+// SubmitRequest submits submitRequest version 1. See the package-level SubmitRequest.
+func (s *Submitter) SubmitRequest(ctx context.Context, args gen.SubmitRequestArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameSubmitRequest, 1, args, opts))
+}
+
+// AddContactMessage submits addContactMessage version 1.
+// Add a message from the contact to their request. See specs/mutations/addContactMessage.md.
+//
+// Scopes: requests:submit. Events: request.message_added, request.updated.
+func AddContactMessage(ctx context.Context, c *meadowboard.Client, args gen.AddContactMessageArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).AddContactMessage(ctx, args, opts...)
+}
+
+// AddContactMessage submits addContactMessage version 1. See the package-level AddContactMessage.
+func (s *Submitter) AddContactMessage(ctx context.Context, args gen.AddContactMessageArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameAddContactMessage, 1, args, opts))
+}
+
+// ReplyToRequest submits replyToRequest version 1.
+// Reply to a request's contact. See specs/mutations/replyToRequest.md.
+//
+// Scopes: requests:reply. Events: request.message_added, request.updated.
+func ReplyToRequest(ctx context.Context, c *meadowboard.Client, args gen.ReplyToRequestArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).ReplyToRequest(ctx, args, opts...)
+}
+
+// ReplyToRequest submits replyToRequest version 1. See the package-level ReplyToRequest.
+func (s *Submitter) ReplyToRequest(ctx context.Context, args gen.ReplyToRequestArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameReplyToRequest, 1, args, opts))
+}
+
+// AddRequestNote submits addRequestNote version 1.
+// Add an internal note to a request. See specs/mutations/addRequestNote.md.
+//
+// Scopes: requests:write. Events: request.note_added.
+func AddRequestNote(ctx context.Context, c *meadowboard.Client, args gen.AddRequestNoteArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).AddRequestNote(ctx, args, opts...)
+}
+
+// AddRequestNote submits addRequestNote version 1. See the package-level AddRequestNote.
+func (s *Submitter) AddRequestNote(ctx context.Context, args gen.AddRequestNoteArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameAddRequestNote, 1, args, opts))
+}
+
+// SetRequestState submits setRequestState version 1.
+// Change a request's state. See specs/mutations/setRequestState.md.
+//
+// Scopes: requests:write. Events: request.updated.
+func SetRequestState(ctx context.Context, c *meadowboard.Client, args gen.SetRequestStateArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).SetRequestState(ctx, args, opts...)
+}
+
+// SetRequestState submits setRequestState version 1. See the package-level SetRequestState.
+func (s *Submitter) SetRequestState(ctx context.Context, args gen.SetRequestStateArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameSetRequestState, 1, args, opts))
+}
+
+// AssignRequest submits assignRequest version 1.
+// Give a request to someone on the team, or unassign it. See specs/mutations/assignRequest.md.
+//
+// Scopes: requests:write. Events: request.updated.
+func AssignRequest(ctx context.Context, c *meadowboard.Client, args gen.AssignRequestArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).AssignRequest(ctx, args, opts...)
+}
+
+// AssignRequest submits assignRequest version 1. See the package-level AssignRequest.
+func (s *Submitter) AssignRequest(ctx context.Context, args gen.AssignRequestArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameAssignRequest, 1, args, opts))
+}
+
+// AcceptHeldSubmission submits acceptHeldSubmission version 1.
+// Let a held submission in. See specs/mutations/acceptHeldSubmission.md.
+//
+// Scopes: requests:write. Events: request.submitted, request.message_added, request.updated.
+func AcceptHeldSubmission(ctx context.Context, c *meadowboard.Client, args gen.AcceptHeldSubmissionArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).AcceptHeldSubmission(ctx, args, opts...)
+}
+
+// AcceptHeldSubmission submits acceptHeldSubmission version 1. See the package-level AcceptHeldSubmission.
+func (s *Submitter) AcceptHeldSubmission(ctx context.Context, args gen.AcceptHeldSubmissionArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameAcceptHeldSubmission, 1, args, opts))
+}
+
+// DeclineHeldSubmission submits declineHeldSubmission version 1.
+// Decline and delete a held submission. See specs/mutations/declineHeldSubmission.md.
+//
+// Scopes: requests:write. Events: held_submission.declined.
+func DeclineHeldSubmission(ctx context.Context, c *meadowboard.Client, args gen.DeclineHeldSubmissionArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).DeclineHeldSubmission(ctx, args, opts...)
+}
+
+// DeclineHeldSubmission submits declineHeldSubmission version 1. See the package-level DeclineHeldSubmission.
+func (s *Submitter) DeclineHeldSubmission(ctx context.Context, args gen.DeclineHeldSubmissionArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameDeclineHeldSubmission, 1, args, opts))
+}
+
+// BlockContact submits blockContact version 1.
+// Block or unblock a contact. See specs/mutations/blockContact.md.
+//
+// Scopes: requests:write. Events: contact.blocked, contact.unblocked.
+func BlockContact(ctx context.Context, c *meadowboard.Client, args gen.BlockContactArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).BlockContact(ctx, args, opts...)
+}
+
+// BlockContact submits blockContact version 1. See the package-level BlockContact.
+func (s *Submitter) BlockContact(ctx context.Context, args gen.BlockContactArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameBlockContact, 1, args, opts))
+}
+
+// LinkRequestItem submits linkRequestItem version 1.
+// Link a request to an item. See specs/mutations/linkRequestItem.md.
+//
+// Scopes: requests:write. Events: request.item_linked.
+func LinkRequestItem(ctx context.Context, c *meadowboard.Client, args gen.LinkRequestItemArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).LinkRequestItem(ctx, args, opts...)
+}
+
+// LinkRequestItem submits linkRequestItem version 1. See the package-level LinkRequestItem.
+func (s *Submitter) LinkRequestItem(ctx context.Context, args gen.LinkRequestItemArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameLinkRequestItem, 1, args, opts))
+}
+
+// UnlinkRequestItem submits unlinkRequestItem version 1.
+// Remove the link between a request and an item. See specs/mutations/unlinkRequestItem.md.
+//
+// Scopes: requests:write. Events: request.item_unlinked.
+func UnlinkRequestItem(ctx context.Context, c *meadowboard.Client, args gen.UnlinkRequestItemArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).UnlinkRequestItem(ctx, args, opts...)
+}
+
+// UnlinkRequestItem submits unlinkRequestItem version 1. See the package-level UnlinkRequestItem.
+func (s *Submitter) UnlinkRequestItem(ctx context.Context, args gen.UnlinkRequestItemArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameUnlinkRequestItem, 1, args, opts))
 }
 
 // CreateInitiative submits createInitiative version 1.
