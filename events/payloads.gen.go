@@ -47,6 +47,7 @@ const (
 	TypeCycleUpdated                   = "cycle.updated"
 	TypeDocumentCreated                = "document.created"
 	TypeDocumentDeleted                = "document.deleted"
+	TypeDocumentErased                 = "document.erased"
 	TypeDocumentUpdated                = "document.updated"
 	TypeExportCreated                  = "export.created"
 	TypeExportReady                    = "export.ready"
@@ -108,6 +109,7 @@ const (
 	TypeProjectLinkAdded               = "project_link.added"
 	TypeProjectLinkRemoved             = "project_link.removed"
 	TypeProjectUpdateDeleted           = "project_update.deleted"
+	TypeProjectUpdateErased            = "project_update.erased"
 	TypeProjectUpdatePosted            = "project_update.posted"
 	TypeProposalApproved               = "proposal.approved"
 	TypeProposalConflict               = "proposal.conflict"
@@ -181,6 +183,7 @@ func Types() []string {
 		TypeCycleUpdated,
 		TypeDocumentCreated,
 		TypeDocumentDeleted,
+		TypeDocumentErased,
 		TypeDocumentUpdated,
 		TypeExportCreated,
 		TypeExportReady,
@@ -242,6 +245,7 @@ func Types() []string {
 		TypeProjectLinkAdded,
 		TypeProjectLinkRemoved,
 		TypeProjectUpdateDeleted,
+		TypeProjectUpdateErased,
 		TypeProjectUpdatePosted,
 		TypeProposalApproved,
 		TypeProposalConflict,
@@ -357,6 +361,8 @@ func newPayload(eventType string) any {
 		return new(gen.DocumentCreatedPayload)
 	case TypeDocumentDeleted:
 		return new(gen.DocumentDeletedPayload)
+	case TypeDocumentErased:
+		return new(gen.DocumentErasedPayload)
 	case TypeDocumentUpdated:
 		return new(gen.DocumentUpdatedPayload)
 	case TypeExportCreated:
@@ -479,6 +485,8 @@ func newPayload(eventType string) any {
 		return new(gen.ProjectLinkRemovedPayload)
 	case TypeProjectUpdateDeleted:
 		return new(gen.ProjectUpdateDeletedPayload)
+	case TypeProjectUpdateErased:
+		return new(gen.ProjectUpdateErasedPayload)
 	case TypeProjectUpdatePosted:
 		return new(gen.ProjectUpdatePostedPayload)
 	case TypeProposalApproved:

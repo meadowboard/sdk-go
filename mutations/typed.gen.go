@@ -73,6 +73,8 @@ const (
 	NameDeleteWorklog              = "deleteWorklog"
 	NameEraseItem                  = "eraseItem"
 	NameEraseComment               = "eraseComment"
+	NameEraseDocument              = "eraseDocument"
+	NameEraseProjectUpdate         = "eraseProjectUpdate"
 	NameSetErasureHold             = "setErasureHold"
 	NameErasePerson                = "erasePerson"
 	NameStartTimer                 = "startTimer"
@@ -201,6 +203,8 @@ var Catalog = map[string]Info{
 	NameDeleteWorklog:              {Version: 1, Scopes: []string{"items:write"}, Events: []string{"worklog.deleted"}, Commutative: true, Risk: "low", Reasons: map[string]int{"project.archived": 400, "worklog.not_allowed": 403, "worklog.not_found": 404}},
 	NameEraseItem:                  {Version: 1, Scopes: []string{}, Events: []string{"item.erased"}, Commutative: true, Risk: "high", Reasons: map[string]int{"erasure.held": 422, "item.not_deleted": 422, "item.not_found": 404}},
 	NameEraseComment:               {Version: 1, Scopes: []string{}, Events: []string{"comment.erased"}, Commutative: true, Risk: "high", Reasons: map[string]int{"comment.not_deleted": 422, "comment.not_found": 404, "erasure.held": 422}},
+	NameEraseDocument:              {Version: 1, Scopes: []string{}, Events: []string{"document.erased"}, Commutative: true, Risk: "high", Reasons: map[string]int{"document.not_deleted": 422, "document.not_found": 404, "erasure.held": 422}},
+	NameEraseProjectUpdate:         {Version: 1, Scopes: []string{}, Events: []string{"project_update.erased"}, Commutative: true, Risk: "high", Reasons: map[string]int{"erasure.held": 422, "project_update.not_deleted": 422, "project_update.not_found": 404}},
 	NameSetErasureHold:             {Version: 1, Scopes: []string{}, Events: []string{"project.erasure_hold_changed"}, Commutative: true, Risk: "high", Reasons: map[string]int{"project.not_found": 404}},
 	NameErasePerson:                {Version: 1, Scopes: []string{}, Events: []string{"actor.erased"}, Commutative: true, Risk: "high", Reasons: map[string]int{"actor.not_found": 404, "erasure.held": 422, "member.still_member": 422}},
 	NameStartTimer:                 {Version: 1, Scopes: []string{"items:write"}, Events: []string{"timer.started"}, Commutative: false, Risk: "low", Reasons: map[string]int{"item.not_found": 404, "project.archived": 400, "timer.already_running": 422}},
@@ -1069,6 +1073,32 @@ func EraseComment(ctx context.Context, c *meadowboard.Client, args gen.EraseComm
 // EraseComment submits eraseComment version 1. See the package-level EraseComment.
 func (s *Submitter) EraseComment(ctx context.Context, args gen.EraseCommentArgs, opts ...Option) (*Result, error) {
 	return s.Submit(ctx, newRequest(NameEraseComment, 1, args, opts))
+}
+
+// EraseDocument submits eraseDocument version 1.
+// Erase the text of a deleted document from the event log. See specs/mutations/eraseDocument.md.
+//
+// No token scope: only humans signed in with a session may submit it. Events: document.erased.
+func EraseDocument(ctx context.Context, c *meadowboard.Client, args gen.EraseDocumentArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).EraseDocument(ctx, args, opts...)
+}
+
+// EraseDocument submits eraseDocument version 1. See the package-level EraseDocument.
+func (s *Submitter) EraseDocument(ctx context.Context, args gen.EraseDocumentArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameEraseDocument, 1, args, opts))
+}
+
+// EraseProjectUpdate submits eraseProjectUpdate version 1.
+// Erase the text of a deleted project update from the event log. See specs/mutations/eraseProjectUpdate.md.
+//
+// No token scope: only humans signed in with a session may submit it. Events: project_update.erased.
+func EraseProjectUpdate(ctx context.Context, c *meadowboard.Client, args gen.EraseProjectUpdateArgs, opts ...Option) (*Result, error) {
+	return (&Submitter{Client: c}).EraseProjectUpdate(ctx, args, opts...)
+}
+
+// EraseProjectUpdate submits eraseProjectUpdate version 1. See the package-level EraseProjectUpdate.
+func (s *Submitter) EraseProjectUpdate(ctx context.Context, args gen.EraseProjectUpdateArgs, opts ...Option) (*Result, error) {
+	return s.Submit(ctx, newRequest(NameEraseProjectUpdate, 1, args, opts))
 }
 
 // SetErasureHold submits setErasureHold version 1.
